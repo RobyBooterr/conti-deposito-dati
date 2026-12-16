@@ -1,0 +1,25 @@
+name: Loghi delle banche
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/logos.py", ".github/workflows/logos.yml"]
+permissions:
+  contents: write
+concurrency: aggiorna
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pillow
+      - run: python tools/logos.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase
+          python tools/build.py
+          git add -A data/logos.json data.json data.js
+          git diff --cached --quiet || { git commit -qm "Loghi delle banche"; git push; }
