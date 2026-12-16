@@ -39,7 +39,8 @@
    "source": "https://www.sostariffe.it/conto-deposito/banca-progetto/",
    "doc_date": "2026-12-16",
    "notes": "Sito ufficiale non raggiungibile in automatico; dato da comparatore. Pubblicata solo la durata 12 mesi.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "progetto-key-sv",
@@ -52,7 +53,8 @@
    "source": "https://www.sostariffe.it/conto-deposito/banca-progetto/",
    "doc_date": "2026-12-16",
    "notes": "Dato da comparatore.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "progetto-libero",
@@ -69,7 +71,8 @@
    "doc_date": "2026-12-16",
    "notes": "Promo 4,00% dal 01/12/2026 al 30/06/2027.",
    "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "illimity-prem-ns",
@@ -77,6 +80,7 @@
    "product": "Premium non svincolabile",
    "rates": {
     "6m": 2.9,
+    "9m": 3.15,
     "12m": 4.0,
     "18m": 3.4,
     "24m": 3.65,
@@ -85,9 +89,17 @@
     "60m": 3.9
    },
    "kind": "ufficiale",
-   "source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
-   "doc_date": "2026-10-08",
-   "on_cc": false
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-16",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "promo": {
+    "av": 2.0
+   },
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato da Roby), non presente nel foglio informativo dell'08/10/2026.",
+   "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
   {
    "id": "illimity-cl-ns",
@@ -100,12 +112,16 @@
     "24m": 3.35,
     "36m": 3.35,
     "48m": 3.6,
-    "60m": 3.6
+    "60m": 3.6,
+    "9m": 2.85
    },
    "kind": "ufficiale",
-   "source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
-   "doc_date": "2026-10-08",
-   "on_cc": false
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-16",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
   {
    "id": "illimity-prem-sv",
@@ -113,6 +129,7 @@
    "product": "Premium svincolabile",
    "rates": {
     "6m": 2.3,
+    "9m": 2.55,
     "12m": 3.4,
     "18m": 2.8,
     "24m": 3.05,
@@ -121,9 +138,17 @@
     "60m": 3.3
    },
    "kind": "ufficiale",
-   "source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
-   "doc_date": "2026-10-08",
-   "on_cc": false
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-16",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "promo": {
+    "av": 2.0
+   },
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato da Roby), non presente nel foglio informativo dell'08/10/2026.",
+   "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
   {
    "id": "illimity-cl-sv",
@@ -136,12 +161,16 @@
     "24m": 2.75,
     "36m": 2.75,
     "48m": 3.0,
-    "60m": 3.0
+    "60m": 3.0,
+    "9m": 2.25
    },
    "kind": "ufficiale",
-   "source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
-   "doc_date": "2026-10-08",
-   "on_cc": false
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-16",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
   {
    "id": "ifis-post",
@@ -160,9 +189,11 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-11-18",
+   "doc_date": "2026-12-16",
    "notes": "La pagina indica le tabelle come 'in attesa di approvazione'.",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "ifis-ant",
@@ -181,9 +212,33 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-11-18",
+   "doc_date": "2026-12-16",
    "notes": "La pagina indica le tabelle come 'in attesa di approvazione'.",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
+  },
+  {
+   "id": "ifis-sv",
+   "bank": "Banca Ifis",
+   "product": "Rendimax svincolabile posticipato",
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
+   "doc_date": "2026-12-16",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "rates": {
+    "6m": 2.15,
+    "9m": 2.4,
+    "12m": 3.4,
+    "18m": 2.65,
+    "24m": 2.9,
+    "36m": 2.9,
+    "48m": 3.15,
+    "60m": 3.15
+   },
+   "notes": "Linee svincolabili, interessi posticipati. Dal simulatore sul sito."
   },
   {
    "id": "ifis-like",
@@ -194,8 +249,10 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-11-18",
-   "on_cc": false
+   "doc_date": "2026-12-16",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "aidexa-cedola",
@@ -212,7 +269,9 @@
    "kind": "ufficiale",
    "source": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
    "doc_date": "2026-12-03",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "aidexa-pronto",
@@ -225,7 +284,8 @@
    "source": "https://www.sostariffe.it/conto-deposito/banca-aidexa/",
    "doc_date": "2026-12-16",
    "notes": "Pagina ufficiale indica 'fino a 3,6%' senza tabella per durata.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "aidexa-flexi",
@@ -239,7 +299,9 @@
    "doc_date": "2026-12-16",
    "notes": "3,55% fino al 31/03/2028, poi 1%. Solo nuovi clienti.",
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "solution-yes",
@@ -259,7 +321,9 @@
    "source": "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf",
    "doc_date": "2026-12-09",
    "notes": "Foglio informativo ufficiale, copia ospitata dal gruppo MutuiOnline.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "ibl-scad",
@@ -273,9 +337,12 @@
     "24m": 3.6
    },
    "kind": "ufficiale",
-   "source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
+   "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-11-09",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
   },
   {
    "id": "ibl-ced",
@@ -290,9 +357,12 @@
     "48m": 3.75
    },
    "kind": "ufficiale",
-   "source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
+   "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-11-09",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
   },
   {
    "id": "ibl-sv",
@@ -304,9 +374,12 @@
     "24m": 3.2
    },
    "kind": "ufficiale",
-   "source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
+   "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-11-09",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
   },
   {
    "id": "cf-ns",
@@ -325,7 +398,9 @@
    "kind": "ufficiale",
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
    "doc_date": "2026-09-01",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cf-young-ns",
@@ -344,7 +419,9 @@
    "kind": "ufficiale",
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
    "doc_date": "2026-09-01",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cf-sv",
@@ -362,7 +439,9 @@
    "kind": "ufficiale",
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
    "doc_date": "2026-09-01",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cf-young-sv",
@@ -380,7 +459,9 @@
    "kind": "ufficiale",
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
    "doc_date": "2026-09-01",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cherry-vinc",
@@ -398,7 +479,10 @@
    "kind": "ufficiale",
    "source": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
    "doc_date": "2026-11-20",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-16"
   },
   {
    "id": "cherry-recall",
@@ -411,7 +495,10 @@
    "kind": "ufficiale",
    "source": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
    "doc_date": "2026-11-19",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-16"
   },
   {
    "id": "tyche",
@@ -427,11 +514,14 @@
     "48m": 3.9,
     "60m": 3.95
    },
-   "kind": "secondaria",
-   "source": "https://www.facile.it/banche-finanziarie/contote.html",
+   "kind": "ufficiale",
+   "source": "https://www.contote.it/",
    "doc_date": "2026-11-17",
-   "notes": "Il foglio informativo ufficiale del 29/09/2026 riporta tassi più bassi (6m 3,20; 12m 3,50; 18m 3,60; 24m 3,65). Sostariffe al 16/12 conferma 12m al 4%.",
-   "on_cc": true
+   "notes": "Il foglio informativo ufficiale del 29/09/2026 riporta tassi più bassi (6m 3,20; 12m 3,50; 18m 3,60; 24m 3,65). Sostariffe al 16/12 conferma 12m al 4%. Tassi confermati sul sito contote.it il 16/12/2026.",
+   "on_cc": true,
+   "initial": true,
+   "fi_source": "https://www.facile.it/banche-finanziarie/contote.html",
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "bancapiu",
@@ -444,7 +534,9 @@
    "source": "https://www.bancaprivataleasing.it/privati/conti-deposito/",
    "doc_date": "2026-12-10",
    "notes": "La pagina pubblica solo il 24 mesi; il foglio informativo PDF non è raggiungibile in automatico.",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "extrabanca",
@@ -463,7 +555,9 @@
    "source": "https://www.extrabanca.com/privati-2/risparmio/extraclick/",
    "doc_date": "2026-12-07",
    "notes": "Esiste anche 4 mesi al 3,70%.",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "guber",
@@ -481,7 +575,8 @@
    "kind": "ufficiale",
    "source": "https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_03.12.2026.pdf",
    "doc_date": "2026-12-03",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true
   },
   {
    "id": "tinaba-prem",
@@ -498,7 +593,9 @@
    "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "doc_date": "2026-10-01",
    "notes": "Tassi validi per vincoli entro il 15/10/2026: non trovato un foglio più recente, potrebbero essere scaduti.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "tinaba-start",
@@ -515,7 +612,9 @@
    "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "doc_date": "2026-10-01",
    "notes": "Tassi validi per vincoli entro il 15/10/2026: potrebbero essere scaduti.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "poste",
@@ -528,7 +627,9 @@
    "source": "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione",
    "doc_date": "2026-11-13",
    "notes": "Riservato a chi accredita la pensione INPS sul libretto.",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "rifugio",
@@ -549,7 +650,9 @@
    "doc_date": "2026-11-02",
    "notes": "Libero 2,50% fino al 31/03/2027, poi 1,00%.",
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "mbpremier",
@@ -569,7 +672,9 @@
    "doc_date": "2026-12-16",
    "notes": "Promo 12m 4% su vincoli di nuova liquidità ≥ 20.000 € dal 1 al 31/12/2026.",
    "offer": "12 mesi al 4% su nuova liquidità ≥ 20.000 € (dicembre 2026)",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "megliobanca",
@@ -582,7 +687,8 @@
    "kind": "secondaria",
    "source": "https://www.sostariffe.it/conto-deposito/megliobanca/",
    "doc_date": "2026-12-16",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "sistema-ns",
@@ -603,7 +709,9 @@
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
    "doc_date": "2026-11-09",
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "sistema-sv",
@@ -622,7 +730,9 @@
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
    "doc_date": "2026-11-09",
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "contoforte",
@@ -639,7 +749,8 @@
    "source": "https://www.finanzadigitale.com/conti/contoforte/",
    "doc_date": "2026-09-28",
    "notes": "Il sito contoforte.it mostra solo '2,75%' come tasso massimo. Dato a bassa affidabilità.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "twist",
@@ -658,7 +769,9 @@
    "kind": "ufficiale",
    "source": "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf",
    "doc_date": "2026-11-17",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "igea",
@@ -676,7 +789,8 @@
    "source": "https://www.sostariffe.it/conto-deposito/igea-digital-bank/",
    "doc_date": "2026-12-16",
    "notes": "Sito ufficiale non raggiungibile in automatico (redirect a biae.it).",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true
   },
   {
    "id": "vivi-extra",
@@ -694,7 +808,9 @@
    "kind": "ufficiale",
    "source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
    "doc_date": "2026-12-10",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "vivi-plus",
@@ -712,7 +828,9 @@
    "kind": "ufficiale",
    "source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
    "doc_date": "2026-12-10",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "mcc-young",
@@ -727,7 +845,9 @@
    "source": "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/",
    "doc_date": null,
    "notes": "La pagina non riporta una data di aggiornamento.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "mcc",
@@ -742,7 +862,9 @@
    "source": "https://www.mcc.it/risparmio/conto-deposito-mcc-one/",
    "doc_date": null,
    "notes": "La pagina non riporta una data di aggiornamento.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "promos",
@@ -757,7 +879,9 @@
    "kind": "ufficiale",
    "source": "https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf",
    "doc_date": "2026-08-05",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "cassinate",
@@ -774,7 +898,9 @@
    "source": "https://res.cloudinary.com/dlhhugvi8/image/upload/v1788442631/financial/Conto_Deposito_ioinpiu_FI_19_08_26_bf1fa1a56e.pdf",
    "doc_date": "2026-08-19",
    "notes": "Tassi per vincoli entro il 30/09/2026: possibile che siano scaduti.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "ing",
@@ -793,7 +919,9 @@
    "doc_date": "2025-02-23",
    "notes": "Vincoli dal foglio informativo del 23/02/2025 (vecchio, da verificare). A vista: promo 4% per 12 mesi con accredito stipendio, apertura entro 20/12/2026 (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
    "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "santander",
@@ -807,9 +935,12 @@
     "36m": 3.1
    },
    "kind": "ufficiale",
-   "source": "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf",
+   "source": "https://www.santanderconsumer.it/conto-deposito-vincolato",
    "doc_date": "2026-11-03",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "fi_source": "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf"
   },
   {
    "id": "imprebanca",
@@ -829,7 +960,9 @@
    "source": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf",
    "doc_date": "2026-10-19",
    "notes": "Esiste anche 1 mese al 2,00%.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "macerata",
@@ -853,7 +986,9 @@
    "doc_date": "2026-09-10",
    "notes": "A vista 1,25% per nuovi clienti fino al 31/12/2026.",
    "offer": "Somme libere all'1,25% per nuovi clienti fino al 31/12/2026",
-   "on_cc": false
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "widiba",
@@ -869,7 +1004,9 @@
    "source": "https://www.widiba.it/banca-online/risparmio-e-investimenti/risparmio/linee-di-risparmio",
    "doc_date": null,
    "notes": "A vista 0,50% solo con pacchetto Elite (0% Classic). Pagina senza data.",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "finint",
@@ -880,7 +1017,8 @@
    "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf",
    "doc_date": "2026-09-09",
    "notes": "Foglio informativo è un PDF scansionato (senza testo) e il sito del deposito online non risponde: da inserire a mano.",
-   "on_cc": false
+   "on_cc": false,
+   "initial": true
   },
   {
    "id": "ca-new",
@@ -894,7 +1032,9 @@
    "doc_date": "2026-12-02",
    "notes": "Promo su liquidità nuova da altre banche, plafond 300 mln €.",
    "offer": "6 mesi al 4% su nuova liquidità (plafond 300 mln €)",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "ca-rinn",
@@ -908,7 +1048,9 @@
    "kind": "ufficiale",
    "source": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
    "doc_date": "2026-12-02",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "bbva-dep",
@@ -926,7 +1068,8 @@
    "source": "https://www.bbva.it/persone/prodotti/risparmio-e-investimenti/deposito-flessibile.html",
    "doc_date": null,
    "notes": "Pagina senza data.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "bbva-cc",
@@ -943,7 +1086,8 @@
    "doc_date": null,
    "notes": "4,25% per i primi 6 mesi (nuovi conti entro 27/01/2027, fino a 200.000 €); poi 0,65% base, fino a 2,25% con condizioni.",
    "offer": "Conto al 4,25% per 6 mesi per nuovi clienti (entro 27/01/2027)",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "findomestic",
@@ -960,7 +1104,9 @@
    "doc_date": "2026-10-06",
    "notes": "Promo 3% su nuove somme fino al 30/12/2026; dal 01/01/2027 tasso 2,50%.",
    "offer": "3% su nuove somme fino al 30/12/2026",
-   "on_cc": true
+   "on_cc": true,
+   "auto_checked": "2026-12-16",
+   "initial": true
   },
   {
    "id": "fineco",
@@ -971,7 +1117,8 @@
    "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
    "doc_date": null,
    "notes": "Pagina e fogli informativi non raggiungibili in automatico: da inserire a mano.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": true
   },
   {
    "id": "credem",
@@ -990,7 +1137,9 @@
    "doc_date": null,
    "notes": "6m 3% online per correntisti; 12m 3% con accredito stipendio. Offerte: 6m 4,25% nuovi clienti che investono almeno il 30% in fondi/polizze, 6m 4% con accredito stipendio, 12m 3,50% con PAC. Solo nuova liquidità, min 5.000 €.",
    "offer": "6 mesi fino al 4,25% e 12 mesi al 3,50% per nuovi clienti con condizioni",
-   "on_cc": true
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "bper",
@@ -1004,7 +1153,8 @@
    "doc_date": "2026-09-16",
    "notes": "Promo fino al 30/09/2026 salvo proroga (il sito BPER indica ancora 'fino al 3,40%'). Solo in filiale, min 10.000 €.",
    "offer": "185 giorni al 3,40% (promo, forse scaduta il 30/09/2026)",
-   "on_cc": true
+   "on_cc": true,
+   "initial": false
   },
   {
    "id": "etica",
@@ -1020,7 +1170,9 @@
    "kind": "ufficiale",
    "source": "https://www.bancaetica.it/prodotti/time-deposit/",
    "doc_date": "2026-08-12",
-   "on_cc": true
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "caauto",
@@ -1031,7 +1183,8 @@
    "source": "https://www.sostariffe.it/conto-deposito/ca-auto-bank/",
    "doc_date": null,
    "notes": "Prodotto presente (vincoli 12-60 mesi) ma tassi correnti non pubblicati in modo leggibile; SOStariffe la indica come non disponibile al 16/12/2026.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": false
   },
   {
    "id": "webank",
@@ -1042,7 +1195,8 @@
    "source": "https://www.webank.it/wscmn/wbx/upload/box/foglio_informativo.pdf",
    "doc_date": null,
    "notes": "L'unico foglio trovato è del 2016: tassi attuali da verificare.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": false
   },
   {
    "id": "fideuramdirect",
@@ -1053,7 +1207,8 @@
    "source": "https://bankinggeek.com/it/conto-deposito-fideuram/",
    "doc_date": null,
    "notes": "Trovato solo Fideuram Cash Deposit (4 mesi 3,25%, promo scaduta il 30/09/2026) riservato ai clienti Fideuram.",
-   "on_cc": true
+   "on_cc": true,
+   "initial": false
   }
  ],
  "universe": {
@@ -1116,5 +1271,6 @@
   "excluded_note": "Presenti su ConfrontaConti ma senza un conto deposito vincolato tra i prodotti confrontati (conti correnti, carte, broker, conti business): esclusi finché non ne offrono uno.",
   "rule": "Si considerano tutte le banche presenti su ConfrontaConti con un conto deposito. Una banca che esce da ConfrontaConti resta in tabella con i dati presi dal suo sito.",
   "left": []
- }
+ },
+ "auto_checked_on": "2026-12-16"
 }

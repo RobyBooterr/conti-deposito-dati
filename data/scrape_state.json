@@ -1689,5 +1689,369 @@
    }
   },
   "checked": "2026-12-16"
+ },
+ "https://www.iblbanca.it/conto_vincolato.html": {
+  "sha": "0e49509a002252839b7b0d227f4a12ac3366daef19891fa81b7057534d42dc10",
+  "anchors": {
+   "ibl-scad": {
+    "rates": {
+     "3m": {
+      "ctx": "§ sulle somme depositate per 3 mesi (liquidazione degli interessi alla scadenza del vincolo);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "§ sulle somme depositate per 6 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "§ sulle somme depositate per 12 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "§ sulle somme depositate per 18 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "§ sulle somme depositate per 24 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "ibl-ced": {
+    "rates": {
+     "6m": {
+      "ctx": "§ sulle somme depositate per 6 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "§ sulle somme depositate per 12 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "§ sulle somme depositate per 18 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "§ sulle somme depositate per 24 mesi (liquidazione degli interessi alla scadenza del vincolo o trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "§ sulle somme depositate per 36 mesi (liquidazione degli interessi trimestrale);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "§ sulle somme depositate per 48 mesi (liquidazione degli interessi trimestrale).",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "ibl-sv": {
+    "rates": {
+     "6m": {
+      "ctx": "§ sulle somme depositate per 6 mesi (liquidazione degli interessi alla scadenza del vincolo);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "§ sulle somme depositate per 12 mesi (liquidazione degli interessi alla scadenza del vincolo);",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "§ sulle somme depositate per 24 mesi (liquidazione degli interessi alla scadenza del vincolo).",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.contote.it/": {
+  "sha": "bb3558611ce50b7eeb9b349f6d987cf1f03b42c81fffca6a73bfe2fd8014aea7",
+  "anchors": {
+   "tyche": {
+    "rates": {
+     "36m": {
+      "ctx": "§",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "§",
+      "k": 6,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "§",
+      "k": 7,
+      "j": 0,
+      "s": 2
+     },
+     "av": {
+      "ctx": "Tasso BCE sui depositi - § (spread)",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancapromos.it/it/retail/privati/conti/contodepositoonline": {
+  "sha": "3bf8b201319d0f632ca51a3cb99387abe7c7f0320fa348f351a7c91c11463e94",
+  "anchors": {
+   "promos": {
+    "rates": {
+     "6m": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.santanderconsumer.it/conto-deposito-vincolato": {
+  "sha": "4af3df075f3bf51ebae5a507fb3a77f4db59296f73783b0fdc5fd116465f19d8",
+  "anchors": {
+   "santander": {
+    "rates": {
+     "av": {
+      "ctx": "Rendimento § anche sulle somme non vincolate",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "§",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancamacerata.it/privati/investimenti/depositi/io-investo": {
+  "sha": "89b9d2fee420f39d4bd65e5f7d42e4c35f5520c293d3af54a9a26e77c35b3bdf",
+  "anchors": {
+   "macerata": {
+    "rates": {
+     "3m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "§",
+      "k": 6,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "§",
+      "k": 7,
+      "j": 0,
+      "s": 2
+     }
+    },
+    "promo": {
+     "av": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.credem.it/content/credem/it/privati-e-famiglie/investimenti-e-previdenza/investimenti/conto-deposito-piu.html": {
+  "sha": "c6a44ce55ba92d3a06f9c6d792c6e8e667b9fb8bc34a11ee90907cc7321fa96c",
+  "anchors": {
+   "credem": {
+    "rates": {
+     "6m": {
+      "ctx": "Con il conto Deposito Più ti offriamo un tasso del § lordo annuo a scadenza per 6 mesi su nuova liquidità** depositata (con un minimo di 5.000€), un bel vantaggio per i tuoi risparmi! Sei già cliente?",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Scopri la soluzione di Conto Deposito Più con tasso al § annuo lordo a scadenza per 12 mesi .",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    },
+    "promo": {
+     "6m": {
+      "ctx": "Attiva un servizio di investimento e scopri la soluzione con un tasso al § annuo lordo a scadenza per 6 mesi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Costruisci un capitale nel tempo per realizzare i tuoi progetti grazie ad un Piano di Accumulo e ottieni un tasso più vantaggioso sul tuo Conto Deposito Più. Attivando un Piano di Accumulo*** in Fondi Comuni d'Investimento di almeno 36 mesi e con versamenti mensili di minimo 100€ puoi richiedere Conto Deposito Più al tasso del § annuo lordo a scadenza per 12 mesi . L’offerta è riservata a chi conferisce nuova liquidità** di conto corrente (minimo 5.000)",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancaetica.it/prodotti/time-deposit/": {
+  "sha": "cbd6ce41172af62a9418b9024f804f7e580ee139fcbf6575fe172a71b5709c78",
+  "anchors": {
+   "etica": {
+    "rates": {
+     "12m": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "§",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "§",
+      "k": 8,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "§",
+      "k": 6,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
  }
 }
