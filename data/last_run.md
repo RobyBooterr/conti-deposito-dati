@@ -1,6 +1,20 @@
 # Controllo automatico del 2026-12-16
 
-## Variazioni (0)
+## Variazioni (14)
+- Banca Sistema – SI conto! Deposito non svincolabile 3m: 3.0 → 3.5 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 6m: 3.25 → 3.75 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 12m: 4.0 → 4.15 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 18m: 3.75 → 4.15 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 24m: 3.75 → 4.15 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 36m: 3.75 → 4.0 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 48m: 3.75 → 4.0 (foglio informativo)
+- Banca Sistema – SI conto! Deposito non svincolabile 60m: 3.75 → 4.0 (foglio informativo)
+- Banca Sistema – SI conto! Deposito svincolabile 12m: 3.8 → 3.95 (foglio informativo)
+- Banca Sistema – SI conto! Deposito svincolabile 18m: 3.55 → 3.95 (foglio informativo)
+- Banca Sistema – SI conto! Deposito svincolabile 24m: 3.55 → 3.95 (foglio informativo)
+- Banca Sistema – SI conto! Deposito svincolabile 36m: 3.55 → 3.8 (foglio informativo)
+- Banca Sistema – SI conto! Deposito svincolabile 48m: 3.55 → 3.8 (foglio informativo)
+- Banca Sistema – SI conto! Deposito svincolabile 60m: 3.55 → 3.8 (foglio informativo)
 
 ## Da verificare (4)
 - Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/privati-e-famigli)

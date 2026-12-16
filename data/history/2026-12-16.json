@@ -595,8 +595,7 @@
    "notes": "Tassi validi per vincoli entro il 15/10/2026: non trovato un foglio più recente, potrebbero essere scaduti.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 18m, 24m"
+   "initial": true
   },
   {
    "id": "tinaba-start",
@@ -615,8 +614,7 @@
    "notes": "Tassi validi per vincoli entro il 15/10/2026: potrebbero essere scaduti.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 24m, 18m"
+   "initial": true
   },
   {
    "id": "poste",
@@ -708,18 +706,18 @@
    "product": "SI conto! Deposito non svincolabile",
    "rates": {
     "av": 0.2,
-    "3m": 3.0,
-    "6m": 3.25,
-    "12m": 4.0,
-    "18m": 3.75,
-    "24m": 3.75,
-    "36m": 3.75,
-    "48m": 3.75,
-    "60m": 3.75
+    "3m": 3.5,
+    "6m": 3.75,
+    "12m": 4.15,
+    "18m": 4.15,
+    "24m": 4.15,
+    "36m": 4.0,
+    "48m": 4.0,
+    "60m": 4.0
    },
    "kind": "ufficiale",
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
-   "doc_date": "2026-11-09",
+   "doc_date": "2026-12-16",
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
    "on_cc": true,
    "auto_checked": "2026-12-16",
@@ -731,16 +729,16 @@
    "product": "SI conto! Deposito svincolabile",
    "rates": {
     "av": 0.2,
-    "12m": 3.8,
-    "18m": 3.55,
-    "24m": 3.55,
-    "36m": 3.55,
-    "48m": 3.55,
-    "60m": 3.55
+    "12m": 3.95,
+    "18m": 3.95,
+    "24m": 3.95,
+    "36m": 3.8,
+    "48m": 3.8,
+    "60m": 3.8
    },
    "kind": "ufficiale",
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
-   "doc_date": "2026-11-09",
+   "doc_date": "2026-12-16",
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
    "on_cc": true,
    "auto_checked": "2026-12-16",
