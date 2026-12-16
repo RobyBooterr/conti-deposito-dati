@@ -775,7 +775,8 @@
    "doc_date": "2026-12-16",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca."
   },
   {
    "id": "sistema-sv",
@@ -795,7 +796,8 @@
    "doc_date": "2026-12-16",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca."
   },
   {
    "id": "sistema-flex",
@@ -814,7 +816,8 @@
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026, poi almeno 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-16"
+   "auto_checked": "2026-12-16",
+   "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca."
   },
   {
    "id": "contoforte",

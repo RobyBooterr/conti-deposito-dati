@@ -34,15 +34,16 @@ table{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px;font
 th,td{padding:2px 6px;text-align:center;white-space:nowrap;line-height:1.25}
 thead th{position:sticky;top:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;user-select:none}
 thead th.on{background:var(--acc);color:#fff}
-th.name,td.name{text-align:left;white-space:nowrap;min-width:230px;max-width:380px;overflow:hidden;text-overflow:ellipsis}
-td.name small{color:var(--soft);font-size:12px;margin-left:6px}
-td.c{border-radius:4px;min-width:52px}
+th.name,td.name{text-align:left;white-space:nowrap;min-width:150px;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+td.name small{display:block;color:var(--soft);font-size:11px;line-height:1.15;margin-left:21px;overflow:hidden;text-overflow:ellipsis}
+td.c{border-radius:4px;min-width:42px}
 td.c.e{background:var(--empty)}
 td.c sup{font-size:10px;margin-left:1px}
 tr.ref td.name{color:var(--acc);font-weight:600}
 tr.ref td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
-td.src{font-size:12px;text-align:left}
-td.offc{font-size:12px;text-align:left;max-width:240px;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+td.src{font-size:11px;text-align:left;line-height:1.15}
+td.offc{font-size:11px;line-height:1.15;text-align:left;white-space:normal;min-width:150px;max-width:220px;color:var(--ink)}
+td.offc div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:99px;border:1px solid currentColor}
 .tag.s{color:#b35c00}.tag.n{color:#c0002e}.tag.m{color:#5b3cc4}
 tfoot td{font-weight:600;background:var(--ink);color:var(--bg)}
@@ -185,7 +186,7 @@ function render(){
     const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
     const st=(p.stale||p.verify)?`<span class="tag n" title="${esc(p.stale||p.verify)}">da verificare</span> `:'';
     const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):.5;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}${p.manual&&p.manual.includes(c)?'<sup>m</sup>':''}</td>`}).join('');
-    return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}">${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(p.offer||'')}">${esc(p.offer||'')}</td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a> <span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
+    return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}">${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(p.offer||'')}"><div>${esc(p.offer||'')}</div></td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br><span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
   const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td><td></td></tr>`;
   const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
   $('t').innerHTML=head+`<tbody>${body}</tbody>`+foot;
