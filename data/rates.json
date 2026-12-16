@@ -500,7 +500,8 @@
    "doc_date": "2026-11-20",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-16"
   },
   {
    "id": "cherry-recall",
@@ -515,7 +516,8 @@
    "doc_date": "2026-11-19",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-16"
   },
   {
    "id": "tyche",
