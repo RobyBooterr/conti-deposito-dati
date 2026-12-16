@@ -356,7 +356,8 @@
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
    "doc_date": "2026-09-01",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cf-young-ns",
@@ -376,7 +377,8 @@
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
    "doc_date": "2026-09-01",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cf-sv",
@@ -395,7 +397,8 @@
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
    "doc_date": "2026-09-01",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cf-young-sv",
@@ -414,7 +417,8 @@
    "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
    "doc_date": "2026-09-01",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "cherry-vinc",
@@ -434,7 +438,8 @@
    "doc_date": "2026-11-20",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-16"
   },
   {
    "id": "cherry-recall",
@@ -449,7 +454,8 @@
    "doc_date": "2026-11-19",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-16"
   },
   {
    "id": "tyche",
@@ -600,7 +606,8 @@
    "notes": "Libero 2,50% fino al 31/03/2027, poi 1,00%.",
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "mbpremier",
