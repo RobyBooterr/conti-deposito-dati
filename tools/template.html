@@ -42,6 +42,7 @@ td.c sup{font-size:10px;margin-left:1px}
 tr.ref td.name{color:var(--acc);font-weight:600}
 tr.ref td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
 td.src{font-size:13px;text-align:left}
+td.offc{font-size:12px;text-align:left;min-width:190px;max-width:260px;white-space:normal;color:var(--ink)}
 .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
 .tag.s{color:#b35c00}.tag.n{color:#c0002e}.tag.m{color:#5b3cc4}
 tfoot td{font-weight:600;background:var(--ink);color:var(--bg)}
@@ -93,7 +94,6 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;bo
   <div class="legend">
     <span class="grad" aria-hidden="true"></span><span>colore per colonna: rosso = tasso più basso, verde = più alto</span>
     <span><sup>p</sup> tasso promozionale</span>
-    <span><span class="off">offerta</span> la banca ha un'offerta speciale attiva</span>
     <span><span class="tag s">secondaria</span> dato da comparatore, non dal sito della banca</span>
     <span><span class="tag n">non trovato</span> da inserire a mano</span>
     <span><span class="tag a">aggiunta</span> banca non presente nell'elenco iniziale</span>
@@ -152,13 +152,13 @@ function render(){
   const R=rows();
   R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
   const stats={};C.forEach(c=>{const xs=R.map(r=>r.v[c][0]).filter(x=>x!=null);stats[c]={xs,min:Math.min(...xs),max:Math.max(...xs)}});
-  const head=`<thead><tr><th class="name" scope="col">Banca / prodotto</th>${C.map(c=>`<th scope="col" data-c="${c}" class="${c===sortCol?'on':''}" aria-sort="${c===sortCol?'descending':'none'}">${esc(L[c])}</th>`).join('')}<th scope="col" class="name">Fonte</th></tr></thead>`;
+  const head=`<thead><tr><th class="name" scope="col">Banca / prodotto</th>${C.map(c=>`<th scope="col" data-c="${c}" class="${c===sortCol?'on':''}" aria-sort="${c===sortCol?'descending':'none'}">${esc(L[c])}</th>`).join('')}<th scope="col" class="name">Offerta speciale</th><th scope="col" class="name">Fonte</th></tr></thead>`;
   const body=R.map(({p,v})=>{
     const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
     const st=p.stale?`<span class="tag n" title="${esc(p.stale)}">da verificare</span> `:'';
     const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):.5;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}</td>`}).join('');
-    return`<tr class="${p.id===refId?'ref':''}"><td class="name">${esc(p.bank)}${p.offer?`<span class="off" title="${esc(p.offer)}">offerta</span>`:''}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br>${esc(dIt(p.doc_date))}${p.auto_checked?`<br><small title="ultimo controllo automatico">contr. ${esc(dIt(p.auto_checked))}</small>`:''}</td></tr>`}).join('');
-  const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td></tr>`;
+    return`<tr class="${p.id===refId?'ref':''}"><td class="name">${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc">${esc(p.offer||'')}</td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br>${esc(dIt(p.doc_date))}${p.auto_checked?`<br><small title="ultimo controllo automatico">contr. ${esc(dIt(p.auto_checked))}</small>`:''}</td></tr>`}).join('');
+  const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td><td></td></tr>`;
   const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
   $('t').innerHTML=head+`<tbody>${body}</tbody>`+foot;
   headline(R,stats);
