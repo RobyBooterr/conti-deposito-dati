@@ -1,5 +1,5 @@
 """Scarica una fonte e ne estrae il testo (stesso metodo per calibrazione e controllo)."""
-import html, io, re
+import html, io, re, time
 import requests
 
 UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
@@ -16,7 +16,15 @@ def text_of(raw: bytes, is_pdf: bool) -> str:
     return re.sub(r"[ \t]+", " ", html.unescape(s))
 
 
-def fetch_text(url: str) -> str:
-    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "it-IT,it"}, timeout=60)
+def fetch_text(url: str, tries: int = 3) -> str:
+    for n in range(tries):  # i siti delle banche a volte non rispondono al primo colpo
+        try:
+            r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "it-IT,it"}, timeout=45)
+            if r.status_code < 500:
+                break
+        except requests.RequestException:
+            if n == tries - 1:
+                raise
+        time.sleep(10 * (n + 1))
     r.raise_for_status()
     return text_of(r.content, r.content[:5] == b"%PDF-")

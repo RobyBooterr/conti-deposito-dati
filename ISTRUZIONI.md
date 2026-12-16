@@ -40,7 +40,8 @@ Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da veri
   "source": "https://...",
   "doc_date": "2026-12-16",          // data del documento
   "notes": "condizioni, vincoli, importi minimi",
-  "on_cc": true                       // presente su Confronta Conti
+  "on_cc": true,                      // presente su Confronta Conti
+  "initial": true                     // banca presente nell'elenco iniziale di Roby (16/12/2026); per le banche nuove: false
 }
 ```
 
