@@ -64,6 +64,7 @@ td.offer{font-size:13px;text-align:left;white-space:normal;min-width:200px}
 .panel table{font-size:14px}.panel td,.panel th{text-align:left;white-space:normal}
 .panel thead th{position:static;cursor:default}
 .cols{columns:2 260px;font-size:15px}.cols li{break-inside:avoid}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:200px}
 input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 @media(max-width:600px){table{font-size:13px}th.name,td.name{min-width:170px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -94,7 +95,9 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
   </div>
   <section class="view" id="v-tab">
   <div class="bar">
+    <label>Cerca <input type="search" id="q" placeholder="banca o prodotto" autocomplete="off"></label>
     <label><input type="checkbox" id="onlyoff"> Solo con offerte speciali</label>
+    <label><input type="checkbox" id="showver"> Mostra i conti da verificare</label>
     <label><input type="checkbox" id="promo" checked> Includi promozioni</label>
     <label><input type="checkbox" id="sec" checked> Includi fonti secondarie (comparatori)</label>
     <label>Riferimento <select id="ref"></select></label>
@@ -107,7 +110,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <span><span class="tag n">non trovato</span> da inserire a mano</span>
     <span><sup>m</sup> inserito a mano (scheda Da censire)</span>
     <span><span class="tag a">aggiunta</span> banca non presente nell'elenco iniziale</span>
-    <span><span class="tag n">da verificare</span> il controllo automatico non è riuscito a rileggere il dato: valore dell'ultima verifica</span>
+    <span><span class="tag n">da verificare</span> dato non confermato dalla fonte: escluso dalla tabella e dai calcoli, lo trovi nella scheda Da censire (o spunta "Mostra i conti da verificare")</span>
     <span>Clicca un'intestazione per ordinare.</span>
   </div>
 
@@ -124,7 +127,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
   <section class="view" id="v-off" hidden><div class="panel scroll"><table id="offt"></table></div></section>
   <section class="view" id="v-uni" hidden><div class="panel" id="uni"></div></section>
   <section class="view" id="v-cz" hidden><div class="panel">
-    <p>Qui trovi i conti senza dati e quelli che il controllo automatico non riesce più a rileggere. Puoi inserire i tassi a mano: restano salvati su questo dispositivo (browser o app), compaiono in tabella con il segno <sup>m</sup> e vanno nell'Excel. I dati inseriti a mano riempiono le celle vuote; sostituiscono un dato già letto solo nei conti segnati "da verificare".</p>
+    <p>Qui trovi i conti senza dati e quelli da verificare (dato non confermato dalla fonte: per questo non sono nella tabella). Puoi inserire i tassi a mano: restano salvati su questo dispositivo (browser o app), compaiono in tabella con il segno <sup>m</sup> e vanno nell'Excel. I dati inseriti a mano riempiono le celle vuote; sostituiscono un dato già letto solo nei conti segnati "da verificare".</p>
     <div class="bar" style="margin-top:8px"><button id="czexp" type="button">Salva i miei inserimenti (file)</button><button id="czcopy" type="button">Copia inserimenti</button><span id="czmsg"></span></div>
     <div id="czlist"></div>
     <div class="cz"><h3>Aggiungi un conto che non c'è</h3><div class="grid"><label class="wide">Banca<input type="text" id="cznb"></label><label class="wide">Prodotto<input type="text" id="cznp"></label></div><button id="czadd" type="button">Aggiungi all'elenco</button></div>
@@ -176,7 +179,7 @@ function color(t){const s=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=stops[s],b=stops[s+1];c
 function val(p,c,promo){if(promo&&p.promo&&p.promo[c]!=null)return[p.promo[c],true];const v=p.rates[c];return[v==null?null:v,false]}
 function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
 function rows(){const promo=$('promo').checked,sec=$('sec').checked;
-  const oo=$('onlyoff').checked;return D.products.filter(p=>(sec||p.kind!=='secondaria')&&(!oo||p.offer)).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
+  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase();return D.products.filter(p=>(sec||p.kind!=='secondaria')&&(!oo||p.offer)&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
 function render(){
   const R=rows();
   R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
@@ -190,7 +193,7 @@ function render(){
   const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td><td></td></tr>`;
   const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
   $('t').innerHTML=head+`<tbody>${body}</tbody>`+foot;
-  headline(R,stats);
+  if(!$('q').value.trim())headline(R,stats);
 }
 function headline(R,stats){
   const best=R.filter(r=>r.v['12m'][0]!=null).sort((a,b)=>b.v['12m'][0]-a.v['12m'][0])[0];
@@ -217,7 +220,7 @@ $('t').addEventListener('mousemove',e=>{const td=e.target.closest('td.c[data-id]
   tip.innerHTML=`<b>${esc(p.bank)}</b> · ${esc(p.product)}<br>${esc(L[c])}: ${fmt(p.rates[c])}${p.rates[c]!=null?'%':'—'}${promo?` · promo ${fmt(p.promo[c])}%`:''}<br>Fonte ${esc(p.kind)}, ${esc(dIt(p.doc_date))}${p.notes?'<br>'+esc(p.notes):''}`;
   tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+16;tip.style.left=x+'px';tip.style.top=y+'px'});
 $('t').addEventListener('mouseleave',()=>tip.style.display='none');
-['promo','sec','onlyoff'].forEach(id=>$(id).addEventListener('change',render));
+['promo','sec','onlyoff','showver'].forEach(id=>$(id).addEventListener('change',render));$('q').addEventListener('input',render);
 $('ref').addEventListener('change',e=>{refId=e.target.value;render()});
 $('copy').addEventListener('click',async()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;
   const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...D.products.map(p=>[p.bank,p.product,...C.map(c=>fmt(p.rates[c])),p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
