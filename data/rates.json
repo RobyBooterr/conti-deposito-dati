@@ -213,6 +213,19 @@
    "initial": true
   },
   {
+   "id": "ifis-sv",
+   "bank": "Banca Ifis",
+   "product": "Rendimax svincolabile posticipato",
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
+   "doc_date": "2026-11-18",
+   "on_cc": false,
+   "auto_checked": "2026-12-16",
+   "initial": true,
+   "rates": {},
+   "notes": "Linee svincolabili, interessi posticipati. Dal simulatore sul sito."
+  },
+  {
    "id": "ifis-like",
    "bank": "Banca Ifis",
    "product": "Rendimax Like (preavviso 33gg)",
@@ -483,12 +496,13 @@
     "48m": 3.9,
     "60m": 3.95
    },
-   "kind": "secondaria",
-   "source": "https://www.facile.it/banche-finanziarie/contote.html",
+   "kind": "ufficiale",
+   "source": "https://www.contote.it/",
    "doc_date": "2026-11-17",
-   "notes": "Il foglio informativo ufficiale del 29/09/2026 riporta tassi più bassi (6m 3,20; 12m 3,50; 18m 3,60; 24m 3,65). Sostariffe al 16/12 conferma 12m al 4%.",
+   "notes": "Il foglio informativo ufficiale del 29/09/2026 riporta tassi più bassi (6m 3,20; 12m 3,50; 18m 3,60; 24m 3,65). Sostariffe al 16/12 conferma 12m al 4%. Tassi confermati sul sito contote.it il 16/12/2026.",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "fi_source": "https://www.facile.it/banche-finanziarie/contote.html"
   },
   {
    "id": "bancapiu",

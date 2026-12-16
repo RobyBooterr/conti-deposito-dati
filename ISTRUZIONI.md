@@ -26,6 +26,18 @@ Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da veri
 - Non inventare mai un tasso. Se non si trova, `kind` diventa `"non trovato"` e `rates` resta vuoto.
 - I tassi sono **lordi annui**, scritti in percentuale come numero (3,25% diventa `3.25`).
 
+## Ordine delle fonti (regola di Roby)
+
+1. **Simulatore sul sito della banca** (`tools/simulators.py`): quando la pagina contiene i tassi del
+   simulatore in forma leggibile, un piccolo lettore dedicato li prende da lì. Oggi: illimity, Banca Ifis.
+2. **Pagina del prodotto sul sito** (`tools/sources.json`, `"type": "pagina"`).
+3. **Foglio informativo** (`"type": "foglio informativo"`), come riserva.
+
+Lo script segue quest'ordine: un dato letto da una fonte non viene sovrascritto da quelle successive.
+Molti simulatori caricano i tassi con JavaScript da un servizio a parte (Conto Rifugio, ViviBanca,
+ContoForte, Banca Progetto, Banca Sistema, ING, Imprebanca, Conto Twist, AideXa): per collegarli
+serve trovare quel servizio e scrivere un lettore in `simulators.py`.
+
 ## Come è fatto un prodotto in `data/rates.json`
 
 ```json

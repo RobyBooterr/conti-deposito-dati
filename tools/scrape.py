@@ -20,7 +20,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from anchors import apply, calibrate  # noqa: E402
-from fetchtext import fetch_text  # noqa: E402
+from fetchtext import fetch_raw, fetch_text  # noqa: E402
+from simulators import SIMULATORS  # noqa: E402
 
 DATA = HERE.parent / "data"
 STATE = DATA / "scrape_state.json"
@@ -35,8 +36,52 @@ def main() -> None:
     P = {p["id"]: p for p in rates["products"]}
     changes, problems = [], []
 
+    def accept(p, field, col, new, where):
+        """Applica un tasso letto. -> "uguale", "cambiato" o "" (rifiutato perché anomalo)."""
+        old = (p.get(field) or {}).get(col)
+        if old is not None and abs(new - old) < 1e-9:
+            return "uguale"
+        if not (0 <= new <= 10) or (old is not None and abs(new - old) > MAX_JUMP):
+            problems.append(f"{p['bank']} – {p['product']} {col}: letto {new} (prima {old}) da {where}, non accettato")
+            return ""
+        p.setdefault(field, {})[col] = new
+        changes.append(f"{p['bank']} – {p['product']} {col}: {old} → {new} ({where})")
+        return "cambiato"
+
+    # 1) simulatori sui siti delle banche: prima fonte quando ci sono
+    covered = set()   # prodotti letti per intero
+    done = set()      # (prodotto, campo, colonna) già letti da una fonte precedente: non si sovrascrivono
+    for sim in SIMULATORS:
+        try:
+            vals = sim["read"](fetch_raw(sim["url"]))
+        except Exception as e:
+            vals = {}
+            problems.append(f"{sim['bank']}: simulatore non raggiungibile ({str(e)[:80]}), uso il foglio informativo")
+        if not vals:
+            problems.append(f"{sim['bank']}: nessun tasso letto dal simulatore, uso il foglio informativo")
+        for pid, fields in vals.items():
+            p = P.get(pid)
+            if not p:
+                continue
+            ok = all([accept(p, f, c, v, "simulatore") for f, cols in fields.items() for c, v in cols.items()])
+            done |= {(pid, f, c) for f, cols in fields.items() for c in cols}
+            if p.get("source") != sim["url"]:
+                p["fi_source"] = p.get("source")
+                p["source"] = sim["url"]
+            p["kind"] = "ufficiale"
+            p["doc_date"] = today
+            p["auto_checked"] = today
+            if ok:
+                p.pop("stale", None)
+            else:
+                p["stale"] = f"Il {today} il simulatore ha dato un valore anomalo: dato da ricontrollare"
+            covered.add(pid)
+
+    # 2) pagine dei prodotti sul sito, poi fogli informativi (sources.json è già in quest'ordine):
+    #    un prodotto letto per intero da una fonte non viene riletto dalle successive
+
     for s in sources:
-        prods = [P[i] for i in s["products"] if i in P and P[i].get("kind") == "ufficiale"]
+        prods = [P[i] for i in s["products"] if i in P and P[i].get("kind") == "ufficiale" and i not in covered]
         if not prods:
             continue
         try:
@@ -55,18 +100,20 @@ def main() -> None:
             for p in prods:
                 for field in ("rates", "promo"):
                     for col, new in vals.get(p["id"], {}).get(field, {}).items():
-                        old = (p.get(field) or {}).get(col)
-                        if old is not None and abs(new - old) < 1e-9:
+                        if (p["id"], field, col) in done:
                             continue
-                        if not (0 <= new <= 10) or (old is not None and abs(new - old) > MAX_JUMP):
-                            problems.append(f"{p['bank']} – {p['product']} {col}: letto {new} (prima {old}), non accettato")
-                            continue
-                        p.setdefault(field, {})[col] = new
-                        p["doc_date"] = today
-                        changes.append(f"{p['bank']} – {p['product']} {col}: {old} → {new}")
+                        if accept(p, field, col, new, s.get("type", "foglio informativo")) == "cambiato":
+                            p["doc_date"] = today
         # ricalcola le ancore sul documento di oggi; un dato che non si ritrova più è "da verificare"
-        new, _ = calibrate(text, prods)
+        new, missing = calibrate(text, prods)
+        incomplete = {m.split(".")[0] for m in missing}
+        done |= {(pid, f, c) for pid, fs in new.items() for f, cs in fs.items() for c in cs}
         for p in prods:
+            if p["id"] not in incomplete and new.get(p["id"]):
+                covered.add(p["id"])
+                if s.get("type") == "pagina" and p.get("source") != s["url"]:
+                    p["fi_source"] = p.get("source")
+                    p["source"] = s["url"]
             p["auto_checked"] = today
             lost = [(f, c) for f, cols in prev.get(p["id"], {}).items() for c in cols
                     if c not in new.get(p["id"], {}).get(f, {})]

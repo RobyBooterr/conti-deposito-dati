@@ -1,13 +1,61 @@
 [
  {
-  "url": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
-  "bank": "illimity",
+  "url": "https://www.iblbanca.it/conto_vincolato.html",
+  "bank": "IBL Banca",
   "products": [
-   "illimity-prem-ns",
-   "illimity-cl-ns",
-   "illimity-prem-sv",
-   "illimity-cl-sv"
-  ]
+   "ibl-scad",
+   "ibl-ced",
+   "ibl-sv"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.contote.it/",
+  "bank": "Tyche Bank",
+  "products": [
+   "tyche"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.bancapromos.it/it/retail/privati/conti/contodepositoonline",
+  "bank": "Banca Promos",
+  "products": [
+   "promos"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.santanderconsumer.it/conto-deposito-vincolato",
+  "bank": "Santander Consumer Bank",
+  "products": [
+   "santander"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.bancamacerata.it/privati/investimenti/depositi/io-investo",
+  "bank": "Banca Macerata",
+  "products": [
+   "macerata"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.credem.it/content/credem/it/privati-e-famiglie/investimenti-e-previdenza/investimenti/conto-deposito-piu.html",
+  "bank": "Credem",
+  "products": [
+   "credem"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.bancaetica.it/prodotti/time-deposit/",
+  "bank": "Banca Etica",
+  "products": [
+   "etica"
+  ],
+  "type": "pagina"
  },
  {
   "url": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
@@ -16,28 +64,141 @@
    "ifis-post",
    "ifis-ant",
    "ifis-like"
-  ]
- },
- {
-  "url": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
-  "bank": "Banca AideXa",
-  "products": [
-   "aidexa-cedola"
-  ]
+  ],
+  "type": "pagina"
  },
  {
   "url": "https://www.aidexa.it/en/conto-deposito-flexi",
   "bank": "Banca AideXa",
   "products": [
    "aidexa-flexi"
-  ]
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
+  "bank": "Cherry Bank",
+  "products": [
+   "cherry-recall"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.bancaprivataleasing.it/privati/conti-deposito/",
+  "bank": "Banca Più (ex Banca Privata Leasing)",
+  "products": [
+   "bancapiu"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.extrabanca.com/privati-2/risparmio/extraclick/",
+  "bank": "Extrabanca",
+  "products": [
+   "extrabanca"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione",
+  "bank": "Poste Italiane",
+  "products": [
+   "poste"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.mediobancapremier.com/public/conti/conto-deposito",
+  "bank": "Mediobanca Premier (ex CheBanca!)",
+  "products": [
+   "mbpremier"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/",
+  "bank": "Mediocredito Centrale (Invitalia)",
+  "products": [
+   "mcc-young"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.mcc.it/risparmio/conto-deposito-mcc-one/",
+  "bank": "Mediocredito Centrale (Invitalia)",
+  "products": [
+   "mcc"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.widiba.it/banca-online/risparmio-e-investimenti/risparmio/linee-di-risparmio",
+  "bank": "Banca Widiba (MPS)",
+  "products": [
+   "widiba"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
+  "bank": "Crédit Agricole Italia",
+  "products": [
+   "ca-new",
+   "ca-rinn"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.bbva.it/persone/prodotti/risparmio-e-investimenti/deposito-flessibile.html",
+  "bank": "BBVA Italia",
+  "products": [
+   "bbva-dep",
+   "bbva-cc"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://www.findomestic.it/conti-e-carte/conto-deposito",
+  "bank": "Findomestic",
+  "products": [
+   "findomestic"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
+  "bank": "FinecoBank",
+  "products": [
+   "fineco"
+  ],
+  "type": "pagina"
+ },
+ {
+  "url": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
+  "bank": "illimity",
+  "products": [
+   "illimity-prem-ns",
+   "illimity-cl-ns",
+   "illimity-prem-sv",
+   "illimity-cl-sv"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
+  "bank": "Banca AideXa",
+  "products": [
+   "aidexa-cedola"
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf",
   "bank": "Solution Bank",
   "products": [
    "solution-yes"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
@@ -46,7 +207,8 @@
    "ibl-scad",
    "ibl-ced",
    "ibl-sv"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
@@ -54,7 +216,8 @@
   "products": [
    "cf-ns",
    "cf-sv"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
@@ -62,42 +225,24 @@
   "products": [
    "cf-young-ns",
    "cf-young-sv"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
   "bank": "Cherry Bank",
   "products": [
    "cherry-vinc"
-  ]
- },
- {
-  "url": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
-  "bank": "Cherry Bank",
-  "products": [
-   "cherry-recall"
-  ]
- },
- {
-  "url": "https://www.bancaprivataleasing.it/privati/conti-deposito/",
-  "bank": "Banca Più (ex Banca Privata Leasing)",
-  "products": [
-   "bancapiu"
-  ]
- },
- {
-  "url": "https://www.extrabanca.com/privati-2/risparmio/extraclick/",
-  "bank": "Extrabanca",
-  "products": [
-   "extrabanca"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_03.12.2026.pdf",
   "bank": "Guber Banca",
   "products": [
    "guber"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
@@ -105,28 +250,16 @@
   "products": [
    "tinaba-prem",
    "tinaba-start"
-  ]
- },
- {
-  "url": "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione",
-  "bank": "Poste Italiane",
-  "products": [
-   "poste"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc",
   "bank": "Mediocredito Trentino-Alto Adige",
   "products": [
    "rifugio"
-  ]
- },
- {
-  "url": "https://www.mediobancapremier.com/public/conti/conto-deposito",
-  "bank": "Mediobanca Premier (ex CheBanca!)",
-  "products": [
-   "mbpremier"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
@@ -134,14 +267,16 @@
   "products": [
    "sistema-ns",
    "sistema-sv"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf",
   "bank": "Banca Valsabbina",
   "products": [
    "twist"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
@@ -149,106 +284,63 @@
   "products": [
    "vivi-extra",
    "vivi-plus"
-  ]
- },
- {
-  "url": "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/",
-  "bank": "Mediocredito Centrale (Invitalia)",
-  "products": [
-   "mcc-young"
-  ]
- },
- {
-  "url": "https://www.mcc.it/risparmio/conto-deposito-mcc-one/",
-  "bank": "Mediocredito Centrale (Invitalia)",
-  "products": [
-   "mcc"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf",
   "bank": "Banca Promos",
   "products": [
    "promos"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://res.cloudinary.com/dlhhugvi8/image/upload/v1788442631/financial/Conto_Deposito_ioinpiu_FI_19_08_26_bf1fa1a56e.pdf",
   "bank": "Banca Popolare del Cassinate",
   "products": [
    "cassinate"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://secureca.ing.it/PDF/DepositoArancio/FI/FIDA_250223.pdf",
   "bank": "ING",
   "products": [
    "ing"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf",
   "bank": "Santander Consumer Bank",
   "products": [
    "santander"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf",
   "bank": "Imprebanca",
   "products": [
    "imprebanca"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancamacerata.it/media/UserFiles/ftp/CONTOIODEPOSITOCONSUMATORIPREMIUM.pdf",
   "bank": "Banca Macerata",
   "products": [
    "macerata"
-  ]
- },
- {
-  "url": "https://www.widiba.it/banca-online/risparmio-e-investimenti/risparmio/linee-di-risparmio",
-  "bank": "Banca Widiba (MPS)",
-  "products": [
-   "widiba"
-  ]
+  ],
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf",
   "bank": "Banca Finint",
   "products": [
    "finint"
-  ]
- },
- {
-  "url": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
-  "bank": "Crédit Agricole Italia",
-  "products": [
-   "ca-new",
-   "ca-rinn"
-  ]
- },
- {
-  "url": "https://www.bbva.it/persone/prodotti/risparmio-e-investimenti/deposito-flessibile.html",
-  "bank": "BBVA Italia",
-  "products": [
-   "bbva-dep",
-   "bbva-cc"
-  ]
- },
- {
-  "url": "https://www.findomestic.it/conti-e-carte/conto-deposito",
-  "bank": "Findomestic",
-  "products": [
-   "findomestic"
-  ]
- },
- {
-  "url": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
-  "bank": "FinecoBank",
-  "products": [
-   "fineco"
-  ]
+  ],
+  "type": "foglio informativo"
  }
 ]
