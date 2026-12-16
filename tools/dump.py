@@ -1,23 +1,12 @@
 #!/usr/bin/env python3
 """Scarica ogni fonte di sources.json e salva il testo estratto in raw/ (per scrivere e controllare i parser)."""
-import html, io, json, re, sys
+import json, re, sys
 from pathlib import Path
 import requests
+from fetchtext import UA, text_of
 
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "raw")
-UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36"
-
-def text_of(raw, is_pdf):
-    if is_pdf:
-        from pypdf import PdfReader
-        return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(raw)).pages)
-    s = raw.decode("utf-8", "replace")
-    s = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", s)
-    s = re.sub(r"(?i)<(br|/p|/tr|/li|/h\d|/div)[^>]*>", "\n", s)
-    s = re.sub(r"(?s)<[^>]+>", " ", s)
-    return re.sub(r"[ \t]+", " ", html.unescape(s))
-
 OUT.mkdir(exist_ok=True)
 srcs = json.loads((HERE / "sources.json").read_text())
 srcs.append({"url": "https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx", "bank": "confrontaconti", "products": []})
