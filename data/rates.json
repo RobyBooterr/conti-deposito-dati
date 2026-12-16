@@ -319,8 +319,7 @@
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: av"
+   "initial": true
   },
   {
    "id": "solution-yes",
@@ -773,7 +772,6 @@
    "kind": "ufficiale",
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
    "doc_date": "2026-12-16",
-   "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
    "on_cc": true,
    "auto_checked": "2026-12-16",
    "initial": true
@@ -794,7 +792,6 @@
    "kind": "ufficiale",
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
    "doc_date": "2026-12-16",
-   "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
    "on_cc": true,
    "auto_checked": "2026-12-16",
    "initial": true
