@@ -896,6 +896,16 @@
       "s": 3
      }
     }
+   },
+   "sistema-flex": {
+    "promo": {
+     "33g": {
+      "ctx": "Tasso promozionale: §* sulle somme depositate valido fino al",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     }
+    }
    }
   },
   "checked": "2026-12-16"
@@ -2103,6 +2113,28 @@
      },
      "60m": {
       "ctx": "60 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://it.finecobank.com/banking/conto-deposito-cashpark/": {
+  "sha": "36802d88216511725b186438f2b1ea437cc7e3bdc1b1de1d685019d8eecae981",
+  "anchors": {
+   "fineco": {
+    "rates": {
+     "33g": {
+      "ctx": "CashPark Svincolabile : Il servizio CashPark Svincolabile è riservato ai correntisti Fineco con conto deposito già attivo e consente di depositare sul conto deposito esclusivamente somme rivenienti da nuova liquidità presente sul conto corrente Fineco (min 1.000€) vincolandole per 12 mesi. È possibile richiedere uno svincolo in qualunque momento al tasso del § annuo lordo con disponibilità delle somme entro il giorno lavorativo successivo alla data di richiesta dello svincolo o del § annuo lordo con disponibilità delle somme dopo 32 giorni di calendario dalla richiesta dello svincolo.",
+      "k": 0,
+      "j": 1,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Con un tasso di interesse del § annuo lordo a 12 mesi, grazie a CashPark Svincolabile i tuoi risparmi cresceranno nel corso del tempo.",
       "k": 0,
       "j": 0,
       "s": 3

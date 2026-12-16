@@ -319,7 +319,8 @@
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: av"
   },
   {
    "id": "solution-yes",
@@ -814,7 +815,8 @@
    "notes": "Tasso Deposito Libero 1% di base. Promo 3% fino al 31/12/2026 per chi apre il conto in quel periodo, poi almeno 2,50% dal 01/01 al 31/03/2027.",
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026, poi almeno 2,50% fino al 31/03/2027",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "contoforte",
@@ -1209,7 +1211,8 @@
    "notes": "Vincolo 12 mesi al 2% su nuova liquidità per correntisti con conto deposito attivo. Svincolo in qualsiasi momento: 2% con disponibilità dopo 32 giorni, 1% con disponibilità il giorno dopo. Iniziativa valida dal 22/09/2026 al 22/12/2026, prorogabile.",
    "on_cc": true,
    "initial": true,
-   "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)"
+   "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)",
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "credem",
