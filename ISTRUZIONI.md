@@ -1,0 +1,65 @@
+# Istruzioni per la verifica dei tassi
+
+Queste istruzioni servono a chiunque aggiorni i dati: una persona, Claude, Copilot o un altro assistente.
+Il controllo automatico giornaliero fa già la maggior parte del lavoro. La verifica a mano serve per
+quello che lo script non può fare: banche nuove, promozioni, documenti con un'impaginazione cambiata.
+
+## Quando farla
+
+Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da verificare".
+
+## Quali banche seguire
+
+1. Si seguono tutte le banche con un conto deposito presenti su Confronta Conti:
+   https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx
+2. Se una banca sparisce da Confronta Conti, **non si toglie**: si continua a seguirla
+   prendendo i dati dal suo sito. Va aggiunta a `universe.left` in `data/rates.json`.
+3. Una banca nuova va aggiunta a `universe.confrontaconti` e i suoi prodotti a `products`.
+4. Sono escluse le app e i broker senza un conto deposito vincolato (elenco in `universe.excluded`).
+
+## Da dove prendere i tassi
+
+- Prima scelta: il **foglio informativo** in vigore (PDF) o la pagina ufficiale della banca.
+  In questo caso `kind` è `"ufficiale"` e `source` è il link del documento.
+- Solo se il sito della banca non è leggibile: un comparatore (Facile.it, SOStariffe, ecc.).
+  In questo caso `kind` è `"secondaria"` e nelle `notes` si scrive da dove viene il dato.
+- Non inventare mai un tasso. Se non si trova, `kind` diventa `"non trovato"` e `rates` resta vuoto.
+- I tassi sono **lordi annui**, scritti in percentuale come numero (3,25% diventa `3.25`).
+
+## Come è fatto un prodotto in `data/rates.json`
+
+```json
+{
+  "id": "banca-prodotto",            // unico, minuscolo, non cambiarlo più
+  "bank": "Nome banca",
+  "product": "Nome del conto / variante",
+  "rates": {"av": 0.5, "3m": 2.5, "12m": 3.0},
+  "promo": {"12m": 3.5},             // tassi promozionali (facoltativo)
+  "offer": "Testo breve dell'offerta speciale, con la scadenza",   // facoltativo
+  "kind": "ufficiale",
+  "source": "https://...",
+  "doc_date": "2026-12-16",          // data del documento
+  "notes": "condizioni, vincoli, importi minimi",
+  "on_cc": true                       // presente su Confronta Conti
+}
+```
+
+Colonne ammesse: `av` (a vista), `33g`, `3m`, `6m`, `9m`, `12m`, `18m`, `24m`, `36m`, `48m`, `60m`.
+Una durata diversa va messa nella colonna più vicina, spiegandolo nelle `notes`.
+
+## Procedura
+
+1. Leggi `data/last_run.md` e sistema prima le righe "Da verificare".
+2. Per ogni banca apri la fonte (`source`). Se c'è un foglio informativo più recente, aggiorna
+   `source`, `doc_date`, `rates` e `promo`. Se la fonte è nuova, aggiorna anche `tools/sources.json`
+   (url, banca, id dei prodotti che contiene).
+3. Controlla l'elenco di Confronta Conti, alla ricerca di banche nuove o uscite.
+4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute.
+5. Metti in `checked_on` la data di oggi e salva una copia del file in `data/history/AAAA-MM-GG.json`:
+   serve alla scheda "Variazioni" dell'app.
+6. Esegui `python3 tools/build.py` per rigenerare `data.json`, poi fai il commit su `main`.
+   L'app vedrà i dati nuovi alla prossima pressione di "Aggiorna dati".
+
+Un dato corretto a mano non viene sovrascritto dal controllo automatico: lo script ricalcola
+le sue "ancore" sui valori che trova in `rates.json`. Per una correzione che deve vincere
+sempre (per esempio su una banca che lo script legge male) usa `data/manual.json`.
