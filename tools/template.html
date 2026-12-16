@@ -127,8 +127,8 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
   <section class="view" id="v-off" hidden><div class="panel scroll"><table id="offt"></table></div></section>
   <section class="view" id="v-uni" hidden><div class="panel" id="uni"></div></section>
   <section class="view" id="v-cz" hidden><div class="panel">
-    <p>Qui trovi i conti senza dati e quelli da verificare (dato non confermato dalla fonte: per questo non sono nella tabella). Puoi inserire i tassi a mano: restano salvati su questo dispositivo (browser o app), compaiono in tabella con il segno <sup>m</sup> e vanno nell'Excel. I dati inseriti a mano riempiono le celle vuote; sostituiscono un dato già letto solo nei conti segnati "da verificare".</p>
-    <div class="bar" style="margin-top:8px"><button id="czexp" type="button">Salva i miei inserimenti (file)</button><button id="czcopy" type="button">Copia inserimenti</button><span id="czmsg"></span></div>
+    <p>Qui trovi i conti senza dati e quelli da verificare (dato non confermato dalla fonte: per questo non sono nella tabella). Puoi inserire i tassi a mano: <span id="czwhere">restano salvati su questo dispositivo (browser o app)</span>, compaiono in tabella con il segno <sup>m</sup> e vanno nell'Excel. I dati inseriti a mano riempiono le celle vuote; sostituiscono un dato già letto solo nei conti segnati "da verificare".</p>
+    <div class="bar" style="margin-top:8px"><label>Il tuo nome <input type="text" id="czby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><button id="czexp" type="button">Salva i miei inserimenti (file)</button><button id="czcopy" type="button">Copia inserimenti</button><span id="czmsg"></span></div>
     <div id="czlist"></div>
     <div class="cz"><h3>Aggiungi un conto che non c'è</h3><div class="grid"><label class="wide">Banca<input type="text" id="cznb"></label><label class="wide">Prodotto<input type="text" id="cznp"></label></div><button id="czadd" type="button">Aggiungi all'elenco</button></div>
     <details class="cz"><summary>Importa inserimenti da un altro dispositivo</summary><p class="lead" style="margin:6px 0">Incolla il testo copiato con "Copia inserimenti" (o il contenuto del file salvato).</p><textarea id="czimp"></textarea><button id="czdo" type="button">Importa</button></details>
@@ -156,8 +156,30 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 let D=/*__DATA__*/null;
 try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&x.checked_on>=D.checked_on)D=x}}catch(e){}
 const MK='contiDepositoManuali';
-const loadM=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return{}}};
-const saveM=m=>{try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}};
+// Pacchetto Windows (window.KIT): gli inserimenti stanno nel file condiviso manuali.js accanto a index.html,
+// così chiunque apra la pagina dalla cartella condivisa li vede. Altrove (app, artifact) restano nel dispositivo.
+let SH=window.KIT?JSON.parse(JSON.stringify(window.CONTI_MANUALI||{})):null;
+const loadM=()=>{if(SH)return JSON.parse(JSON.stringify(SH));try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return{}}};
+const saveM=m=>{if(!SH){try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}return}
+  const ids=[...new Set([...Object.keys(SH),...Object.keys(m)])].filter(k=>JSON.stringify(SH[k])!==JSON.stringify(m[k]));
+  SH=JSON.parse(JSON.stringify(m));writeShared(ids)};
+const idb=(mode,fn)=>new Promise((ok,ko)=>{const r=indexedDB.open('contiDeposito',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');
+  r.onerror=()=>ko(r.error);r.onsuccess=()=>{const t=r.result.transaction('h',mode),q=fn(t.objectStore('h'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}});
+async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))}catch(e){}
+  if(h&&(await h.queryPermission({mode:'readwrite'})==='granted'||await h.requestPermission({mode:'readwrite'})==='granted'))return h;
+  if(!window.showDirectoryPicker)throw new Error('questo browser non può scrivere nella cartella: usa Edge o Chrome');
+  alertMsg('Scegli la cartella condivisa del confronto (quella con index.html) e consenti la modifica.');
+  h=await window.showDirectoryPicker({mode:'readwrite'});
+  try{await h.getFileHandle('index.html')}catch(e){throw new Error('nella cartella scelta non c\'è index.html')}
+  try{await idb('readwrite',st=>st.put(h,'dir'))}catch(e){}return h}
+const alertMsg=t=>{const e=document.getElementById('czmsg');if(e)e.textContent=t};
+async function writeShared(ids){try{const dir=await getDir();let disk={};
+    try{const f=await(await dir.getFileHandle('manuali.js')).getFile(),t=await f.text();disk=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\s*$/,''))||{}}catch(e){}
+    for(const k of ids){if(SH[k])disk[k]=SH[k];else delete disk[k]}
+    const w=await(await dir.getFileHandle('manuali.js',{create:true})).createWritable();
+    await w.write('window.CONTI_MANUALI='+JSON.stringify(disk,null,1)+';\n');await w.close();
+    SH=disk;refreshAll();alertMsg('Salvato nella cartella condivisa: lo vedono tutti ricaricando la pagina')}
+  catch(e){alertMsg('Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova o usa "Salva i miei inserimenti".')}}
 const ORIG=JSON.parse(JSON.stringify(D.products));
 function applyM(){const M=loadM();D.products=JSON.parse(JSON.stringify(ORIG));
   for(const[id,m]of Object.entries(M)){let p=D.products.find(x=>x.id===id);
@@ -165,7 +187,8 @@ function applyM(){const M=loadM();D.products=JSON.parse(JSON.stringify(ORIG));
     p.manual=[];const r=p.rates||(p.rates={});
     const ov=!!(p.stale||p.verify);for(const[c,v]of Object.entries(m.rates||{}))if(v!=null&&(r[c]==null||ov)){r[c]=v;p.manual.push(c)}
     if(p.manual.length&&!Object.keys(r).some(c=>!p.manual.includes(c))){p.kind='manuale';if(m.source)p.source=m.source;if(m.date)p.doc_date=m.date}
-    if(m.note)p.notes=(p.notes?p.notes+' ':'')+'Nota manuale: '+m.note}}
+    if(m.note)p.notes=(p.notes?p.notes+' ':'')+'Nota manuale: '+m.note;
+    if(p.manual.length){const w='Inseriti a mano'+(m.by?' da '+m.by:'')+((m.saved||m.date)?' il '+(m.saved||m.date).split('-').reverse().join('/'):'')+': '+p.manual.map(c=>D.column_labels[c]).join(', ');p.verify=p.verify?w+'. '+p.verify:w}}}
 applyM();
 const XLSX_SRC='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
 const C=D.columns,L=D.column_labels;
@@ -311,13 +334,15 @@ $('czlist').addEventListener('click',e=>{const b=e.target.closest('button[data-a
   if(b.dataset.a==='del'){delete M[id];saveM(M);$('czmsg').textContent='Dati cancellati';refreshAll();return}
   const rates={};box.querySelectorAll('input[data-c]').forEach(i=>{if(!i.disabled&&i.value!==''){const v=parseFloat(i.value.replace(',','.'));if(v>=0&&v<=10)rates[i.dataset.c]=v}});
   const m=Object.assign(M[id]||{},{rates});box.querySelectorAll('input[data-k]').forEach(i=>m[i.dataset.k]=i.value.trim());
-  if(!m.date)m.date=new Date().toISOString().slice(0,10);M[id]=m;saveM(M);$('czmsg').textContent='Salvato: '+Object.keys(rates).length+' tassi';refreshAll()});
+  m.saved=new Date().toISOString().slice(0,10);if(!m.date)m.date=m.saved;const by=$('czby').value.trim();if(by){m.by=by;try{localStorage.setItem('contiDepositoNome',by)}catch(e){}}M[id]=m;saveM(M);$('czmsg').textContent='Salvato: '+Object.keys(rates).length+' tassi';refreshAll()});
 $('czadd').addEventListener('click',()=>{const b=$('cznb').value.trim(),pr=$('cznp').value.trim();if(!b){$('czmsg').textContent='Scrivi almeno il nome della banca';return}
   const M=loadM(),id='man-'+(b+'-'+pr).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');M[id]=Object.assign(M[id]||{},{bank:b,product:pr});saveM(M);$('cznb').value=$('cznp').value='';$('czmsg').textContent='Aggiunto: inserisci i tassi qui sotto e premi Salva';refreshAll()});
 const czText=()=>JSON.stringify({tipo:'inserimenti-conti-deposito',salvato:new Date().toISOString().slice(0,10),dati:loadM()},null,1);
 $('czexp').addEventListener('click',async()=>{try{await saveFile(new TextEncoder().encode(czText()),'inserimenti-conti-deposito.json');$('czmsg').textContent='File salvato'}catch(e){$('czmsg').textContent='Non riesco a salvare il file: usa "Copia inserimenti"'}});
 $('czcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(czText());$('czmsg').textContent='Copiato negli appunti'}catch(e){$('czimp').value=czText();$('czimp').closest('details').open=true;$('czmsg').textContent='Copia non permessa: il testo è nel riquadro Importa, selezionalo e copialo'}});
 $('czdo').addEventListener('click',()=>{try{const x=JSON.parse($('czimp').value),d=x.dati||x,M=loadM();let n=0;for(const[k,v]of Object.entries(d)){if(v&&typeof v==='object'){M[k]=v;n++}}saveM(M);$('czimp').value='';$('czmsg').textContent='Importati '+n+' conti';refreshAll()}catch(e){$('czmsg').textContent='Testo non valido'}});
+if(window.KIT)$('czwhere').textContent='vengono salvati nel file manuali.js della cartella condivisa e li vedono tutti i colleghi (la prima volta il browser chiede di scegliere la cartella e di consentire la modifica)';
+try{$('czby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 fillRef();render();renderCz();
 }
 </script>

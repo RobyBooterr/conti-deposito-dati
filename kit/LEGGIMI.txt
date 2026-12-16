@@ -30,8 +30,12 @@ Come si usa
 4. Apri index.html nel browser.
 5. Ogni lunedì apri controllo-settimanale.txt, copia tutto e incollalo in Copilot Chat:
    ricontrolla sul sito della banca solo le righe che ti segnala.
-6. Scheda "Da censire" della pagina: conti senza dati o da verificare, dove puoi inserire i tassi
-   a mano. Restano salvati nel browser di quel PC; con "Salva i miei inserimenti" ne fai una copia.
+6. Scheda "Da censire" della pagina: conti senza dati o da verificare, dove chiunque può inserire i
+   tassi a mano. Vengono salvati nel file manuali.js di questa cartella e li vedono tutti (ricaricando
+   la pagina). La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire la modifica:
+   scegli questa cartella. I dati inseriti a mano compaiono come "da verificare - inseriti a mano";
+   se l'estrazione rilegge il dato dalla banca, vale quello della banca.
+   Quando installi un pacchetto nuovo sopra questo NON cancellare manuali.js (non è nello zip).
 
 Per l'IT
 --------

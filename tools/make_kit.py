@@ -14,7 +14,8 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 # pagina: legge i dati da data.js (funziona anche aperta da una cartella di rete) e la libreria Excel in locale
 page = (HERE / "template.html").read_text(encoding="utf-8")
 page = page.replace("/*__DATA__*/null", "window.CONTI_DATA", 1)
-page = page.replace("<script>", '<script src="data.js"></script>\n<script>', 1)
+page = page.replace("<script>", '<script src="data.js"></script>\n<script>window.KIT=true</script>\n'
+                    '<script src="manuali.js"></script>\n<script>', 1)  # manuali.js: inserimenti condivisi (non nel pacchetto)
 start = page.index("XLSX_SRC=")
 end = page.index(";", start)
 page = page[:start] + "XLSX_SRC='exceljs.min.js'" + page[end:]
