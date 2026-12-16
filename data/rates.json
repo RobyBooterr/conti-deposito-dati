@@ -92,7 +92,12 @@
    "doc_date": "2026-10-08",
    "on_cc": false,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "promo": {
+    "av": 2.0
+   },
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026.",
+   "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium"
   },
   {
    "id": "illimity-cl-ns",
@@ -132,7 +137,12 @@
    "doc_date": "2026-10-08",
    "on_cc": false,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "promo": {
+    "av": 2.0
+   },
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026.",
+   "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium"
   },
   {
    "id": "illimity-cl-sv",
