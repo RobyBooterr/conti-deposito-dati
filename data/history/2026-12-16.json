@@ -595,7 +595,8 @@
    "notes": "Tassi validi per vincoli entro il 15/10/2026: non trovato un foglio più recente, potrebbero essere scaduti.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 18m, 24m"
   },
   {
    "id": "tinaba-start",
@@ -614,7 +615,8 @@
    "notes": "Tassi validi per vincoli entro il 15/10/2026: potrebbero essere scaduti.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 24m, 18m"
   },
   {
    "id": "poste",
@@ -679,16 +681,26 @@
   {
    "id": "megliobanca",
    "bank": "MeglioBanca",
-   "product": "Conto Deposito cedola unica / Turbo Cash 2.0",
+   "product": "Conto Deposito cedola unica",
    "rates": {
     "av": 1.99,
-    "12m": 2.9
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 2.9,
+    "18m": 2.8,
+    "24m": 2.8,
+    "36m": 2.8,
+    "48m": 2.8,
+    "60m": 2.8
    },
-   "kind": "secondaria",
-   "source": "https://www.sostariffe.it/conto-deposito/megliobanca/",
+   "kind": "ufficiale",
+   "source": "https://www.megliobanca.it/prodotti/conto-deposito/",
    "doc_date": "2026-12-16",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "fi_source": "https://www.sostariffe.it/conto-deposito/megliobanca/",
+   "notes": "Vincoli con cedola unica a scadenza, dalla pagina ufficiale (16/12/2026). A vista 1,99% da comparatore (Turbo Cash), da verificare.",
+   "auto_checked": "2026-12-16"
   },
   {
    "id": "sistema-ns",
@@ -806,11 +818,12 @@
     "60m": 3.0
    },
    "kind": "ufficiale",
-   "source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
-   "doc_date": "2026-12-10",
+   "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
+   "doc_date": "2026-12-16",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf"
   },
   {
    "id": "vivi-plus",
@@ -826,11 +839,12 @@
     "60m": 2.5
    },
    "kind": "ufficiale",
-   "source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
-   "doc_date": "2026-12-10",
+   "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
+   "doc_date": "2026-12-16",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf"
   },
   {
    "id": "mcc-young",
@@ -954,15 +968,17 @@
     "24m": 2.3,
     "36m": 2.4,
     "48m": 2.4,
-    "60m": 2.5
+    "60m": 2.5,
+    "33g": 2.0
    },
    "kind": "ufficiale",
-   "source": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf",
-   "doc_date": "2026-10-19",
+   "source": "https://www.ibonline.it/privati/contodeposito/",
+   "doc_date": "2026-12-16",
    "notes": "Esiste anche 1 mese al 2,00%.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "fi_source": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf"
   },
   {
    "id": "macerata",

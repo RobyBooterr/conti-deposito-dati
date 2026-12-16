@@ -676,7 +676,7 @@
   "checked": "2026-12-16"
  },
  "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf": {
-  "sha": "14bd7dc34d6fc811a28dbe667c882970a679fa5bcae4f9f7b611e50c815c364e",
+  "sha": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
   "anchors": {
    "tinaba-prem": {
     "rates": {
@@ -2048,6 +2048,64 @@
       "k": 6,
       "j": 0,
       "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.megliobanca.it/prodotti/conto-deposito/": {
+  "sha": "76367ca3a718653ea7cbe52b4baa2047d62e5069f428a4c12ec59cd101f04fd1",
+  "anchors": {
+   "megliobanca": {
+    "rates": {
+     "3m": {
+      "ctx": "3 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "6 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "12 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "18 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "24 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "36 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "48 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "60 mesi - §",
+      "k": 0,
+      "j": 0,
+      "s": 3
      }
     }
    }
