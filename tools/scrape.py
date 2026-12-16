@@ -13,22 +13,37 @@ Scrive data/last_run.md e, se qualcosa è cambiato, una fotografia in data/histo
 import datetime as dt
 import hashlib
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+from build import build  # noqa: E402
+try:  # usa i certificati di Windows/macOS (proxy aziendali con ispezione SSL)
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 from anchors import apply, calibrate  # noqa: E402
 from fetchtext import fetch_raw, fetch_text  # noqa: E402
 from simulators import SIMULATORS  # noqa: E402
 
-DATA = HERE.parent / "data"
+if getattr(sys, "frozen", False):  # versione .exe per Windows: tutto accanto all'eseguibile
+    HERE = Path(sys.executable).resolve().parent
+    OUT = HERE / "data.json"
+else:
+    OUT = HERE.parent / "data.json"
+DATA = HERE.parent / "data" if not getattr(sys, "frozen", False) else HERE / "data"
 STATE = DATA / "scrape_state.json"
 MAX_JUMP = 1.5
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # su Windows la console non è UTF-8
+        try:
+            stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
     today = dt.date.today().isoformat()
     rates = json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
     sources = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
@@ -137,7 +152,7 @@ def main() -> None:
            "", f"## Da verificare ({len(problems)})", *[f"- {c}" for c in problems]]
     (DATA / "last_run.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("\n".join(rep))
-    subprocess.run([sys.executable, str(HERE / "build.py")], check=True)
+    build(DATA, OUT)
 
 
 if __name__ == "__main__":

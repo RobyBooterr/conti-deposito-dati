@@ -1,0 +1,39 @@
+CONTI DEPOSITO - PACCHETTO PER WINDOWS
+======================================
+
+Cosa contiene
+-------------
+estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simulatori, pagine
+                   prodotto, fogli informativi) e aggiorna i dati. Nessuna AI, nessun servizio
+                   esterno oltre ai siti delle banche, nessuna installazione.
+aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt.
+pianifica.bat      Crea un'attività pianificata di Windows che lancia aggiorna.bat ogni giorno alle 7:00.
+index.html         La pagina con tabella colorata, Variazioni, Offerte speciali, Banche considerate
+                   ed Esporta Excel. Si apre con un browser: da questa cartella, da una cartella di rete
+                   o dal server web interno.
+data.js, data.json I dati letti dalla pagina (data.js) e dall'app per telefono (data.json).
+data\              Dati di lavoro: rates.json (tassi correnti), history\ (fotografie per le Variazioni),
+                   scrape_state.json (memoria dello script), last_run.md (esito dell'ultimo giro),
+                   manual.json (facoltativo: correzioni a mano, vincono sui dati letti).
+sources.json       Elenco delle fonti (url dei siti e dei fogli informativi).
+exceljs.min.js     Libreria per l'Esporta Excel, inclusa così la pagina non va su internet.
+
+Come si usa
+-----------
+1. Copia la cartella dove deve stare, per esempio nella cartella del server web interno.
+2. Fai doppio clic su aggiorna.bat per un primo giro (1-3 minuti). Controlla log.txt e data\last_run.md.
+3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
+4. Apri index.html nel browser.
+
+Per l'IT
+--------
+- Rete: estrazione.exe fa solo richieste HTTPS in uscita verso i siti delle banche elencati in
+  sources.json e in estrazione (simulatori). Usa il proxy di sistema di Windows o le variabili
+  HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).
+- Nessun dato in uscita: non invia nulla, scarica solo pagine pubbliche.
+- Scrive solo dentro questa cartella.
+- La pagina index.html è statica (HTML + JavaScript), non ha bisogno di un server applicativo.
+  Il browser carica solo i caratteri Google Fonts da internet; se bloccati usa i caratteri di sistema.
+- Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
+
+Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.

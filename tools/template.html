@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confronto tassi conti deposito</title>
+<meta name="claude:search" content="Tabella heatmap che confronta i tassi lordi dei conti deposito delle banche italiane per durata del vincolo, da a vista a 60 mesi. Le celle vanno dal rosso al verde per colonna, con una riga di riferimento evidenziata e righe di media, mediana, massimo e minimo. Si può ordinare per durata, includere o escludere promozioni e fonti secondarie e vedere fonte e data di ogni dato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f8);--soft:light-dark(#35586a,#9fc3d1);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9d9e4,#1d4b5c);--acc:#ff2e7e;--empty:light-dark(#f4fafc,#0a2b39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px}
+.lead{color:var(--soft);max-width:70ch;margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:24px}
+.fig{background:var(--card);padding:14px 16px;border-radius:10px}
+.fig b{display:block;font:600 clamp(26px,3vw,36px)/1.1 "Space Grotesk",sans-serif}
+.fig span{font-size:14px;color:var(--soft)}
+.fig.ref b{color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 12px}
+.bar label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--card);border-radius:10px}
+table{border-collapse:separate;border-spacing:2px;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 7px;text-align:center;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;user-select:none}
+thead th.on{background:var(--acc);color:#fff}
+th.name,td.name{text-align:left;white-space:normal;min-width:230px}
+td.name small{display:block;color:var(--soft);font-size:13px}
+td.c{border-radius:4px;min-width:52px}
+td.c.e{background:var(--empty)}
+td.c sup{font-size:10px;margin-left:1px}
+tr.ref td.name{color:var(--acc);font-weight:600}
+tr.ref td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+td.src{font-size:13px;text-align:left}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;border:1px solid currentColor}
+.tag.s{color:#b35c00}.tag.n{color:#c0002e}.tag.m{color:#5b3cc4}
+tfoot td{font-weight:600;background:var(--ink);color:var(--bg)}
+tfoot td.name{text-transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14px;color:var(--soft);margin:12px 0}
+.grad{width:160px;height:12px;border-radius:6px;background:linear-gradient(90deg,#d7301f,#fee08b,#1a9850)}
+#tip{position:fixed;z-index:9;pointer-events:none;max-width:340px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.4;display:none}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 32px;margin-top:34px}
+.notes ul{padding-left:18px;margin:0}.notes li{margin:4px 0}
+#copied{font-size:14px;color:var(--soft)}
+.tabs{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.tabs button{border-radius:99px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.view[hidden]{display:none}
+.off{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:1px;cursor:help}
+td.offer{font-size:13px;text-align:left;white-space:normal;min-width:200px}
+.up{color:#1a7f45;font-weight:600}.down{color:#c0002e;font-weight:600}
+.panel{background:var(--card);border-radius:10px;padding:16px}
+.panel table{font-size:14px}.panel td,.panel th{text-align:left;white-space:normal}
+.panel thead th{position:static;cursor:default}
+.cols{columns:2 260px;font-size:15px}.cols li{break-inside:avoid}
+input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+@media(max-width:600px){table{font-size:13px}th.name,td.name{min-width:170px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.disc{font-size:12px;opacity:.75;margin:4px 0 12px}
+.tag.a{color:#1f6f8b}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Confronto tassi conti deposito</h1>
+  <p class="lead" id="lead">Tassi lordi annui pubblicati dalle banche italiane, per durata del vincolo.</p>
+  <div class="figs" id="figs"></div>
+
+  <p class="disc">Dati indicativi, raccolti dai siti delle banche e da comparatori: verifica sempre le condizioni sul sito della banca prima di aprire un conto. Non è consulenza finanziaria.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-v="tab" aria-selected="true">Tabella tassi</button>
+    <button type="button" role="tab" data-v="chg" aria-selected="false">Variazioni</button>
+    <button type="button" role="tab" data-v="off" aria-selected="false">Offerte speciali</button>
+    <button type="button" role="tab" data-v="uni" aria-selected="false">Banche considerate</button>
+  </div>
+  <section class="view" id="v-tab">
+  <div class="bar">
+    <label><input type="checkbox" id="onlyoff"> Solo con offerte speciali</label>
+    <label><input type="checkbox" id="promo" checked> Includi promozioni</label>
+    <label><input type="checkbox" id="sec" checked> Includi fonti secondarie (comparatori)</label>
+    <label>Riferimento <select id="ref"></select></label>
+    <button id="upd" type="button" hidden>Aggiorna dati</button><button id="xlsx" type="button">Esporta Excel</button><button id="copy" type="button">Copia CSV</button><span id="copied"></span>
+  </div>
+  <div class="legend">
+    <span class="grad" aria-hidden="true"></span><span>colore per colonna: rosso = tasso più basso, verde = più alto</span>
+    <span><sup>p</sup> tasso promozionale</span>
+    <span><span class="off">offerta</span> la banca ha un'offerta speciale attiva</span>
+    <span><span class="tag s">secondaria</span> dato da comparatore, non dal sito della banca</span>
+    <span><span class="tag n">non trovato</span> da inserire a mano</span>
+    <span><span class="tag a">aggiunta</span> banca non presente nell'elenco iniziale</span>
+    <span><span class="tag n">da verificare</span> il controllo automatico non è riuscito a rileggere il dato: valore dell'ultima verifica</span>
+    <span>Clicca un'intestazione per ordinare.</span>
+  </div>
+
+  <div class="scroll"><table id="t"></table></div>
+  </section>
+  <section class="view" id="v-chg" hidden>
+    <div class="bar">
+      <label>Confronta con il <input type="date" id="cdate"></label>
+      <span id="cinfo" class="lead" style="margin:0"></span>
+      <button id="xlsx2" type="button">Esporta Excel</button>
+    </div>
+    <div class="panel" id="chg"></div>
+  </section>
+  <section class="view" id="v-off" hidden><div class="panel scroll"><table id="offt"></table></div></section>
+  <section class="view" id="v-uni" hidden><div class="panel" id="uni"></div></section>
+
+  <div class="notes">
+    <div>
+      <h2>Come leggere i dati</h2>
+      <ul>
+        <li>Tassi lordi annui nominali, prima della ritenuta del 26% e dell'imposta di bollo.</li>
+        <li>"33gg" raccoglie i depositi con preavviso di 32 o 33 giorni (Ifis Like, Cherry Recall).</li>
+        <li>"A vista" è il tasso sulle somme libere; alcuni valori valgono solo per nuovi clienti o con condizioni (vedi il dettaglio passando sulla cella).</li>
+        <li>Media, mediana, massimo e minimo sono calcolati sulle righe visibili, riferimento incluso.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Affidabilità</h2>
+      <ul id="rel"></ul>
+    </div>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+let D=/*__DATA__*/null;
+try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&x.checked_on>=D.checked_on)D=x}}catch(e){}
+const XLSX_SRC='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+const C=D.columns,L=D.column_labels;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v==null?'':v.toFixed(2).replace('.',',');
+const dIt=s=>s?s.split('-').reverse().join('/'):'senza data';
+const $=id=>document.getElementById(id);
+let sortCol='12m',refId=D.reference_id;
+const stops=[[215,48,31],[254,224,139],[26,152,80]];
+function color(t){const s=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=stops[s],b=stops[s+1];const c=a.map((x,i)=>Math.round(x+(b[i]-x)*u));const lum=(.299*c[0]+.587*c[1]+.114*c[2])/255;return[`rgb(${c})`,lum<.55?'#fff':'#111']}
+function val(p,c,promo){if(promo&&p.promo&&p.promo[c]!=null)return[p.promo[c],true];const v=p.rates[c];return[v==null?null:v,false]}
+function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
+function rows(){const promo=$('promo').checked,sec=$('sec').checked;
+  const oo=$('onlyoff').checked;return D.products.filter(p=>(sec||p.kind!=='secondaria')&&(!oo||p.offer)).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
+function render(){
+  const R=rows();
+  R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
+  const stats={};C.forEach(c=>{const xs=R.map(r=>r.v[c][0]).filter(x=>x!=null);stats[c]={xs,min:Math.min(...xs),max:Math.max(...xs)}});
+  const head=`<thead><tr><th class="name" scope="col">Banca / prodotto</th>${C.map(c=>`<th scope="col" data-c="${c}" class="${c===sortCol?'on':''}" aria-sort="${c===sortCol?'descending':'none'}">${esc(L[c])}</th>`).join('')}<th scope="col" class="name">Fonte</th></tr></thead>`;
+  const body=R.map(({p,v})=>{
+    const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
+    const st=p.stale?`<span class="tag n" title="${esc(p.stale)}">da verificare</span> `:'';
+    const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):.5;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}</td>`}).join('');
+    return`<tr class="${p.id===refId?'ref':''}"><td class="name">${esc(p.bank)}${p.offer?`<span class="off" title="${esc(p.offer)}">offerta</span>`:''}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br>${esc(dIt(p.doc_date))}${p.auto_checked?`<br><small title="ultimo controllo automatico">contr. ${esc(dIt(p.auto_checked))}</small>`:''}</td></tr>`}).join('');
+  const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td></tr>`;
+  const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
+  $('t').innerHTML=head+`<tbody>${body}</tbody>`+foot;
+  headline(R,stats);
+}
+function headline(R,stats){
+  const best=R.filter(r=>r.v['12m'][0]!=null).sort((a,b)=>b.v['12m'][0]-a.v['12m'][0])[0];
+  const ref=D.products.find(p=>p.id===refId);const rv=ref?val(ref,'12m',$('promo').checked)[0]:null;
+  const med=median(stats['12m'].xs);
+  const top60=R.filter(r=>r.v['60m'][0]!=null).sort((a,b)=>b.v['60m'][0]-a.v['60m'][0])[0];
+  if(best)$('title').textContent=`A 12 mesi si arriva al ${fmt(best.v['12m'][0])}%, la mediana è ${fmt(med)}%`;
+  $('lead').textContent=`Tassi lordi annui pubblicati da ${new Set(D.products.map(p=>p.bank)).size} banche italiane (${D.products.length} prodotti), controllati il ${dIt(D.checked_on)}. Il riferimento evidenziato è ${ref?ref.product:'—'}.`;
+  const figs=[
+    best&&[fmt(best.v['12m'][0])+'%',`miglior 12 mesi: ${best.p.bank}`],
+    [fmt(med)+'%','mediana 12 mesi'],
+    top60&&[fmt(top60.v['60m'][0])+'%',`miglior 60 mesi: ${top60.p.bank}`],
+    rv!=null&&[fmt(rv)+'%',`${ref.product} a 12 mesi (${rv-med>=0?'+':''}${fmt(rv-med)} sulla mediana)`,'ref']
+  ].filter(Boolean);
+  $('figs').innerHTML=figs.map(([b,s,k])=>`<div class="fig ${k||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const k=t=>D.products.filter(p=>p.kind===t).length;
+  $('rel').innerHTML=[`${k('ufficiale')} prodotti letti da siti o fogli informativi ufficiali.`,`${k('secondaria')} da comparatori (SOStariffe, Facile.it, FinanzaDigitale) dove il sito della banca non era leggibile in automatico.`,`${k('non trovato')} senza dati: ${D.products.filter(p=>p.kind==='non trovato').map(p=>p.bank).join(', ')||'nessuno'}.`,'Alcuni fogli hanno date vecchie o offerte forse scadute: lo dice la nota di ogni riga. Verifica sempre sul sito della banca prima di vincolare.'].map(x=>`<li>${esc(x)}</li>`).join('');
+}
+function fillRef(){$('ref').innerHTML=D.products.filter(p=>Object.keys(p.rates).length).map(p=>`<option value="${esc(p.id)}"${p.id===refId?' selected':''}>${esc(p.bank+' — '+p.product)}</option>`).join('')}
+const tip=$('tip');
+$('t').addEventListener('click',e=>{const th=e.target.closest('th[data-c]');if(th){sortCol=th.dataset.c;render()}});
+$('t').addEventListener('mousemove',e=>{const td=e.target.closest('td.c[data-id]');if(!td){tip.style.display='none';return}
+  const p=D.products.find(x=>x.id===td.dataset.id),c=td.dataset.c,promo=p.promo&&p.promo[c]!=null;
+  tip.innerHTML=`<b>${esc(p.bank)}</b> · ${esc(p.product)}<br>${esc(L[c])}: ${fmt(p.rates[c])}${p.rates[c]!=null?'%':'—'}${promo?` · promo ${fmt(p.promo[c])}%`:''}<br>Fonte ${esc(p.kind)}, ${esc(dIt(p.doc_date))}${p.notes?'<br>'+esc(p.notes):''}`;
+  tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+16;tip.style.left=x+'px';tip.style.top=y+'px'});
+$('t').addEventListener('mouseleave',()=>tip.style.display='none');
+['promo','sec','onlyoff'].forEach(id=>$(id).addEventListener('change',render));
+$('ref').addEventListener('change',e=>{refId=e.target.value;render()});
+$('copy').addEventListener('click',async()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;
+  const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...D.products.map(p=>[p.bank,p.product,...C.map(c=>fmt(p.rates[c])),p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('copied').textContent='CSV copiato negli appunti'}catch{$('copied').textContent='Copia non permessa da questo browser'}});
+async function loadXlsx(){if(window.ExcelJS)return;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src=XLSX_SRC;s.onload=ok;s.onerror=()=>ko(new Error('libreria Excel non caricata'));document.head.appendChild(s)})}
+const argb=css=>{const m=css.match(/\d+/g).map(Number);return'FF'+m.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()};
+async function buildXlsx(){
+  await loadXlsx();
+  const wb=new ExcelJS.Workbook();wb.creator='Confronta Conti';
+  const ws=wb.addWorksheet('Tassi',{views:[{state:'frozen',xSplit:2,ySplit:2}]});
+  ws.addRow([`Tassi lordi annui conti deposito, controllati il ${dIt(D.checked_on)}`+($('promo').checked?' (promozioni incluse, segnate con *)':'')]).font={bold:true,size:13};
+  const hr=ws.addRow(['Banca','Prodotto',...C.map(c=>L[c]),'Tipo fonte','Data documento','Fonte','Note','Offerta speciale','Elenco iniziale']);
+  hr.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}};c.alignment={horizontal:'center'}});
+  const R=rows();R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
+  const st={};C.forEach(c=>{const xs=R.map(r=>r.v[c][0]).filter(x=>x!=null);st[c]={xs,min:Math.min(...xs),max:Math.max(...xs)}});
+  R.forEach(({p,v})=>{
+    const r=ws.addRow([p.bank,p.product,...C.map(c=>v[c][0]),p.kind,p.doc_date?dIt(p.doc_date):'',p.source?{text:p.source,hyperlink:p.source}:'',p.notes||'',p.offer||'',p.initial===false?'No':'Sì']);
+    C.forEach((c,i)=>{const[x,isP]=v[c];const cell=r.getCell(3+i);cell.alignment={horizontal:'center'};if(x==null)return;cell.numFmt='0.00'+(isP?'"*"':'');
+      const t=st[c].max>st[c].min?(x-st[c].min)/(st[c].max-st[c].min):.5;const[bg,fg]=color(t);
+      cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:argb(bg)}};cell.font={color:{argb:fg==='#fff'?'FFFFFFFF':'FF111111'}}});
+    if(p.id===refId)r.eachCell({includeEmpty:true},c=>{c.font={...(c.font||{}),bold:true};c.border={top:{style:'medium',color:{argb:'FFFF2E7E'}},bottom:{style:'medium',color:{argb:'FFFF2E7E'}}}});
+  });
+  const agg=[['Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length],['Mediana',median],['Max',xs=>Math.max(...xs)],['Min',xs=>Math.min(...xs)]];
+  agg.forEach(([n,fn])=>{const r=ws.addRow([n,'',...C.map(c=>st[c].xs.length?Math.round(fn(st[c].xs)*100)/100:null)]);
+    r.eachCell({includeEmpty:true},(c,i)=>{if(i>2+C.length)return;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}};if(i>2){c.numFmt='0.00';c.alignment={horizontal:'center'}}})});
+  ws.columns.forEach((col,i)=>col.width=i===0?30:i===1?38:i<2+C.length?8:i===2+C.length+2?60:i===2+C.length+3?70:i===2+C.length+4?50:14);
+  const ch=changes($('cdate').value||firstSnap());const w2=wb.addWorksheet('Variazioni');
+  w2.addRow([ch.base?`Variazioni dal ${dIt(ch.base)} al ${dIt(D.checked_on)}`:'Nessun dato storico precedente']).font={bold:true,size:13};
+  const h2=w2.addRow(['Banca','Prodotto','Variazione','Durata','Prima','Ora','Differenza']);h2.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
+  ch.rows.forEach(r=>{const x=w2.addRow([r.bank,r.product,r.what,r.col||'',r.before??'',r.after??'',r.diff??'']);if(r.diff!=null){x.getCell(7).numFmt='+0.00;-0.00';x.getCell(7).font={color:{argb:r.diff>0?'FF1A7F45':'FFC0002E'},bold:true}}});
+  w2.columns.forEach((c,i)=>c.width=[30,38,26,10,30,30,12][i]);
+  return wb.xlsx.writeBuffer();
+}
+let dl=null;try{if(window.claude)claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch{}
+async function saveFile(buf,name){
+  if(window.AndroidBridge){let b='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode(...u.subarray(i,i+32768));return AndroidBridge.saveFile(name,btoa(b))}
+  if(dl){await dl.save({filename:name,data:buf});return'File Excel salvato'}
+  if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=name;a.click();return'File Excel scaricato'}
+  return'Il download non è disponibile in questa vista: apri la pagina su claude.ai da computer'}
+async function exportX(msg){msg.textContent='Preparo il file…';
+  try{msg.textContent=await saveFile(await buildXlsx(),`conti_deposito_${D.checked_on}.xlsx`)}
+  catch(e){msg.textContent=e&&e.code==='declined'?'Download annullato':'Esportazione non riuscita: '+(e&&e.message||e)}}
+$('xlsx').addEventListener('click',()=>exportX($('copied')));
+$('xlsx2').addEventListener('click',()=>exportX($('cinfo')));
+const snaps=Object.keys(D.history||{}).sort();
+const firstSnap=()=>snaps[0]||D.checked_on;
+function eff(p,c){return p.promo&&p.promo[c]!=null?p.promo[c]:(p.rates||{})[c]}
+function changes(date){
+  const base=[...snaps].reverse().find(d=>d<=date&&d<D.checked_on)||null;
+  if(!base)return{base:null,rows:[]};
+  const old=Object.fromEntries(D.history[base].map(p=>[p.id,p])),cur=Object.fromEntries(D.products.map(p=>[p.id,p])),rows=[];
+  D.products.forEach(p=>{const o=old[p.id];
+    if(!o){rows.push({bank:p.bank,product:p.product,what:'Nuovo prodotto'});return}
+    C.forEach(c=>{const a=eff(o,c),b=eff(p,c);if(a===b||(a==null&&b==null))return;
+      rows.push({bank:p.bank,product:p.product,what:a==null?'Durata aggiunta':b==null?'Durata tolta':'Tasso cambiato',col:L[c],before:a,after:b,diff:a!=null&&b!=null?Math.round((b-a)*100)/100:null})});
+    if((o.offer||'')!==(p.offer||''))rows.push({bank:p.bank,product:p.product,what:p.offer?(o.offer?'Offerta cambiata':'Nuova offerta'):'Offerta terminata',before:o.offer||'',after:p.offer||''})});
+  D.history[base].forEach(o=>{if(!cur[o.id])rows.push({bank:o.bank,product:o.product,what:'Prodotto non più presente'})});
+  return{base,rows}}
+function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
+  if(!ch.base){$('cinfo').textContent='';$('chg').innerHTML=`<p>Non ci sono ancora dati salvati prima del ${esc(dIt(d))}. Il primo archivio è del ${esc(dIt(firstSnap()))}: dal prossimo aggiornamento potrai confrontare con quella data.</p>`;return}
+  $('cinfo').textContent=`Confronto tra il ${dIt(ch.base)} e il ${dIt(D.checked_on)}: ${ch.rows.length} variazioni`;
+  if(!ch.rows.length){$('chg').innerHTML='<p>Nessuna variazione.</p>';return}
+  const f=v=>typeof v==='number'?fmt(v)+'%':esc(v??'');
+  $('chg').innerHTML=`<div class="scroll"><table><thead><tr><th>Banca / prodotto</th><th>Variazione</th><th>Durata</th><th>Prima</th><th>Ora</th><th>Diff.</th></tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r.bank)}<br><small>${esc(r.product)}</small></td><td>${esc(r.what)}</td><td>${esc(r.col||'')}</td><td>${f(r.before)}</td><td>${f(r.after)}</td><td class="${r.diff>0?'up':r.diff<0?'down':''}">${r.diff!=null?(r.diff>0?'+':'')+fmt(r.diff):''}</td></tr>`).join('')}</tbody></table></div>`}
+function renderOff(){const O=D.products.filter(p=>p.offer).sort((a,b)=>a.bank.localeCompare(b.bank));
+  $('offt').innerHTML=`<thead><tr><th>Banca / prodotto</th><th>Offerta speciale</th><th>Fonte</th></tr></thead><tbody>${O.map(p=>`<tr><td>${esc(p.bank)}<br><small>${esc(p.product)}</small></td><td>${esc(p.offer)}</td><td><a href="${esc(p.source)}" target="_blank" rel="noopener">fonte</a> ${esc(dIt(p.doc_date))}</td></tr>`).join('')}</tbody>`}
+function renderUni(){const U=D.universe||{},banks=[...new Set(D.products.map(p=>p.bank))].sort(),on=banks.filter(b=>D.products.some(p=>p.bank===b&&p.on_cc)),off=banks.filter(b=>!on.includes(b));
+  $('uni').innerHTML=`<p>${esc(U.rule||'')}</p><h2>Su ConfrontaConti (${on.length})</h2><ul class="cols">${on.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  <h2>Seguite dal sito della banca (${off.length})</h2><p class="lead">Della tua lista di partenza o uscite da ConfrontaConti.</p><ul class="cols">${off.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  <h2>Aggiunte rispetto all'elenco iniziale (${banks.filter(b=>D.products.some(p=>p.bank===b&&p.initial===false)).length})</h2><ul class="cols">${banks.filter(b=>D.products.some(p=>p.bank===b&&p.initial===false)).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  <h2>Escluse (${(U.excluded||[]).length})</h2><p class="lead">${esc(U.excluded_note||'')}</p><ul class="cols">${(U.excluded||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  <p class="lead">Elenco banche controllato il ${esc(dIt(U.checked_on))} su <a href="${esc(U.source)}" target="_blank" rel="noopener">ConfrontaConti</a>.</p>`}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v)}));
+$('cdate').value=firstSnap();$('cdate').max=D.checked_on;$('cdate').addEventListener('change',renderChg);
+renderChg();renderOff();renderUni();
+if(window.AndroidBridge){const b=$('upd');b.hidden=false;b.addEventListener('click',()=>{$('copied').textContent='Scarico gli ultimi dati…';AndroidBridge.refresh()})}
+window.onRefreshDone=m=>{$('copied').textContent=m};
+fillRef();render();
+}
+</script>
+</body>
+</html>

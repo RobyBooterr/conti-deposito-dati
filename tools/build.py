@@ -32,20 +32,26 @@ def load(rates_path: Path, manual_path: Path) -> dict:
     return data
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--rates", default=str(DATA / "rates.json"))
-    ap.add_argument("--manual", default=str(DATA / "manual.json"))
-    ap.add_argument("--out", default=str(HERE.parent / "data.json"))
-    a = ap.parse_args()
-    data = load(Path(a.rates), Path(a.manual))
+def build(data_dir: Path, out: Path) -> None:
+    """Scrive data.json (per l'app) e data.js (per la pagina aperta da una cartella, anche senza server)."""
+    data = load(data_dir / "rates.json", data_dir / "manual.json")
     hist = {}
-    for f in sorted((DATA / "history").glob("*.json")):
+    for f in sorted((data_dir / "history").glob("*.json")):
         h = json.loads(f.read_text(encoding="utf-8"))
         hist[f.stem] = [{k: x.get(k) for k in ("id", "bank", "product", "rates", "promo", "offer")} for x in h["products"]]
     data["history"] = hist
-    Path(a.out).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    print(f"Scritto {a.out} con {len(data['products'])} prodotti")
+    txt = json.dumps(data, ensure_ascii=False)
+    out.write_text(txt, encoding="utf-8")
+    out.with_name("data.js").write_text("window.CONTI_DATA=" + txt.replace("</", "<\\/") + ";\n", encoding="utf-8")
+    print(f"Scritto {out} con {len(data['products'])} prodotti")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=str(DATA))
+    ap.add_argument("--out", default=str(HERE.parent / "data.json"))
+    a = ap.parse_args()
+    build(Path(a.data), Path(a.out))
 
 
 if __name__ == "__main__":

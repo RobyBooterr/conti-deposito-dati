@@ -1,0 +1,34 @@
+name: Pacchetto Windows
+on:
+  push:
+    branches: [main]
+    paths: ["tools/**", "kit/**", ".github/workflows/kit-windows.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  kit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pypdf truststore pyinstaller
+      - run: python tools/make_kit.py ContiDeposito
+      - run: pyinstaller --onefile --name estrazione --paths tools --hidden-import truststore --distpath ContiDeposito tools/scrape.py
+      - name: Prova l'exe (senza rete verso le banche basta che parta)
+        shell: pwsh
+        run: |
+          Copy-Item -Recurse ContiDeposito $env:RUNNER_TEMP\prova
+          & "$env:RUNNER_TEMP\prova\estrazione.exe"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Get-Content "$env:RUNNER_TEMP\prova\data\last_run.md" -TotalCount 20
+      - run: Compress-Archive -Path ContiDeposito -DestinationPath conti-deposito-windows.zip
+        shell: pwsh
+      - name: Pubblica la release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows -y --cleanup-tag || true
+          gh release create windows conti-deposito-windows.zip --title "Pacchetto Windows" --notes "Estrazione dei tassi per Windows: scompatta lo zip e leggi LEGGIMI.txt."
