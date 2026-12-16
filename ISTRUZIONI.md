@@ -77,3 +77,17 @@ Una durata diversa va messa nella colonna più vicina, spiegandolo nelle `notes`
 Un dato corretto a mano non viene sovrascritto dal controllo automatico: lo script ricalcola
 le sue "ancore" sui valori che trova in `rates.json`. Per una correzione che deve vincere
 sempre (per esempio su una banca che lo script legge male) usa `data/manual.json`.
+
+## Controllo settimanale con una chat di IA (gratuita)
+
+Ogni lunedì `estrazione.exe` (pacchetto Windows) crea `controllo-settimanale.txt`; dal repository si ottiene con
+`python tools/scrape.py --settimanale` (file `data/controllo-settimanale.txt`). Il testo contiene istruzioni,
+tassi registrati ed estratti delle fonti: va incollato in una chat (Copilot, Gemini, Claude). L'IA segnala
+soltanto; i valori si correggono dopo averli visti sul sito della banca.
+
+## Convenzioni delle colonne
+
+- "A vista": somme libere, disponibili subito.
+- "33gg": conti con preavviso di 32-33 giorni per riavere le somme (Ifis Like, Cherry Recall, AideXa Flexi,
+  Conto Progetto, Fineco CashPark Svincolabile). Decisione di Roby del 16/12/2026.
+- Non usare l'Excel personale di Roby per riempire i buchi: i conti senza dati vanno nella scheda "Da censire".

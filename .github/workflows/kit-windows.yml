@@ -20,8 +20,9 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item -Recurse ContiDeposito $env:RUNNER_TEMP\prova
-          & "$env:RUNNER_TEMP\prova\estrazione.exe"
+          & "$env:RUNNER_TEMP\prova\estrazione.exe" --settimanale
           if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (!(Test-Path "$env:RUNNER_TEMP\prova\controllo-settimanale.txt")) { exit 1 }
           Get-Content "$env:RUNNER_TEMP\prova\data\last_run.md" -TotalCount 20
       - run: Compress-Archive -Path ContiDeposito -DestinationPath conti-deposito-windows.zip
         shell: pwsh

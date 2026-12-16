@@ -38,7 +38,7 @@ def build(data_dir: Path, out: Path) -> None:
     hist = {}
     for f in sorted((data_dir / "history").glob("*.json")):
         h = json.loads(f.read_text(encoding="utf-8"))
-        hist[f.stem] = [{k: x.get(k) for k in ("id", "bank", "product", "rates", "promo", "offer")} for x in h["products"]]
+        hist[f.stem] = [{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x} for x in h["products"]]
     data["history"] = hist
     txt = json.dumps(data, ensure_ascii=False)
     out.write_text(txt, encoding="utf-8")

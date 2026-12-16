@@ -15,6 +15,10 @@ data.js, data.json I dati letti dalla pagina (data.js) e dall'app per telefono (
 data\              Dati di lavoro: rates.json (tassi correnti), history\ (fotografie per le Variazioni),
                    scrape_state.json (memoria dello script), last_run.md (esito dell'ultimo giro),
                    manual.json (facoltativo: correzioni a mano, vincono sui dati letti).
+controllo-settimanale.txt  Creato ogni lunedì (o lanciando "estrazione.exe --settimanale"): testo
+                   pronto da incollare in una chat di IA (Copilot Chat, Gemini, Claude, anche gratuite)
+                   per una seconda verifica. Se è diviso in parti, incollale una alla volta.
+                   L'IA segnala soltanto: i tassi li cambi tu, se serve, dalla scheda "Da censire".
 sources.json       Elenco delle fonti (url dei siti e dei fogli informativi).
 exceljs.min.js     Libreria per l'Esporta Excel, inclusa così la pagina non va su internet.
 
@@ -24,6 +28,10 @@ Come si usa
 2. Fai doppio clic su aggiorna.bat per un primo giro (1-3 minuti). Controlla log.txt e data\last_run.md.
 3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
 4. Apri index.html nel browser.
+5. Ogni lunedì apri controllo-settimanale.txt, copia tutto e incollalo in Copilot Chat:
+   ricontrolla sul sito della banca solo le righe che ti segnala.
+6. Scheda "Da censire" della pagina: conti senza dati o da verificare, dove puoi inserire i tassi
+   a mano. Restano salvati nel browser di quel PC; con "Salva i miei inserimenti" ne fai una copia.
 
 Per l'IT
 --------

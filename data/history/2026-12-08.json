@@ -1,0 +1,690 @@
+{
+ "checked_on": "2026-12-08",
+ "origin": "Excel di Roby 'Confronta conti deposito 8.12.2026' (dati di partenza)",
+ "products": [
+  {
+   "id": "cherry-vinc",
+   "bank": "Cherry Bank",
+   "product": "Cherry Vincolato",
+   "rates": {
+    "6m": 4.0,
+    "12m": 4.05,
+    "18m": 4.05,
+    "24m": 4.1,
+    "36m": 4.1,
+    "48m": 4.2,
+    "60m": 4.35
+   },
+   "notes_excel": "Riservato ai correntisti del conto corrente online Cherry Bank"
+  },
+  {
+   "id": "progetto-key-ns",
+   "bank": "Banca Progetto",
+   "product": "Conto Key non svincolabile",
+   "rates": {
+    "av": 0.25,
+    "6m": 3.75,
+    "12m": 4.0,
+    "18m": 4.0,
+    "24m": 4.0,
+    "36m": 3.75,
+    "48m": 3.75,
+    "60m": 3.75
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "illimity-prem-ns",
+   "bank": "illimity",
+   "product": "Premium non svincolabile",
+   "rates": {
+    "av": 2.0,
+    "6m": 2.9,
+    "9m": 3.15,
+    "12m": 4.0,
+    "18m": 3.4,
+    "24m": 3.65,
+    "36m": 3.65,
+    "48m": 3.9,
+    "60m": 3.9
+   },
+   "notes_excel": "Non svincolabile. Tasso a vista 2% valido fino all'1/2/2027."
+  },
+  {
+   "id": "ifis-post",
+   "bank": "Banca Ifis",
+   "product": "Rendimax vincolato posticipato",
+   "rates": {
+    "av": 0.25,
+    "6m": 2.75,
+    "9m": 3.0,
+    "12m": 4.0,
+    "18m": 3.25,
+    "24m": 3.5,
+    "36m": 3.5,
+    "48m": 3.75,
+    "60m": 3.75
+   },
+   "notes_excel": "Interessi posticipati"
+  },
+  {
+   "id": "illimity-cl-ns",
+   "bank": "illimity",
+   "product": "Classic non svincolabile",
+   "rates": {
+    "6m": 2.6,
+    "9m": 2.85,
+    "12m": 4.0,
+    "18m": 3.1,
+    "24m": 3.35,
+    "36m": 3.35,
+    "48m": 3.6,
+    "60m": 3.6
+   },
+   "notes_excel": "Non svincolabile."
+  },
+  {
+   "id": "sistema-ns",
+   "bank": "Banca Sistema",
+   "product": "SI conto! Deposito non svincolabile",
+   "rates": {
+    "av": 0.2,
+    "33g": 3.0,
+    "3m": 3.0,
+    "6m": 3.25,
+    "12m": 4.0,
+    "18m": 3.75,
+    "24m": 3.75,
+    "36m": 3.75,
+    "48m": 3.75,
+    "60m": 3.75
+   },
+   "notes_excel": "Tasso deposito flessibile 3% valido fino al 31/12/2026 e poi almeno 2,50% dall'1/1 al 31/3/2027. Tassi vincoli validi dal 9/11/2026."
+  },
+  {
+   "id": "guber",
+   "bank": "Guber Banca",
+   "product": "Conto D102 Social",
+   "rates": {
+    "av": 0.1,
+    "12m": 4.0,
+    "18m": 4.0,
+    "24m": 4.1,
+    "36m": 4.0,
+    "48m": 3.8,
+    "60m": 3.8
+   },
+   "notes_excel": "Per i vincoli deposito minimo € 5.000."
+  },
+  {
+   "id": "tyche",
+   "bank": "Tyche Bank",
+   "product": "ContoTe",
+   "rates": {
+    "av": 0.75,
+    "33g": 1.75,
+    "6m": 4.0,
+    "12m": 4.0,
+    "18m": 4.0,
+    "24m": 4.0,
+    "36m": 3.75,
+    "48m": 3.9,
+    "60m": 3.95
+   },
+   "notes_excel": "Bollo a carico della banca."
+  },
+  {
+   "id": "tinaba-prem",
+   "bank": "Tinaba (Banca Profilo)",
+   "product": "Premium",
+   "rates": {
+    "3m": 3.0,
+    "6m": 3.5,
+    "12m": 4.0,
+    "18m": 2.55,
+    "24m": 2.55
+   },
+   "notes_excel": "Offerta valida fino al 9/12/2026. Tasso promozionale del 3,5% sul vincolo a 6 mesi e del 4% sul vincolo a 12 mesi riservati ai clienti che accreditano lo stipendio."
+  },
+  {
+   "id": "mbpremier",
+   "bank": "Mediobanca Premier (ex CheBanca!)",
+   "product": "Conto Deposito (interessi anticipati)",
+   "rates": {
+    "av": 0.15,
+    "3m": 1.0,
+    "6m": 2.0,
+    "12m": 4.0
+   },
+   "notes_excel": "Svincolabile senza alcuna penale. A vista 0,15%. Tassi validi fino al 31/12/2026. Tasso promozionale 4% vincolo a 12 mesi deposito minimo € 20.000."
+  },
+  {
+   "id": "ifis-ant",
+   "bank": "Banca Ifis",
+   "product": "Rendimax vincolato anticipato",
+   "rates": {
+    "av": 0.25,
+    "6m": 2.65,
+    "9m": 2.9,
+    "12m": 3.85,
+    "18m": 3.1,
+    "24m": 3.3,
+    "36m": 3.25,
+    "48m": 3.4,
+    "60m": 3.4
+   },
+   "notes_excel": "Interessi anticipati"
+  },
+  {
+   "id": "extrabanca",
+   "bank": "Extrabanca",
+   "product": "Extraclick vincolato",
+   "rates": {
+    "3m": 3.5,
+    "6m": 3.8,
+    "9m": 3.8,
+    "12m": 3.8,
+    "18m": 3.9,
+    "24m": 3.7,
+    "36m": 3.8
+   },
+   "notes_excel": "Durata 18 mesi non svincolabile."
+  },
+  {
+   "id": "sistema-sv",
+   "bank": "Banca Sistema",
+   "product": "SI conto! Deposito svincolabile",
+   "rates": {
+    "av": 0.2,
+    "33g": 3.0,
+    "12m": 3.8,
+    "18m": 3.55,
+    "24m": 3.55,
+    "36m": 3.55,
+    "48m": 3.55,
+    "60m": 3.55
+   },
+   "notes_excel": "Svincolo a 32gg. Tasso deposito flessibile 3% valido fino al 31/12/2026 e poi almeno 2,50% dall'1/1 al 31/3/2027. Tassi vincoli validi dal 9/11/2026."
+  },
+  {
+   "id": "solution-yes",
+   "bank": "Solution Bank",
+   "product": "Conto Yes",
+   "rates": {
+    "av": 0.1,
+    "6m": 3.0,
+    "12m": 3.75,
+    "18m": 3.75,
+    "24m": 3.75,
+    "36m": 3.75,
+    "48m": 3.75,
+    "60m": 3.75
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "aidexa-cedola",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio Cedola (cedola mensile)",
+   "rates": {
+    "av": 3.55,
+    "33g": 3.55,
+    "3m": 3.5,
+    "6m": 3.7,
+    "12m": 3.7,
+    "18m": 3.7,
+    "24m": 3.7,
+    "36m": 3.5
+   },
+   "notes_excel": "Tasso a vista 3,55% valido fino al 31/03/2028, poi 0,50%. Cedole mensili."
+  },
+  {
+   "id": "aidexa-pronto",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio ProntoSmart",
+   "rates": {
+    "av": 3.55,
+    "33g": 3.55,
+    "3m": 3.4,
+    "6m": 3.6,
+    "12m": 3.6,
+    "18m": 3.6,
+    "24m": 3.6,
+    "36m": 3.4
+   },
+   "notes_excel": "Tasso a vista 3,55% valido fino al 31/03/2028, poi 0,50%. Svincolo a 32gg senza interessi."
+  },
+  {
+   "id": "ibl-scad",
+   "bank": "IBL Banca",
+   "product": "Vincolato - interessi a scadenza",
+   "rates": {
+    "3m": 2.0,
+    "6m": 3.1,
+    "12m": 3.5,
+    "18m": 3.45,
+    "24m": 3.6
+   },
+   "notes_excel": "Interessi a scadenza. Offerta valida fino al 31/12/2026, salvo esaurimento plafond."
+  },
+  {
+   "id": "ibl-ced",
+   "bank": "IBL Banca",
+   "product": "Vincolato - cedola trimestrale",
+   "rates": {
+    "6m": 3.1,
+    "12m": 3.5,
+    "18m": 3.45,
+    "24m": 3.6,
+    "36m": 3.6,
+    "48m": 3.75
+   },
+   "notes_excel": "Cedola trimestrale. Offerta valida fino al 31/12/2026, salvo esaurimento plafond."
+  },
+  {
+   "id": "bancapiu",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Conto Deposito vincolato",
+   "rates": {
+    "av": 0.15,
+    "3m": 2.85,
+    "6m": 3.2,
+    "12m": 3.5,
+    "18m": 3.5,
+    "24m": 4.0,
+    "36m": 3.5
+   },
+   "notes_excel": "Interessi posticipati - somme vincolate"
+  },
+  {
+   "id": "tinaba-start",
+   "bank": "Tinaba (Banca Profilo)",
+   "product": "Start",
+   "rates": {
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 3.5,
+    "18m": 2.0,
+    "24m": 2.0
+   },
+   "notes_excel": "Offerta valida fino al 9/12/2026. Tasso promozionale del 3% sul vincolo a 6 mesi e del 3,5% sul vincolo a 12 mesi riservati ai clienti che accreditano lo stipendio."
+  },
+  {
+   "id": "vivi-extra",
+   "bank": "ViviBanca",
+   "product": "ViViConto Extra (non svincolabile)",
+   "rates": {
+    "6m": 2.75,
+    "12m": 3.5,
+    "18m": 3.6,
+    "24m": 3.85,
+    "36m": 3.0,
+    "48m": 3.0,
+    "60m": 3.0
+   },
+   "notes_excel": "Non svincolabile"
+  },
+  {
+   "id": "illimity-prem-sv",
+   "bank": "illimity",
+   "product": "Premium svincolabile",
+   "rates": {
+    "av": 2.0,
+    "6m": 2.3,
+    "9m": 2.55,
+    "12m": 3.4,
+    "18m": 2.8,
+    "24m": 3.05,
+    "36m": 3.05,
+    "48m": 3.3,
+    "60m": 3.3
+   },
+   "notes_excel": "Zero interessi su somme svincolate. Tasso a vista 2% valido fino all'1/2/2027."
+  },
+  {
+   "id": "illimity-cl-sv",
+   "bank": "illimity",
+   "product": "Classic svincolabile",
+   "rates": {
+    "6m": 2.0,
+    "9m": 2.25,
+    "12m": 3.4,
+    "18m": 2.5,
+    "24m": 2.75,
+    "36m": 2.75,
+    "48m": 3.0,
+    "60m": 3.0
+   },
+   "notes_excel": "Zero interessi su somme svincolate."
+  },
+  {
+   "id": "rifugio",
+   "bank": "Mediocredito Trentino-Alto Adige",
+   "product": "Conto Rifugio",
+   "rates": {
+    "av": 2.5,
+    "6m": 3.0,
+    "12m": 3.3,
+    "18m": 3.3,
+    "24m": 3.3,
+    "36m": 3.35,
+    "48m": 3.35,
+    "60m": 3.4
+   },
+   "notes_excel": "Tasso a vista 2,5% valido fino al 31/03/2027. Tasso 3,35% vincolo a 50 mesi con cedola, tasso 3,40% vincolo a 72 mesi con cedola."
+  },
+  {
+   "id": "poste",
+   "bank": "Poste Italiane",
+   "product": "Deposito Supersmart Pensione (364gg)",
+   "rates": {
+    "12m": 3.25
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "ing",
+   "bank": "ING",
+   "product": "Conto Arancio / Deposito Arancio",
+   "rates": {
+    "av": 4.0,
+    "3m": 2.0,
+    "6m": 2.5,
+    "12m": 3.0
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "twist",
+   "bank": "Banca Valsabbina",
+   "product": "TWIST Time Deposit",
+   "rates": {
+    "3m": 2.5,
+    "6m": 2.75,
+    "12m": 3.0,
+    "18m": 2.9,
+    "24m": 2.9,
+    "36m": 3.6,
+    "48m": 2.9,
+    "60m": 2.9
+   },
+   "notes_excel": "Vincolo a 36 mesi deposito minimo € 50.000. Svincolabile con rendimento zero su tutto il periodo. Liquidazione interessi mensile per vincoli con durata fino a 24 mesi, trimestrale per vincoli con durata superiore a 24 mesi."
+  },
+  {
+   "id": "ibl-sv",
+   "bank": "IBL Banca",
+   "product": "Svincolabile - interessi a scadenza",
+   "rates": {
+    "6m": 2.7,
+    "12m": 2.95,
+    "24m": 3.2
+   },
+   "notes_excel": "Offerta valida fino al 31/12/2026, salvo esaurimento plafond."
+  },
+  {
+   "id": "megliobanca",
+   "bank": "MeglioBanca",
+   "product": "Conto Deposito cedola unica",
+   "rates": {
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 2.9,
+    "18m": 2.8,
+    "24m": 2.8,
+    "36m": 2.8,
+    "48m": 2.8,
+    "60m": 2.8
+   },
+   "notes_excel": "Sempre svincolabile, somme liberate dopo 33g."
+  },
+  {
+   "id": "santander",
+   "bank": "Santander Consumer Bank",
+   "product": "IOscelgo",
+   "rates": {
+    "av": 1.0,
+    "6m": 2.7,
+    "12m": 2.8,
+    "24m": 2.9,
+    "36m": 3.1
+   },
+   "notes_excel": "1% su somme non vincolate"
+  },
+  {
+   "id": "contoforte",
+   "bank": "BCC Financing (ex MedioCredito FVG)",
+   "product": "ContoForte",
+   "rates": {
+    "av": 2.1,
+    "3m": 2.2,
+    "6m": 2.5,
+    "12m": 2.75,
+    "18m": 2.75,
+    "24m": 2.75
+   },
+   "notes_excel": "Non svincolabile. Tasso a vista 2,10% valido dal 30/10/2026 al 12/01/2027."
+  },
+  {
+   "id": "igea",
+   "bank": "Igea Digital Bank",
+   "product": "ID Deposito",
+   "rates": {
+    "3m": 0.15,
+    "6m": 2.4,
+    "12m": 2.6,
+    "18m": 2.7,
+    "24m": 2.5,
+    "36m": 2.3
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "mcc-young",
+   "bank": "Mediocredito Centrale (Invitalia)",
+   "product": "MCC ONE Young (under 35)",
+   "rates": {
+    "12m": 2.5,
+    "18m": 2.6,
+    "24m": 2.7
+   },
+   "notes_excel": "Svincolo a 32gg."
+  },
+  {
+   "id": "mcc",
+   "bank": "Mediocredito Centrale (Invitalia)",
+   "product": "MCC ONE",
+   "rates": {
+    "12m": 2.5,
+    "18m": 2.6,
+    "24m": 2.7
+   },
+   "notes_excel": "Svincolo a 32gg."
+  },
+  {
+   "id": "promos",
+   "bank": "Banca Promos",
+   "product": "Conto Deposito Online 3",
+   "rates": {
+    "6m": 1.5,
+    "12m": 2.5,
+    "18m": 2.7
+   },
+   "notes_excel": "Non svincolabile, interessi posticipati. Bollo a carico della banca."
+  },
+  {
+   "id": "cassinate",
+   "bank": "Banca Popolare del Cassinate",
+   "product": "ioinpiù vincolato",
+   "rates": {
+    "av": 0.75,
+    "6m": 4.0,
+    "12m": 2.5,
+    "24m": 2.0,
+    "36m": 2.0
+   },
+   "notes_excel": "Offerta valida fino al 31/12/2026 e/o fino ad esaurimento del plafond disponibile. Dal dodicesimo mese in poi, somme sempre svincolabili, e recupero del 50% dell’interesse pattuito."
+  },
+  {
+   "id": "imprebanca",
+   "bank": "Imprebanca",
+   "product": "ibonline conto deposito",
+   "rates": {
+    "3m": 2.2,
+    "6m": 2.25,
+    "12m": 2.3,
+    "24m": 2.3,
+    "36m": 2.4,
+    "48m": 2.4,
+    "60m": 2.5
+   },
+   "notes_excel": "Bollo a carico della banca."
+  },
+  {
+   "id": "macerata",
+   "bank": "Banca Macerata",
+   "product": "Conto IO Deposito Premium",
+   "rates": {
+    "av": 1.25,
+    "3m": 1.5,
+    "6m": 1.6,
+    "12m": 2.0,
+    "18m": 2.1,
+    "24m": 2.2,
+    "36m": 3.0,
+    "60m": 3.0
+   },
+   "notes_excel": "Riservato solamente ai nuovi clienti della banca. Tasso a vista 1,25% fino al 31/12/2026, poi 0,60%."
+  },
+  {
+   "id": "bancapiu-comfort",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Deposito Comfort (svincolabile, preavviso 32gg)",
+   "rates": {
+    "av": 0.15,
+    "6m": 1.8,
+    "12m": 2.0,
+    "18m": 2.2,
+    "24m": 2.3,
+    "36m": 2.7,
+    "48m": 3.5
+   },
+   "notes_excel": "Vincolo 48 mesi. Tassi step-up. Estinzione anticipata senza penali, tasso passa a 0,15"
+  },
+  {
+   "id": "widiba",
+   "bank": "Banca Widiba (MPS)",
+   "product": "Linee Vincolate",
+   "rates": {
+    "3m": 1.0,
+    "6m": 4.0,
+    "12m": 2.0
+   },
+   "notes_excel": "Tasso promozionale del 4% sul vincolo a 6 mesi riservato a chi apre il Conto Widiba entro il 13/01/2027 e deposita almeno € 5.000."
+  },
+  {
+   "id": "progetto-key-sv",
+   "bank": "Banca Progetto",
+   "product": "Conto Key svincolabile",
+   "rates": {
+    "av": 0.25,
+    "6m": 1.5,
+    "12m": 1.6,
+    "18m": 1.75,
+    "24m": 2.0,
+    "36m": 2.15,
+    "48m": 2.25,
+    "60m": 2.35
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "vivi-plus",
+   "bank": "ViviBanca",
+   "product": "ViViConto Plus (svincolabile)",
+   "rates": {
+    "6m": 1.0,
+    "12m": 1.25,
+    "18m": 1.5,
+    "24m": 1.75,
+    "36m": 2.0,
+    "48m": 2.25,
+    "60m": 2.5
+   },
+   "notes_excel": "Estinzione possibile, 33 giorni, tasso zero sull'intero periodo."
+  },
+  {
+   "id": "finint",
+   "bank": "Banca Finint",
+   "product": "Deposito Vincolato Finint Online",
+   "rates": {
+    "3m": 4.0,
+    "6m": 4.0,
+    "9m": 3.5
+   },
+   "notes_excel": "Offerta dedicata ai nuovi clienti."
+  },
+  {
+   "id": "ca-new",
+   "bank": "Crédit Agricole Italia",
+   "product": "Conto Deposito - nuova liquidità",
+   "rates": {
+    "6m": 4.0
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "bbva-cc",
+   "bank": "BBVA Italia",
+   "product": "Conto corrente remunerato",
+   "rates": {
+    "av": 4.0
+   },
+   "notes_excel": "Riservato ai correntisti del conto corrente online BBVA. Nei primi sei mesi dalla data di apertura del conto, è applicato un tasso d’interesse lordo del 4%."
+  },
+  {
+   "id": "findomestic",
+   "bank": "Findomestic",
+   "product": "Conto Deposito (libero)",
+   "rates": {
+    "av": 3.0
+   },
+   "notes_excel": "Offerta valida fino al 30/12/2026."
+  },
+  {
+   "id": "cherry-recall",
+   "bank": "Cherry Bank",
+   "product": "Cherry Box (libero) / Recall (preavviso 32gg)",
+   "rates": {
+    "33g": 1.75
+   },
+   "notes_excel": "Svincolo a 32gg."
+  },
+  {
+   "id": "fineco",
+   "bank": "FinecoBank",
+   "product": "CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg)",
+   "rates": {
+    "33g": 2.0
+   },
+   "notes_excel": null
+  },
+  {
+   "id": "progetto-libero",
+   "bank": "Banca Progetto",
+   "product": "Conto Progetto (preavviso 32gg)",
+   "rates": {
+    "33g": 4.0
+   },
+   "notes_excel": "Conto deposito libero. Per tutti i nuovi clienti che apriranno un conto tasso promozionale del 4% dall'1/12/2026 al 30/06/2027. Svincolo a 32gg."
+  },
+  {
+   "id": "ifis-like",
+   "bank": "Banca Ifis",
+   "product": "Rendimax Like (preavviso 33gg)",
+   "rates": {
+    "33g": 1.25
+   },
+   "notes_excel": "Svincolabile 33g."
+  }
+ ]
+}

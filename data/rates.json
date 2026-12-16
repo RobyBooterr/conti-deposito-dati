@@ -33,43 +33,61 @@
    "bank": "Banca Progetto",
    "product": "Conto Key non svincolabile",
    "rates": {
+    "av": 0.25,
+    "6m": 3.25,
+    "12m": 3.25,
+    "18m": 3.5,
+    "24m": 3.5,
+    "36m": 3.5,
+    "48m": 3.5,
+    "60m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://res.cloudinary.com/dlhhugvi8/image/upload/v1780046759/financial/Foglio_Informativo_Conto_Key_ed_06_2026_39de0e2084.pdf",
+   "doc_date": "2026-06-01",
+   "notes": "Foglio informativo ufficiale edizione 06/2026 (copia ospitata dal gruppo MutuiOnline). La pagina della banca oggi indica tassi \"fino al 4%\": il 12 mesi al 4% è da comparatore (sostariffe 16/12/2026). A vista = conto corrente Key 0,25%.",
+   "on_cc": true,
+   "initial": true,
+   "promo": {
     "12m": 4.0
    },
-   "kind": "secondaria",
-   "source": "https://www.sostariffe.it/conto-deposito/banca-progetto/",
-   "doc_date": "2026-12-16",
-   "notes": "Sito ufficiale non raggiungibile in automatico; dato da comparatore. Pubblicata solo la durata 12 mesi.",
-   "on_cc": true,
-   "initial": true
+   "offer": "Fino al 4% sui vincoli non svincolabili (12 mesi, da comparatore)"
   },
   {
    "id": "progetto-key-sv",
    "bank": "Banca Progetto",
    "product": "Conto Key svincolabile",
    "rates": {
-    "12m": 1.6
+    "av": 0.25,
+    "6m": 1.5,
+    "12m": 1.6,
+    "18m": 1.75,
+    "24m": 2.0,
+    "36m": 2.15,
+    "48m": 2.25,
+    "60m": 2.35
    },
-   "kind": "secondaria",
-   "source": "https://www.sostariffe.it/conto-deposito/banca-progetto/",
-   "doc_date": "2026-12-16",
-   "notes": "Dato da comparatore.",
+   "kind": "ufficiale",
+   "source": "https://res.cloudinary.com/dlhhugvi8/image/upload/v1780046759/financial/Foglio_Informativo_Conto_Key_ed_06_2026_39de0e2084.pdf",
+   "doc_date": "2026-06-01",
+   "notes": "Foglio informativo ufficiale edizione 06/2026. Svincolo anticipato solo per l'intero importo, con tasso dimezzato.",
    "on_cc": true,
    "initial": true
   },
   {
    "id": "progetto-libero",
    "bank": "Banca Progetto",
-   "product": "Conto Progetto (libero)",
+   "product": "Conto Progetto (preavviso 32gg)",
    "rates": {
-    "av": 2.6
+    "33g": 1.0
    },
    "promo": {
-    "av": 4.0
+    "33g": 4.0
    },
    "kind": "secondaria",
-   "source": "https://www.sostariffe.it/conto-deposito/banca-progetto/",
-   "doc_date": "2026-12-16",
-   "notes": "Promo 4,00% dal 01/12/2026 al 30/06/2027.",
+   "source": "https://www.qualebanca.com/conti/recensioni/banca-progetto-conto-deposito",
+   "doc_date": "2026-12-01",
+   "notes": "Somme disponibili 32 giorni dopo la richiesta. Tasso ordinario 1,00%; promo 4% per nuovi clienti dal 01/12/2026 al 30/06/2027 (qualebanca, rilevazione 17/11/2026). In precedenza sostariffe indicava 2,60%.",
    "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
    "on_cc": true,
    "initial": true
@@ -290,14 +308,14 @@
   {
    "id": "aidexa-flexi",
    "bank": "Banca AideXa",
-   "product": "X Risparmio Flexi (libero)",
+   "product": "X Risparmio Flexi (preavviso 32gg)",
    "rates": {
-    "av": 3.55
+    "33g": 3.55
    },
    "kind": "ufficiale",
    "source": "https://www.aidexa.it/en/conto-deposito-flexi",
    "doc_date": "2026-12-16",
-   "notes": "3,55% fino al 31/03/2028, poi 1%. Solo nuovi clienti.",
+   "notes": "3,55% fino al 31/03/2028, poi 1%. Solo nuovi clienti. Svincolo con preavviso di 32 giorni.",
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
    "auto_checked": "2026-12-16",
@@ -524,6 +542,20 @@
    "auto_checked": "2026-12-16"
   },
   {
+   "id": "tyche-flex",
+   "bank": "Tyche Bank",
+   "product": "ContoTe Deposito Flessibile (preavviso 32gg)",
+   "rates": {
+    "33g": 1.75
+   },
+   "kind": "secondaria",
+   "source": "https://www.finanzadigitale.com/news/tyche-bank-nuovo-contote/",
+   "doc_date": "2026-10-05",
+   "notes": "Tasso variabile: tasso BCE sui depositi meno 0,75 punti (1,75% con BCE al 2,50%). Interessi anche durante il preavviso. Da comparatore: il sito contote.it non lo riporta in modo leggibile.",
+   "on_cc": true,
+   "initial": true
+  },
+  {
    "id": "bancapiu",
    "bank": "Banca Più (ex Banca Privata Leasing)",
    "product": "Conto Deposito vincolato",
@@ -536,6 +568,18 @@
    "notes": "La pagina pubblica solo il 24 mesi; il foglio informativo PDF non è raggiungibile in automatico.",
    "on_cc": false,
    "auto_checked": "2026-12-16",
+   "initial": true
+  },
+  {
+   "id": "bancapiu-comfort",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Deposito Comfort (svincolabile, preavviso 32gg)",
+   "rates": {},
+   "kind": "non trovato",
+   "source": "https://www.bancapiu.com/conto-deposito/",
+   "doc_date": null,
+   "notes": "La pagina descrive il deposito Comfort ma non ne pubblica i tassi; il foglio informativo non è raggiungibile in automatico.",
+   "on_cc": false,
    "initial": true
   },
   {
@@ -583,38 +627,48 @@
    "bank": "Tinaba (Banca Profilo)",
    "product": "Premium",
    "rates": {
-    "3m": 2.6,
-    "6m": 2.7,
-    "12m": 3.2,
-    "18m": 3.15,
-    "24m": 3.2
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 3.5,
+    "18m": 2.55,
+    "24m": 2.55
    },
-   "kind": "ufficiale",
-   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "doc_date": "2026-10-01",
-   "notes": "Tassi validi per vincoli entro il 15/10/2026: non trovato un foglio più recente, potrebbero essere scaduti.",
+   "kind": "secondaria",
+   "source": "https://www.qualebanca.com/conti/recensioni/tinaba-conto-deposito-recensioni",
+   "doc_date": "2026-12-14",
+   "notes": "Tassi da comparatore (qualebanca, aggiornato il 14/12/2026). Il foglio informativo ufficiale di ottobre (tassi più bassi) risulta superato; nuovo foglio non raggiungibile in automatico. Promo: almeno 4 accrediti di stipendio, il primo entro il 12/03/2027, nessuno svincolo totale.",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+   "promo": {
+    "6m": 3.5,
+    "12m": 4.0
+   },
+   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)"
   },
   {
    "id": "tinaba-start",
    "bank": "Tinaba (Banca Profilo)",
    "product": "Start",
    "rates": {
-    "3m": 2.1,
-    "6m": 2.2,
-    "12m": 2.5,
-    "18m": 2.5,
-    "24m": 2.6
+    "3m": 3.0,
+    "6m": 2.5,
+    "12m": 3.0,
+    "18m": 2.0,
+    "24m": 2.0
    },
-   "kind": "ufficiale",
-   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "doc_date": "2026-10-01",
-   "notes": "Tassi validi per vincoli entro il 15/10/2026: potrebbero essere scaduti.",
+   "kind": "secondaria",
+   "source": "https://www.qualebanca.com/conti/recensioni/tinaba-conto-deposito-recensioni",
+   "doc_date": "2026-12-14",
+   "notes": "Tassi da comparatore (qualebanca, aggiornato il 14/12/2026). Il foglio informativo ufficiale di ottobre (tassi più bassi) risulta superato; nuovo foglio non raggiungibile in automatico. Promo: almeno 4 accrediti di stipendio, il primo entro il 12/03/2027, nessuno svincolo totale.",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+   "promo": {
+    "6m": 3.0,
+    "12m": 3.5
+   },
+   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)"
   },
   {
    "id": "poste",
@@ -742,6 +796,24 @@
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per nuovi sottoscrittori",
    "on_cc": true,
    "auto_checked": "2026-12-16",
+   "initial": true
+  },
+  {
+   "id": "sistema-flex",
+   "bank": "Banca Sistema",
+   "product": "SI conto! Deposito Flessibile (preavviso 32gg)",
+   "rates": {
+    "33g": 1.0
+   },
+   "promo": {
+    "33g": 3.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
+   "doc_date": "2026-12-16",
+   "notes": "Tasso Deposito Libero 1% di base. Promo 3% fino al 31/12/2026 per chi apre il conto in quel periodo, poi almeno 2,50% dal 01/01 al 31/03/2027.",
+   "offer": "Deposito Flessibile al 3% fino al 31/12/2026, poi almeno 2,50% fino al 31/03/2027",
+   "on_cc": true,
    "initial": true
   },
   {
@@ -909,7 +981,7 @@
    "kind": "ufficiale",
    "source": "https://res.cloudinary.com/dlhhugvi8/image/upload/v1788442631/financial/Conto_Deposito_ioinpiu_FI_19_08_26_bf1fa1a56e.pdf",
    "doc_date": "2026-08-19",
-   "notes": "Tassi per vincoli entro il 30/09/2026: possibile che siano scaduti.",
+   "notes": "Tassi per vincoli entro il 30/09/2026: possibile che siano scaduti. Il 16/12 facile.it cita una promo al 4% a 6 mesi per i privati, non confermata sul sito della banca.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
    "initial": true
@@ -933,7 +1005,8 @@
    "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "verify": "Tassi dei vincoli dal foglio informativo del 23/02/2025: la banca non pubblica una tabella più recente"
   },
   {
    "id": "santander",
@@ -1017,7 +1090,7 @@
    "kind": "ufficiale",
    "source": "https://www.widiba.it/banca-online/risparmio-e-investimenti/risparmio/linee-di-risparmio",
    "doc_date": null,
-   "notes": "A vista 0,50% solo con pacchetto Elite (0% Classic). Pagina senza data.",
+   "notes": "A vista 0,50% solo con pacchetto Elite (0% Classic). Pagina senza data. La promo 3,50% a 6 mesi per nuovi clienti è scaduta il 14/12/2026.",
    "on_cc": true,
    "auto_checked": "2026-12-16",
    "initial": true
@@ -1030,7 +1103,7 @@
    "kind": "non trovato",
    "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf",
    "doc_date": "2026-09-09",
-   "notes": "Foglio informativo è un PDF scansionato (senza testo) e il sito del deposito online non risponde: da inserire a mano.",
+   "notes": "Foglio informativo è un PDF scansionato (senza testo), il sito del deposito online non risponde e i comparatori riportano solo tassi del 2020.",
    "on_cc": false,
    "initial": true
   },
@@ -1125,14 +1198,18 @@
   {
    "id": "fineco",
    "bank": "FinecoBank",
-   "product": "CashPark",
-   "rates": {},
-   "kind": "non trovato",
+   "product": "CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg)",
+   "rates": {
+    "12m": 2.0,
+    "33g": 2.0
+   },
+   "kind": "ufficiale",
    "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
-   "doc_date": null,
-   "notes": "Pagina e fogli informativi non raggiungibili in automatico: da inserire a mano.",
+   "doc_date": "2026-12-16",
+   "notes": "Vincolo 12 mesi al 2% su nuova liquidità per correntisti con conto deposito attivo. Svincolo in qualsiasi momento: 2% con disponibilità dopo 32 giorni, 1% con disponibilità il giorno dopo. Iniziativa valida dal 22/09/2026 al 22/12/2026, prorogabile.",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)"
   },
   {
    "id": "credem",

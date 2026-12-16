@@ -27,6 +27,7 @@ except ImportError:
 from anchors import apply, calibrate  # noqa: E402
 from fetchtext import fetch_raw, fetch_text  # noqa: E402
 from simulators import SIMULATORS  # noqa: E402
+from weekly import write_prompt  # noqa: E402
 
 if getattr(sys, "frozen", False):  # versione .exe per Windows: tutto accanto all'eseguibile
     HERE = Path(sys.executable).resolve().parent
@@ -48,6 +49,7 @@ def main() -> None:
     rates = json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
     sources = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    texts = {}
     P = {p["id"]: p for p in rates["products"]}
     changes, problems = [], []
 
@@ -101,6 +103,7 @@ def main() -> None:
             continue
         try:
             text = fetch_text(s["url"])
+            texts[s["url"]] = text
         except Exception as e:  # sito irraggiungibile: tutto resta com'è
             if s["url"] in state:  # prima funzionava: lo segnalo nell'app
                 for p in prods:
@@ -153,6 +156,11 @@ def main() -> None:
     (DATA / "last_run.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("\n".join(rep))
     build(DATA, OUT)
+    # il lunedì (o con --settimanale) prepara il testo per il controllo con una chat di IA
+    if dt.date.today().weekday() == 0 or "--settimanale" in sys.argv:
+        base = HERE if getattr(sys, "frozen", False) else DATA
+        n = write_prompt(base, rates, texts, sources, changes, problems, today)
+        print(f"Preparato {base / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
 
 
 if __name__ == "__main__":

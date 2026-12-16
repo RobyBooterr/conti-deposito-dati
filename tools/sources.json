@@ -253,15 +253,6 @@
   "type": "foglio informativo"
  },
  {
-  "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-  "bank": "Tinaba (Banca Profilo)",
-  "products": [
-   "tinaba-prem",
-   "tinaba-start"
-  ],
-  "type": "foglio informativo"
- },
- {
   "url": "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc",
   "bank": "Mediocredito Trentino-Alto Adige",
   "products": [
@@ -274,7 +265,8 @@
   "bank": "Banca Sistema",
   "products": [
    "sistema-ns",
-   "sistema-sv"
+   "sistema-sv",
+   "sistema-flex"
   ],
   "type": "foglio informativo"
  },
