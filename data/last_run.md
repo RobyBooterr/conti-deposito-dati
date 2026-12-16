@@ -2,9 +2,7 @@
 
 ## Variazioni (0)
 
-## Da verificare (5)
-- Banca AideXa – X Risparmio Flexi (preavviso 32gg): non ritrovato av
-- Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/privati-e-famigli)
+## Da verificare (3)
+- Banca AideXa – X Risparmio Flexi (preavviso 32gg): non ritrovato 33g
 - BBVA Italia: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bbva.it/persone/prodotti/rispar)
-- Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/wp-content/upload)
 - Guber Banca: fonte non raggiungibile (HTTPSConnectionPool(host='guber.it', port=443): Max retries exceeded with url: /)

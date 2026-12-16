@@ -319,7 +319,8 @@
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true
+   "initial": true,
+   "stale": "Il 2026-12-16 il controllo automatico non ha ritrovato: 33g"
   },
   {
    "id": "solution-yes",
@@ -499,8 +500,7 @@
    "doc_date": "2026-11-20",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-16"
+   "initial": true
   },
   {
    "id": "cherry-recall",
@@ -515,8 +515,7 @@
    "doc_date": "2026-11-19",
    "on_cc": true,
    "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-16"
+   "initial": true
   },
   {
    "id": "tyche",
