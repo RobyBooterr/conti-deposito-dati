@@ -1,5 +1,13 @@
 [
  {
+  "url": "https://www.megliobanca.it/prodotti/conto-deposito/",
+  "bank": "MeglioBanca",
+  "products": [
+   "megliobanca"
+  ],
+  "type": "pagina"
+ },
+ {
   "url": "https://www.iblbanca.it/conto_vincolato.html",
   "bank": "IBL Banca",
   "products": [

@@ -53,7 +53,7 @@ def main() -> None:
     done = set()      # (prodotto, campo, colonna) già letti da una fonte precedente: non si sovrascrivono
     for sim in SIMULATORS:
         try:
-            vals = sim["read"](fetch_raw(sim["url"]))
+            vals = sim["read"](fetch_raw(sim["url"]), fetch_raw)
         except Exception as e:
             vals = {}
             problems.append(f"{sim['bank']}: simulatore non raggiungibile ({str(e)[:80]}), uso il foglio informativo")

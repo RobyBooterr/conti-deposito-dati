@@ -14,7 +14,7 @@ def _attrs(tag):
     return dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
 
 
-def illimity(html):
+def illimity(html, get=None):
     """Pulsanti del simulatore: data-deposit-duration + data-deposit-rate-{premium,classic,unlocked-*}."""
     out = {}
     keys = {"premium": "illimity-prem-ns", "classic": "illimity-cl-ns",
@@ -33,7 +33,7 @@ def illimity(html):
     return out
 
 
-def ifis_rendimax(html):
+def ifis_rendimax(html, get=None):
     """JSON incorporato: data-rendimax-rates>{"vincolato":{"posticipato":{"6":2.75,...}},...}</script>"""
     import json
     m = re.search(r"data-rendimax-rates[^>]*>(\{.*?\})</script>", html, re.S)
@@ -54,8 +54,45 @@ def ifis_rendimax(html):
     return out
 
 
+def ibonline(html, get=None):
+    """Imprebanca: pulsanti <button month="6" value="2.25">."""
+    rates = {}
+    for m, v in re.findall(r'<button[^>]*\bmonth="(\d+)"[^>]*\bvalue="([\d.]+)"', html):
+        col = MONTHS.get(int(m))
+        if col and col not in rates:
+            rates[col] = float(v)
+    return {"imprebanca": {"rates": rates}} if rates else {}
+
+
+def vivibanca(html, get):
+    """ViviBanca: i tassi stanno in calc_*.js (array tasso3 = Plus, tasso4 = Extra);
+    i pulsanti della pagina dicono a quale durata corrisponde ogni posizione dell'array."""
+    from urllib.parse import urljoin
+    base = "https://vivibanca.it/viviconto/conto-deposito-viviconto"
+    arrays = {}
+    for src in re.findall(r'<script[^>]+src="([^"]*calc[^"]*\.js[^"]*)"', html):
+        js = get(urljoin(base, src))
+        for name, body in re.findall(r"var\s+(tasso[34])\s*=\s*\[([^\]]*)\]", js):
+            arrays[name] = [float(x.replace(",", ".")) for x in re.findall(r"['\"]([\d.,]+)['\"]", body)]
+    out = {}
+    for n, pid in (("3", "vivi-plus"), ("4", "vivi-extra")):
+        tab = arrays.get("tasso" + n)
+        if not tab:
+            continue
+        rates = {}
+        for idx, months in re.findall(r'id="calc%s_(\d+)"[^>]*>\s*(\d+)\s*MESI' % n, html):
+            col = MONTHS.get(int(months))
+            if col and int(idx) < len(tab):
+                rates[col] = tab[int(idx)]
+        if rates:
+            out[pid] = {"rates": rates}
+    return out
+
+
 # url della pagina -> lettore
 SIMULATORS = [
     {"bank": "illimity", "url": "https://www.illimity.bancaifis.it/conto-deposito/", "read": illimity},
+    {"bank": "Imprebanca", "url": "https://www.ibonline.it/privati/contodeposito/", "read": ibonline},
+    {"bank": "ViviBanca", "url": "https://vivibanca.it/viviconto/conto-deposito-viviconto", "read": vivibanca},
     {"bank": "Banca Ifis", "url": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/", "read": ifis_rendimax},
 ]
