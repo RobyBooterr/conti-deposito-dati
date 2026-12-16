@@ -24,7 +24,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A data data.json data.js
-          git diff --cached --quiet || { git commit -qm "Controllo automatico $(date -u +%F)"; git pull -q --rebase; git push; }
+          git diff --cached --quiet || { git commit -qm "Controllo automatico $(date -u +%F)"; git pull -q --rebase -X theirs; python tools/build.py; git add -A data.json data.js; git commit -q --amend --no-edit; git push; }
       - name: Salva il log se qualcosa va storto
         if: failure()
         run: |
