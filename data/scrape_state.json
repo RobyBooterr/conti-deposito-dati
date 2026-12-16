@@ -1,0 +1,1358 @@
+{
+ "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf": {
+  "sha": "48a5e6e6f299ab10b09f3bf5239aeca3143a8ac16af9bb8b9fd0f15710b06f7e",
+  "anchors": {
+   "illimity-prem-sv": {
+    "rates": {
+     "24m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 1,
+      "j": 1,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 2,
+      "j": 1,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 3,
+      "j": 1,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 1,
+      "j": 1,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 2,
+      "j": 1,
+      "s": 2
+     }
+    }
+   },
+   "illimity-cl-sv": {
+    "rates": {
+     "24m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Tasso creditore rapportato su base annua § §",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     }
+    }
+   },
+   "illimity-prem-ns": {
+    "rates": {
+     "6m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 3,
+      "j": 1,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 4,
+      "j": 1,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 5,
+      "j": 1,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 6,
+      "j": 1,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 7,
+      "j": 1,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 8,
+      "j": 1,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 9,
+      "j": 1,
+      "s": 2
+     }
+    }
+   },
+   "illimity-cl-ns": {
+    "rates": {
+     "6m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 6,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 7,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 8,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Interessi creditori Tasso creditore annuo nominale § § Tasso creditore rapportato su base annua § §",
+      "k": 9,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.illimity.bancaifis.it/conto-deposito-rendimax/": {
+  "sha": "758fbb897476f0621032c1fd85fccb7cc58dd57dc8e45b736f3db0604772b257",
+  "anchors": {
+   "ifis-post": {
+    "rates": {
+     "av": {
+      "ctx": "Libero — §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "§",
+      "k": 37,
+      "j": 0,
+      "s": 2
+     },
+     "9m": {
+      "ctx": "§",
+      "k": 35,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 33,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 31,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "§",
+      "k": 27,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "§",
+      "k": 23,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 29,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "§",
+      "k": 25,
+      "j": 0,
+      "s": 2
+     }
+    }
+   },
+   "ifis-ant": {
+    "rates": {
+     "av": {
+      "ctx": "Libero — §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "§",
+      "k": 38,
+      "j": 0,
+      "s": 2
+     },
+     "9m": {
+      "ctx": "§",
+      "k": 36,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 34,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 32,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 30,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "§",
+      "k": 28,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "§",
+      "k": 24,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "§",
+      "k": 26,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf": {
+  "sha": "894056052b621998437b5d3496e823299ad52a7281d189a01e6fd12793e1834e",
+  "anchors": {
+   "aidexa-cedola": {
+    "rates": {
+     "3m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 4,
+      "j": 0,
+      "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.aidexa.it/en/conto-deposito-flexi": {
+  "sha": "a292c77312308597710ca28a0f762f6f1f557acc903817818f155f4f94a2b23b",
+  "anchors": {
+   "aidexa-flexi": {
+    "rates": {
+     "av": {
+      "ctx": "X Risparmio Flexi gives you a rate of § gross annual interest and the possibility to have your savings in 32 days .",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf": {
+  "sha": "c17c503268596e25e8857075cac6825f9c4c8ebbab066fceabfd6eb6dc85ea87",
+  "anchors": {
+   "solution-yes": {
+    "rates": {
+     "av": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso fisso: §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso fisso: §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Tasso fisso: §",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Tasso fisso: §",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso fisso: §",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
+     "48m": {
+      "ctx": "Tasso fisso: §",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Tasso fisso: §",
+      "k": 6,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf": {
+  "sha": "e43f18ca01439fe1f17f7f9deb5b38996b26d130edc95c264886ed29c5f7fa05",
+  "anchors": {
+   "ibl-ced": {
+    "rates": {
+     "48m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § § § § §",
+      "k": 0,
+      "j": 5,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO § § § § § - -",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § § § § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § § § § §",
+      "k": 0,
+      "j": 2,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § § § § §",
+      "k": 0,
+      "j": 3,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § § § § §",
+      "k": 0,
+      "j": 4,
+      "s": 2
+     }
+    }
+   },
+   "ibl-sv": {
+    "rates": {
+     "6m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § - § - -",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § - § - -",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § - § - -",
+      "k": 0,
+      "j": 2,
+      "s": 2
+     }
+    }
+   },
+   "ibl-scad": {
+    "rates": {
+     "3m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO § § § § § - -",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO - § § § § § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO § § § § § - -",
+      "k": 0,
+      "j": 2,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO § § § § § - -",
+      "k": 0,
+      "j": 3,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "TASSO CREDITORE ANNUO LORDO § § § § § - -",
+      "k": 0,
+      "j": 4,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf": {
+  "sha": "01ecc3efe2b253c58514a455a82f861a071b83c3d06bfd8165bb35f767d3a7cb",
+  "anchors": {
+   "cherry-vinc": {
+    "rates": {
+     "6m": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     },
+     "48m": {
+      "ctx": "§",
+      "k": 5,
+      "j": 0,
+      "s": 1
+     },
+     "60m": {
+      "ctx": "§",
+      "k": 6,
+      "j": 0,
+      "s": 1
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 1
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 1
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 3,
+      "j": 0,
+      "s": 1
+     },
+     "36m": {
+      "ctx": "§",
+      "k": 4,
+      "j": 0,
+      "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/": {
+  "sha": "bf5f441803d14bc91d53929a0cb9590e74827c511341c73548e62a0d35b6d284",
+  "anchors": {
+   "cherry-recall": {
+    "rates": {
+     "av": {
+      "ctx": "Cherry Box: il vincolo con tasso allo §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "33g": {
+      "ctx": "Massima libertà nella gestione del capitale e possibilità di richiamo della somma desiderata con un preavviso di 32 giorni. Vincolo al tasso dell’§.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancaprivataleasing.it/privati/conti-deposito/": {
+  "sha": "f288fc7f449cf9a83bfc712614ce389a34407fc80560c4390a149c2ecc43f0ea",
+  "anchors": {
+   "bancapiu": {
+    "rates": {
+     "24m": {
+      "ctx": "Fatti un regalo in anticipo e attiva il nostro Conto Deposito Vincolato 24 mesi al § lordo.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.extrabanca.com/privati-2/risparmio/extraclick/": {
+  "sha": "7f560ae51a1de687e176822b1ee4fdc7c2d7d1fc66bf3c582feecdd59bf72e98",
+  "anchors": {
+   "extrabanca": {
+    "rates": {
+     "3m": {
+      "ctx": "§ § § § § § § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Extraclick è il conto di deposito online di Extrabanca. La migliore soluzione per gestire in tutta semplicità i tuoi risparmi per farli fruttare al meglio con tassi di interesse Extraordinari. Puoi ottenere un interesse fino al § annuo lordo per vincoli di 12 mesi e se hai bisogno di svincolare le tue somme anticipatamente puoi farlo senza pagare penali.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "§ § § § § § § §",
+      "k": 0,
+      "j": 5,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "§ § § § § § § §",
+      "k": 0,
+      "j": 2,
+      "s": 2
+     },
+     "9m": {
+      "ctx": "§ § § § § § § §",
+      "k": 0,
+      "j": 3,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§ § § § § § § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "§ § § § § § § §",
+      "k": 0,
+      "j": 4,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf": {
+  "sha": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+  "anchors": {},
+  "checked": "2026-12-16"
+ },
+ "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione": {
+  "sha": "ff34307ebb288eb7ac310f89ece8f1e788fedb61682013c12da29cbedfdd93df",
+  "anchors": {},
+  "checked": "2026-12-16"
+ },
+ "https://www.mediobancapremier.com/public/conti/conto-deposito": {
+  "sha": "07d864b56a024e3a05c892ced279529b076078f740eded76fcc03fae2986b867",
+  "anchors": {
+   "mbpremier": {
+    "rates": {
+     "3m": {
+      "ctx": "§ (fino al 31/12/2026)",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "§ (fino al 31/12/2026)",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "§ (fino al 31/12/2026)",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     }
+    },
+    "promo": {
+     "12m": {
+      "ctx": "Dall’1 al 31 dicembre 2026 è attiva la promozione che riserva il § annuo lordo su singoli vincoli a 12 mesi , ciascuno di importo pari o superiore a 20.000€ di nuova liquidità .",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf": {
+  "sha": "08f8d4d6c284f4a5805dadf36f5ffef1b336c5983d984fed4c92cb8e9d6c3e47",
+  "anchors": {
+   "sistema-ns": {
+    "rates": {
+     "3m": {
+      "ctx": "Vincolo a 3 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Vincolo a 6 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Vincolo a 12 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Vincolo a 18 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Vincolo a 24 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Vincolo a 36 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "Vincolo a 48 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "Vincolo a 60 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "av": {
+      "ctx": "somme depositate 2 Tasso Giacenza Libera §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "sistema-sv": {
+    "rates": {
+     "12m": {
+      "ctx": "12 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "18 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "24 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "36 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "48 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "60 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "av": {
+      "ctx": "depositate 2 Tasso Giacenza Libera §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf": {
+  "sha": "ebcc51edec6384be9ee2621c7320e139d6e7a920891c018dacc1e75b53ae0327",
+  "anchors": {
+   "twist": {
+    "rates": {
+     "12m": {
+      "ctx": "12 mesi § Mensile",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "18 mesi § Mensile",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "24 mesi § Mensile",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "36 mesi § Semestrale",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "48 mesi § Trimestrale",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "60 mesi § Trimestrale",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf": {
+  "sha": "bdece6f25b6535c3b4262886ddb231b512404d3265ab9313dcff324499491624",
+  "anchors": {
+   "vivi-extra": {
+    "rates": {
+     "12m": {
+      "ctx": "Tasso sulle somme vincolate a 12 mesi §",
+      "k": 1,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Tasso sulle somme vincolate a 18 mesi §",
+      "k": 1,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Tasso sulle somme vincolate a 24 mesi §",
+      "k": 1,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Tasso sulle somme vincolate a 36 mesi §",
+      "k": 1,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "Tasso sulle somme vincolate a 48 mesi §",
+      "k": 1,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "Tasso sulle somme vincolate a 60 mesi §",
+      "k": 1,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "vivi-plus": {
+    "rates": {
+     "6m": {
+      "ctx": "Tasso sulle somme vincolate a 06 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     },
+     "12m": {
+      "ctx": "Tasso sulle somme vincolate a 12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Tasso sulle somme vincolate a 18 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Tasso sulle somme vincolate a 24 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Tasso sulle somme vincolate a 36 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "Tasso sulle somme vincolate a 48 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "Tasso sulle somme vincolate a 60 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/": {
+  "sha": "1d9c2a0b471739615f363ec6d17b72d4e848feea91182befe255d6ca22711626",
+  "anchors": {
+   "mcc-young": {
+    "rates": {
+     "12m": {
+      "ctx": "Puoi ottenere il § in 12 mesi , il § in 18 mesi e il § in 24 mesi .",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Puoi ottenere il § in 12 mesi , il § in 18 mesi e il § in 24 mesi .",
+      "k": 0,
+      "j": 1,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Puoi ottenere il § in 12 mesi , il § in 18 mesi e il § in 24 mesi .",
+      "k": 0,
+      "j": 2,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.mcc.it/risparmio/conto-deposito-mcc-one/": {
+  "sha": "51ac7645981f2e9d38f424e7971a692b9d442bbe14bb975cacabe5cc65a66796",
+  "anchors": {
+   "mcc": {
+    "rates": {
+     "12m": {
+      "ctx": "Puoi ottenere il § in 12 mesi , il § in 18 mesi e il § in 24 mesi .",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Puoi ottenere il § in 12 mesi , il § in 18 mesi e il § in 24 mesi .",
+      "k": 0,
+      "j": 1,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Puoi ottenere il § in 12 mesi , il § in 18 mesi e il § in 24 mesi .",
+      "k": 0,
+      "j": 2,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf": {
+  "sha": "fd0261ab845b0c4b92f83ab2650c1f8d079ad91f67e06adf39fb12f835ded50c",
+  "anchors": {
+   "promos": {
+    "rates": {
+     "6m": {
+      "ctx": "6 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "18 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://res.cloudinary.com/dlhhugvi8/image/upload/v1788442631/financial/Conto_Deposito_ioinpiu_FI_19_08_26_bf1fa1a56e.pdf": {
+  "sha": "702f65d31ef4c095fb1409bb28a018ec8b827e8c9463282ac89ca259def55dba",
+  "anchors": {
+   "cassinate": {
+    "rates": {
+     "6m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://secureca.ing.it/PDF/DepositoArancio/FI/FIDA_250223.pdf": {
+  "sha": "95d1cd012a860595215d2375a47de2d1e28d804cd6e9384c2a81d1a69f1c38bb",
+  "anchors": {
+   "ing": {
+    "rates": {
+     "3m": {
+      "ctx": "3 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "6 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf": {
+  "sha": "fa977c4a01a2d7845e4831c49aafc16cb9fc97976d942d896899d88463a43dc2",
+  "anchors": {
+   "santander": {
+    "rates": {
+     "6m": {
+      "ctx": "per vincoli a 6 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "per vincoli a 12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "per vincoli a 24 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "per vincoli a 36 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf": {
+  "sha": "2c445fed775e13032f363f5a73d7e1f814a90436b2a391e4c6ef2d5bb8360f55",
+  "anchors": {
+   "imprebanca": {
+    "rates": {
+     "av": {
+      "ctx": "Tasso Giacenza Libera §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "3m": {
+      "ctx": "Vincolo a 3 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Vincolo a 6 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Vincolo a 12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Vincolo a 24 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Vincolo a 36 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "Vincolo a 48 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "Vincolo a 60 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.bancamacerata.it/media/UserFiles/ftp/CONTOIODEPOSITOCONSUMATORIPREMIUM.pdf": {
+  "sha": "1627db4ea7c8dae453afa081ded86d35186f44a2c0bcae4195b02260b184d191",
+  "anchors": {
+   "macerata": {
+    "rates": {
+     "3m": {
+      "ctx": "Tasso fisso: §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso fisso: §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso fisso: §",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Tasso fisso: §",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Tasso fisso: §",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso fisso: §",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Tasso fisso: §",
+      "k": 6,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.widiba.it/banca-online/risparmio-e-investimenti/risparmio/linee-di-risparmio": {
+  "sha": "01870b10d4dfd4a102dcd3509983f2d9a386d94a20d130d8e757ab06dc53514d",
+  "anchors": {
+   "widiba": {
+    "rates": {
+     "av": {
+      "ctx": "§ con il pacchetto Elite del Conto Widiba",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     },
+     "3m": {
+      "ctx": "§ a 3 mesi; § a 6 mesi, § a 12 mesi. Verifica nel Foglio Informativo se hai diritto a offerte promozionali.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "§ a 3 mesi; § a 6 mesi, § a 12 mesi. Verifica nel Foglio Informativo se hai diritto a offerte promozionali.",
+      "k": 0,
+      "j": 1,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "§ a 3 mesi; § a 6 mesi, § a 12 mesi. Verifica nel Foglio Informativo se hai diritto a offerte promozionali.",
+      "k": 0,
+      "j": 2,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.credit-agricole.it/privati/investimenti/conto-deposito": {
+  "sha": "0c7bf2064f557fa2b784e00878348af92e79b35692867e1d2343d55c2bced1e8",
+  "anchors": {
+   "ca-rinn": {
+    "rates": {
+     "6m": {
+      "ctx": "Per quanto concerne i rinnovi, l'offerta oggi prevede un rendimento pari al § annuo lordo per i vincoli a 6 mesi, § annuo lordo per vincoli a 9 mesi e per vincoli a 12 mesi il rendimento offerto è del §.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "9m": {
+      "ctx": "Per quanto concerne i rinnovi, l'offerta oggi prevede un rendimento pari al § annuo lordo per i vincoli a 6 mesi, § annuo lordo per vincoli a 9 mesi e per vincoli a 12 mesi il rendimento offerto è del §.",
+      "k": 0,
+      "j": 1,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Per quanto concerne i rinnovi, l'offerta oggi prevede un rendimento pari al § annuo lordo per i vincoli a 6 mesi, § annuo lordo per vincoli a 9 mesi e per vincoli a 12 mesi il rendimento offerto è del §.",
+      "k": 0,
+      "j": 2,
+      "s": 3
+     }
+    }
+   },
+   "ca-new": {
+    "rates": {
+     "6m": {
+      "ctx": "§ annuo lordo per i vincoli a 6 mesi. Plafond disponibile 300 milioni di euro.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ },
+ "https://www.findomestic.it/conti-e-carte/conto-deposito": {
+  "sha": "b85e348f09204aa70cf301e864dc0658d6f6c7d21dfdcd0ce649f8d9f1e1da85",
+  "anchors": {
+   "findomestic": {
+    "rates": {
+     "av": {
+      "ctx": "Messaggio pubblicitario con finalità promozionale Offerta di Conto Deposito valida dal 06/10/2026 al 30/12/2026 riservata a nuova clientela e già titolari di Conto Deposito Findomestic che depositino nuove liquidità, ossia che conferiscano nuove somme in Findomestic. L’offerta prevede un tasso lordo del § sulle nuove liquidità, nel senso che al tasso creditore annuo applicato per il periodo 01/07/2026 al 31/12/2026, pari al § è aggiunto un tasso promozionale dell’§. In caso di già titolari di Conto Deposito Findomestic e/o di Conto Corrente Findomestic, le somme che godranno del tasso promozionale saranno quelle che, su base giornaliera, eccedono il saldo totale di liquidità presente, alla data del 05/‌10‌/‌20‌26, su tutti i conti e versate nel periodo dell’offerta sul Conto Deposito. In caso di Conto Corrente cointestato verrà considerata la metà della giacenza presente alla data del 05‌/10/20‌26. In caso di apertura di Conto Deposito successivo all’inizio della promozione, verrà preso in considerazione il saldo totale di liquidità presente alla data di apertura del Conto Deposito, su tutti i conti correnti Findomestic intestati al cliente a quella data. Il prodotto è senza vincoli, quindi le somme oggetto di promozione possono in qualsiasi momento essere trasferite e al cliente sarà comunque garantita la maggiore remunerazione per i giorni in cui sono state depositate sul Conto Deposito. Al termine dell’offerta, al Conto Deposito Findomestic tornerà ad applicarsi un tasso indicizzato che viene calcolato sulla base dell’indice di riferimento Euribor 6 mesi amministrato dall’European Money Markets Institute, come meglio descritto nei Fogli Informativi . Per il periodo 01/01/2027 – 30/06/2027 sarà applicato un tasso creditore annuo lordo del §.",
+      "k": 0,
+      "j": 1,
+      "s": 3
+     }
+    },
+    "promo": {
+     "av": {
+      "ctx": "Messaggio pubblicitario con finalità promozionale Offerta di Conto Deposito valida dal 06/10/2026 al 30/12/2026 riservata a nuova clientela e già titolari di Conto Deposito Findomestic che depositino nuove liquidità, ossia che conferiscano nuove somme in Findomestic. L’offerta prevede un tasso lordo del § sulle nuove liquidità, nel senso che al tasso creditore annuo applicato per il periodo 01/07/2026 al 31/12/2026, pari al § è aggiunto un tasso promozionale dell’§. In caso di già titolari di Conto Deposito Findomestic e/o di Conto Corrente Findomestic, le somme che godranno del tasso promozionale saranno quelle che, su base giornaliera, eccedono il saldo totale di liquidità presente, alla data del 05/‌10‌/‌20‌26, su tutti i conti e versate nel periodo dell’offerta sul Conto Deposito. In caso di Conto Corrente cointestato verrà considerata la metà della giacenza presente alla data del 05‌/10/20‌26. In caso di apertura di Conto Deposito successivo all’inizio della promozione, verrà preso in considerazione il saldo totale di liquidità presente alla data di apertura del Conto Deposito, su tutti i conti correnti Findomestic intestati al cliente a quella data. Il prodotto è senza vincoli, quindi le somme oggetto di promozione possono in qualsiasi momento essere trasferite e al cliente sarà comunque garantita la maggiore remunerazione per i giorni in cui sono state depositate sul Conto Deposito. Al termine dell’offerta, al Conto Deposito Findomestic tornerà ad applicarsi un tasso indicizzato che viene calcolato sulla base dell’indice di riferimento Euribor 6 mesi amministrato dall’European Money Markets Institute, come meglio descritto nei Fogli Informativi . Per il periodo 01/01/2027 – 30/06/2027 sarà applicato un tasso creditore annuo lordo del §.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-16"
+ }
+}
