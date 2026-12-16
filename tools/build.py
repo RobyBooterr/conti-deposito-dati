@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Genera data.json (letto dal pulsante Aggiorna dell'app) dai dati raccolti.
+
+Uso:
+    python3 build.py                      # legge ../data/rates.json (+ ../data/manual.json se esiste)
+    python3 build.py --out ../data.json
+
+manual.json (opzionale) ha la stessa forma di rates.json["products"]:
+una lista di prodotti. Un prodotto con lo stesso "id" sostituisce quello
+raccolto automaticamente; uno nuovo viene aggiunto. Serve per le banche che
+non si riescono a leggere in automatico o per correggere un dato.
+"""
+import argparse
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "data"
+
+
+def load(rates_path: Path, manual_path: Path) -> dict:
+    data = json.loads(rates_path.read_text(encoding="utf-8"))
+    if manual_path.exists():
+        manual = json.loads(manual_path.read_text(encoding="utf-8"))
+        by_id = {p["id"]: i for i, p in enumerate(data["products"])}
+        for p in manual:
+            p = {**p, "kind": p.get("kind", "manuale")}
+            if p["id"] in by_id:
+                data["products"][by_id[p["id"]]] = p
+            else:
+                data["products"].append(p)
+    return data
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rates", default=str(DATA / "rates.json"))
+    ap.add_argument("--manual", default=str(DATA / "manual.json"))
+    ap.add_argument("--out", default=str(HERE.parent / "data.json"))
+    a = ap.parse_args()
+    data = load(Path(a.rates), Path(a.manual))
+    hist = {}
+    for f in sorted((DATA / "history").glob("*.json")):
+        h = json.loads(f.read_text(encoding="utf-8"))
+        hist[f.stem] = [{k: x.get(k) for k in ("id", "bank", "product", "rates", "promo", "offer")} for x in h["products"]]
+    data["history"] = hist
+    Path(a.out).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    print(f"Scritto {a.out} con {len(data['products'])} prodotti")
+
+
+if __name__ == "__main__":
+    main()
