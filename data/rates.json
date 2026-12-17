@@ -569,7 +569,8 @@
    "notes": "La pagina pubblica solo il 24 mesi; il foglio informativo PDF non è raggiungibile in automatico.",
    "on_cc": false,
    "auto_checked": "2026-12-17",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-17"
   },
   {
    "id": "bancapiu-comfort",
@@ -1372,9 +1373,9 @@
  },
  "auto_checked_on": "2026-12-17",
  "last_run": {
-  "at": "2026-12-17T12:53",
+  "at": "2026-12-17T14:35",
   "where": "GitHub",
   "changes": 0,
-  "problems": 6
+  "problems": 7
  }
 }
