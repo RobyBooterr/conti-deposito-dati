@@ -30,7 +30,6 @@ jobs:
           $l = "ContiDeposito\locale"; $sv = New-Item -ItemType Directory -Force "ContiDeposito\server"
           foreach ($f in "index.html","data.js","exceljs.min.js") { Copy-Item "$l\$f" $sv }
           Copy-Item "$l\index.html" "$sv\Confronta_conti.html"
-          foreach ($f in "copia_da_pc.bat","origine.esempio.txt") { Move-Item "$l\$f" $sv }
           Copy-Item "$l\LEGGIMI.txt" ContiDeposito
           Move-Item "$l\Manuale_Confronto_Conti_Deposito.pdf" ContiDeposito
           Get-ChildItem "$l\*.ico" | Move-Item -Destination $sv

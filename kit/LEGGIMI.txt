@@ -8,18 +8,18 @@ locale\   va sul TUO PC (dove l'estrazione riesce a raggiungere i siti delle ban
           e la pagina (index.html, data.js, exceljs.min.js) per vederla anche in locale.
 server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
           Contiene: index.html e Confronta_conti.html (stessa pagina), data.js, exceljs.min.js,
-          copia_da_pc.bat, origine.esempio.txt, ContiDeposito.ico (icona per il collegamento:
+          ContiDeposito.ico (icona per il collegamento:
           tasto destro sul collegamento > Proprietà > Cambia icona > Sfoglia).
           In rete NON va messo né cancellato manuali.js: lo crea la pagina quando un collega salva
           un dato a mano (non è nello zip, quindi estrarre lo zip non lo sovrascrive).
 
 Flusso giornaliero
 1. Sul PC: aggiorna.bat (o in automatico con pianifica.bat) aggiorna locale\data.js.
-2. In Citrix, nella cartella di rete: copia_da_pc.bat copia da locale\ index.html, data.js,
-   exceljs.min.js (e index.html come Confronta_conti.html), annotando in copie.log data e ora, utente, origine, ogni file copiato (dimensione e data)
-   ed eventuali errori; l'ultima riga di ogni esecuzione è "FINE: copia OK" o "FINE: copia CON ERRORI".
-   La prima volta rinomina origine.esempio.txt in origine.txt e scrivici il percorso della
-   cartella locale come la vede Citrix, es. \\Client\C$\Users\TUOUTENTE\Documents\ContiDeposito\locale
+2. Copia a mano da locale\ alla cartella di rete il file data.js (sovrascrivendolo).
+   index.html ed exceljs.min.js vanno ricopiati solo quando arriva un nuovo pacchetto
+   (index.html anche come Confronta_conti.html). Non toccare manuali.js in rete.
+3. Apri la pagina in rete e controlla la riga "Ultimo controllo automatico": deve avere
+   la data e l'ora dell'ultimo aggiornamento fatto sul PC.
 
 Dettaglio dei file di locale\
 
