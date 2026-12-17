@@ -666,7 +666,8 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Il 2026-12-17 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 18m, 24m"
   },
   {
    "id": "tinaba-start",
@@ -688,7 +689,8 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Il 2026-12-17 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 24m, 18m"
   },
   {
    "id": "poste",
@@ -1397,9 +1399,9 @@
  },
  "auto_checked_on": "2026-12-17",
  "last_run": {
-  "at": "2026-12-17T14:56",
+  "at": "2026-12-17T15:18",
   "where": "GitHub",
   "changes": 0,
-  "problems": 5
+  "problems": 7
  }
 }

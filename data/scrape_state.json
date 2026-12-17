@@ -660,7 +660,7 @@
   "checked": "2026-12-17"
  },
  "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf": {
-  "sha": "14bd7dc34d6fc811a28dbe667c882970a679fa5bcae4f9f7b611e50c815c364e",
+  "sha": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
   "anchors": {
    "tinaba-start": {
     "rates": {
@@ -2223,7 +2223,7 @@
   "checked": "2026-12-17"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
+  "sha": "61d1279d2a42883d91144ec17bc64277656272f64d05c7594902d2cf403570da",
   "anchors": {
    "bper": {
     "rates": {
