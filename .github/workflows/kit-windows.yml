@@ -14,16 +14,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests pypdf truststore pyinstaller
-      - run: python tools/make_kit.py ContiDeposito
-      - run: pyinstaller --onefile --name estrazione --paths tools --hidden-import truststore --distpath ContiDeposito tools/scrape.py
+      - run: python tools/make_kit.py ContiDeposito/locale
+      - run: pyinstaller --onefile --name estrazione --paths tools --hidden-import truststore --distpath ContiDeposito/locale tools/scrape.py
       - name: Prova l'exe (senza rete verso le banche basta che parta)
         shell: pwsh
         run: |
-          Copy-Item -Recurse ContiDeposito $env:RUNNER_TEMP\prova
+          Copy-Item -Recurse ContiDeposito\locale $env:RUNNER_TEMP\prova
           & "$env:RUNNER_TEMP\prova\estrazione.exe" --settimanale
           if ($LASTEXITCODE -ne 0) { exit 1 }
           if (!(Test-Path "$env:RUNNER_TEMP\prova\controllo-settimanale.txt")) { exit 1 }
           Get-Content "$env:RUNNER_TEMP\prova\data\last_run.md" -TotalCount 20
+      - name: Divide i file tra PC locale e server
+        shell: pwsh
+        run: |
+          $l = "ContiDeposito\locale"; $sv = New-Item -ItemType Directory -Force "ContiDeposito\server"
+          foreach ($f in "index.html","data.js","exceljs.min.js") { Copy-Item "$l\$f" $sv }
+          Copy-Item "$l\index.html" "$sv\Confronta_conti.html"
+          foreach ($f in "copia_da_pc.bat","origine.esempio.txt") { Move-Item "$l\$f" $sv }
+          Copy-Item "$l\LEGGIMI.txt" ContiDeposito
+          if (Test-Path "$sv\manuali.js") { exit 1 }
       - run: Compress-Archive -Path ContiDeposito -DestinationPath conti-deposito-windows.zip
         shell: pwsh
       - name: Pubblica la release

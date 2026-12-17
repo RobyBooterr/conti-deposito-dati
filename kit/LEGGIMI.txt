@@ -1,6 +1,26 @@
 CONTI DEPOSITO - PACCHETTO PER WINDOWS
 ======================================
 
+Lo zip ha due cartelle:
+
+locale\   va sul TUO PC (dove l'estrazione riesce a raggiungere i siti delle banche).
+          Contiene: estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json,
+          e la pagina (index.html, data.js, exceljs.min.js) per vederla anche in locale.
+server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
+          Contiene: index.html e Confronta_conti.html (stessa pagina), data.js, exceljs.min.js,
+          copia_da_pc.bat, origine.esempio.txt.
+          In rete NON va messo né cancellato manuali.js: lo crea la pagina quando un collega salva
+          un dato a mano (non è nello zip, quindi estrarre lo zip non lo sovrascrive).
+
+Flusso giornaliero
+1. Sul PC: aggiorna.bat (o in automatico con pianifica.bat) aggiorna locale\data.js.
+2. In Citrix, nella cartella di rete: copia_da_pc.bat copia da locale\ index.html, data.js,
+   exceljs.min.js (e index.html come Confronta_conti.html), annotando l'esito in copie.log.
+   La prima volta rinomina origine.esempio.txt in origine.txt e scrivici il percorso della
+   cartella locale come la vede Citrix, es. \\Client\C$\Users\TUOUTENTE\Documents\ContiDeposito\locale
+
+Dettaglio dei file di locale\
+
 Cosa contiene
 -------------
 estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simulatori, pagine
@@ -49,22 +69,3 @@ Per l'IT
 - Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
 
 Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.
-
-Se l'estrazione non può girare sulla rete aziendale
----------------------------------------------------
-Tieni questa cartella sul PC locale (dove l'estrazione funziona) e copia in rete solo:
-  index.html, data.js, exceljs.min.js
-Per farlo in automatico: crea destinazione.txt con il percorso della cartella di rete
-(es. \\server\condivisa\ConfrontoConti). aggiorna.bat, dopo l'estrazione, lancia pubblica.bat
-che copia i tre file; l'esito finisce in log.txt. Non copiare né cancellare manuali.js in rete:
-è il file con i dati inseriti a mano dai colleghi.
-
-Se la cartella di rete si vede solo da Citrix (es. disco F:)
------------------------------------------------------------
-pubblica.bat non può raggiungerla dal PC locale. Invece:
-1. Copia copia_da_pc.bat nella cartella di rete.
-2. Lì accanto crea origine.txt (vedi origine.esempio.txt) con il percorso della cartella locale
-   come la vede Citrix, es. \\Client\C$\Users\TUOUTENTE\Documents\ContiDeposito
-3. Dopo l'aggiornamento sul PC, in Citrix lancia copia_da_pc.bat: copia index.html, data.js ed
-   exceljs.min.js (index.html anche come Confronta_conti.html) e annota l'esito in copie.log.
-   manuali.js in rete non viene toccato.
