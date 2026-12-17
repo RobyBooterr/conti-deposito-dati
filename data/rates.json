@@ -84,10 +84,10 @@
    "promo": {
     "33g": 4.0
    },
-   "kind": "secondaria",
-   "source": "https://www.qualebanca.com/conti/recensioni/banca-progetto-conto-deposito",
+   "kind": "ufficiale",
+   "source": "https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf",
    "doc_date": "2026-12-01",
-   "notes": "Somme disponibili 32 giorni dopo la richiesta. Tasso ordinario 1,00%; promo 4% per nuovi clienti dal 01/12/2026 al 30/06/2027 (qualebanca, rilevazione 17/11/2026). In precedenza sostariffe indicava 2,60%.",
+   "notes": "Foglio informativo ed. 12/2026: tasso ordinario 1,00%; promo 4,00% per nuovi clienti (non titolari di Conto Progetto al 30/11/2026) dall'apertura fino al 30/06/2027. Somme disponibili 32 giorni dopo la richiesta.",
    "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
    "on_cc": true,
    "initial": true
@@ -296,12 +296,17 @@
    "bank": "Banca AideXa",
    "product": "X Risparmio ProntoSmart",
    "rates": {
-    "12m": 3.6
+    "3m": 3.4,
+    "6m": 3.6,
+    "12m": 3.6,
+    "18m": 3.6,
+    "24m": 3.6,
+    "36m": 3.4
    },
-   "kind": "secondaria",
-   "source": "https://www.sostariffe.it/conto-deposito/banca-aidexa/",
-   "doc_date": "2026-12-16",
-   "notes": "Pagina ufficiale indica 'fino a 3,6%' senza tabella per durata.",
+   "kind": "ufficiale",
+   "source": "https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo n. 78 dal 03/12/2026. Al rinnovo del vincolo: 0,50% (3m), 0,75% (6m), 1,75% (12-36m).",
    "on_cc": true,
    "initial": true
   },
@@ -313,14 +318,28 @@
     "33g": 3.55
    },
    "kind": "ufficiale",
-   "source": "https://www.aidexa.it/en/conto-deposito-flexi",
-   "doc_date": "2026-12-16",
-   "notes": "3,55% fino al 31/03/2028, poi 1%. Solo nuovi clienti. Svincolo con preavviso di 32 giorni.",
+   "source": "https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo n. 34 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 1,00%. Svincolo con preavviso di 32 giorni.",
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
    "auto_checked": "2026-12-17",
-   "initial": true,
-   "stale": "Il 2026-12-17 il controllo automatico non ha ritrovato: 33g"
+   "initial": true
+  },
+  {
+   "id": "aidexa-libero",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio Libero",
+   "rates": {
+    "av": 3.55
+   },
+   "kind": "ufficiale",
+   "source": "https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo n. 29 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 0,50%. Somme libere.",
+   "offer": "3,55% fino al 31/03/2028, poi 0,50%",
+   "on_cc": true,
+   "initial": false
   },
   {
    "id": "solution-yes",
@@ -549,10 +568,10 @@
    "rates": {
     "33g": 1.75
    },
-   "kind": "secondaria",
-   "source": "https://www.finanzadigitale.com/news/tyche-bank-nuovo-contote/",
-   "doc_date": "2026-10-05",
-   "notes": "Tasso variabile: tasso BCE sui depositi meno 0,75 punti (1,75% con BCE al 2,50%). Interessi anche durante il preavviso. Da comparatore: il sito contote.it non lo riporta in modo leggibile.",
+   "kind": "ufficiale",
+   "source": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf",
+   "doc_date": "2026-11-17",
+   "notes": "Foglio informativo ed. 17/11/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (1,75% con BCE al 2,50%). Preavviso 32 giorni.",
    "on_cc": true,
    "initial": true
   },
@@ -629,48 +648,42 @@
    "bank": "Tinaba (Banca Profilo)",
    "product": "Premium",
    "rates": {
-    "3m": 3.0,
-    "6m": 3.0,
-    "12m": 3.5,
-    "18m": 2.55,
-    "24m": 2.55
+    "3m": 2.6,
+    "6m": 2.7,
+    "12m": 3.2,
+    "18m": 3.15,
+    "24m": 3.2
    },
-   "kind": "secondaria",
-   "source": "https://www.qualebanca.com/conti/recensioni/tinaba-conto-deposito-recensioni",
-   "doc_date": "2026-12-14",
-   "notes": "Tassi da comparatore (qualebanca, aggiornato il 14/12/2026). Il foglio informativo ufficiale di ottobre (tassi più bassi) risulta superato; nuovo foglio non raggiungibile in automatico. Promo: almeno 4 accrediti di stipendio, il primo entro il 12/03/2027, nessuno svincolo totale.",
+   "kind": "ufficiale",
+   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+   "doc_date": "2026-10-01",
+   "notes": "Foglio informativo Deposito Vincolato n. 2, ottobre 2026 (tassi per vincoli entro il 15/10/2026).",
    "on_cc": true,
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "promo": {
-    "6m": 3.5,
-    "12m": 4.0
-   },
-   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)"
+   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
+   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba."
   },
   {
    "id": "tinaba-start",
    "bank": "Tinaba (Banca Profilo)",
    "product": "Start",
    "rates": {
-    "3m": 3.0,
-    "6m": 2.5,
-    "12m": 3.0,
-    "18m": 2.0,
-    "24m": 2.0
+    "3m": 2.1,
+    "6m": 2.2,
+    "12m": 2.5,
+    "18m": 2.5,
+    "24m": 2.6
    },
-   "kind": "secondaria",
-   "source": "https://www.qualebanca.com/conti/recensioni/tinaba-conto-deposito-recensioni",
-   "doc_date": "2026-12-14",
-   "notes": "Tassi da comparatore (qualebanca, aggiornato il 14/12/2026). Il foglio informativo ufficiale di ottobre (tassi più bassi) risulta superato; nuovo foglio non raggiungibile in automatico. Promo: almeno 4 accrediti di stipendio, il primo entro il 12/03/2027, nessuno svincolo totale.",
+   "kind": "ufficiale",
+   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+   "doc_date": "2026-10-01",
+   "notes": "Foglio informativo Deposito Vincolato n. 2, ottobre 2026 (tassi per vincoli entro il 15/10/2026).",
    "on_cc": true,
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "promo": {
-    "6m": 3.0,
-    "12m": 3.5
-   },
-   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)"
+   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
+   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba."
   },
   {
    "id": "poste",
@@ -828,18 +841,20 @@
    "bank": "BCC Financing (ex MedioCredito FVG)",
    "product": "ContoForte",
    "rates": {
-    "3m": 2.2,
-    "6m": 2.5,
-    "12m": 2.75,
-    "18m": 2.75,
-    "24m": 2.75
+    "3m": 2.0,
+    "6m": 2.0,
+    "12m": 2.0,
+    "18m": 2.0,
+    "24m": 2.0,
+    "av": 0.1
    },
-   "kind": "secondaria",
-   "source": "https://www.finanzadigitale.com/conti/contoforte/",
-   "doc_date": "2026-09-28",
-   "notes": "Il sito contoforte.it mostra solo '2,75%' come tasso massimo. Dato a bassa affidabilità.",
+   "kind": "ufficiale",
+   "source": "https://img.mavriq.com/documenti/CCO/pdf/324/foglio-informativo-contoforte.pdf?v=202606080055",
+   "doc_date": "2025-09-05",
+   "notes": "Unico foglio informativo trovato: aggiornato al 05/09/2025 (vincoli 2,00%, somme libere 0,10%). I comparatori a settembre 2026 riportano 2,20-2,75%.",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "verify": "Foglio informativo del 05/09/2025, probabilmente superato: il foglio aggiornato non è pubblicato in modo leggibile su contoforte.it. Controllare sul sito."
   },
   {
    "id": "twist",
@@ -868,18 +883,19 @@
    "product": "ID Deposito",
    "rates": {
     "3m": 0.15,
-    "6m": 0.3,
-    "12m": 3.1,
-    "18m": 2.55,
-    "24m": 2.0,
-    "36m": 1.9
+    "6m": 2.4,
+    "12m": 2.6,
+    "18m": 2.7,
+    "24m": 2.5,
+    "36m": 2.3
    },
-   "kind": "secondaria",
-   "source": "https://www.sostariffe.it/conto-deposito/igea-digital-bank/",
-   "doc_date": "2026-12-16",
-   "notes": "Sito ufficiale non raggiungibile in automatico (redirect a biae.it).",
+   "kind": "ufficiale",
+   "source": "https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
+   "doc_date": "2026-05-12",
+   "notes": "Foglio informativo ID Deposito Consumatori, decorrenza 12/05/2026. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m).",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "verify": "Foglio informativo del 12/05/2026: i comparatori a dicembre riportano tassi diversi (12m 3,10%). Controllare se esiste un foglio più recente."
   },
   {
    "id": "vivi-extra",
@@ -1245,15 +1261,16 @@
    "bank": "BPER Banca",
    "product": "DiPiù (deposito vincolato 185gg)",
    "rates": {
-    "6m": 3.4
+    "6m": 3.6
    },
-   "kind": "secondaria",
-   "source": "https://bankinggeek.com/it/conto-deposito-bper/",
-   "doc_date": "2026-09-16",
-   "notes": "Promo fino al 30/09/2026 salvo proroga (il sito BPER indica ancora 'fino al 3,40%'). Solo in filiale, min 10.000 €.",
-   "offer": "185 giorni al 3,40% (promo, forse scaduta il 30/09/2026)",
+   "kind": "ufficiale",
+   "source": "https://www.bper.it/privati/investimenti-risparmio/d-piu",
+   "doc_date": "2026-12-17",
+   "notes": "Pagina ufficiale: \"fino al 3,60% annuo lordo per 6 mesi\" per nuova liquidità, offerta fino al 31/12/2026; 185 giorni senza abbinamento (min 10.000 €) o 182 giorni con prodotti finanziari (min 20.000 €). Il foglio informativo è solo in filiale.",
+   "offer": "Fino al 3,60% per 6 mesi su nuova liquidità, fino al 31/12/2026",
    "on_cc": true,
-   "initial": false
+   "initial": false,
+   "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online."
   },
   {
    "id": "etica",

@@ -23,6 +23,10 @@ Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da veri
   In questo caso `kind` è `"ufficiale"` e `source` è il link del documento.
 - Solo se il sito della banca non è leggibile: un comparatore (Facile.it, SOStariffe, ecc.).
   In questo caso `kind` è `"secondaria"` e nelle `notes` si scrive da dove viene il dato.
+- **Regola di Roby (17/12/2026): il foglio informativo ha sempre la precedenza sui comparatori**, anche se
+  è vecchio o se il comparatore riporta tassi diversi. Se il foglio sembra superato, si usa comunque e si
+  scrive il dubbio in `verify` (il conto finisce nella scheda Da verificare). Un comparatore si usa solo se
+  la banca non pubblica né foglio informativo né pagina con i tassi.
 - Non inventare mai un tasso. Se non si trova, `kind` diventa `"non trovato"` e `rates` resta vuoto.
 - I tassi sono **lordi annui**, scritti in percentuale come numero (3,25% diventa `3.25`).
 

@@ -76,14 +76,6 @@
   "type": "pagina"
  },
  {
-  "url": "https://www.aidexa.it/en/conto-deposito-flexi",
-  "bank": "Banca AideXa",
-  "products": [
-   "aidexa-flexi"
-  ],
-  "type": "pagina"
- },
- {
   "url": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
   "bank": "Cherry Bank",
   "products": [
@@ -342,5 +334,70 @@
    "finint"
   ],
   "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf",
+  "bank": "Banca AideXa",
+  "products": [
+   "aidexa-pronto"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf",
+  "bank": "Banca AideXa",
+  "products": [
+   "aidexa-libero"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf",
+  "bank": "Banca AideXa",
+  "products": [
+   "aidexa-flexi"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf",
+  "bank": "Banca Progetto",
+  "products": [
+   "progetto-libero"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf",
+  "bank": "Tyche Bank",
+  "products": [
+   "tyche-flex"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
+  "bank": "Igea Digital Bank",
+  "products": [
+   "igea"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+  "bank": "Tinaba (Banca Profilo)",
+  "products": [
+   "tinaba-start",
+   "tinaba-prem"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.bper.it/privati/investimenti-risparmio/d-piu",
+  "bank": "BPER Banca",
+  "products": [
+   "bper"
+  ],
+  "type": "pagina"
  }
 ]

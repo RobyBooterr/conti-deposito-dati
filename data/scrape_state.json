@@ -357,22 +357,6 @@
   },
   "checked": "2026-12-17"
  },
- "https://www.aidexa.it/en/conto-deposito-flexi": {
-  "sha": "a292c77312308597710ca28a0f762f6f1f557acc903817818f155f4f94a2b23b",
-  "anchors": {
-   "aidexa-flexi": {
-    "rates": {
-     "33g": {
-      "ctx": "X Risparmio Flexi gives you a rate of § gross annual interest and the possibility to have your savings in 32 days .",
-      "k": 0,
-      "j": 0,
-      "s": 2
-     }
-    }
-   }
-  },
-  "checked": "2026-12-17"
- },
  "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf": {
   "sha": "c17c503268596e25e8857075cac6825f9c4c8ebbab066fceabfd6eb6dc85ea87",
   "anchors": {
