@@ -118,7 +118,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <span class="grad" aria-hidden="true"></span><span>colore per colonna: rosso = tasso più basso, verde = più alto</span>
     <span><sup>p</sup> tasso promozionale</span>
     <span><span class="tag s">secondaria</span> dato da comparatore, non dal sito della banca</span>
-    <span><span class="tag n">non trovato</span> da inserire a mano</span>
+    <span>I conti senza nessun tasso sono solo nella scheda Da censire</span>
     <span><sup>m</sup> inserito o modificato a mano (schede Da censire e Da verificare)</span>
     <span><span class="tag ok">confermato a mano</span> conto da verificare controllato da un collega (scheda Da verificare)</span>
     <span><span class="tag a">aggiunta</span> banca non presente nell'elenco iniziale</span>
@@ -237,8 +237,10 @@ const stops=[[215,48,31],[254,224,139],[26,152,80]];
 function color(t){const s=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=stops[s],b=stops[s+1];const c=a.map((x,i)=>Math.round(x+(b[i]-x)*u));const lum=(.299*c[0]+.587*c[1]+.114*c[2])/255;return[`rgb(${c})`,lum<.55?'#fff':'#111']}
 function val(p,c,promo){if(promo&&p.promo&&p.promo[c]!=null)return[p.promo[c],true];const v=p.rates[c];return[v==null?null:v,false]}
 function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
+// i conti senza nessun tasso (né letto né inserito a mano) restano solo nella scheda Da censire
+const hasData=p=>C.some(c=>(p.rates||{})[c]!=null||(p.promo||{})[c]!=null);
 function rows(){const promo=$('promo').checked,sec=$('sec').checked;
-  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase();return D.products.filter(p=>(sec||p.kind!=='secondaria')&&(!oo||p.offer)&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
+  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase();return D.products.filter(p=>hasData(p)&&(sec||p.kind!=='secondaria')&&(!oo||p.offer)&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
 function render(){
   const R=rows();
   R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
@@ -283,7 +285,7 @@ $('t').addEventListener('mouseleave',()=>tip.style.display='none');
 ['promo','sec','onlyoff','showver'].forEach(id=>$(id).addEventListener('change',render));$('q').addEventListener('input',render);
 $('ref').addEventListener('change',e=>{refId=e.target.value;render()});
 $('copy').addEventListener('click',async()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;
-  const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...D.products.map(p=>[p.bank,p.product,...C.map(c=>fmt(p.rates[c])),p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
+  const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...D.products.filter(hasData).map(p=>[p.bank,p.product,...C.map(c=>fmt(p.rates[c])),p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
   try{await navigator.clipboard.writeText(lines.join('\n'));$('copied').textContent='CSV copiato negli appunti'}catch{$('copied').textContent='Copia non permessa da questo browser'}});
 async function loadXlsx(){if(window.ExcelJS)return;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src=XLSX_SRC;s.onload=ok;s.onerror=()=>ko(new Error('libreria Excel non caricata'));document.head.appendChild(s)})}
 const argb=css=>{const m=css.match(/\d+/g).map(Number);return'FF'+m.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()};
