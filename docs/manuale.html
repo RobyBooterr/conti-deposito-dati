@@ -61,7 +61,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <table>
 <tr><th>Scheda</th><th>A cosa serve</th></tr>
 <tr><td>Tabella tassi</td><td>Una riga per prodotto, una colonna per durata, colori dal rosso (tasso più basso della colonna) al verde (più alto). In fondo media, mediana, massimo e minimo. Clic su un'intestazione per ordinare; passando sopra una cella si leggono fonte, data e note.</td></tr>
-<tr><td>Variazioni</td><td>Confronto con una data scelta: tassi cambiati, durate aggiunte o tolte, prodotti nuovi, offerte iniziate o finite. Il primo dato disponibile è l'8/12/2026.</td></tr>
+<tr><td>Variazioni</td><td>Confronto con una data scelta, con la stessa griglia della tabella: solo i conti con modifiche e, nelle celle, la differenza del tasso in punti (verde rialzo, rosso ribasso; "nuova"/"tolta" per le durate). In fondo rialzi, ribassi e variazione media per durata; sotto, l'elenco dettagliato. Il primo dato disponibile è l'8/12/2026.</td></tr>
+<tr><td>Statistiche</td><td>Confronto del riferimento (Conto Rifugio) con il campione: tutte le banche, solo quelle dell'elenco iniziale, solo dati dai siti delle banche, oppure banche scelte a mano (la scelta resta salvata). Riquadri riassuntivi, grafico per durata (riferimento, mediana, fascia 25°–75° percentile, migliore), tabella per durata, classifica e andamento nel tempo per la durata scelta. Va anche nell'Excel (foglio Statistiche).</td></tr>
 <tr><td>Offerte speciali</td><td>Elenco delle promozioni in corso con le condizioni.</td></tr>
 <tr><td>Banche considerate</td><td>Quali banche sono incluse e perché, quali sono state aggiunte rispetto all'elenco iniziale.</td></tr>
 <tr><td>Da verificare</td><td>Conti il cui dato letto in automatico non è confermato: si confermano o si correggono a mano (nome e data).</td></tr>
@@ -111,6 +112,9 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 
 <h3>2.4 Statistiche e colori</h3>
 <p>Media, mediana, massimo e minimo si calcolano per colonna, solo sulle celle valorizzate delle righe visibili (rispettando i filtri). Le celle vuote non contano. I conti "da verificare" sono esclusi, salvo che siano stati confermati a mano o che si spunti "Mostra i conti da verificare". Il colore va dal rosso (minimo della colonna) al giallo al verde (massimo). La riga di riferimento predefinita è il Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+
+<h3>Statistiche</h3>
+<p>Il campione esclude il riferimento, gli altri prodotti della stessa banca e i conti da verificare non confermati. Con "Un valore per banca" ogni banca conta una volta con il suo tasso più alto per quella durata. Posizione = quanti conti del campione hanno un tasso più alto, più uno; "Batte il" = quota del campione con tasso più basso del riferimento. I percentili sono calcolati per interpolazione lineare. L'andamento usa le fotografie salvate in data\history\. Tutto è calcolato dalla pagina, senza IA e senza connessione.</p>
 
 <h3>2.5 Controllo automatico e regole di prudenza</h3>
 <ul>
