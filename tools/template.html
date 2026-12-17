@@ -76,6 +76,7 @@ input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;bo
 .savebar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
 .savebar .save{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 #chgman{margin-top:12px}
+.fix{float:right;min-height:0;padding:0 4px;margin-left:4px;font-size:13px;line-height:1.2;border:0;background:none;color:var(--soft);opacity:.55;cursor:pointer}.fix:hover,.fix:focus-visible{opacity:1;color:var(--acc)}
 .tag.a{color:#1f6f8b}
 td.d{font-weight:600}.chgk{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px}
 #st .figs{margin:0 0 14px}.stsvg{width:100%;height:auto;display:block}.stsvg text{font-size:12px;fill:var(--soft)}
@@ -125,6 +126,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <span>I conti senza nessun tasso sono solo nella scheda Da censire</span>
     <span><sup>m</sup> inserito o modificato a mano (schede Da censire e Da verificare)</span>
     <span><span class="tag ok">confermato a mano</span> conto da verificare controllato da un collega (scheda Da verificare)</span>
+    <span><span class="tag ok">corretto a mano</span> dato automatico corretto da un collega; <b>✎</b> sulla riga per correggere o segnalare un conto</span>
     <span><span class="tag a">aggiunta</span> banca non presente nell'elenco iniziale</span>
     <span><span class="tag n">da verificare</span> dato non confermato dalla fonte: escluso dalla tabella e dai calcoli finché un collega non lo conferma nella scheda Da verificare (o spunta "Mostra i conti da verificare")</span>
     <span>Clicca un'intestazione per ordinare.</span>
@@ -156,7 +158,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
   <section class="view" id="v-off" hidden><div class="panel scroll"><table id="offt"></table></div></section>
   <section class="view" id="v-uni" hidden><div class="panel" id="uni"></div></section>
   <section class="view" id="v-ver" hidden><div class="panel">
-    <p>Qui trovi i conti segnati "da verificare": il dato letto in automatico non è confermato dalla fonte, quindi il conto è escluso dalla tabella. Controlla i tassi sul sito della banca: se sono giusti spunta <b>Confermo i tassi</b>, se sono sbagliati correggili. Poi premi <b>Salva</b> una volta sola per tutti i conti della scheda: salva le conferme <span id="verwhere">su questo dispositivo</span> e crea una copia di backup (file <b>verifiche.js</b>). Serve il tuo nome. Il conto torna in tabella con l'etichetta <span class="tag ok">confermato a mano</span> (nome e data passando sopra) e resta in questa scheda finché la lettura automatica non lo conferma da sola. Se nel frattempo i dati letti cambiano, la conferma decade e il conto va ricontrollato.</p>
+    <p>Qui trovi i conti segnati "da verificare": il dato letto in automatico non è confermato dalla fonte, quindi il conto è escluso dalla tabella. Controlla i tassi sul sito della banca: se sono giusti spunta <b>Confermo i tassi</b>, se sono sbagliati correggili. Poi premi <b>Salva</b> una volta sola per tutti i conti della scheda: salva le conferme <span id="verwhere">su questo dispositivo</span> e crea una copia di backup (file <b>verifiche.js</b>). Serve il tuo nome. Il conto torna in tabella con l'etichetta <span class="tag ok">confermato a mano</span> (nome e data passando sopra) e resta in questa scheda finché la lettura automatica non lo conferma da sola. Se nel frattempo i dati letti cambiano, la conferma decade e il conto va ricontrollato. Anche un conto con dati automatici si può correggere o segnalare: premi <b>✎</b> sulla sua riga nella Tabella tassi e compare qui in cima.</p>
     <div class="savebar"><label>Il tuo nome <input type="text" id="verby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><button type="button" class="save" id="versave">Salva (con copia di backup)</button><span id="vermsg"></span></div>
     <div id="verlist"></div>
   </div></section>
@@ -200,8 +202,8 @@ const clone=x=>JSON.parse(JSON.stringify(x||{}));
 const LEG=window.KIT?clone(window.CONTI_MANUALI):{};
 let SH=window.KIT?Object.assign(clone(window.CONTI_MANUALI),clone(window.CONTI_CENSIRE),clone(window.CONTI_VERIFICHE)):null;
 const loadM=()=>{if(SH)return clone(SH);try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return{}}};
-const tabOf=id=>{const o=ORIG.find(x=>x.id===id);return o&&(o.stale||o.verify)?'ver':'cz'};
-const sub=(m,tab)=>Object.fromEntries(Object.entries(m).filter(([k])=>tabOf(k)===tab));
+const tabOf=(id,m)=>{const o=ORIG.find(x=>x.id===id);return o&&(o.stale||o.verify||(m&&m[id]&&m[id].flag)||(SH&&SH[id]&&SH[id].flag)||(LEG[id]&&LEG[id].flag))?'ver':'cz'};
+const sub=(m,tab)=>Object.fromEntries(Object.entries(m).filter(([k])=>tabOf(k,m)===tab));
 const jsText=(tab,obj)=>`// ${FILES[tab].name}.js - salvato il ${new Date().toLocaleString('it-IT')}\nwindow.${FILES[tab].v}=${JSON.stringify(obj,null,1)};\n`;
 const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`};
 const parseJs=t=>{t=t.trim();const i=t.indexOf('=');if(t[0]!=='{'&&i>0)t=t.slice(i+1);t=t.replace(/;\s*$/,'');const x=JSON.parse(t);return x.dati||x};
@@ -222,13 +224,13 @@ async function saveTab(tab,m){const F=FILES[tab];
   if(!SH){try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}
     try{const r=await saveFile(new TextEncoder().encode(jsText(tab,sub(m,tab))),`${F.name}_${stamp()}.js`);return'Salvato su questo dispositivo. Copia di backup: '+(r||'file scaricato').replace('File Excel','File')}
     catch(e){return'Salvato su questo dispositivo, ma la copia di backup non è riuscita: '+(e.message||e)}}
-  const ids=[...new Set([...Object.keys(SH),...Object.keys(m)])].filter(k=>tabOf(k)===tab&&(JSON.stringify(SH[k])!==JSON.stringify(m[k])||k in LEG));
+  const ids=[...new Set([...Object.keys(SH),...Object.keys(m)])].filter(k=>tabOf(k,m)===tab&&(JSON.stringify(SH[k])!==JSON.stringify(m[k])||k in LEG));
   try{const dir=await getDir(),disk=await readJs(dir,F.name+'.js');
     for(const k of ids){if(m[k])disk[k]=m[k];else delete disk[k]}
     const txt=jsText(tab,disk);await writeTxt(dir,F.name+'.js',txt);
     let bk='';try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`${F.name}_${stamp()}.js`,txt);bk=' Copia di backup in backup\\'+F.name+'_'+stamp()+'.js.'}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
     if(Object.keys(LEG).some(k=>tabOf(k)===tab)){Object.keys(LEG).filter(k=>tabOf(k)===tab).forEach(k=>delete LEG[k]);try{await writeTxt(dir,'manuali.js','window.CONTI_MANUALI='+JSON.stringify(LEG,null,1)+';\n')}catch(e){}}
-    Object.keys(SH).filter(k=>tabOf(k)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk);
+    Object.keys(SH).filter(k=>tabOf(k,m)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk);
     return`Salvato in ${F.name}.js nella cartella condivisa: lo vedono tutti ricaricando la pagina.`+bk}
   catch(e){return'Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova.'}}
 const ORIG=JSON.parse(JSON.stringify(D.products));
@@ -238,12 +240,15 @@ const dIt0=s=>s?s.split('-').reverse().join('/'):'';
 function applyM(){const M=loadM();D.products=JSON.parse(JSON.stringify(ORIG));
   for(const[id,m]of Object.entries(M)){let p=D.products.find(x=>x.id===id);
     if(!p){if(!m.bank)continue;p={id,bank:m.bank,product:m.product||'',rates:{},kind:'manuale',source:m.source||'',doc_date:m.date||'',notes:'',on_cc:false,initial:false,added_by_hand:true};D.products.push(p)}
+    const o0=ORIG.find(x=>x.id===id);
+    if(m.flag&&o0&&m.confirmed&&!confOk(m,o0)){p.notes=(p.notes?p.notes+' ':'')+'Correzione a mano di '+m.confirmed.by+' decaduta: il dato automatico è cambiato.';continue}
+    if(m.flag&&!m.confirmed){p.flagged='Segnalato da '+(m.by||'?')+' il '+dIt0(m.saved||m.date)+(m.note?': '+m.note:'');continue}
     p.manual=[];const r=p.rates||(p.rates={});
-    const ov=!!(p.stale||p.verify);for(const[c,v]of Object.entries(m.rates||{}))if(v!=null&&(r[c]==null||ov)){r[c]=v;p.manual.push(c)}
-    if(p.manual.length&&!Object.keys(r).some(c=>!p.manual.includes(c))){p.kind='manuale';if(m.source)p.source=m.source;if(m.date)p.doc_date=m.date}
+    const ov=!!(p.stale||p.verify||m.flag);for(const[c,v]of Object.entries(m.rates||{}))if(v!=null&&(r[c]==null||ov)){r[c]=v;p.manual.push(c);if(ov&&p.promo)delete p.promo[c]}
+    if(!m.flag&&p.manual.length&&!Object.keys(r).some(c=>!p.manual.includes(c))){p.kind='manuale';if(m.source)p.source=m.source;if(m.date)p.doc_date=m.date}
     if(m.note)p.notes=(p.notes?p.notes+' ':'')+'Nota manuale: '+m.note;
     const o=ORIG.find(x=>x.id===id);
-    if(o&&(o.stale||o.verify)&&confOk(m,o)){const c=m.confirmed;p.confirmed='Confermato a mano da '+c.by+' il '+dIt0(c.date)+(p.manual.length?' (modificati: '+p.manual.map(c=>D.column_labels[c]).join(', ')+')':' (tassi letti giusti)')+'. Motivo della verifica: '+(o.stale||o.verify);delete p.stale;delete p.verify;continue}
+    if(o&&(o.stale||o.verify||m.flag)&&confOk(m,o)){const c=m.confirmed;p.corrected=!!(m.flag&&p.manual.length);p.confirmed=(p.corrected?'Corretto':'Confermato')+' a mano da '+c.by+' il '+dIt0(c.date)+(p.manual.length?' (modificati: '+p.manual.map(c=>D.column_labels[c]).join(', ')+')':' (tassi letti giusti)')+(o.stale||o.verify?'. Motivo della verifica: '+(o.stale||o.verify):'. Dato automatico corretto dalla tabella.');delete p.stale;delete p.verify;continue}
     if(p.manual.length){const w='Inseriti a mano'+(m.by?' da '+m.by:'')+((m.saved||m.date)?' il '+(m.saved||m.date).split('-').reverse().join('/'):'')+': '+p.manual.map(c=>D.column_labels[c]).join(', ');p.verify=p.verify?w+'. '+p.verify:w}}}
 applyM();
 const XLSX_SRC='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
@@ -268,9 +273,9 @@ function render(){
   const head=`<thead><tr><th class="name" scope="col">Banca / prodotto</th>${C.map(c=>`<th scope="col" data-c="${c}" class="${c===sortCol?'on':''}" aria-sort="${c===sortCol?'descending':'none'}">${esc(L[c])}</th>`).join('')}<th scope="col" class="name">Offerta speciale</th><th scope="col" class="name">Fonte</th></tr></thead>`;
   const body=R.map(({p,v})=>{
     const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
-    const st=p.confirmed?`<span class="tag ok" title="${esc(p.confirmed)}">confermato a mano</span> `:(p.stale||p.verify)?`<span class="tag n" title="${esc(p.stale||p.verify)}">da verificare</span> `:'';
+    const st=p.confirmed?`<span class="tag ok" title="${esc(p.confirmed)}">${p.corrected?'corretto':'confermato'} a mano</span> `:p.flagged?`<span class="tag s" title="${esc(p.flagged)}">segnalato</span> `:(p.stale||p.verify)?`<span class="tag n" title="${esc(p.stale||p.verify)}">da verificare</span> `:'';
     const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):.5;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}${p.manual&&p.manual.includes(c)?'<sup>m</sup>':''}</td>`}).join('');
-    return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}">${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(p.offer||'')}"><div>${esc(p.offer||'')}</div></td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br><span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
+    return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}"><button type="button" class="fix" data-fix="${esc(p.id)}" title="Segnala o correggi questo conto" aria-label="Segnala o correggi ${esc(p.bank+' '+p.product)}">✎</button>${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(p.offer||'')}"><div>${esc(p.offer||'')}</div></td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br><span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
   const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td><td></td></tr>`;
   const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
   $('t').innerHTML=head+`<tbody>${body}</tbody>`+foot;
@@ -283,7 +288,7 @@ function headline(R,stats){
 }
 function fillRef(){$('ref').innerHTML=D.products.filter(p=>Object.keys(p.rates).length).map(p=>`<option value="${esc(p.id)}"${p.id===refId?' selected':''}>${esc(p.bank+' — '+p.product)}</option>`).join('')}
 const tip=$('tip');
-$('t').addEventListener('click',e=>{const th=e.target.closest('th[data-c]');if(th){sortCol=th.dataset.c;render()}});
+$('t').addEventListener('click',e=>{const fx=e.target.closest('button.fix');if(fx){openFix(fx.dataset.fix);return}const th=e.target.closest('th[data-c]');if(th){sortCol=th.dataset.c;render()}});
 $('t').addEventListener('mousemove',e=>{const td=e.target.closest('td.c[data-id]');if(!td){tip.style.display='none';return}
   const p=D.products.find(x=>x.id===td.dataset.id),c=td.dataset.c,promo=p.promo&&p.promo[c]!=null;
   tip.innerHTML=`<b>${esc(p.bank)}</b> · ${esc(p.product)}<br>${esc(L[c])}: ${fmt(p.rates[c])}${p.rates[c]!=null?'%':'—'}${promo?` · promo ${fmt(p.promo[c])}%`:''}<br>Fonte ${esc(p.kind)}, ${esc(dIt(p.doc_date))}${p.notes?'<br>'+esc(p.notes):''}`;
@@ -362,7 +367,7 @@ function changes(date){
 function manualLog(base){const M=loadM(),out=[];
   for(const[id,m]of Object.entries(M)){const day=m.saved||m.date||'';if(base&&day&&day<base)continue;const o=ORIG.find(x=>x.id===id),p=D.products.find(x=>x.id===id)||o||{bank:m.bank,product:m.product};if(!p)continue;
     const rs=Object.entries(m.rates||{}).filter(([,v])=>v!=null).map(([c,v])=>`${L[c]} ${fmt(v)}${o&&o.rates&&o.rates[c]!=null?' (letto '+fmt(o.rates[c])+')':''}`);
-    const tipo=!o?'Conto aggiunto a mano':m.confirmed?(rs.length?'Correzione e conferma':'Conferma dei tassi letti'):'Inserimento a mano';
+    const tipo=!o?'Conto aggiunto a mano':m.flag?(m.confirmed?(rs.length?'Correzione di un dato automatico':'Dato automatico confermato'):'Segnalazione'):m.confirmed?(rs.length?'Correzione e conferma':'Conferma dei tassi letti'):'Inserimento a mano';
     out.push({id,bank:p.bank||m.bank,product:p.product||m.product||'',tipo,det:rs.join(', ')||(m.confirmed?'tassi letti confermati':''),by:(m.confirmed&&m.confirmed.by)||m.by||'',day,note:m.note||'',valid:!m.confirmed||!o||confOk(m,o)})}
   return out.sort((a,b)=>(b.day||'').localeCompare(a.day||'')||a.bank.localeCompare(b.bank))}
 function dcol(d,mx){const t=Math.min(1,Math.abs(d)/(mx||1)),a=d>0?[216,240,222]:[249,214,220],b=d>0?[26,127,69]:[192,0,46],k=.25+.75*t;
@@ -402,28 +407,31 @@ if(window.AndroidBridge){const b=$('upd');b.hidden=false;b.addEventListener('cli
 window.onRefreshDone=m=>{$('copied').textContent=m};
 const isVer=p=>{const o=ORIG.find(x=>x.id===p.id);return!!(o&&(o.stale||o.verify))};
 function needs(p){return!isVer(p)&&(p.kind==='non trovato'||p.kind==='manuale'||p.added_by_hand||!Object.keys(ORIG.find(x=>x.id===p.id)?.rates||{}).length)}
-function renderVer(){const M=loadM(),P=ORIG.filter(o=>o.stale||o.verify).sort((a,b)=>a.bank.localeCompare(b.bank));
+const PF=new Set();// conti aperti con il pulsante ✎ della tabella, non ancora salvati
+function openFix(id){PF.add(id);renderVer();document.querySelector('.tabs button[data-v=ver]').click();const box=document.querySelector(`#verlist .cz[data-id="${CSS.escape(id)}"]`);if(box){box.scrollIntoView({behavior:'smooth',block:'center'});const i=box.querySelector('input[data-c]');if(i)i.focus({preventScroll:true})}}
+const isFlag=(o,M)=>!(o.stale||o.verify)&&(PF.has(o.id)||(M[o.id]&&M[o.id].flag));
+function renderVer(){const M=loadM(),P=ORIG.filter(o=>o.stale||o.verify||PF.has(o.id)||(M[o.id]&&M[o.id].flag)).sort((a,b)=>(isFlag(b,M)-isFlag(a,M))||a.bank.localeCompare(b.bank));
   $('verlist').innerHTML=P.length?P.map(o=>{const m=M[o.id]||{},ok=confOk(m,o),cur=c=>m.rates&&m.rates[c]!=null?m.rates[c]:o.rates[c];
     const old=m.confirmed&&!ok?' <span style="color:#c0002e">La conferma di '+esc(m.confirmed.by)+' del '+esc(dIt0(m.confirmed.date))+' è decaduta perché i dati letti sono cambiati: ricontrolla.</span>':'';
-    return`<div class="cz" data-id="${esc(o.id)}"><h3>${esc(o.bank)} · ${esc(o.product)}</h3><small>Da verificare: ${esc(o.stale||o.verify)}${o.source?` — <a href="${esc(o.source)}" target="_blank" rel="noopener">fonte</a>`:''}${o.notes?' — '+esc(o.notes):''}</small>
+    return`<div class="cz" data-id="${esc(o.id)}"><h3>${esc(o.bank)} · ${esc(o.product)}</h3><small>${isFlag(o,M)?'<span class="tag s">segnalato dalla tabella</span> Dato letto in automatico: correggi i valori sbagliati e premi Salva (oppure scrivi solo una nota per segnalarlo)':'Da verificare: '+esc(o.stale||o.verify)}${o.source?` — <a href="${esc(o.source)}" target="_blank" rel="noopener">fonte</a>`:''}${o.notes?' — '+esc(o.notes):''}</small>
     ${o.promo&&Object.keys(o.promo).length?`<small><br>Promozioni lette: ${C.filter(c=>o.promo[c]!=null).map(c=>esc(L[c])+' '+fmt(o.promo[c])).join(', ')}${o.offer?' ('+esc(o.offer)+')':''}</small>`:''}
     <div class="grid">${C.map(c=>`<label>${esc(L[c])}<input type="number" step="0.01" min="0" max="10" data-c="${c}" value="${cur(c)!=null?cur(c):''}" ${o.rates[c]!=null?`placeholder="${fmt(o.rates[c])}" title="Letto in automatico: ${fmt(o.rates[c])}"`:''}></label>`).join('')}</div>
-    <div class="conf"><label><input type="checkbox" data-k="conf" ${ok?'checked':''}> Confermo i tassi</label>${ok?`<span class="ok">Confermato da ${esc(m.confirmed.by)} il ${esc(dIt0(m.confirmed.date))}</span>`:''}${old}</div>
+    <div class="conf">${isFlag(o,M)?'':`<label><input type="checkbox" data-k="conf" ${ok?'checked':''}> Confermo i tassi</label>`}${ok?`<span class="ok">Confermato da ${esc(m.confirmed.by)} il ${esc(dIt0(m.confirmed.date))}</span>`:''}${old}</div>
     <div class="grid"><label class="wide">Nota<input type="text" data-k="note" value="${esc(m.note||'')}"></label></div>
     <button type="button" data-a="del">Annulla conferma e modifiche</button></div>`}).join(''):'<p>Nessun conto da verificare.</p>'}
 $('verlist').addEventListener('click',async e=>{const b=e.target.closest('button[data-a=del]');if(!b)return;const id=b.closest('.cz').dataset.id,M=loadM();
-  delete M[id];$('vermsg').textContent='Salvo…';$('vermsg').textContent='Conferma e modifiche annullate. '+await saveTab('ver',M);refreshAll()});
+  PF.delete(id);if(!M[id]){refreshAll();return}const was=M[id];delete M[id];$('vermsg').textContent='Salvo…';const r=await saveTab('ver',Object.assign(M,{}));refreshAll();$('vermsg').textContent=(was.flag?'Correzione annullata. ':'Conferma e modifiche annullate. ')+r});
 $('versave').addEventListener('click',async()=>{const M=loadM(),by=$('verby').value.trim(),today=new Date().toISOString().slice(0,10);let n=0,bad=0,need=0;const upd={};
   $('verlist').querySelectorAll('.cz[data-id]').forEach(box=>{const id=box.dataset.id,o=ORIG.find(x=>x.id===id),old=M[id]||{};
     const rates={};box.querySelectorAll('input[data-c]').forEach(i=>{const c=i.dataset.c;if(i.value==='')return;const v=parseFloat(i.value.replace(',','.'));if(!(v>=0&&v<=10)){bad++;return}if(o.rates[c]==null||Math.abs(v-o.rates[c])>1e-9)rates[c]=v});
-    const conf=box.querySelector('input[data-k=conf]').checked,note=box.querySelector('input[data-k=note]').value.trim();
-    const wasOk=confOk(old,o);if(JSON.stringify(old.rates||{})===JSON.stringify(rates)&&(old.note||'')===note&&conf===wasOk)return;
+    const fl=isFlag(o,M),cb=box.querySelector('input[data-k=conf]'),conf=!!(cb&&cb.checked),note=box.querySelector('input[data-k=note]').value.trim();
+    const wasOk=confOk(old,o);if(JSON.stringify(old.rates||{})===JSON.stringify(rates)&&(old.note||'')===note&&(fl||conf===wasOk))return;
     if(!conf&&!Object.keys(rates).length&&!note){if(M[id]){upd[id]=null;n++}return}
-    need++;const m={rates,saved:today,date:today,by,source:o.source||''};if(note)m.note=note;if(conf||Object.keys(rates).length)m.confirmed={by,date:today,of:sig(o)};upd[id]=m;n++});
+    need++;const m={rates,saved:today,date:today,by,source:o.source||''};if(fl)m.flag=true;if(note)m.note=note;if(conf||Object.keys(rates).length)m.confirmed={by,date:today,of:sig(o)};upd[id]=m;n++});
   if(bad){$('vermsg').textContent='Ci sono valori non validi (tra 0 e 10): correggili e premi di nuovo Salva';return}
   if(need&&!by){$('vermsg').textContent='Scrivi il tuo nome prima di salvare';$('verby').focus();return}
   if(!n){$('vermsg').textContent='Nessuna modifica da salvare';return}
-  for(const[k,v]of Object.entries(upd)){if(v)M[k]=v;else delete M[k]}try{if(by)localStorage.setItem('contiDepositoNome',by)}catch(e){}
+  for(const[k,v]of Object.entries(upd)){if(v)M[k]=v;else delete M[k];PF.delete(k)}try{if(by)localStorage.setItem('contiDepositoNome',by)}catch(e){}
   $('vermsg').textContent='Salvo…';const r=await saveTab('ver',M);refreshAll();$('vermsg').textContent=`${n} conti aggiornati. `+r});
 function renderCz(){const M=loadM(),P=D.products.filter(needs).sort((a,b)=>a.bank.localeCompare(b.bank));
   $('czlist').innerHTML=P.length?P.map(p=>{const m=M[p.id]||{},o=ORIG.find(x=>x.id===p.id)||{rates:{}};

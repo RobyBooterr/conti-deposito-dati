@@ -1006,15 +1006,15 @@
    "product": "ioinpiù vincolato",
    "rates": {
     "av": 0.75,
-    "6m": 3.0,
+    "6m": 4.0,
     "12m": 2.5,
     "24m": 2.0,
     "36m": 2.0
    },
    "kind": "ufficiale",
-   "source": "https://res.cloudinary.com/dlhhugvi8/image/upload/v1788442631/financial/Conto_Deposito_ioinpiu_FI_19_08_26_bf1fa1a56e.pdf",
-   "doc_date": "2026-08-19",
-   "notes": "Tassi per vincoli entro il 30/09/2026: possibile che siano scaduti. Il 16/12 facile.it cita una promo al 4% a 6 mesi per i privati, non confermata sul sito della banca.",
+   "source": "https://www.ioinbanca.it/download/19/fogli-informativi-conto-deposito/1414/conto-deposito-ioinpiu-fi.pdf",
+   "doc_date": "2026-12-17",
+   "notes": "Foglio informativo ioinpiù dalla pagina Trasparenza di ioinBanca (letto il 17/12/2026): tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi.",
    "on_cc": true,
    "auto_checked": "2026-12-17",
    "initial": true
