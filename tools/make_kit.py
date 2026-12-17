@@ -20,7 +20,7 @@ page = page.replace("<script>", '<script src="data.js"></script>\n<script>window
 start = page.index("XLSX_SRC=")
 end = page.index(";", start)
 page = page[:start] + "XLSX_SRC='exceljs.min.js'" + page[end:]
-(OUT / "index.html").write_text(page, encoding="utf-8")
+(OUT / "Confronta_conti.html").write_text(page, encoding="utf-8")
 r = requests.get("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js", timeout=60)
 r.raise_for_status()
 (OUT / "exceljs.min.js").write_bytes(r.content)

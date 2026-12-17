@@ -35,8 +35,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <h3>1.1 Contenuto dello zip</h3>
 <table>
 <tr><th>Cartella</th><th>Dove va</th><th>Contenuto</th></tr>
-<tr><td class="f">locale\</td><td>Sul PC che esegue l'estrazione (deve poter raggiungere i siti delle banche)</td><td>estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json, e la pagina (index.html, data.js, exceljs.min.js)</td></tr>
-<tr><td class="f">server\</td><td>Nella cartella di rete condivisa (es. disco F: visibile da Citrix)</td><td>index.html, Confronta_conti.html (stessa pagina), data.js, exceljs.min.js, icona ContiDeposito.ico</td></tr>
+<tr><td class="f">locale\</td><td>Sul PC che esegue l'estrazione (deve poter raggiungere i siti delle banche)</td><td>estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json, e la pagina (Confronta_conti.html, data.js, exceljs.min.js)</td></tr>
+<tr><td class="f">server\</td><td>Nella cartella di rete condivisa (es. disco F: visibile da Citrix)</td><td>Confronta_conti.html (la pagina), data.js, exceljs.min.js, icona ContiDeposito.ico</td></tr>
 </table>
 <div class="box">In rete non vanno mai copiati né cancellati <span class="f">censire.js</span>, <span class="f">verifiche.js</span> e la cartella <span class="f">backup</span> (e il vecchio <span class="f">manuali.js</span>): contengono i dati inseriti o confermati a mano dai colleghi e li crea la pagina. Non è nello zip, quindi estrarre una versione nuova non lo sovrascrive.</div>
 
@@ -52,7 +52,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <h3>1.3 Aggiornamento quotidiano</h3>
 <ol>
 <li>Sul PC l'aggiornamento parte da solo (o con doppio clic su <span class="f">aggiorna.bat</span>).</li>
-<li>Copia a mano <span class="f">data.js</span> da <span class="f">locale\</span> alla cartella di rete, sovrascrivendo quello vecchio. <span class="f">index.html</span> (anche come <span class="f">Confronta_conti.html</span>) ed <span class="f">exceljs.min.js</span> si ricopiano solo quando arriva un nuovo pacchetto. Non toccare <span class="f">manuali.js</span> in rete.</li>
+<li>Copia a mano <span class="f">data.js</span> da <span class="f">locale\</span> alla cartella di rete, sovrascrivendo quello vecchio. <span class="f">Confronta_conti.html</span> ed <span class="f">exceljs.min.js</span> si ricopiano solo quando arriva un nuovo pacchetto. Non toccare <span class="f">manuali.js</span> in rete.</li>
 <li>Nella pagina, sotto il titolo, la riga "Ultimo controllo automatico: data, ora (PC Windows) – variazioni, da verificare" conferma che il giro è avvenuto. Se la data resta ferma, l'estrazione non è partita.</li>
 </ol>
 <p>Ogni lunedì l'estrazione crea anche <span class="f">controllo-settimanale.txt</span>: si copia e si incolla in Copilot Chat (o in un'altra chat di IA) per una seconda verifica. L'IA segnala soltanto: i tassi non vengono cambiati in automatico.</p>
@@ -74,7 +74,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <ol>
 <li>Apri la scheda <b>Da censire</b> e scrivi il tuo nome nel campo "Il tuo nome".</li>
 <li>Nei riquadri dei conti inserisci i tassi (es. 3.25), la fonte (link) e una nota, poi premi una volta <b>Salva (con copia di backup)</b>: salva tutti i conti modificati della scheda.</li>
-<li>La prima volta Edge chiede di scegliere la cartella: scegli la <b>cartella di rete</b> (quella con index.html) e consenti la modifica.</li>
+<li>La prima volta Edge chiede di scegliere la cartella: scegli la <b>cartella di rete</b> (quella con Confronta_conti.html) e consenti la modifica.</li>
 <li>Il dato viene salvato in <span class="f">censire.js</span> (scheda Da censire) o <span class="f">verifiche.js</span> (scheda Da verificare) nella cartella di rete e lo vedono tutti ricaricando la pagina; ogni salvataggio lascia anche una copia con data e ora in <span class="f">backup\</span>. Nell'app e nel browser i dati restano sul dispositivo e la copia di backup è il file .js scaricato, che si può importare altrove con "Importa da un file di backup". In tabella il dato compare con il segno <sup>m</sup>; nella scheda Variazioni c'è il riepilogo di inserimenti e conferme a mano (anche nell'Excel).</li>
 </ol>
 <h3>1.6 Confermare o correggere un conto da verificare</h3>
@@ -132,8 +132,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <h3>3.1 Architettura</h3>
 <pre>PC locale (rete verso le banche)             Cartella di rete (Citrix)
  pianifica.bat -> aggiorna.bat                copia manuale di data.js       
-   estrazione.exe                              index.html, data.js, exceljs.min.js     
-     legge sources.json + simulatori            -> Confronta_conti.html
+   estrazione.exe                              Confronta_conti.html, data.js, exceljs  
+     legge sources.json + simulatori                                     
      aggiorna data\rates.json                 censire.js, verifiche.js (dati a mano) 
      scrive data.js / data.json, log          Pagina: HTML + JavaScript, nessun server</pre>
 <p>Esiste anche una copia su GitHub (repository <span class="f">RobyBooterr/conti-deposito-dati</span>) che esegue lo stesso script ogni giorno e alimenta l'app Android. Il pacchetto Windows funziona in modo indipendente.</p>
@@ -149,7 +149,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td class="f">data\logos.json</td><td>Loghi di banche e prodotti (immagini incluse, nessun accesso a internet dalla pagina).</td></tr>
 <tr><td class="f">data\manual.json</td><td>Facoltativo: correzioni che vincono sul dato automatico per tutti (esempio in manual.example.json).</td></tr>
 <tr><td class="f">data.js / data.json</td><td>Dati pronti per la pagina (data.js) e per l'app (data.json).</td></tr>
-<tr><td class="f">index.html, exceljs.min.js</td><td>Pagina e libreria per l'esportazione Excel, in locale.</td></tr>
+<tr><td class="f">Confronta_conti.html, exceljs.min.js</td><td>Pagina e libreria per l'esportazione Excel, in locale.</td></tr>
 <tr><td class="f">censire.js, verifiche.js</td><td>Solo in rete: inserimenti (Da censire) e conferme/correzioni (Da verificare) condivisi, scritti dalla pagina. Copie in backup\ a ogni salvataggio. manuali.js è la versione precedente.</td></tr>
 </table>
 

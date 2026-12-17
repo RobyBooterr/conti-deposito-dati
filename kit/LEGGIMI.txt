@@ -5,9 +5,9 @@ Lo zip ha due cartelle:
 
 locale\   va sul TUO PC (dove l'estrazione riesce a raggiungere i siti delle banche).
           Contiene: estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json,
-          e la pagina (index.html, data.js, exceljs.min.js) per vederla anche in locale.
+          e la pagina (Confronta_conti.html, data.js, exceljs.min.js) per vederla anche in locale.
 server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
-          Contiene: index.html e Confronta_conti.html (stessa pagina), data.js, exceljs.min.js,
+          Contiene: Confronta_conti.html (la pagina), data.js, exceljs.min.js,
           ContiDeposito.ico (icona per il collegamento:
           tasto destro sul collegamento > Proprietà > Cambia icona > Sfoglia).
           In rete NON vanno messi né cancellati censire.js, verifiche.js, la cartella backup e il vecchio
@@ -17,8 +17,8 @@ server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
 Flusso giornaliero
 1. Sul PC: aggiorna.bat (o in automatico con pianifica.bat) aggiorna locale\data.js.
 2. Copia a mano da locale\ alla cartella di rete il file data.js (sovrascrivendolo).
-   index.html ed exceljs.min.js vanno ricopiati solo quando arriva un nuovo pacchetto
-   (index.html anche come Confronta_conti.html). Non toccare censire.js, verifiche.js e backup\ in rete.
+   Confronta_conti.html ed exceljs.min.js vanno ricopiati solo quando arriva un nuovo pacchetto
+   (index.html delle versioni precedenti si può cancellare). Non toccare censire.js, verifiche.js e backup\ in rete.
 3. Apri la pagina in rete e controlla la riga "Ultimo controllo automatico": deve avere
    la data e l'ora dell'ultimo aggiornamento fatto sul PC.
 
@@ -31,7 +31,7 @@ estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simul
                    esterno oltre ai siti delle banche, nessuna installazione.
 aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt.
 pianifica.bat      Crea un'attività pianificata di Windows che lancia aggiorna.bat ogni giorno alle 7:00.
-index.html         La pagina con tabella colorata, Variazioni, Offerte speciali, Banche considerate
+Confronta_conti.html La pagina con tabella colorata, Variazioni, Offerte speciali, Banche considerate
                    ed Esporta Excel. Si apre con un browser: da questa cartella, da una cartella di rete
                    o dal server web interno.
 data.js, data.json I dati letti dalla pagina (data.js) e dall'app per telefono (data.json).
@@ -50,7 +50,7 @@ Come si usa
 1. Copia la cartella dove deve stare, per esempio nella cartella del server web interno.
 2. Fai doppio clic su aggiorna.bat per un primo giro (1-3 minuti). Controlla log.txt e data\last_run.md.
 3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
-4. Apri index.html nel browser.
+4. Apri Confronta_conti.html nel browser.
 5. Ogni lunedì apri controllo-settimanale.txt, copia tutto e incollalo in Copilot Chat:
    ricontrolla sul sito della banca solo le righe che ti segnala.
 6. Schede "Da censire" (conti senza dati) e "Da verificare" (conti da confermare o correggere):
@@ -67,7 +67,7 @@ Per l'IT
   HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).
 - Nessun dato in uscita: non invia nulla, scarica solo pagine pubbliche.
 - Scrive solo dentro questa cartella.
-- La pagina index.html è statica (HTML + JavaScript), non ha bisogno di un server applicativo.
+- La pagina Confronta_conti.html è statica (HTML + JavaScript), non ha bisogno di un server applicativo.
   Il browser carica solo i caratteri Google Fonts da internet; se bloccati usa i caratteri di sistema.
 - Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
 

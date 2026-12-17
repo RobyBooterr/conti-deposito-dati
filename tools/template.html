@@ -192,7 +192,7 @@ let D=/*__DATA__*/null;
 try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&((x.last_run&&x.last_run.at)||x.checked_on)>=((D.last_run&&D.last_run.at)||D.checked_on))D=x}}catch(e){}
 const MK='contiDepositoManuali';
 // Salvataggi: un file .js per scheda. Da censire -> censire.js (window.CONTI_CENSIRE), Da verificare -> verifiche.js (window.CONTI_VERIFICHE).
-// Pacchetto Windows (window.KIT): i file stanno nella cartella condivisa accanto a index.html (li vedono tutti) e a ogni salvataggio
+// Pacchetto Windows (window.KIT): i file stanno nella cartella condivisa accanto a Confronta_conti.html (li vedono tutti) e a ogni salvataggio
 // se ne fa una copia in backup\. Altrove (app, browser) i dati restano nel dispositivo e il backup è il file scaricato.
 // manuali.js (versione precedente) viene ancora letto e svuotato man mano.
 const FILES={cz:{name:'censire',v:'CONTI_CENSIRE'},ver:{name:'verifiche',v:'CONTI_VERIFICHE'}};
@@ -210,9 +210,9 @@ const idb=(mode,fn)=>new Promise((ok,ko)=>{const r=indexedDB.open('contiDeposito
 async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))}catch(e){}
   if(h&&(await h.queryPermission({mode:'readwrite'})==='granted'||await h.requestPermission({mode:'readwrite'})==='granted'))return h;
   if(!window.showDirectoryPicker)throw new Error('questo browser non può scrivere nella cartella: usa Edge o Chrome');
-  alertMsg('Scegli la cartella condivisa del confronto (quella con index.html) e consenti la modifica.');
+  alertMsg('Scegli la cartella condivisa del confronto (quella con Confronta_conti.html) e consenti la modifica.');
   h=await window.showDirectoryPicker({mode:'readwrite'});
-  try{await h.getFileHandle('index.html')}catch(e){throw new Error('nella cartella scelta non c\'è index.html')}
+  let okf=false;for(const n of['Confronta_conti.html','index.html'])try{await h.getFileHandle(n);okf=true;break}catch(e){}if(!okf)throw new Error('nella cartella scelta non c\'è Confronta_conti.html')
   try{await idb('readwrite',st=>st.put(h,'dir'))}catch(e){}return h}
 const alertMsg=t=>['czmsg','vermsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t});
 async function readJs(dir,name){try{const f=await(await dir.getFileHandle(name)).getFile();return parseJs(await f.text())||{}}catch(e){return{}}}
