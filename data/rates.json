@@ -318,9 +318,9 @@
    "notes": "3,55% fino al 31/03/2028, poi 1%. Solo nuovi clienti. Svincolo con preavviso di 32 giorni.",
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
+   "auto_checked": "2026-12-17",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "stale": "Il 2026-12-17 il controllo automatico non ha ritrovato: 33g"
   },
   {
    "id": "solution-yes",
@@ -1370,5 +1370,11 @@
   "rule": "Si considerano tutte le banche presenti su ConfrontaConti con un conto deposito. Una banca che esce da ConfrontaConti resta in tabella con i dati presi dal suo sito.",
   "left": []
  },
- "auto_checked_on": "2026-12-17"
+ "auto_checked_on": "2026-12-17",
+ "last_run": {
+  "at": "2026-12-17T08:44",
+  "where": "GitHub",
+  "changes": 0,
+  "problems": 6
+ }
 }

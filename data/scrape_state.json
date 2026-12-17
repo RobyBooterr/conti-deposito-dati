@@ -371,7 +371,7 @@
     }
    }
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-17"
  },
  "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf": {
   "sha": "c17c503268596e25e8857075cac6825f9c4c8ebbab066fceabfd6eb6dc85ea87",
@@ -1861,7 +1861,7 @@
   "checked": "2026-12-17"
  },
  "https://www.bancapromos.it/it/retail/privati/conti/contodepositoonline": {
-  "sha": "3bf8b201319d0f632ca51a3cb99387abe7c7f0320fa348f351a7c91c11463e94",
+  "sha": "b96749323a6a4de6752021850cce757215639365dfc46215f62066d98af7549f",
   "anchors": {
    "promos": {
     "rates": {
