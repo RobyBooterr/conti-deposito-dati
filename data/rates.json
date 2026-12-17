@@ -441,7 +441,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Fonte non raggiungibile il 2026-12-17"
   },
   {
    "id": "cf-young-ns",
@@ -462,7 +463,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Fonte non raggiungibile il 2026-12-17"
   },
   {
    "id": "cf-sv",
@@ -482,7 +484,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Fonte non raggiungibile il 2026-12-17"
   },
   {
    "id": "cf-young-sv",
@@ -502,7 +505,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Fonte non raggiungibile il 2026-12-17"
   },
   {
    "id": "cherry-vinc",
@@ -521,9 +525,8 @@
    "source": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
    "doc_date": "2026-11-20",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17",
+   "initial": true
   },
   {
    "id": "cherry-recall",
@@ -537,9 +540,8 @@
    "source": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
    "doc_date": "2026-11-19",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17",
+   "initial": true
   },
   {
    "id": "tyche",
@@ -1279,7 +1281,8 @@
    "on_cc": true,
    "initial": false,
    "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online.",
-   "auto_checked": "2026-12-17"
+   "auto_checked": "2026-12-17",
+   "stale": "Fonte non raggiungibile il 2026-12-17"
   },
   {
    "id": "etica",
@@ -1399,9 +1402,9 @@
  },
  "auto_checked_on": "2026-12-17",
  "last_run": {
-  "at": "2026-12-17T15:18",
+  "at": "2026-12-17T15:57",
   "where": "GitHub",
   "changes": 0,
-  "problems": 7
+  "problems": 8
  }
 }
