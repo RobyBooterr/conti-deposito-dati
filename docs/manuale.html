@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Confronto tassi conti deposito – Manuale</title>
+<style>
+@page{size:A4;margin:18mm 16mm}
+body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#1a1a1a}
+h1{font-size:22pt;margin:0 0 4mm;color:#8c1830}
+h2{font-size:15pt;color:#8c1830;border-bottom:2px solid #8c1830;padding-bottom:2mm;margin-top:0;page-break-before:always}
+h2.first{page-break-before:auto}
+h3{font-size:11.5pt;margin:6mm 0 2mm}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:9.5pt}
+th,td{border:1px solid #ccc;padding:1.5mm 2mm;text-align:left;vertical-align:top}
+th{background:#f1e6e8}
+code,.f{font-family:"DejaVu Sans Mono",monospace;font-size:9pt;background:#f4f4f4;padding:0 1mm}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;padding:3mm;white-space:pre-wrap}
+.box{border-left:4px solid #8c1830;background:#faf3f4;padding:2mm 4mm;margin:3mm 0}
+.toc li{margin:1mm 0}
+.cover{height:240mm;display:flex;flex-direction:column;justify-content:center}
+.small{color:#555;font-size:9pt}
+</style></head><body>
+
+<div class="cover">
+<h1>Confronto tassi conti deposito</h1>
+<p style="font-size:13pt">Manuale: parte tecnica, metodologia e guida utente</p>
+<p class="small">Versione del 17/12/2026. Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+<ol class="toc">
+<li><b>Guida utente</b>: installazione, aggiornamento, copia in rete, uso della pagina</li>
+<li><b>Metodologia</b>: quali banche, quali fonti, come si leggono i numeri</li>
+<li><b>Parte tecnica</b>: architettura, file, estrazione, log, manutenzione</li>
+</ol>
+<p class="small">I dati sono indicativi, raccolti dai siti delle banche e, dove non disponibili, da comparatori. Verificare sempre le condizioni sul sito della banca. Non costituisce consulenza finanziaria.</p>
+</div>
+
+<h2>1. Guida utente</h2>
+
+<h3>1.1 Contenuto dello zip</h3>
+<table>
+<tr><th>Cartella</th><th>Dove va</th><th>Contenuto</th></tr>
+<tr><td class="f">locale\</td><td>Sul PC che esegue l'estrazione (deve poter raggiungere i siti delle banche)</td><td>estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json, e la pagina (index.html, data.js, exceljs.min.js)</td></tr>
+<tr><td class="f">server\</td><td>Nella cartella di rete condivisa (es. disco F: visibile da Citrix)</td><td>index.html, Confronta_conti.html (stessa pagina), data.js, exceljs.min.js, copia_da_pc.bat, origine.esempio.txt, icona</td></tr>
+</table>
+<div class="box">In rete non va mai copiato né cancellato <span class="f">manuali.js</span>: contiene i dati inseriti a mano dai colleghi e lo crea la pagina. Non è nello zip, quindi estrarre una versione nuova non lo sovrascrive.</div>
+
+<h3>1.2 Prima installazione</h3>
+<ol>
+<li>Estrai <span class="f">locale\</span> sul PC, ad esempio in <span class="f">Documenti\ContiDeposito\locale</span>.</li>
+<li>Doppio clic su <span class="f">aggiorna.bat</span>: il primo giro dura 1-3 minuti. Controlla <span class="f">log.txt</span> e <span class="f">data\esecuzioni.log</span> (deve comparire una riga "OK").</li>
+<li>Doppio clic su <span class="f">pianifica.bat</span>: crea l'attività di Windows che lancia l'aggiornamento ogni giorno alle 7:00. Se a quell'ora il PC è spento, parte appena lo si accende.</li>
+<li>Copia il contenuto di <span class="f">server\</span> nella cartella di rete.</li>
+<li>In rete rinomina <span class="f">origine.esempio.txt</span> in <span class="f">origine.txt</span> e scrivici, su una sola riga, il percorso della cartella locale come la vede Citrix, ad esempio <span class="f">\\Client\C$\Users\NOMEUTENTE\Documents\ContiDeposito\locale</span>.</li>
+<li>Crea sul desktop un collegamento a <span class="f">Confronta_conti.html</span> in rete e assegna l'icona (tasto destro &gt; Proprietà &gt; Cambia icona).</li>
+</ol>
+
+<h3>1.3 Aggiornamento quotidiano</h3>
+<ol>
+<li>Sul PC l'aggiornamento parte da solo (o con doppio clic su <span class="f">aggiorna.bat</span>).</li>
+<li>In Citrix, nella cartella di rete, doppio clic su <span class="f">copia_da_pc.bat</span>: copia la pagina e i dati aggiornati e annota l'esito in <span class="f">copie.log</span>.</li>
+<li>Nella pagina, sotto il titolo, la riga "Ultimo controllo automatico: data, ora (PC Windows) – variazioni, da verificare" conferma che il giro è avvenuto. Se la data resta ferma, l'estrazione non è partita.</li>
+</ol>
+<p>Ogni lunedì l'estrazione crea anche <span class="f">controllo-settimanale.txt</span>: si copia e si incolla in Copilot Chat (o in un'altra chat di IA) per una seconda verifica. L'IA segnala soltanto: i tassi non vengono cambiati in automatico.</p>
+
+<h3>1.4 Le schede della pagina</h3>
+<table>
+<tr><th>Scheda</th><th>A cosa serve</th></tr>
+<tr><td>Tabella tassi</td><td>Una riga per prodotto, una colonna per durata, colori dal rosso (tasso più basso della colonna) al verde (più alto). In fondo media, mediana, massimo e minimo. Clic su un'intestazione per ordinare; passando sopra una cella si leggono fonte, data e note.</td></tr>
+<tr><td>Variazioni</td><td>Confronto con una data scelta: tassi cambiati, durate aggiunte o tolte, prodotti nuovi, offerte iniziate o finite. Il primo dato disponibile è l'8/12/2026.</td></tr>
+<tr><td>Offerte speciali</td><td>Elenco delle promozioni in corso con le condizioni.</td></tr>
+<tr><td>Banche considerate</td><td>Quali banche sono incluse e perché, quali sono state aggiunte rispetto all'elenco iniziale.</td></tr>
+<tr><td>Da censire</td><td>Conti senza dati e conti "da verificare", con i campi per inserire i tassi a mano.</td></tr>
+</table>
+<p>Comandi sopra la tabella: <b>Cerca</b> (per nome di banca o prodotto), <b>Solo con offerte speciali</b>, <b>Mostra i conti da verificare</b>, <b>Includi promozioni</b> (usa il tasso promozionale dove c'è), <b>Includi fonti secondarie</b> (dati da comparatori), <b>Riferimento</b> (riga evidenziata), <b>Esporta Excel</b> (file .xlsx con colori, statistiche e variazioni), <b>Copia CSV</b>.</p>
+
+<h3>1.5 Inserire o correggere dati a mano</h3>
+<ol>
+<li>Apri la scheda <b>Da censire</b> e scrivi il tuo nome nel campo "Il tuo nome".</li>
+<li>Nel riquadro del conto inserisci i tassi (es. 3.25), la fonte (link) e una nota, poi <b>Salva</b>.</li>
+<li>La prima volta Edge chiede di scegliere la cartella: scegli la <b>cartella di rete</b> (quella con index.html) e consenti la modifica.</li>
+<li>Il dato viene salvato in <span class="f">manuali.js</span> e lo vedono tutti ricaricando la pagina. In tabella compare con il segno <sup>m</sup> e il tag "da verificare – inseriti a mano da …".</li>
+</ol>
+<p>Per aggiungere un conto che non c'è usa "Aggiungi un conto che non c'è". "Salva i miei inserimenti" produce una copia di sicurezza in un file.</p>
+
+<h2>2. Metodologia</h2>
+
+<h3>2.1 Universo delle banche</h3>
+<p>Sono considerate tutte le banche presenti su ConfrontaConti che offrono un conto deposito, più quelle dell'elenco iniziale. Una banca che esce da ConfrontaConti resta in tabella con i dati presi dal suo sito. ConfrontaConti serve solo come elenco: i tassi vengono dalle banche. Il campo "aggiunta" indica le banche non presenti nell'elenco iniziale.</p>
+
+<h3>2.2 Fonti e loro priorità</h3>
+<ol>
+<li><b>Simulatore</b> sul sito della banca, dove esiste (illimity, Banca Ifis, Imprebanca, ViviBanca): è il dato che il cliente vede.</li>
+<li><b>Pagina prodotto</b> sul sito della banca.</li>
+<li><b>Foglio informativo</b> (documento di trasparenza).</li>
+<li><b>Comparatori</b> (sostariffe, qualebanca, ecc.) solo se le fonti della banca non sono leggibili: il prodotto è segnato "secondaria" e si può escludere con l'apposito filtro.</li>
+</ol>
+<p>Un prodotto letto per intero da una fonte non viene riletto da quelle successive. Nessun tasso viene mai stimato o inventato: se manca, la cella resta vuota.</p>
+
+<h3>2.3 Colonne</h3>
+<table>
+<tr><th>Colonna</th><th>Significato</th></tr>
+<tr><td>A vista</td><td>Tasso sulle somme libere, disponibili subito.</td></tr>
+<tr><td>33gg</td><td>Conti con preavviso di 32-33 giorni per riavere le somme (es. Ifis Like, Cherry Recall, AideXa Flexi, Conto Progetto, Banca Sistema Flessibile).</td></tr>
+<tr><td>3m … 60m</td><td>Vincoli per la durata indicata. Durate fuori griglia vanno nella più vicina (es. 185 giorni = 6m, 364 giorni = 12m).</td></tr>
+</table>
+<p>I tassi sono lordi annui nominali, prima della ritenuta del 26% e del bollo. Le promozioni sono segnate con <sup>p</sup>; con "Includi promozioni" spento si usa il tasso base.</p>
+
+<h3>2.4 Statistiche e colori</h3>
+<p>Media, mediana, massimo e minimo si calcolano per colonna, solo sulle celle valorizzate delle righe visibili (rispettando i filtri). Le celle vuote non contano. I conti "da verificare" sono esclusi, salvo che si spunti "Mostra i conti da verificare". Il colore va dal rosso (minimo della colonna) al giallo al verde (massimo). La riga di riferimento predefinita è il Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+
+<h3>2.5 Controllo automatico e regole di prudenza</h3>
+<ul>
+<li>Ogni giorno lo script rilegge le fonti. Un valore viene aggiornato solo se resta tra 0% e 10% e non cambia di più di 1,5 punti in un giorno; altrimenti viene scartato e segnalato.</li>
+<li>Se un valore letto in precedenza non si ritrova più, o la fonte non è raggiungibile, il prodotto è segnato <b>da verificare</b> e resta col valore dell'ultima verifica.</li>
+<li>Un dato inserito a mano è sempre "da verificare" e vale finché la banca non pubblica un dato leggibile, che ha la precedenza.</li>
+<li>Quando qualcosa cambia viene salvata una fotografia in <span class="f">data\history\</span>, usata dalla scheda Variazioni.</li>
+</ul>
+
+<h2>3. Parte tecnica</h2>
+
+<h3>3.1 Architettura</h3>
+<pre>PC locale (rete verso le banche)             Cartella di rete (Citrix)
+ pianifica.bat -> aggiorna.bat               copia_da_pc.bat (legge origine.txt)
+   estrazione.exe                              copia index.html, data.js, exceljs.min.js
+     legge sources.json + simulatori            -> Confronta_conti.html
+     aggiorna data\rates.json                 manuali.js (dati inseriti dai colleghi)
+     scrive data.js / data.json, log          Pagina: HTML + JavaScript, nessun server</pre>
+<p>Esiste anche una copia su GitHub (repository <span class="f">RobyBooterr/conti-deposito-dati</span>) che esegue lo stesso script ogni giorno e alimenta l'app Android. Il pacchetto Windows funziona in modo indipendente.</p>
+
+<h3>3.2 File</h3>
+<table>
+<tr><th>File</th><th>Ruolo</th></tr>
+<tr><td class="f">estrazione.exe</td><td>Script di estrazione (Python compilato con PyInstaller). Nessuna IA, nessun servizio esterno oltre ai siti delle banche. Usa proxy e certificati di Windows.</td></tr>
+<tr><td class="f">sources.json</td><td>Elenco delle fonti: URL, banca, prodotti coperti, tipo (pagina o foglio informativo), in ordine di priorità.</td></tr>
+<tr><td class="f">data\rates.json</td><td>Dati correnti: prodotti, tassi, promozioni, offerte, fonti, note, stato.</td></tr>
+<tr><td class="f">data\scrape_state.json</td><td>Memoria dello script: impronta dei documenti e "ancore" per rileggere i tassi.</td></tr>
+<tr><td class="f">data\history\</td><td>Fotografie storiche per le Variazioni.</td></tr>
+<tr><td class="f">data\logos.json</td><td>Loghi di banche e prodotti (immagini incluse, nessun accesso a internet dalla pagina).</td></tr>
+<tr><td class="f">data\manual.json</td><td>Facoltativo: correzioni che vincono sul dato automatico per tutti (esempio in manual.example.json).</td></tr>
+<tr><td class="f">data.js / data.json</td><td>Dati pronti per la pagina (data.js) e per l'app (data.json).</td></tr>
+<tr><td class="f">index.html, exceljs.min.js</td><td>Pagina e libreria per l'esportazione Excel, in locale.</td></tr>
+<tr><td class="f">manuali.js</td><td>Solo in rete: inserimenti a mano condivisi, scritti dalla pagina.</td></tr>
+</table>
+
+<h3>3.3 Come lo script legge i tassi</h3>
+<p>Per ogni fonte lo script scarica la pagina o il PDF, ne estrae il testo e cerca i tassi con delle <b>ancore</b>: per ogni valore noto memorizza il contesto della riga (con i numeri sostituiti), la posizione e l'etichetta della durata vicina. Al giro successivo ritrova la stessa riga e legge il nuovo numero. Se il documento cambia impaginazione, le ancore vengono ricalcolate; se un valore non si ritrova, il prodotto diventa "da verificare". Per i simulatori sono presenti lettori specifici che interpretano i dati strutturati del sito.</p>
+
+<h3>3.4 Log e verifiche</h3>
+<table>
+<tr><th>File</th><th>Contenuto</th></tr>
+<tr><td class="f">log.txt</td><td>Ogni esecuzione tra "Avvio" e "Fine": data, ora, utente, PC, output dello script, codice di uscita (0 = riuscito).</td></tr>
+<tr><td class="f">data\esecuzioni.log</td><td>Una riga per giro: "OK – n variazioni, n da verificare, n fonti lette" oppure "ERRORE – motivo".</td></tr>
+<tr><td class="f">data\last_run.md</td><td>Elenco delle variazioni e dei problemi dell'ultimo giro.</td></tr>
+<tr><td class="f">copie.log</td><td>In rete: esito di ogni copia da PC.</td></tr>
+<tr><td class="f">controllo-settimanale.txt</td><td>Testo per la verifica settimanale con una chat di IA.</td></tr>
+</table>
+
+<h3>3.5 Note per l'IT</h3>
+<ul>
+<li>Rete: solo richieste HTTPS in uscita verso i siti delle banche elencati in sources.json. Nessun dato inviato all'esterno.</li>
+<li>L'estrazione scrive solo nella propria cartella. La pagina è statica e non richiede un server applicativo.</li>
+<li>La scrittura di manuali.js dalla pagina usa l'API File System Access di Edge/Chrome, con permesso concesso dall'utente sulla cartella.</li>
+<li>L'attività pianificata si chiama "Conti deposito - aggiornamento tassi"; si rimuove con <span class="f">schtasks /Delete /TN "Conti deposito - aggiornamento tassi" /F</span>.</li>
+</ul>
+
+<h3>3.6 Manutenzione</h3>
+<ul>
+<li><b>Nuova banca o fonte</b>: aggiungere il prodotto in data\rates.json e la fonte in sources.json (prima le pagine, poi i fogli informativi).</li>
+<li><b>Fonte che cambia indirizzo</b>: il prodotto compare "da verificare"; aggiornare l'URL in sources.json.</li>
+<li><b>Nuova versione del pacchetto</b>: estrarre locale\ sopra la cartella del PC (data\ viene aggiornata) e server\ in rete, senza toccare manuali.js e origine.txt.</li>
+<li>La procedura dettagliata per chi aggiorna i dati è in ISTRUZIONI.md nel repository.</li>
+</ul>
+</body></html>
