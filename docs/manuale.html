@@ -64,7 +64,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td>Variazioni</td><td>Confronto con una data scelta: tassi cambiati, durate aggiunte o tolte, prodotti nuovi, offerte iniziate o finite. Il primo dato disponibile è l'8/12/2026.</td></tr>
 <tr><td>Offerte speciali</td><td>Elenco delle promozioni in corso con le condizioni.</td></tr>
 <tr><td>Banche considerate</td><td>Quali banche sono incluse e perché, quali sono state aggiunte rispetto all'elenco iniziale.</td></tr>
-<tr><td>Da censire</td><td>Conti senza dati e conti "da verificare", con i campi per inserire i tassi a mano.</td></tr>
+<tr><td>Da verificare</td><td>Conti il cui dato letto in automatico non è confermato: si confermano o si correggono a mano (nome e data).</td></tr>
+<tr><td>Da censire</td><td>Conti senza dati, con i campi per inserire i tassi a mano.</td></tr>
 </table>
 <p>Comandi sopra la tabella: <b>Cerca</b> (per nome di banca o prodotto), <b>Solo con offerte speciali</b>, <b>Mostra i conti da verificare</b>, <b>Includi promozioni</b> (usa il tasso promozionale dove c'è), <b>Includi fonti secondarie</b> (dati da comparatori), <b>Riferimento</b> (riga evidenziata), <b>Esporta Excel</b> (file .xlsx con colori, statistiche e variazioni), <b>Copia CSV</b>.</p>
 
@@ -74,6 +75,14 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <li>Nel riquadro del conto inserisci i tassi (es. 3.25), la fonte (link) e una nota, poi <b>Salva</b>.</li>
 <li>La prima volta Edge chiede di scegliere la cartella: scegli la <b>cartella di rete</b> (quella con index.html) e consenti la modifica.</li>
 <li>Il dato viene salvato in <span class="f">manuali.js</span> e lo vedono tutti ricaricando la pagina. In tabella compare con il segno <sup>m</sup> e il tag "da verificare – inseriti a mano da …".</li>
+</ol>
+<h3>1.6 Confermare o correggere un conto da verificare</h3>
+<ol>
+<li>Apri la scheda <b>Da verificare</b> e scrivi il tuo nome.</li>
+<li>Controlla i tassi sul sito della banca (link "fonte"). I campi mostrano i valori letti in automatico e sono modificabili.</li>
+<li>Se sono giusti spunta <b>Confermo i tassi</b>; se sono sbagliati correggili. Poi <b>Salva</b> (una correzione vale anche come conferma).</li>
+<li>Il conto torna nella Tabella tassi, e quindi nei calcoli, con l'etichetta <b>confermato a mano</b>: passandoci sopra si leggono nome, data e tassi modificati (segnati con <sup>m</sup>).</li>
+<li>Il conto resta comunque nella scheda Da verificare finché la lettura automatica non lo conferma da sola. Se nel frattempo i valori letti cambiano, la conferma decade e il conto va ricontrollato. "Annulla conferma e modifiche" lo riporta come prima.</li>
 </ol>
 <p>Per aggiungere un conto che non c'è usa "Aggiungi un conto che non c'è". "Salva i miei inserimenti" produce una copia di sicurezza in un file.</p>
 
@@ -101,13 +110,13 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <p>I tassi sono lordi annui nominali, prima della ritenuta del 26% e del bollo. Le promozioni sono segnate con <sup>p</sup>; con "Includi promozioni" spento si usa il tasso base.</p>
 
 <h3>2.4 Statistiche e colori</h3>
-<p>Media, mediana, massimo e minimo si calcolano per colonna, solo sulle celle valorizzate delle righe visibili (rispettando i filtri). Le celle vuote non contano. I conti "da verificare" sono esclusi, salvo che si spunti "Mostra i conti da verificare". Il colore va dal rosso (minimo della colonna) al giallo al verde (massimo). La riga di riferimento predefinita è il Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+<p>Media, mediana, massimo e minimo si calcolano per colonna, solo sulle celle valorizzate delle righe visibili (rispettando i filtri). Le celle vuote non contano. I conti "da verificare" sono esclusi, salvo che siano stati confermati a mano o che si spunti "Mostra i conti da verificare". Il colore va dal rosso (minimo della colonna) al giallo al verde (massimo). La riga di riferimento predefinita è il Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
 
 <h3>2.5 Controllo automatico e regole di prudenza</h3>
 <ul>
 <li>Ogni giorno lo script rilegge le fonti. Un valore viene aggiornato solo se resta tra 0% e 10% e non cambia di più di 1,5 punti in un giorno; altrimenti viene scartato e segnalato.</li>
 <li>Se un valore letto in precedenza non si ritrova più, o la fonte non è raggiungibile, il prodotto è segnato <b>da verificare</b> e resta col valore dell'ultima verifica.</li>
-<li>Un dato inserito a mano è sempre "da verificare" e vale finché la banca non pubblica un dato leggibile, che ha la precedenza.</li>
+<li>Un dato inserito a mano in Da censire è sempre "da verificare"; un conto confermato nella scheda Da verificare torna invece nei calcoli con l'etichetta "confermato a mano". In entrambi i casi il dato a mano vale finché la banca non pubblica un dato leggibile, che ha la precedenza.</li>
 <li>Quando qualcosa cambia viene salvata una fotografia in <span class="f">data\history\</span>, usata dalla scheda Variazioni.</li>
 </ul>
 

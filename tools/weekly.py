@@ -74,6 +74,7 @@ def write_prompt(base, rates, texts, sources, changes, problems, today):
             M = json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
             head += "Dati inseriti a mano dai colleghi (verifica che siano ancora validi):\n" + "\n".join(
                 f"- {k}: {v.get('bank', '')} {v.get('product', '')} {v.get('rates', {})} da {v.get('by', '?')} il {v.get('saved', v.get('date', '?'))}"
+                + (" (confermato a mano)" if v.get('confirmed') else "")
                 for k, v in M.items()) + "\n\n"
         except (ValueError, OSError):
             pass
