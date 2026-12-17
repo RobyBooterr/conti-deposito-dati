@@ -90,7 +90,8 @@
    "notes": "Foglio informativo ed. 12/2026: tasso ordinario 1,00%; promo 4,00% per nuovi clienti (non titolari di Conto Progetto al 30/11/2026) dall'apertura fino al 30/06/2027. Somme disponibili 32 giorni dopo la richiesta.",
    "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "illimity-prem-ns",
@@ -308,7 +309,8 @@
    "doc_date": "2026-12-03",
    "notes": "Foglio informativo n. 78 dal 03/12/2026. Al rinnovo del vincolo: 0,50% (3m), 0,75% (6m), 1,75% (12-36m).",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "aidexa-flexi",
@@ -339,7 +341,8 @@
    "notes": "Foglio informativo n. 29 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 0,50%. Somme libere.",
    "offer": "3,55% fino al 31/03/2028, poi 0,50%",
    "on_cc": true,
-   "initial": false
+   "initial": false,
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "solution-yes",
@@ -573,7 +576,8 @@
    "doc_date": "2026-11-17",
    "notes": "Foglio informativo ed. 17/11/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (1,75% con BCE al 2,50%). Preavviso 32 giorni.",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "bancapiu",
@@ -588,8 +592,7 @@
    "notes": "La pagina pubblica solo il 24 mesi; il foglio informativo PDF non è raggiungibile in automatico.",
    "on_cc": false,
    "auto_checked": "2026-12-17",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "initial": true
   },
   {
    "id": "bancapiu-comfort",
@@ -662,7 +665,8 @@
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
-   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba."
+   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "tinaba-start",
@@ -683,7 +687,8 @@
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
-   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba."
+   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "poste",
@@ -895,7 +900,8 @@
    "notes": "Foglio informativo ID Deposito Consumatori, decorrenza 12/05/2026. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m).",
    "on_cc": false,
    "initial": true,
-   "verify": "Foglio informativo del 12/05/2026: i comparatori a dicembre riportano tassi diversi (12m 3,10%). Controllare se esiste un foglio più recente."
+   "verify": "Foglio informativo del 12/05/2026: i comparatori a dicembre riportano tassi diversi (12m 3,10%). Controllare se esiste un foglio più recente.",
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "vivi-extra",
@@ -1270,7 +1276,8 @@
    "offer": "Fino al 3,60% per 6 mesi su nuova liquidità, fino al 31/12/2026",
    "on_cc": true,
    "initial": false,
-   "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online."
+   "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online.",
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "etica",
@@ -1390,9 +1397,9 @@
  },
  "auto_checked_on": "2026-12-17",
  "last_run": {
-  "at": "2026-12-17T14:35",
+  "at": "2026-12-17T14:56",
   "where": "GitHub",
   "changes": 0,
-  "problems": 7
+  "problems": 5
  }
 }

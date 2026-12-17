@@ -662,40 +662,6 @@
  "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf": {
   "sha": "14bd7dc34d6fc811a28dbe667c882970a679fa5bcae4f9f7b611e50c815c364e",
   "anchors": {
-   "tinaba-prem": {
-    "rates": {
-     "3m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 0,
-      "j": 1,
-      "s": 2
-     },
-     "6m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 1,
-      "j": 1,
-      "s": 2
-     },
-     "12m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 2,
-      "j": 1,
-      "s": 2
-     },
-     "18m": {
-      "ctx": "§",
-      "k": 1,
-      "j": 0,
-      "s": 1
-     },
-     "24m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 3,
-      "j": 1,
-      "s": 2
-     }
-    }
-   },
    "tinaba-start": {
     "rates": {
      "3m": {
@@ -729,9 +695,43 @@
       "s": 2
      }
     }
+   },
+   "tinaba-prem": {
+    "rates": {
+     "3m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 1,
+      "j": 1,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 2,
+      "j": 1,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 1
+     },
+     "24m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 3,
+      "j": 1,
+      "s": 2
+     }
+    }
    }
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-17"
  },
  "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione": {
   "sha": "ff34307ebb288eb7ac310f89ece8f1e788fedb61682013c12da29cbedfdd93df",
@@ -2119,6 +2119,116 @@
      },
      "12m": {
       "ctx": "Con un tasso di interesse del § annuo lordo a 12 mesi, grazie a CashPark Svincolabile i tuoi risparmi cresceranno nel corso del tempo.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-17"
+ },
+ "https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf": {
+  "sha": "2ca5881c729536f1724914fa5361614d985b9a693f4a2288405cdc553a5b5f01",
+  "anchors": {
+   "aidexa-pronto": {
+    "rates": {
+     "6m": {
+      "ctx": "§",
+      "k": 4,
+      "j": 0,
+      "s": 1
+     },
+     "12m": {
+      "ctx": "§",
+      "k": 6,
+      "j": 0,
+      "s": 1
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 8,
+      "j": 0,
+      "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-17"
+ },
+ "https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf": {
+  "sha": "c752c15eb211c8f21a36337d02a2e6350eecbba44aaafda90b85c0efed987aa1",
+  "anchors": {},
+  "checked": "2026-12-17"
+ },
+ "https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf": {
+  "sha": "2765b112cd119a6c2dcd90cdc8be8dce16c57e36bb334b71bdcb7955cfd96714",
+  "anchors": {},
+  "checked": "2026-12-17"
+ },
+ "https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf": {
+  "sha": "b4ff7080ac11d5694b10d4966c6de1bcc49e21348e283cc5517f1a4d88e1accd",
+  "anchors": {},
+  "checked": "2026-12-17"
+ },
+ "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf": {
+  "sha": "b9d3bee22942d496b3f25174a755e39eff72339f95f715afe8a9a9b2ee0cbb74",
+  "anchors": {},
+  "checked": "2026-12-17"
+ },
+ "https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf": {
+  "sha": "4af415bbe4cc387e75de8934eb665e0917274e1a954abc77201f30d42b7b6e0b",
+  "anchors": {
+   "igea": {
+    "rates": {
+     "3m": {
+      "ctx": "Durata vincolo 3 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Durata vincolo 6 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Durata vincolo 12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Durata vincolo 18 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Durata vincolo 24 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Durata vincolo 36 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-17"
+ },
+ "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
+  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
+  "anchors": {
+   "bper": {
+    "rates": {
+     "6m": {
+      "ctx": "Porta nuova liquidità* in BPER Banca e scopri il Servizio DiPiù, il deposito vincolato che ti offre fino al § lordo annuo per 6 mesi.",
       "k": 0,
       "j": 0,
       "s": 3
