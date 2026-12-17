@@ -8,8 +8,8 @@ locale\   va sul TUO PC (dove l'estrazione riesce a raggiungere i siti delle ban
           e la pagina (index.html, data.js, exceljs.min.js) per vederla anche in locale.
 server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
           Contiene: index.html e Confronta_conti.html (stessa pagina), data.js, exceljs.min.js,
-          copia_da_pc.bat, origine.esempio.txt, ContiDeposito.ico e crea_collegamento.bat (ogni collega lo lancia una volta: crea sul
-          desktop il collegamento "Confronto Conti Deposito" alla pagina, con l'icona).
+          copia_da_pc.bat, origine.esempio.txt, ContiDeposito.ico (icona per il collegamento:
+          tasto destro sul collegamento > Proprietà > Cambia icona > Sfoglia).
           In rete NON va messo né cancellato manuali.js: lo crea la pagina quando un collega salva
           un dato a mano (non è nello zip, quindi estrarre lo zip non lo sovrascrive).
 
