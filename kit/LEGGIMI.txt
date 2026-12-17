@@ -58,3 +58,13 @@ Per farlo in automatico: crea destinazione.txt con il percorso della cartella di
 (es. \\server\condivisa\ConfrontoConti). aggiorna.bat, dopo l'estrazione, lancia pubblica.bat
 che copia i tre file; l'esito finisce in log.txt. Non copiare né cancellare manuali.js in rete:
 è il file con i dati inseriti a mano dai colleghi.
+
+Se la cartella di rete si vede solo da Citrix (es. disco F:)
+-----------------------------------------------------------
+pubblica.bat non può raggiungerla dal PC locale. Invece:
+1. Copia copia_da_pc.bat nella cartella di rete.
+2. Lì accanto crea origine.txt (vedi origine.esempio.txt) con il percorso della cartella locale
+   come la vede Citrix, es. \\Client\C$\Users\TUOUTENTE\Documents\ContiDeposito
+3. Dopo l'aggiornamento sul PC, in Citrix lancia copia_da_pc.bat: copia index.html, data.js ed
+   exceljs.min.js (index.html anche come Confronta_conti.html) e annota l'esito in copie.log.
+   manuali.js in rete non viene toccato.
