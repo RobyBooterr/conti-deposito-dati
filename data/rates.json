@@ -441,8 +441,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "cf-young-ns",
@@ -463,8 +462,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "cf-sv",
@@ -484,8 +482,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "cf-young-sv",
@@ -505,8 +502,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "cherry-vinc",
@@ -1281,8 +1277,7 @@
    "on_cc": true,
    "initial": false,
    "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online.",
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-17"
+   "auto_checked": "2026-12-17"
   },
   {
    "id": "etica",
@@ -1402,9 +1397,9 @@
  },
  "auto_checked_on": "2026-12-17",
  "last_run": {
-  "at": "2026-12-17T15:57",
+  "at": "2026-12-17T17:27",
   "where": "GitHub",
   "changes": 0,
-  "problems": 8
+  "problems": 5
  }
 }

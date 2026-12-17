@@ -2223,7 +2223,7 @@
   "checked": "2026-12-17"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "61d1279d2a42883d91144ec17bc64277656272f64d05c7594902d2cf403570da",
+  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
   "anchors": {
    "bper": {
     "rates": {
@@ -2232,6 +2232,28 @@
       "k": 0,
       "j": 0,
       "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-17"
+ },
+ "https://www.ioinbanca.it/download/19/fogli-informativi-conto-deposito/1414/conto-deposito-ioinpiu-fi.pdf": {
+  "sha": "c4b6694a14964cd6673881e33b4dbc67cd24216329c8bd562af92db16fe4df46",
+  "anchors": {
+   "cassinate": {
+    "rates": {
+     "24m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 2,
+      "j": 0,
+      "s": 2
      }
     }
    }
