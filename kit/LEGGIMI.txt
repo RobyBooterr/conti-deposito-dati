@@ -62,8 +62,9 @@ Come si usa
 7. Scheda "Fonti": elenco degli indirizzi da cui l'estrazione legge i tassi (pagine e fogli
    informativi, sempre dalla pagina Trasparenza della banca). Puoi cambiare un indirizzo, toglierlo o
    aggiungerne uno e premere "Salva (con copia di backup)": l'elenco va in fonti.js nella cartella
-   di rete. Una volta sola, sul PC dell'estrazione crea in locale\ il file rete.txt con una riga:
-   il percorso della cartella di rete (la scheda Fonti lo mostra con il pulsante Copia).
+   di rete. Dopo ogni salvataggio copia a mano fonti.js dalla rete a locale\ (accanto a
+   estrazione.exe), come data.js ma nel verso opposto. (Se il PC vedesse la rete, basterebbe scrivere
+   il percorso della cartella di rete in locale\rete.txt e la copia non servirebbe.)
    Dal giro successivo estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o
    è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
 
