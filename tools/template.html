@@ -310,7 +310,7 @@ async function buildXlsx(){
   const ch=changes($('cdate').value||firstSnap());const w2=wb.addWorksheet('Variazioni');
   w2.addRow([ch.base?`Variazioni dal ${dIt(ch.base)} al ${dIt(D.checked_on)}`:'Nessun dato storico precedente']).font={bold:true,size:13};
   const h2=w2.addRow(['Banca','Prodotto','Variazione','Durata','Prima','Ora','Differenza']);h2.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
-  ch.rows.forEach(r=>{const x=w2.addRow([r.bank,r.product,r.what,r.col||'',r.before??'',r.after??'',r.diff??'']);if(r.diff!=null){x.getCell(7).numFmt='+0.00;-0.00';x.getCell(7).font={color:{argb:r.diff>0?'FF1A7F45':'FFC0002E'},bold:true}}});
+  ch.rows.filter(r=>r.c&&r.diff!==0).forEach(r=>{const x=w2.addRow([r.bank,r.product,r.what,r.col||'',r.before??'',r.after??'',r.diff??'']);if(r.diff!=null){x.getCell(7).numFmt='+0.00;-0.00';x.getCell(7).font={color:{argb:r.diff>0?'FF1A7F45':'FFC0002E'},bold:true}}});
   w2.columns.forEach((c,i)=>c.width=[30,38,26,10,30,30,12][i]);
   if($('stref').options.length){const S=stCalc(),w3=wb.addWorksheet('Statistiche');
     w3.addRow([`${S.ref.bank} - ${S.ref.product} confrontato con il campione (${$('stset').selectedOptions[0].text}${S.best?', un valore per banca':''}${S.promo?', promozioni incluse':''}), dati del ${dIt(D.checked_on)}`]).font={bold:true,size:13};
@@ -351,11 +351,11 @@ function dcol(d,mx){const t=Math.min(1,Math.abs(d)/(mx||1)),a=d>0?[216,240,222]:
 function logoCell(bank,product,extra){return`<td class="name" title="${esc(bank+' · '+product)}">${D.logos&&D.logos[bank]?`<img class="logo" src="${D.logos[bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(bank)}${extra||''}<small>${esc(product)}</small></td>`}
 function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
   if(!ch.base){$('cinfo').textContent='';$('chglist').innerHTML='';$('chg').innerHTML=`<p style="padding:12px">Non ci sono ancora dati salvati prima del ${esc(dIt(d))}. Il primo archivio è del ${esc(dIt(firstSnap()))}: dal prossimo aggiornamento potrai confrontare con quella data.</p>`;return}
-  const ids=[...new Set(ch.rows.map(r=>r.id))],nt=ch.rows.filter(r=>r.diff!=null).length;
-  $('cinfo').textContent=`Confronto tra il ${dIt(ch.base)} e il ${dIt(D.checked_on)}: ${ids.length} conti con variazioni, ${nt} tassi cambiati`;
-  if(!ch.rows.length){$('chg').innerHTML='<p style="padding:12px">Nessuna variazione.</p>';$('chglist').innerHTML='';return}
+  const ids=[...new Set(ch.rows.filter(r=>r.c&&r.diff!==0).map(r=>r.id))],nt=ch.rows.filter(r=>r.diff!=null).length;
+  $('cinfo').textContent=`Confronto tra il ${dIt(ch.base)} e il ${dIt(D.checked_on)}: ${ids.length} conti con tassi cambiati, ${nt} tassi cambiati (nuovi prodotti e offerte nell'elenco dettagliato)`;
+  if(!ids.length){$('chg').innerHTML='<p style="padding:12px">Nessun tasso cambiato.</p>'}
   const mx=Math.max(...ch.rows.filter(r=>r.diff!=null).map(r=>Math.abs(r.diff)),.01),pct=v=>v==null?'—':fmt(v)+'%';
-  const G=ids.map(id=>{const rs=ch.rows.filter(r=>r.id===id);return{id,rs,bank:rs[0].bank,product:rs[0].product}}).sort((a,b)=>a.bank.localeCompare(b.bank)||a.product.localeCompare(b.product));
+  if(ids.length){const G=ids.map(id=>{const rs=ch.rows.filter(r=>r.id===id);return{id,rs,bank:rs[0].bank,product:rs[0].product}}).sort((a,b)=>a.bank.localeCompare(b.bank)||a.product.localeCompare(b.product));
   const head=`<thead><tr><th class="name">Banca / prodotto</th>${C.map(c=>`<th>${esc(L[c])}</th>`).join('')}<th class="name">Offerta speciale</th></tr></thead>`;
   const body=G.map(g=>{const st=g.rs.find(r=>r.what==='Nuovo prodotto')?' <span class="tag a">nuovo prodotto</span>':g.rs.find(r=>r.gone)?' <span class="tag n">non più presente</span>':'';
     const cells=C.map(c=>{const r=g.rs.find(x=>x.c===c);if(!r)return'<td class="c e"></td>';const tt=esc(`${L[c]}: ${pct(r.before)} → ${pct(r.after)}`);
@@ -364,7 +364,7 @@ function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
     const o=g.rs.find(r=>r.off);return`<tr>${logoCell(g.bank,g.product,st)}${cells}<td class="offc" title="${o?esc('Prima: '+(o.before||'nessuna')+' — Ora: '+(o.after||'nessuna')):''}"><div>${o?esc(o.what+(o.after?': '+o.after:'')):''}</div></td></tr>`}).join('');
   const cnt=(n,f)=>`<tr><td class="name">${n}</td>${C.map(c=>{const v=f(ch.rows.filter(r=>r.c===c&&r.diff!=null));return`<td>${v}</td>`}).join('')}<td></td></tr>`;
   const foot=`<tfoot>${cnt('Rialzi',x=>x.filter(r=>r.diff>0).length||'')}${cnt('Ribassi',x=>x.filter(r=>r.diff<0).length||'')}${cnt('Variazione media',x=>x.length?(x.reduce((a,r)=>a+r.diff,0)/x.length>0?'+':'')+fmt(x.reduce((a,r)=>a+r.diff,0)/x.length):'')}</tfoot>`;
-  $('chg').innerHTML=`<table>${head}<tbody>${body}</tbody>${foot}</table>`;
+  $('chg').innerHTML=`<table>${head}<tbody>${body}</tbody>${foot}</table>`}
   const f=v=>typeof v==='number'?fmt(v)+'%':esc(v??'');
   $('chglist').innerHTML=`<div class="scroll"><table><thead><tr><th>Banca / prodotto</th><th>Variazione</th><th>Durata</th><th>Prima</th><th>Ora</th><th>Diff.</th></tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r.bank)}<br><small>${esc(r.product)}</small></td><td>${esc(r.what)}</td><td>${esc(r.col||'')}</td><td>${f(r.before)}</td><td>${f(r.after)}</td><td class="${r.diff>0?'up':r.diff<0?'down':''}">${r.diff!=null?(r.diff>0?'+':'')+fmt(r.diff):''}</td></tr>`).join('')}</tbody></table></div>`}
 function renderOff(){const O=D.products.filter(p=>p.offer).sort((a,b)=>a.bank.localeCompare(b.bank));
