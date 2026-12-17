@@ -95,22 +95,57 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 .cz input[type=text],.cz input[type=url],.cz input[type=number],#czimp{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .cz input[type=number]{width:78px}.cz .wide{flex:1 1 260px}
 #czimp{width:100%;min-height:80px}
+
+/* schede: icona colorata; su schermi larghi colonna a sinistra con descrizione */
+.tabs button{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px}
+.tabs .ti{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--tc);color:#fff;flex:none}
+.tabs .ti svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .tt{display:flex;flex-direction:column;text-align:left;line-height:1.2}.tabs .tt b{font-weight:600}.tabs .tt small{display:none;font-size:12px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--tc);border-color:var(--tc);color:#fff}.tabs button[aria-selected=true] .ti{background:rgba(255,255,255,.22)}
+@media(min-width:1200px){
+ .wrap{max-width:none;padding:22px 28px;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:28px;align-items:start}
+ .wrap>*{grid-column:2}.wrap>.hd,.wrap>.upd{grid-column:1/-1}
+ .side{grid-column:1;grid-row:3/span 40;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;margin-top:18px;padding:0 4px 8px 0;scrollbar-width:thin}
+ .tabs{flex-direction:column;flex-wrap:nowrap;gap:6px;margin-top:0}
+ .tabs button{width:100%;min-height:0;border-radius:12px;padding:7px 10px;border-left:5px solid var(--tc);gap:10px}
+ .tabs .ti{width:32px;height:32px;border-radius:9px}.tabs .ti svg{width:20px;height:20px}
+ .ctlbox{margin-top:14px;padding:12px;background:var(--card);border-radius:12px;border-top:4px solid var(--tc)}
+ .ctlbox .ctlh{font:600 13px/1.2 Inter,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+ .ctlbox .bar,.ctlbox .savebar{flex-direction:column;align-items:stretch;gap:8px;margin:0}
+ .ctlbox label{min-height:30px;font-size:14px;flex-wrap:nowrap;line-height:1.25}.ctlbox .savebar label{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:13px}
+ .ctlbox select,.ctlbox input[type=search],.ctlbox input[type=text],.ctlbox input[type=date]{width:100%!important;font-size:14px;min-height:38px}
+ .ctlbox .bar>label:has(select),.ctlbox .bar>label:has(input[type=search]),.ctlbox .bar>label:has(input[type=date]){flex-direction:column;align-items:stretch;gap:3px;font-size:13px;color:var(--soft)}
+ .ctlbox button{width:100%;min-height:38px;font-size:14px}.ctlbox span[id$=msg],.ctlbox #copied{font-size:13px;color:var(--soft)}
+ .tabs .tt small{display:block}.tabs button[aria-selected=true] .tt small{color:rgba(255,255,255,.85)}
+ .tabs button:not([aria-selected=true]):hover{background:color-mix(in srgb,var(--tc) 12%,var(--card))}
+ .view>.bar:first-child,.view>.panel:first-child{margin-top:18px}
+ table{font-size:15px}th,td{padding:3px 8px}th.name,td.name{max-width:360px}td.c{min-width:54px}td.offc{max-width:320px}
+}
+@media(max-width:600px){.tabs button{padding:4px 10px 4px 4px}.tabs .ti{width:24px;height:24px}.tabs .ti svg{width:15px;height:15px}}
+.old{grid-column:1/-1;margin:10px 0 0;padding:10px 14px;border-radius:10px;background:#fff1e0;color:#7a3a00;border-left:5px solid #f46d43;font-size:14px}
+.tabs .bdg{margin-left:auto;font:600 12px/18px Inter,sans-serif;min-width:20px;text-align:center;padding:0 6px;border-radius:99px;background:var(--tc);color:#fff}
+.tabs button[aria-selected=true] .bdg{background:#fff;color:var(--tc)}
+.dirty{color:#b35c00!important;font-weight:600}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hd"><img src="data:image/png;base64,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" alt="" width="52" height="52"><h1 class="brand">Confronta conti deposito</h1></header>
   <p class="upd" id="lastrun"></p>
+  <p class="old" id="oldwarn" hidden></p>
+  <aside class="side">
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-v="tab" aria-selected="true">Tabella tassi</button>
-    <button type="button" role="tab" data-v="chg" aria-selected="false">Variazioni</button>
-    <button type="button" role="tab" data-v="st" aria-selected="false">Statistiche</button>
-    <button type="button" role="tab" data-v="off" aria-selected="false">Offerte speciali</button>
-    <button type="button" role="tab" data-v="uni" aria-selected="false">Banche considerate</button>
-    <button type="button" role="tab" data-v="ver" aria-selected="false">Da verificare</button>
-    <button type="button" role="tab" data-v="cz" aria-selected="false">Da censire</button>
-    <button type="button" role="tab" data-v="src" aria-selected="false">Fonti</button>
+    <button type="button" role="tab" data-v="tab" aria-selected="true" style="--tc:#1f6f8b"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg></span><span class="tt"><b>Tabella tassi</b><small>Tassi per durata a colori</small></span></button>
+    <button type="button" role="tab" data-v="chg" aria-selected="false" style="--tc:#e3a21a"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V5M3 9l4-4 4 4M17 4v15M13 15l4 4 4-4"/></svg></span><span class="tt"><b>Variazioni</b><small>Cosa è cambiato e quando</small></span></button>
+    <button type="button" role="tab" data-v="st" aria-selected="false" style="--tc:#5b3cc4"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span><span class="tt"><b>Statistiche</b><small>Il campione contro Conto Rifugio</small></span></button>
+    <button type="button" role="tab" data-v="off" aria-selected="false" style="--tc:#ff2e7e"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><span class="tt"><b>Offerte speciali</b><small>Promozioni e scadenze</small></span></button>
+    <button type="button" role="tab" data-v="uni" aria-selected="false" style="--tc:#2b7bb9"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span class="tt"><b>Banche considerate</b><small>Universo delle banche</small></span></button>
+    <button type="button" role="tab" data-v="ver" aria-selected="false" style="--tc:#f46d43"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3.5-3.5"/></svg></span><span class="tt"><b>Da verificare</b><small>Conferme e correzioni a mano</small></span></button>
+    <button type="button" role="tab" data-v="cz" aria-selected="false" style="--tc:#d7301f"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tt"><b>Da censire</b><small>Conti senza dati da inserire</small></span></button>
+    <button type="button" role="tab" data-v="src" aria-selected="false" style="--tc:#1a9850"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tt"><b>Fonti</b><small>Indirizzi letti dall'estrazione</small></span></button>
   </div>
+  <div id="ctl"></div>
+  </aside>
   <section class="view" id="v-tab">
   <div class="bar">
     <label>Cerca <input type="search" id="q" placeholder="banca o prodotto" autocomplete="off"></label>
@@ -588,7 +623,35 @@ $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim()
   catch(e){$('srcmsg').textContent='Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova.'}});
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
-fillRef();render();renderCz();renderVer();renderSt();
+// numeri sulle schede: conti da verificare, da censire, con variazioni
+function badges(){[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
+  let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni nel periodo':' conti')})}
+{const _r=refreshAll;refreshAll=function(){_r();badges()}}
+['cdate'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(badges,0))});
+// avviso se i dati sono vecchi (pagina in rete e app; la versione web si aggiorna una volta a settimana)
+{const at=(D.last_run&&D.last_run.at||D.auto_checked_on||'').slice(0,10),days=at?Math.floor((Date.now()-new Date(at+'T12:00'))/864e5):0;
+ if(days>=2&&(window.KIT||window.AndroidBridge)){const w=$('oldwarn');w.hidden=false;
+  w.innerHTML=`<b>Dati di ${days} giorni fa</b> (${esc(dIt0(at))}). `+(window.KIT?'Sul PC lancia aggiorna.bat (o controlla che l\'attività pianificata giri) e copia il nuovo data.js in questa cartella di rete.':'Premi "Aggiorna dati" per scaricare quelli nuovi.')}}
+// modifiche non salvate: avviso nella barra di salvataggio e prima di chiudere la pagina
+{const DIRTY=new Set(),MSG={ver:'vermsg',cz:'czmsg',src:'srcmsg'};
+ const mark=t=>{DIRTY.add(t);const m=$(MSG[t]);if(m){m.textContent='Modifiche non salvate: premi Salva.';m.classList.add('dirty')}};
+ [['verlist','ver'],['czlist','cz'],['srct','src'],['srcnew','src']].forEach(([el,t])=>{const e=$(el);if(e)['input','change'].forEach(ev=>e.addEventListener(ev,x=>{if(x.target.matches('input,select,textarea')&&!x.target.closest('.savebar'))mark(t)}))});
+ $('v-src').addEventListener('click',e=>{if(e.target.closest('[data-sdel],[data-sres],[data-sback],#srcadd'))mark('src')});
+ Object.entries(MSG).forEach(([t,id])=>{const m=$(id);if(m)new MutationObserver(()=>{const x=m.textContent;if(/Salvato|salvat[ie] su questo/i.test(x)&&!/Non salvato|non salvate/i.test(x)){DIRTY.delete(t);m.classList.remove('dirty')}}).observe(m,{childList:true,characterData:true,subtree:true})});
+ addEventListener('beforeunload',e=>{if(DIRTY.size){e.preventDefault();e.returnValue=''}})}
+// ricorda l'ultima scheda aperta
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('contiDepositoScheda',b.dataset.v)}catch(e){}}));
+// schermi larghi: i comandi di ogni scheda stanno nella colonna di sinistra, sotto le schede, e restano fissi
+{const WIDE=matchMedia('(min-width:1200px)'),ctl=document.getElementById('ctl');
+ const CTL=[...document.querySelectorAll('.view')].map(v=>{const els=[...v.querySelectorAll(':scope > .bar, :scope > .panel > .savebar')];if(!els.length)return null;
+  const tb=document.querySelector(`.tabs button[data-v="${v.id.slice(2)}"]`),box=document.createElement('div');box.className='ctlbox';box.style.cssText=tb.getAttribute('style')||'';
+  box.innerHTML=`<div class="ctlh">Comandi · ${tb.querySelector('b').textContent}</div>`;return{v,els,ph:els.map(e=>{const c=document.createComment('ctl');e.before(c);return c}),box}}).filter(Boolean);
+ const sync=()=>CTL.forEach(c=>{if(c.box.hidden!==c.v.hidden)c.box.hidden=c.v.hidden});
+ const place=()=>{CTL.forEach(c=>{if(WIDE.matches){c.els.forEach(e=>c.box.append(e));ctl.append(c.box)}else{c.els.forEach((e,i)=>c.ph[i].after(e));c.box.remove()}});sync()};
+ const mo=new MutationObserver(sync);CTL.forEach(c=>mo.observe(c.v,{attributes:true,attributeFilter:['hidden']}));
+ WIDE.addEventListener('change',place);place()}
+fillRef();render();renderCz();renderVer();renderSt();badges();
+try{const v=localStorage.getItem('contiDepositoScheda');const b=v&&document.querySelector(`.tabs button[data-v="${v}"]`);if(b&&v!=='tab')b.click()}catch(e){}
 }
 </script>
 </body>

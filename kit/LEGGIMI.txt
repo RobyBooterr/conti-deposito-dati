@@ -1,6 +1,25 @@
 CONTI DEPOSITO - PACCHETTO PER WINDOWS
 ======================================
 
+IN BREVE
+--------
+Prima volta
+  1. Copia locale\ sul tuo PC e il contenuto di server\ nella cartella di rete.
+  2. Sul PC: doppio clic su aggiorna.bat (1-3 minuti). Alla fine si apre la cartella con data.js
+     già selezionato.
+  3. Sul PC: doppio clic su pianifica.bat (aggiornamento automatico ogni giorno alle 7:00).
+Ogni giorno
+  - Copia locale\data.js nella cartella di rete, sovrascrivendolo. Se lanci aggiorna.bat a mano la
+    cartella si apre da sola. Se i dati in rete hanno più di un giorno, la pagina lo segnala in alto.
+Quando cambi le fonti (scheda Fonti)
+  - Copia fonti.js dalla cartella di rete a locale\ (verso opposto rispetto a data.js).
+Quando arriva un pacchetto nuovo
+  - In rete: sostituisci Confronta_conti.html, data.js ed exceljs.min.js.
+  - Sul PC: sostituisci estrazione.exe, aggiorna.bat, pianifica.bat, sources.json e data\;
+    poi rilancia pianifica.bat una volta.
+Da non toccare mai in rete
+  - censire.js, verifiche.js, fonti.js, manuali.js e la cartella backup\ (i dati inseriti a mano).
+
 Lo zip ha due cartelle:
 
 locale\   va sul TUO PC (dove l'estrazione riesce a raggiungere i siti delle banche).
@@ -29,7 +48,8 @@ Cosa contiene
 estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simulatori, pagine
                    prodotto, fogli informativi) e aggiorna i dati. Nessuna AI, nessun servizio
                    esterno oltre ai siti delle banche, nessuna installazione.
-aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt.
+aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt. A mano mostra l'esito e apre la
+                   cartella con data.js selezionato (con "auto", usato dall'attività pianificata, no).
 pianifica.bat      Crea un'attività pianificata di Windows che lancia aggiorna.bat ogni giorno alle 7:00.
 Confronta_conti.html La pagina con tabella colorata, Variazioni, Offerte speciali, Banche considerate
                    ed Esporta Excel. Si apre con un browser: da questa cartella, da una cartella di rete
