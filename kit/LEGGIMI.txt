@@ -49,3 +49,12 @@ Per l'IT
 - Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
 
 Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.
+
+Se l'estrazione non può girare sulla rete aziendale
+---------------------------------------------------
+Tieni questa cartella sul PC locale (dove l'estrazione funziona) e copia in rete solo:
+  index.html, data.js, exceljs.min.js
+Per farlo in automatico: crea destinazione.txt con il percorso della cartella di rete
+(es. \\server\condivisa\ConfrontoConti). aggiorna.bat, dopo l'estrazione, lancia pubblica.bat
+che copia i tre file; l'esito finisce in log.txt. Non copiare né cancellare manuali.js in rete:
+è il file con i dati inseriti a mano dai colleghi.
