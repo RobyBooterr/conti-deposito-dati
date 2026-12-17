@@ -87,6 +87,9 @@ td.d{font-weight:600}.chgk{display:inline-block;width:14px;height:14px;border-ra
 .cz .conf{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.cz .ok{color:#1a7f37;font-weight:600}
 img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:5px;background:#fff;object-fit:contain}
 .cz{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.srct{width:100%;border-collapse:collapse;font-size:13px}.srct th,.srct td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.srct td:nth-child(4){width:42%}.srct input[type=url]{width:100%;min-width:260px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px}.srct select{font:inherit}
+.srct tr.mod td{background:rgba(91,60,196,.07)}.srct code{word-break:break-all}
 .cz h3{margin:0 0 4px;font-size:16px}.cz .grid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .cz .grid label{display:flex;flex-direction:column;font-size:12px;gap:2px}
 .cz input[type=text],.cz input[type=url],.cz input[type=number],#czimp{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
@@ -106,6 +109,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <button type="button" role="tab" data-v="uni" aria-selected="false">Banche considerate</button>
     <button type="button" role="tab" data-v="ver" aria-selected="false">Da verificare</button>
     <button type="button" role="tab" data-v="cz" aria-selected="false">Da censire</button>
+    <button type="button" role="tab" data-v="src" aria-selected="false">Fonti</button>
   </div>
   <section class="view" id="v-tab">
   <div class="bar">
@@ -170,6 +174,16 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <details class="cz"><summary>Importa da un file di backup (censire.js o verifiche.js)</summary><p class="lead" style="margin:6px 0">Scegli il file di backup salvato da un altro dispositivo, oppure incollane qui il contenuto.</p><input type="file" id="czfile" accept=".js,.json,text/javascript,application/json"><textarea id="czimp"></textarea><button id="czdo" type="button">Importa</button></details>
   </div></section>
 
+  <section class="view" id="v-src" hidden><div class="panel">
+    <p>Qui trovi le fonti da cui l'estrazione legge i tassi: le pagine dei prodotti sui siti delle banche e i fogli informativi (presi sempre dalla pagina Trasparenza della banca). Le pagine vengono lette prima dei fogli informativi. <span id="srcwhere">Le fonti si modificano dalla pagina nella cartella di rete (pacchetto Windows); da qui puoi solo consultarle. Per cambiare una fonte del controllo automatico su GitHub segnalala in chat.</span></p>
+    <p id="srcinfo"></p>
+    <div class="savebar" id="srcbar"><label>Il tuo nome <input type="text" id="srcby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><button type="button" class="save" id="srcsave">Salva (con copia di backup)</button><span id="srcmsg"></span></div>
+    <div class="scroll"><table class="srct" id="srct"></table></div>
+    <div id="srcgone"></div>
+    <div class="cz" id="srcnew"><h3>Aggiungi una fonte</h3><div class="grid"><label class="wide">Conto<select id="srcp"></select></label><label>Tipo<select id="srcty"><option>pagina</option><option selected>foglio informativo</option></select></label><label class="wide">Indirizzo (https://…)<input type="url" id="srcu"></label></div><button id="srcadd" type="button">Aggiungi all'elenco</button></div>
+    <div class="cz" id="srcrete" hidden></div>
+  </div></section>
+
   <div class="notes">
     <div>
       <h2>Come leggere i dati</h2>
@@ -216,7 +230,7 @@ async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))
   h=await window.showDirectoryPicker({mode:'readwrite'});
   let okf=false;for(const n of['Confronta_conti.html','index.html'])try{await h.getFileHandle(n);okf=true;break}catch(e){}if(!okf)throw new Error('nella cartella scelta non c\'è Confronta_conti.html')
   try{await idb('readwrite',st=>st.put(h,'dir'))}catch(e){}return h}
-const alertMsg=t=>['czmsg','vermsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t});
+const alertMsg=t=>['czmsg','vermsg','srcmsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t});
 async function readJs(dir,name){try{const f=await(await dir.getFileHandle(name)).getFile();return parseJs(await f.text())||{}}catch(e){return{}}}
 async function writeTxt(dir,name,txt){const w=await(await dir.getFileHandle(name,{create:true})).createWritable();await w.write(txt);await w.close()}
 // Salva la scheda tab: m è l'insieme completo dopo le modifiche. Restituisce il messaggio per l'utente.
@@ -528,6 +542,52 @@ $('czdo').addEventListener('click',async()=>{let d;try{d=parseJs($('czimp').valu
 if(window.KIT){$('czwhere').textContent='vengono salvati nel file censire.js della cartella condivisa e li vedono tutti i colleghi (la prima volta il browser chiede di scegliere la cartella e di consentire la modifica); la copia di backup va nella sottocartella backup';$('verwhere').textContent='nel file condiviso della cartella di rete';}
 try{$('czby').value=$('verby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 ['czby','verby'].forEach(i=>$(i).addEventListener('input',e=>{['czby','verby'].forEach(j=>{if(j!==i)$(j).value=e.target.value})}));
+// Scheda Fonti: elenco modificabile (solo pacchetto Windows) salvato in fonti.js nella cartella di rete; l'estrazione lo usa al posto di sources.json
+const SRC0=Array.isArray(D.sources)?D.sources:[],FK=x=>(x.products||[]).join(',')+'|'+x.type;
+const FON=window.CONTI_FONTI&&Array.isArray(window.CONTI_FONTI.list)?window.CONTI_FONTI:null;
+let SRC=JSON.parse(JSON.stringify(FON?FON.list:SRC0));
+const pnm=id=>{const o=ORIG.find(x=>x.id===id);return o?(o.product||o.bank):id};
+const srcState=x=>{const bs=SRC0.filter(y=>FK(y)===FK(x));if(bs.some(b=>b.url===x.url))return'';return !bs.length||bs.every(b=>SRC.some(y=>y!==x&&y.url===b.url&&FK(y)===FK(b)))?'nuova':'modificata'};
+function renderSrc(){const ed=!!window.KIT,dis=ed?'':' disabled';
+  const rows=SRC.map((x,i)=>({x,i})).sort((a,b)=>(a.x.bank||'').localeCompare(b.x.bank||'')||(a.x.type>b.x.type?1:-1));
+  $('srct').innerHTML='<tr><th>Banca</th><th>Conti</th><th>Tipo</th><th>Indirizzo</th><th></th></tr>'+rows.map(({x,i})=>{const st=srcState(x);
+    return`<tr${st?' class="mod"':''}><td>${esc(x.bank)}${st?` <span class="tag m">${st}</span>`:''}</td><td>${(x.products||[]).map(p=>esc(pnm(p))).join('<br>')}</td>
+    <td><select data-si="${i}" data-f="type"${dis}><option${x.type==='pagina'?' selected':''}>pagina</option><option${x.type!=='pagina'?' selected':''}>foglio informativo</option></select></td>
+    <td><input type="url" data-si="${i}" data-f="url" value="${esc(x.url)}"${dis}></td>
+    <td style="white-space:nowrap"><a href="${esc(x.url)}" target="_blank" rel="noopener">apri</a>${ed?` <button type="button" data-sdel="${i}" title="Togli questa fonte">✕</button>`:''}${ed&&st==='modificata'?` <button type="button" data-sres="${i}" title="Rimetti l'indirizzo originale">↺</button>`:''}</td></tr>`}).join('');
+  const gone=SRC0.filter(b=>!SRC.some(x=>FK(x)===FK(b)));
+  $('srcgone').innerHTML=gone.length?'<p><b>Fonti originali tolte:</b> '+gone.map(b=>`${esc(b.bank)} (${esc(b.type)}) <button type="button" data-sback="${esc(FK(b))}">Rimetti</button>`).join(' · ')+'</p>':'';
+  const I=D.sources_info;
+  $('srcinfo').innerHTML=(FON?`Elenco modificato a mano da <b>${esc(FON.by||'?')}</b> il ${esc(dIt0(FON.date))}. `:'')+(I?`L'ultima estrazione ha usato le fonti modificate (${esc(I.by||'?')}, ${esc(dIt0(I.date))}).`:FON&&window.KIT?'<b>L\'ultima estrazione non ha ancora usato queste fonti</b>: controlla che sul PC ci sia il file rete.txt (vedi sotto) e rilancia l\'aggiornamento.':'');
+  $('srcp').innerHTML=ORIG.slice().sort((a,b)=>a.bank.localeCompare(b.bank)).map(o=>`<option value="${esc(o.id)}">${esc(o.bank)} – ${esc(o.product||'')}</option>`).join('');
+}
+if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella condivisa (copia in backup\\) e l\'estrazione sul PC lo usa dal giro successivo al posto di sources.json. Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
+  let dirp='';try{if(location.protocol==='file:'){const pth=decodeURIComponent(location.pathname).replace(/\/[^/]*$/,'');dirp=location.host?'\\\\'+location.host+pth.replace(/\//g,'\\'):pth.replace(/^\/(?=[A-Za-z]:)/,'').replace(/\//g,'\\')}}catch(e){}
+  $('srcrete').hidden=false;$('srcrete').innerHTML='<b>Una volta sola, sul PC che fa l\'estrazione:</b> nella cartella locale (quella con estrazione.exe) crea il file di testo <b>rete.txt</b> con una sola riga, il percorso di questa cartella di rete'+(dirp?`: <code id="srcdir">${esc(dirp)}</code> <button type="button" id="srccp">Copia</button>`:'.')+' Così l\'estrazione legge fonti.js direttamente da qui.';
+  if($('srccp'))$('srccp').addEventListener('click',()=>{try{navigator.clipboard.writeText(dirp);$('srccp').textContent='Copiato'}catch(e){}})}
+else{$('srcbar').hidden=true;$('srcnew').hidden=true}
+$('srct').addEventListener('change',e=>{const t=e.target,i=+t.dataset.si;if(!t.dataset.f||!SRC[i])return;SRC[i][t.dataset.f]=t.value.trim();setTimeout(renderSrc,0);$('srcmsg').textContent='Modifiche non ancora salvate'});
+$('v-src').addEventListener('click',e=>{const d=e.target.closest('[data-sdel],[data-sres],[data-sback]');if(!d)return;
+  if(d.dataset.sdel!=null)SRC.splice(+d.dataset.sdel,1);
+  else if(d.dataset.sres!=null){const x=SRC[+d.dataset.sres],b=SRC0.find(y=>FK(y)===FK(x));if(b)x.url=b.url}
+  else{const b=SRC0.find(y=>FK(y)===d.dataset.sback);if(b)SRC.push(JSON.parse(JSON.stringify(b)))}
+  renderSrc();$('srcmsg').textContent='Modifiche non ancora salvate'});
+$('srcadd').addEventListener('click',()=>{const u=$('srcu').value.trim(),id=$('srcp').value,o=ORIG.find(x=>x.id===id);
+  if(!/^https?:\/\/\S+$/.test(u)){$('srcmsg').textContent='Scrivi un indirizzo che inizi con https://';return}
+  const ty=$('srcty').value,ex=SRC.find(x=>x.url===u&&x.type===ty);if(ex){if(!ex.products.includes(id))ex.products.push(id)}else SRC.push({url:u,bank:o?o.bank:'',products:[id],type:ty});
+  $('srcu').value='';renderSrc();$('srcmsg').textContent='Aggiunta: premi Salva per renderla definitiva'});
+$('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim();if(!by){$('srcmsg').textContent='Scrivi il tuo nome';return}
+  const bad=SRC.filter(x=>!/^https?:\/\/\S+$/.test(x.url||''));if(bad.length){$('srcmsg').textContent='Indirizzo non valido per: '+bad.map(x=>x.bank).join(', ');return}
+  try{localStorage.setItem('contiDepositoNome',by)}catch(e){}
+  const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC};
+  const txt=`// fonti.js - fonti dell'estrazione modificate dalla pagina, salvato il ${d.toLocaleString('it-IT')}\nwindow.CONTI_FONTI=${JSON.stringify(obj,null,1)};\n`;
+  $('srcmsg').textContent='Salvo…';
+  try{const dir=await getDir();await writeTxt(dir,'fonti.js',txt);let bk='';
+    try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`fonti_${stamp()}.js`,txt);bk=` Copia di backup in backup\\fonti_${stamp()}.js.`}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
+    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella condivisa: l\'estrazione lo usa dal prossimo aggiornamento.'+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
+  catch(e){$('srcmsg').textContent='Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova.'}});
+try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
+renderSrc();
 fillRef();render();renderCz();renderVer();renderSt();
 }
 </script>

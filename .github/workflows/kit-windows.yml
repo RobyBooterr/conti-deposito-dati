@@ -32,7 +32,7 @@ jobs:
           Copy-Item "$l\LEGGIMI.txt" ContiDeposito
           Move-Item "$l\Manuale_Confronto_Conti_Deposito.pdf" ContiDeposito
           Get-ChildItem "$l\*.ico" | Move-Item -Destination $sv
-          foreach ($f in "manuali.js","censire.js","verifiche.js") { if (Test-Path "$sv\$f") { exit 1 } }
+          foreach ($f in "manuali.js","censire.js","verifiche.js","fonti.js") { if (Test-Path "$sv\$f") { exit 1 } }
       - run: Compress-Archive -Path ContiDeposito -DestinationPath conti-deposito-windows.zip
         shell: pwsh
       - name: Pubblica la release

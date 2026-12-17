@@ -49,6 +49,10 @@ def main() -> None:
     today = dt.date.today().isoformat()
     rates = json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
     sources = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
+    base_sources = sources
+    sources, src_info = load_overrides(sources)
+    if src_info:
+        print(f"Fonti modificate a mano: uso {src_info['file']} (salvato da {src_info.get('by') or '?'} il {src_info.get('date') or '?'})")
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     texts = {}
     P = {p["id"]: p for p in rates["products"]}
@@ -130,7 +134,7 @@ def main() -> None:
         for p in prods:
             if p["id"] not in incomplete and new.get(p["id"]):
                 covered.add(p["id"])
-                if s.get("type") == "pagina" and p.get("source") != s["url"]:
+                if p.get("source") != s["url"] and (s.get("type") == "pagina" or p.get("source") not in {x["url"] for x in sources}):
                     p["fi_source"] = p.get("source")
                     p["source"] = s["url"]
             p["auto_checked"] = today
@@ -159,13 +163,48 @@ def main() -> None:
            "", f"## Da verificare ({len(problems)})", *[f"- {c}" for c in problems]]
     (DATA / "last_run.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("\n".join(rep))
-    build(DATA, OUT)
+    build(DATA, OUT, sources=base_sources, sources_info=src_info)
     log_run(f"OK - {len(changes)} variazioni, {len(problems)} da verificare, {len(texts)} fonti lette")
     # il lunedì (o con --settimanale) prepara il testo per il controllo con una chat di IA
     if dt.date.today().weekday() == 0 or "--settimanale" in sys.argv:
         base = HERE if getattr(sys, "frozen", False) else DATA
         n = write_prompt(base, rates, texts, sources, changes, problems, today)
         print(f"Preparato {base / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
+
+
+def load_overrides(sources: list) -> tuple:
+    """Fonti modificate dalla scheda "Fonti" della pagina: file fonti.js accanto all'eseguibile oppure
+    nella cartella di rete scritta nella prima riga di rete.txt. Se il file manca o non è valido si usa sources.json."""
+    places = [HERE]
+    cfg = HERE / "rete.txt"
+    if cfg.exists():
+        for line in cfg.read_text(encoding="utf-8-sig").splitlines():
+            if line.strip() and not line.strip().startswith("#"):
+                places.insert(0, Path(line.strip().strip('"')))
+                break
+    for d in places:
+        f = d / "fonti.js"
+        try:
+            t = f.read_text(encoding="utf-8-sig").strip()
+        except OSError:
+            continue
+        try:
+            if not t.startswith("{"):
+                t = t[t.index("=") + 1:]
+            obj = json.loads(t.rstrip().rstrip(";"))
+            lst = [x for x in obj.get("list", []) if isinstance(x, dict) and str(x.get("url", "")).startswith("http") and x.get("products")]
+            if not lst:
+                raise ValueError("elenco vuoto")
+        except Exception as e:  # file rovinato: meglio le fonti originali che nessuna fonte
+            print(f"ATTENZIONE: {f} non è leggibile ({e}), uso sources.json")
+            continue
+        for x in lst:
+            x.setdefault("type", "foglio informativo")
+            x.setdefault("bank", "")
+        # pagine prima dei fogli informativi, come in sources.json
+        lst.sort(key=lambda x: 0 if x["type"] == "pagina" else 1)
+        return lst, {"file": str(f), "by": obj.get("by"), "date": obj.get("date"), "n": len(lst)}
+    return sources, None
 
 
 def log_run(esito: str) -> None:

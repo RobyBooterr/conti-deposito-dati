@@ -67,6 +67,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td>Banche considerate</td><td>Quali banche sono incluse e perché, quali sono state aggiunte rispetto all'elenco iniziale.</td></tr>
 <tr><td>Da verificare</td><td>Conti il cui dato letto in automatico non è confermato: si confermano o si correggono a mano (nome e data).</td></tr>
 <tr><td>Da censire</td><td>Conti senza dati, con i campi per inserire i tassi a mano.</td></tr>
+<tr><td>Fonti</td><td>Indirizzi da cui l'estrazione legge i tassi; modificabili dalla pagina in rete (vedi 1.8).</td></tr>
 </table>
 <p>Comandi sopra la tabella: <b>Cerca</b> (per nome di banca o prodotto), <b>Solo con offerte speciali</b>, <b>Mostra i conti da verificare</b>, <b>Includi promozioni</b> (usa il tasso promozionale dove c'è), <b>Includi fonti secondarie</b> (dati da comparatori), <b>Riferimento</b> (riga evidenziata), <b>Esporta Excel</b> (file .xlsx con colori, statistiche e variazioni), <b>Copia CSV</b>.</p>
 
@@ -87,6 +88,9 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 </ol>
 <h3>1.7 Segnalare o correggere un dato automatico</h3>
 <p>Se un tasso letto in automatico è sbagliato (per esempio il foglio informativo della banca è più aggiornato), nella <b>Tabella tassi</b> premi ✎ accanto al nome del conto. Il conto si apre in cima alla scheda Da verificare: correggi i valori (oppure scrivi solo una nota) e premi "Salva (con copia di backup)". In tabella il conto compare come <b>corretto a mano</b> (o <b>segnalato</b>, se hai scritto solo la nota), con nome e data. La correzione decade da sola quando la lettura automatica cambia, così il dato nuovo viene ricontrollato. In rete la correzione è salvata in <span class="f">verifiche.js</span>.</p>
+<h3>1.8 Modificare le fonti (scheda Fonti)</h3>
+<p>La scheda <b>Fonti</b> elenca gli indirizzi da cui l'estrazione legge i tassi: pagine dei prodotti e fogli informativi, presi sempre dalla pagina Trasparenza della banca. Nella pagina in rete puoi cambiare un indirizzo o il tipo, togliere una fonte (✕) o aggiungerne una e premere "Salva (con copia di backup)": l'elenco va nel file <span class="f">fonti.js</span> della cartella di rete, con copia in <span class="f">backup\</span>. Le righe cambiate sono evidenziate e ↺ rimette l'indirizzo originale.</p>
+<p>Una volta sola, sul PC che fa l'estrazione, crea nella cartella locale il file <span class="f">rete.txt</span> con una riga: il percorso della cartella di rete (la scheda lo mostra con il pulsante Copia). Da quel momento estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o non è leggibile usa sources.json. La scheda indica se l'ultima estrazione ha usato le fonti modificate. Nell'app e nella versione web la scheda è di sola consultazione: le fonti del controllo automatico su GitHub si cambiano segnalandole in chat.</p>
 <p>Per aggiungere un conto che non c'è usa "Aggiungi un conto che non c'è". "Salva (con copia di backup)" registra i dati e ne lascia una copia di sicurezza.</p>
 
 <h2>2. Metodologia</h2>
@@ -153,6 +157,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td class="f">data.js / data.json</td><td>Dati pronti per la pagina (data.js) e per l'app (data.json).</td></tr>
 <tr><td class="f">Confronta_conti.html, exceljs.min.js</td><td>Pagina e libreria per l'esportazione Excel, in locale.</td></tr>
 <tr><td class="f">censire.js, verifiche.js</td><td>Solo in rete: inserimenti (Da censire) e conferme/correzioni (Da verificare) condivisi, scritti dalla pagina. Copie in backup\ a ogni salvataggio. manuali.js è la versione precedente.</td></tr>
+<tr><td class="f">fonti.js, rete.txt</td><td>fonti.js (solo in rete): elenco delle fonti modificato dalla scheda Fonti. rete.txt (sul PC, accanto a estrazione.exe): percorso della cartella di rete dove l'estrazione cerca fonti.js.</td></tr>
 </table>
 
 <h3>3.3 Come lo script legge i tassi</h3>

@@ -10,7 +10,7 @@ server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
           Contiene: Confronta_conti.html (la pagina), data.js, exceljs.min.js,
           ContiDeposito.ico (icona per il collegamento:
           tasto destro sul collegamento > Proprietà > Cambia icona > Sfoglia).
-          In rete NON vanno messi né cancellati censire.js, verifiche.js, la cartella backup e il vecchio
+          In rete NON vanno messi né cancellati censire.js, verifiche.js, fonti.js, la cartella backup e il vecchio
           manuali.js: li crea la pagina quando un collega salva (non sono nello zip, quindi
           estrarre lo zip non li sovrascrive).
 
@@ -58,7 +58,14 @@ Come si usa
    di questa cartella, e li vedono tutti ricaricando la pagina; ogni volta mette anche una copia con
    data e ora in backup\. La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire
    la modifica: scegli questa cartella. Il vecchio manuali.js viene svuotato man mano nei file nuovi.
-   Quando installi un pacchetto nuovo NON cancellare censire.js, verifiche.js e backup\.
+   Quando installi un pacchetto nuovo NON cancellare censire.js, verifiche.js, fonti.js e backup\.
+7. Scheda "Fonti": elenco degli indirizzi da cui l'estrazione legge i tassi (pagine e fogli
+   informativi, sempre dalla pagina Trasparenza della banca). Puoi cambiare un indirizzo, toglierlo o
+   aggiungerne uno e premere "Salva (con copia di backup)": l'elenco va in fonti.js nella cartella
+   di rete. Una volta sola, sul PC dell'estrazione crea in locale\ il file rete.txt con una riga:
+   il percorso della cartella di rete (la scheda Fonti lo mostra con il pulsante Copia).
+   Dal giro successivo estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o
+   è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
 
 Per l'IT
 --------

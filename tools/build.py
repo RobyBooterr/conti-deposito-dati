@@ -32,9 +32,18 @@ def load(rates_path: Path, manual_path: Path) -> dict:
     return data
 
 
-def build(data_dir: Path, out: Path) -> None:
+def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = None) -> None:
     """Scrive data.json (per l'app) e data.js (per la pagina aperta da una cartella, anche senza server)."""
     data = load(data_dir / "rates.json", data_dir / "manual.json")
+    if sources is None:  # elenco originale delle fonti, mostrato nella scheda "Fonti"
+        for f in (HERE / "sources.json", out.parent / "sources.json"):
+            if f.exists():
+                sources = json.loads(f.read_text(encoding="utf-8"))
+                break
+    if sources:
+        data["sources"] = sources
+    if sources_info:
+        data["sources_info"] = sources_info
     hist = {}
     for f in sorted((data_dir / "history").glob("*.json")):
         h = json.loads(f.read_text(encoding="utf-8"))
