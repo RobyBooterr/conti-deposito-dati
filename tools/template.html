@@ -316,7 +316,7 @@ async function buildXlsx(){
     w3.addRow([`${S.ref.bank} - ${S.ref.product} confrontato con il campione (${$('stset').selectedOptions[0].text}${S.best?', un valore per banca':''}${S.promo?', promozioni incluse':''}), dati del ${dIt(D.checked_on)}`]).font={bold:true,size:13};
     const h3=w3.addRow(['Durata',S.ref.product,'Media','Mediana','25° perc.','75° perc.','Min','Max','Diff. mediana','Diff. media','Posizione','Conti nel campione','Batte il %','Migliore']);h3.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
     const r2=v=>v==null?null:Math.round(v*100)/100;
-    S.rows.forEach(x=>{const r=w3.addRow([x.label,x.ref,r2(x.mean),r2(x.med),r2(x.q1),r2(x.q3),x.min,x.max,r2(x.dmed),r2(x.dmean),x.pos,x.n,x.below,x.best]);for(let i=2;i<=10;i++)r.getCell(i).numFmt=i>=9?'+0.00;-0.00':'0.00';
+    S.rows.forEach(x=>{const r=w3.addRow([x.label,r2(x.ref),r2(x.mean),r2(x.med),r2(x.q1),r2(x.q3),r2(x.min),r2(x.max),r2(x.dmed),r2(x.dmean),x.pos,x.n,x.below,x.best]);for(let i=2;i<=10;i++)r.getCell(i).numFmt=i>=9?'+0.00;-0.00':'0.00';
       if(x.dmed!=null)r.getCell(9).font={bold:true,color:{argb:x.dmed>=0?'FF1A7F45':'FFC0002E'}}});
     w3.columns.forEach((c,i)=>c.width=i===0?10:i===1?22:i===13?30:12)}
   return wb.xlsx.writeBuffer();
@@ -414,20 +414,23 @@ const GK='contiDepositoGruppo';let stPick=null;try{stPick=JSON.parse(localStorag
 const q=(xs,p)=>{const s=[...xs].sort((a,b)=>a-b);if(!s.length)return null;const h=(s.length-1)*p,l=Math.floor(h);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(h-l)};
 const mean=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
 const sgn=v=>v==null?'':(v>0?'+':'')+fmt(v);
+// "Media" = media dei tassi che il conto offre da 3 a 60 mesi, solo se ne offre almeno 4 (A vista e 33gg esclusi: sono prodotti diversi)
+const AVGC=C.filter(c=>!['av','33g'].includes(c)),AVGMIN=4,SC=[...C,'avg'],SL=c=>c==='avg'?'Media 3-60m':L[c];
+function sv(p,c,promo){if(c!=='avg')return val(p,c,promo)[0];const xs=AVGC.map(k=>val(p,k,promo)[0]).filter(x=>x!=null);return xs.length>=AVGMIN?xs.reduce((a,b)=>a+b,0)/xs.length:null}
 function stInSet(p,set){if(set==='init')return p.initial!==false;if(set==='off')return p.kind==='ufficiale'||p.kind==='manuale';if(set==='pick')return!stPick||stPick.includes(p.bank);return true}
 function stSample(products,set,promo,best,refP){
   const P=products.filter(p=>p.id!==refP.id&&p.bank!==refP.bank&&!(p.stale||p.verify)&&stInSet(p,set));const out={};
-  C.forEach(c=>{let it=P.map(p=>({p,v:val(p,c,promo)[0]})).filter(x=>x.v!=null);
+  SC.forEach(c=>{let it=P.map(p=>({p,v:sv(p,c,promo)})).filter(x=>x.v!=null);
     if(best){const m={};it.forEach(x=>{if(!m[x.p.bank]||x.v>m[x.p.bank].v)m[x.p.bank]=x});it=Object.values(m)}
     out[c]=it.sort((a,b)=>b.v-a.v)});return out}
 function stCalc(){const set=$('stset').value,promo=$('stpromo').checked,best=$('stbest').checked,ref=D.products.find(p=>p.id===$('stref').value)||D.products[0];
   const S=stSample(D.products,set,promo,best,ref);
-  const rows=C.map(c=>{const it=S[c],xs=it.map(x=>x.v),r=val(ref,c,promo)[0],n=xs.length;
-    return{c,label:L[c],ref:r,n,mean:mean(xs),med:n?median(xs):null,q1:q(xs,.25),q3:q(xs,.75),min:n?Math.min(...xs):null,max:n?Math.max(...xs):null,
+  const rows=SC.map(c=>{const it=S[c],xs=it.map(x=>x.v),r=sv(ref,c,promo),n=xs.length;
+    return{c,label:SL(c),ref:r,n,mean:mean(xs),med:n?median(xs):null,q1:q(xs,.25),q3:q(xs,.75),min:n?Math.min(...xs):null,max:n?Math.max(...xs):null,
       best:it[0]?it[0].p.bank:'',pos:r!=null&&n?xs.filter(x=>x>r).length+1:null,below:r!=null&&n?Math.round(100*xs.filter(x=>x<r).length/n):null,items:it}});
   rows.forEach(x=>{x.dmed=x.ref!=null&&x.med!=null?x.ref-x.med:null;x.dmean=x.ref!=null&&x.mean!=null?x.ref-x.mean:null;x.dmax=x.ref!=null&&x.max!=null?x.ref-x.max:null});
   return{set,promo,best,ref,rows}}
-function stChart(rows,ref){const R=rows.filter(r=>r.n||r.ref!=null);if(!R.length)return'';
+function stChart(rows,ref){const R=rows.filter(r=>r.c!=='avg'&&(r.n||r.ref!=null));if(!R.length)return'';
   const W=760,H=300,l=44,r=16,t=14,b=34,all=R.flatMap(x=>[x.min,x.max,x.ref]).filter(v=>v!=null),lo=Math.max(0,Math.floor(Math.min(...all)*2)/2-.25),hi=Math.ceil(Math.max(...all)*2)/2;
   const X=i=>l+(R.length===1?(W-l-r)/2:i*(W-l-r)/(R.length-1)),Y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo||1));
   const path=k=>{let d='',pen=false;R.forEach((x,i)=>{if(x[k]==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(x[k]).toFixed(1);pen=true});return d};
@@ -440,28 +443,28 @@ function stChart(rows,ref){const R=rows.filter(r=>r.n||r.ref!=null);if(!R.length
   <svg class="stsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tassi per durata: riferimento contro campione">${g}<polygon points="${poly}" fill="#9fb3bd" opacity=".35"/>
   <path d="${path('max')}" fill="none" stroke="#1a7f45" stroke-width="2" stroke-dasharray="5 4"/><path d="${path('med')}" fill="none" stroke="#06222e" stroke-width="2"/>
   <path d="${path('ref')}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>${dots}${hit}</svg>`}
-function renderSt(){if(!$('stref').options.length){$('stref').innerHTML=$('ref').innerHTML;$('stref').value=D.reference_id;$('stcol').innerHTML=C.map(c=>`<option value="${c}"${c==='12m'?' selected':''}>${esc(L[c])}</option>`).join('')}
+function renderSt(){if(!$('stref').options.length){$('stref').innerHTML=$('ref').innerHTML;$('stref').value=D.reference_id;$('stcol').innerHTML=SC.map(c=>`<option value="${c}"${c==='12m'?' selected':''}>${esc(c==='avg'?'Media dei tassi (3-60 mesi)':L[c])}</option>`).join('')}
   $('stpick').hidden=$('stset').value!=='pick';
   if($('stset').value==='pick'){const banks=[...new Set(D.products.map(p=>p.bank))].sort((a,b)=>a.localeCompare(b));
     $('stbanks').innerHTML=banks.map(b=>`<label><input type="checkbox" value="${esc(b)}" ${!stPick||stPick.includes(b)?'checked':''}> ${esc(b)}</label>`).join('')}
-  const S=stCalc(),ref=S.ref,col=$('stcol').value,cr=S.rows.find(r=>r.c===col),cmp=S.rows.filter(r=>r.ref!=null&&r.med!=null);
+  const S=stCalc(),ref=S.ref,col=$('stcol').value,cr=S.rows.find(r=>r.c===col),crA=col==='avg'?'sulla media 3-60m':'a '+cr.label,cmp=S.rows.filter(r=>r.c!=='avg'&&r.ref!=null&&r.med!=null);
   const setName={all:'tutte le banche',init:"banche dell'elenco iniziale",off:'dati dai siti delle banche',pick:'banche scelte'}[S.set];
-  const figs=[[cr.pos?cr.pos+'° su '+(cr.n+1):'—',`posizione a ${cr.label} di ${ref.product}`],
-    [cr.dmed!=null?sgn(cr.dmed):'—',`differenza dalla mediana a ${cr.label} (${cr.med!=null?fmt(cr.med)+'%':'—'})`],
+  const figs=[[cr.pos?cr.pos+'° su '+(cr.n+1):'—',`posizione ${crA} di ${ref.product}`],
+    [cr.dmed!=null?sgn(cr.dmed):'—',`differenza dalla mediana ${crA} (${cr.med!=null?fmt(cr.med)+'%':'—'})`],
     [cmp.length?cmp.filter(r=>r.dmed>0).length+' su '+cmp.length:'—','durate in cui è sopra la mediana'],
-    [cr.dmax!=null?sgn(cr.dmax):'—',`distanza dal migliore a ${cr.label}${cr.best?' ('+cr.best+')':''}`]];
+    [cr.dmax!=null?sgn(cr.dmax):'—',`distanza dal migliore ${crA}${cr.best?' ('+cr.best+')':''}`]];
   const tbl=`<div class="scroll"><table><thead><tr><th class="name">Durata</th><th>${esc(ref.product)}</th><th>Media</th><th>Mediana</th><th>25° perc.</th><th>75° perc.</th><th>Min</th><th>Max</th><th>Diff. mediana</th><th>Diff. media</th><th>Posizione</th><th>Batte il</th><th class="name">Migliore</th></tr></thead><tbody>${S.rows.map(x=>{const[bg,fg]=x.dmed?dcol(x.dmed,Math.max(...S.rows.map(r=>Math.abs(r.dmed||0)),.01)):['',''];
     return`<tr><td class="name">${esc(x.label)} <small style="display:inline;margin:0">(${x.n})</small></td><td style="color:var(--acc);font-weight:600">${x.ref!=null?fmt(x.ref):'—'}</td><td>${x.mean!=null?fmt(x.mean):''}</td><td>${x.med!=null?fmt(x.med):''}</td><td>${x.q1!=null?fmt(x.q1):''}</td><td>${x.q3!=null?fmt(x.q3):''}</td><td>${x.min!=null?fmt(x.min):''}</td><td>${x.max!=null?fmt(x.max):''}</td><td class="d" style="background:${bg};color:${fg}">${sgn(x.dmed)}</td><td>${sgn(x.dmean)}</td><td>${x.pos?x.pos+'° su '+(x.n+1):''}</td><td>${x.below!=null?x.below+'%':''}</td><td class="name">${esc(x.best)}</td></tr>`}).join('')}</tbody></table></div>`;
   const it=cr.items,mxv=Math.max(...it.map(x=>x.v),cr.ref||0,.01),mnv=Math.min(...it.map(x=>x.v),cr.ref??99),list=[...it.map(x=>({n:x.p.bank,pr:x.p.product,v:x.v})),...(cr.ref!=null?[{n:ref.bank,pr:ref.product,v:cr.ref,ref:1}]:[])].sort((a,b)=>b.v-a.v);
   const rank=`<div class="scroll" style="max-height:520px;overflow:auto"><table><tbody>${list.map((x,i)=>`<tr${x.ref?' class="ref"':''}><td style="width:2em">${i+1}</td><td class="name" title="${esc(x.n+' · '+x.pr)}">${esc(x.n)}<small style="margin-left:0">${esc(x.pr)}</small></td><td style="width:45%;text-align:left"><span class="stbar${x.ref?' ref':''}" style="width:${(mxv>mnv?8+(x.v-mnv)/(mxv-mnv)*77:50).toFixed(1)}%"></span> ${fmt(x.v)}</td></tr>`).join('')}</tbody></table></div>`;
   const snapsAll=[...Object.keys(D.history||{}).sort().filter(d=>d<D.checked_on).map(d=>[d,D.history[d]]),[D.checked_on,D.products]];
-  const trend=snapsAll.map(([d,P])=>{const rp=P.find(p=>p.id===ref.id),rv=rp?val(rp,col,S.promo)[0]:null,xs=stSample(P,S.set,S.promo,S.best,ref)[col].map(x=>x.v),m=xs.length?median(xs):null;return{d,rv,m,n:xs.length,dd:rv!=null&&m!=null?rv-m:null}});
+  const trend=snapsAll.map(([d,P])=>{const rp=P.find(p=>p.id===ref.id),rv=rp?sv(rp,col,S.promo):null,xs=stSample(P,S.set,S.promo,S.best,ref)[col].map(x=>x.v),m=xs.length?median(xs):null;return{d,rv,m,n:xs.length,dd:rv!=null&&m!=null?rv-m:null}});
   const tr=`<div class="scroll"><table><thead><tr><th class="name">Data</th><th>${esc(ref.product)}</th><th>Mediana</th><th>Differenza</th><th>Conti</th></tr></thead><tbody>${trend.map(x=>`<tr><td class="name">${dIt(x.d)}</td><td>${x.rv!=null?fmt(x.rv):'—'}</td><td>${x.m!=null?fmt(x.m):'—'}</td><td class="${x.dd>0?'up':x.dd<0?'down':''}">${sgn(x.dd)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div>`;
-  $('st').innerHTML=`<p class="lead" style="margin:0 0 10px">${esc(ref.bank)} · ${esc(ref.product)} confrontato con ${esc(setName)}${S.set==='pick'&&stPick?' ('+stPick.length+')':''}: ${S.best?'per ogni banca il suo tasso migliore':'tutti i prodotti'}, ${S.promo?'promozioni incluse':'senza promozioni'}, esclusi i conti da verificare non confermati e gli altri prodotti della stessa banca. Calcoli fatti dalla pagina sui dati del ${dIt(D.checked_on)}.</p>
+  $('st').innerHTML=`<p class="lead" style="margin:0 0 10px">${esc(ref.bank)} · ${esc(ref.product)} confrontato con ${esc(setName)}${S.set==='pick'&&stPick?' ('+stPick.length+')':''}: ${S.best?'per ogni banca il suo tasso migliore':'tutti i prodotti'}, ${S.promo?'promozioni incluse':'senza promozioni'}, esclusi i conti da verificare non confermati e gli altri prodotti della stessa banca. Calcoli fatti dalla pagina sui dati del ${dIt(D.checked_on)}. La "Media 3-60m" di un conto è la media dei tassi che offre da 3 a 60 mesi (A vista e 33gg esclusi), calcolata solo per i conti che offrono almeno ${AVGMIN} di queste durate.</p>
   <div class="figs">${figs.map(([b,t],i)=>`<div class="fig${i===0?' ref':''}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
   <div class="panel">${stChart(S.rows,ref)}</div>
   <h2 style="margin:18px 0 8px">Per durata</h2>${tbl}
-  <div class="st2" style="margin-top:18px"><div><h2 style="margin:0 0 8px">Classifica a ${esc(cr.label)}</h2>${rank}</div><div><h2 style="margin:0 0 8px">Andamento a ${esc(cr.label)}</h2>${tr}<p class="lead">Una riga per ogni fotografia salvata dei dati: la differenza è tra ${esc(ref.product)} e la mediana del campione scelto.</p></div></div>`}
+  <div class="st2" style="margin-top:18px"><div><h2 style="margin:0 0 8px">Classifica ${esc(crA)}</h2>${rank}</div><div><h2 style="margin:0 0 8px">Andamento ${esc(crA)}</h2>${tr}<p class="lead">Una riga per ogni fotografia salvata dei dati: la differenza è tra ${esc(ref.product)} e la mediana del campione scelto.</p></div></div>`}
 ['stset','stref','stcol','stpromo','stbest'].forEach(id=>$(id).addEventListener('change',renderSt));
 $('stbanks').addEventListener('change',()=>{stPick=[...$('stbanks').querySelectorAll('input:checked')].map(i=>i.value);try{localStorage.setItem(GK,JSON.stringify(stPick))}catch(e){}renderSt()});
 $('stall').addEventListener('click',()=>{stPick=null;try{localStorage.removeItem(GK)}catch(e){}renderSt()});
