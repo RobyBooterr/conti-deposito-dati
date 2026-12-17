@@ -83,6 +83,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 <div class="wrap">
   <h1 id="title">Confronto tassi conti deposito</h1>
   <p class="lead" id="lead">Tassi lordi annui pubblicati dalle banche italiane, per durata del vincolo.</p>
+  <p class="lead" id="lastrun" style="font-weight:600;margin-top:4px"></p>
   <div class="figs" id="figs"></div>
 
   <p class="disc">Dati indicativi, raccolti dai siti delle banche e da comparatori: verifica sempre le condizioni sul sito della banca prima di aprire un conto. Non è consulenza finanziaria.</p>
@@ -154,7 +155,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 <script>
 {
 let D=/*__DATA__*/null;
-try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&x.checked_on>=D.checked_on)D=x}}catch(e){}
+try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&((x.last_run&&x.last_run.at)||x.checked_on)>=((D.last_run&&D.last_run.at)||D.checked_on))D=x}}catch(e){}
 const MK='contiDepositoManuali';
 // Pacchetto Windows (window.KIT): gli inserimenti stanno nel file condiviso manuali.js accanto a index.html,
 // così chiunque apra la pagina dalla cartella condivisa li vede. Altrove (app, artifact) restano nel dispositivo.
@@ -224,7 +225,8 @@ function headline(R,stats){
   const med=median(stats['12m'].xs);
   const top60=R.filter(r=>r.v['60m'][0]!=null).sort((a,b)=>b.v['60m'][0]-a.v['60m'][0])[0];
   if(best)$('title').textContent=`A 12 mesi si arriva al ${fmt(best.v['12m'][0])}%, la mediana è ${fmt(med)}%`;
-  $('lead').textContent=`Tassi lordi annui pubblicati da ${new Set(D.products.map(p=>p.bank)).size} banche italiane (${D.products.length} prodotti), controllati il ${dIt(D.checked_on)}. Il riferimento evidenziato è ${ref?ref.product:'—'}.`;
+  $('lead').textContent=`Tassi lordi annui pubblicati da ${new Set(D.products.map(p=>p.bank)).size} banche italiane (${D.products.length} prodotti), tassi cambiati l'ultima volta il ${dIt(D.checked_on)}. Il riferimento evidenziato è ${ref?ref.product:'—'}.`;
+  const lr=D.last_run;$('lastrun').textContent=lr?`Ultimo controllo automatico: ${dIt(lr.at.slice(0,10))} alle ${lr.at.slice(11,16)} (${lr.where}) – ${lr.changes?lr.changes+' variazioni':'nessuna variazione'}, ${lr.problems} da verificare.`:(D.auto_checked_on?`Ultimo controllo automatico: ${dIt(D.auto_checked_on)}.`:'');
   const figs=[
     best&&[fmt(best.v['12m'][0])+'%',`miglior 12 mesi: ${best.p.bank}`],
     [fmt(med)+'%','mediana 12 mesi'],

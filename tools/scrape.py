@@ -12,6 +12,7 @@ Scrive data/last_run.md e, se qualcosa è cambiato, una fotografia in data/histo
 """
 import datetime as dt
 import hashlib
+import os
 import json
 import sys
 from pathlib import Path
@@ -145,6 +146,9 @@ def main() -> None:
         state[s["url"]] = {"sha": sha, "anchors": new, "checked": today}
 
     rates["auto_checked_on"] = today
+    where = "PC Windows" if getattr(sys, "frozen", False) else ("GitHub" if os.environ.get("GITHUB_ACTIONS") else "manuale")
+    rates["last_run"] = {"at": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"), "where": where,
+                         "changes": len(changes), "problems": len(problems)}
     if changes:
         rates["checked_on"] = today
         (DATA / "history").mkdir(exist_ok=True)
@@ -156,6 +160,7 @@ def main() -> None:
     (DATA / "last_run.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("\n".join(rep))
     build(DATA, OUT)
+    log_run(f"OK - {len(changes)} variazioni, {len(problems)} da verificare, {len(texts)} fonti lette")
     # il lunedì (o con --settimanale) prepara il testo per il controllo con una chat di IA
     if dt.date.today().weekday() == 0 or "--settimanale" in sys.argv:
         base = HERE if getattr(sys, "frozen", False) else DATA
@@ -163,5 +168,20 @@ def main() -> None:
         print(f"Preparato {base / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
 
 
+def log_run(esito: str) -> None:
+    """Una riga per ogni esecuzione in data/esecuzioni.log (prova che l'estrazione gira davvero)."""
+    line = f"{dt.datetime.now():%d/%m/%Y %H:%M:%S}  {esito}"
+    print("ESITO:", line)
+    try:
+        with open(DATA / "esecuzioni.log", "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:  # anche un errore lascia traccia nel log
+        log_run(f"ERRORE - {type(e).__name__}: {str(e)[:200]}")
+        raise
