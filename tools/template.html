@@ -69,7 +69,13 @@ input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;
 input[type=date]{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 @media(max-width:600px){table{font-size:13px}th.name,td.name{min-width:170px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.disc{font-size:12px;opacity:.75;margin:4px 0 12px}
+.disc{font-size:12px;opacity:.75;margin:14px 0 0}
+.hd{display:flex;align-items:center;gap:14px}.hd img{width:52px;height:52px;border-radius:12px;flex:none}
+.brand{font-size:clamp(28px,4.2vw,44px);max-width:none;background:linear-gradient(90deg,#d7301f 0%,#f46d43 28%,#e3a21a 52%,#66bd63 76%,#1a9850 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.upd{font-size:13px;color:var(--soft);margin:6px 0 0}
+.savebar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0}
+.savebar .save{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+#chgman{margin-top:12px}
 .tag.a{color:#1f6f8b}
 td.d{font-weight:600}.chgk{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px}
 #st .figs{margin:0 0 14px}.stsvg{width:100%;height:auto;display:block}.stsvg text{font-size:12px;fill:var(--soft)}
@@ -89,12 +95,8 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 </head>
 <body>
 <div class="wrap">
-  <h1 id="title">Confronto tassi conti deposito</h1>
-  <p class="lead" id="lead">Tassi lordi annui pubblicati dalle banche italiane, per durata del vincolo.</p>
-  <p class="lead" id="lastrun" style="font-weight:600;margin-top:4px"></p>
-  <div class="figs" id="figs"></div>
-
-  <p class="disc">Dati indicativi, raccolti dai siti delle banche e da comparatori: verifica sempre le condizioni sul sito della banca prima di aprire un conto. Non è consulenza finanziaria.</p>
+  <header class="hd"><img src="data:image/png;base64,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" alt="" width="52" height="52"><h1 class="brand">Confronta conti deposito</h1></header>
+  <p class="upd" id="lastrun"></p>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-v="tab" aria-selected="true">Tabella tassi</button>
     <button type="button" role="tab" data-v="chg" aria-selected="false">Variazioni</button>
@@ -114,6 +116,8 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <label>Riferimento <select id="ref"></select></label>
     <button id="upd" type="button" hidden>Aggiorna dati</button><button id="xlsx" type="button">Esporta Excel</button><button id="copy" type="button">Copia CSV</button><span id="copied"></span>
   </div>
+
+  <div class="scroll"><table id="t"></table></div>
   <div class="legend">
     <span class="grad" aria-hidden="true"></span><span>colore per colonna: rosso = tasso più basso, verde = più alto</span>
     <span><sup>p</sup> tasso promozionale</span>
@@ -125,8 +129,6 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <span><span class="tag n">da verificare</span> dato non confermato dalla fonte: escluso dalla tabella e dai calcoli finché un collega non lo conferma nella scheda Da verificare (o spunta "Mostra i conti da verificare")</span>
     <span>Clicca un'intestazione per ordinare.</span>
   </div>
-
-  <div class="scroll"><table id="t"></table></div>
   </section>
   <section class="view" id="v-chg" hidden>
     <div class="bar">
@@ -136,6 +138,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     </div>
     <div class="legend" id="chgleg"><span><span class="chgk" style="background:#1a7f45"></span> rialzo</span><span><span class="chgk" style="background:#c0002e"></span> ribasso</span><span>più intenso = variazione più grande; in cella la differenza in punti percentuali, passando sopra il prima e il dopo</span><span>"nuova" = durata comparsa, "tolta" = durata non più offerta</span></div>
     <div class="scroll" id="chg"></div>
+    <div id="chgman"></div>
     <details class="panel" style="margin-top:12px"><summary>Elenco dettagliato delle variazioni</summary><div id="chglist"></div></details>
   </section>
   <section class="view" id="v-st" hidden>
@@ -153,16 +156,16 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
   <section class="view" id="v-off" hidden><div class="panel scroll"><table id="offt"></table></div></section>
   <section class="view" id="v-uni" hidden><div class="panel" id="uni"></div></section>
   <section class="view" id="v-ver" hidden><div class="panel">
-    <p>Qui trovi i conti segnati "da verificare": il dato letto in automatico non è confermato dalla fonte, quindi il conto è escluso dalla tabella. Controlla i tassi sul sito della banca: se sono giusti spunta <b>Confermo i tassi</b> e premi Salva; se sono sbagliati correggili (e spunta la conferma) e premi Salva. Serve il tuo nome. Il conto torna in tabella con l'etichetta <span class="tag ok">confermato a mano</span> (nome e data passando sopra) e resta in questa scheda finché la lettura automatica non lo conferma da sola. Se nel frattempo i dati letti cambiano, la conferma decade e il conto va ricontrollato.</p>
-    <div class="bar" style="margin-top:8px"><label>Il tuo nome <input type="text" id="verby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><span id="vermsg"></span></div>
+    <p>Qui trovi i conti segnati "da verificare": il dato letto in automatico non è confermato dalla fonte, quindi il conto è escluso dalla tabella. Controlla i tassi sul sito della banca: se sono giusti spunta <b>Confermo i tassi</b>, se sono sbagliati correggili. Poi premi <b>Salva</b> una volta sola per tutti i conti della scheda: salva le conferme <span id="verwhere">su questo dispositivo</span> e crea una copia di backup (file <b>verifiche.js</b>). Serve il tuo nome. Il conto torna in tabella con l'etichetta <span class="tag ok">confermato a mano</span> (nome e data passando sopra) e resta in questa scheda finché la lettura automatica non lo conferma da sola. Se nel frattempo i dati letti cambiano, la conferma decade e il conto va ricontrollato.</p>
+    <div class="savebar"><label>Il tuo nome <input type="text" id="verby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><button type="button" class="save" id="versave">Salva (con copia di backup)</button><span id="vermsg"></span></div>
     <div id="verlist"></div>
   </div></section>
   <section class="view" id="v-cz" hidden><div class="panel">
-    <p>Qui trovi i conti senza dati (quelli con un dato da confermare sono nella scheda Da verificare). Puoi inserire i tassi a mano: <span id="czwhere">restano salvati su questo dispositivo (browser o app)</span>, compaiono in tabella con il segno <sup>m</sup> e vanno nell'Excel. I dati inseriti a mano riempiono le celle vuote; non sostituiscono mai un dato già letto.</p>
-    <div class="bar" style="margin-top:8px"><label>Il tuo nome <input type="text" id="czby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><button id="czexp" type="button">Salva i miei inserimenti (file)</button><button id="czcopy" type="button">Copia inserimenti</button><span id="czmsg"></span></div>
+    <p>Qui trovi i conti senza dati (quelli con un dato da confermare sono nella scheda Da verificare). Puoi inserire i tassi a mano e premere <b>Salva</b> una volta sola per tutti i conti: <span id="czwhere">restano salvati su questo dispositivo (browser o app)</span> e viene creata una copia di backup (file <b>censire.js</b>). Compaiono in tabella con il segno <sup>m</sup> e vanno nell'Excel. I dati inseriti a mano riempiono le celle vuote; non sostituiscono mai un dato già letto.</p>
+    <div class="savebar"><label>Il tuo nome <input type="text" id="czby" style="font:inherit;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;width:160px"></label><button type="button" class="save" id="czsave">Salva (con copia di backup)</button><span id="czmsg"></span></div>
     <div id="czlist"></div>
     <div class="cz"><h3>Aggiungi un conto che non c'è</h3><div class="grid"><label class="wide">Banca<input type="text" id="cznb"></label><label class="wide">Prodotto<input type="text" id="cznp"></label></div><button id="czadd" type="button">Aggiungi all'elenco</button></div>
-    <details class="cz"><summary>Importa inserimenti da un altro dispositivo</summary><p class="lead" style="margin:6px 0">Incolla il testo copiato con "Copia inserimenti" (o il contenuto del file salvato).</p><textarea id="czimp"></textarea><button id="czdo" type="button">Importa</button></details>
+    <details class="cz"><summary>Importa da un file di backup (censire.js o verifiche.js)</summary><p class="lead" style="margin:6px 0">Scegli il file di backup salvato da un altro dispositivo, oppure incollane qui il contenuto.</p><input type="file" id="czfile" accept=".js,.json,text/javascript,application/json"><textarea id="czimp"></textarea><button id="czdo" type="button">Importa</button></details>
   </div></section>
 
   <div class="notes">
@@ -180,6 +183,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
       <ul id="rel"></ul>
     </div>
   </div>
+  <p class="disc">Dati indicativi, raccolti dai siti delle banche e, dove non disponibili, da comparatori: verifica sempre le condizioni sul sito della banca prima di aprire un conto. Non è consulenza finanziaria.</p>
 </div>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -187,15 +191,22 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 let D=/*__DATA__*/null;
 try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&((x.last_run&&x.last_run.at)||x.checked_on)>=((D.last_run&&D.last_run.at)||D.checked_on))D=x}}catch(e){}
 const MK='contiDepositoManuali';
-// Pacchetto Windows (window.KIT): gli inserimenti stanno nel file condiviso manuali.js accanto a index.html,
-// così chiunque apra la pagina dalla cartella condivisa li vede. Altrove (app, artifact) restano nel dispositivo.
-let SH=window.KIT?JSON.parse(JSON.stringify(window.CONTI_MANUALI||{})):null;
-const loadM=()=>{if(SH)return JSON.parse(JSON.stringify(SH));try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return{}}};
-const saveM=m=>{if(!SH){try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}return}
-  const ids=[...new Set([...Object.keys(SH),...Object.keys(m)])].filter(k=>JSON.stringify(SH[k])!==JSON.stringify(m[k]));
-  SH=JSON.parse(JSON.stringify(m));writeShared(ids)};
+// Salvataggi: un file .js per scheda. Da censire -> censire.js (window.CONTI_CENSIRE), Da verificare -> verifiche.js (window.CONTI_VERIFICHE).
+// Pacchetto Windows (window.KIT): i file stanno nella cartella condivisa accanto a index.html (li vedono tutti) e a ogni salvataggio
+// se ne fa una copia in backup\. Altrove (app, browser) i dati restano nel dispositivo e il backup è il file scaricato.
+// manuali.js (versione precedente) viene ancora letto e svuotato man mano.
+const FILES={cz:{name:'censire',v:'CONTI_CENSIRE'},ver:{name:'verifiche',v:'CONTI_VERIFICHE'}};
+const clone=x=>JSON.parse(JSON.stringify(x||{}));
+const LEG=window.KIT?clone(window.CONTI_MANUALI):{};
+let SH=window.KIT?Object.assign(clone(window.CONTI_MANUALI),clone(window.CONTI_CENSIRE),clone(window.CONTI_VERIFICHE)):null;
+const loadM=()=>{if(SH)return clone(SH);try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(e){return{}}};
+const tabOf=id=>{const o=ORIG.find(x=>x.id===id);return o&&(o.stale||o.verify)?'ver':'cz'};
+const sub=(m,tab)=>Object.fromEntries(Object.entries(m).filter(([k])=>tabOf(k)===tab));
+const jsText=(tab,obj)=>`// ${FILES[tab].name}.js - salvato il ${new Date().toLocaleString('it-IT')}\nwindow.${FILES[tab].v}=${JSON.stringify(obj,null,1)};\n`;
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`};
+const parseJs=t=>{t=t.trim();const i=t.indexOf('=');if(t[0]!=='{'&&i>0)t=t.slice(i+1);t=t.replace(/;\s*$/,'');const x=JSON.parse(t);return x.dati||x};
 const idb=(mode,fn)=>new Promise((ok,ko)=>{const r=indexedDB.open('contiDeposito',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');
-  r.onerror=()=>ko(r.error);r.onsuccess=()=>{const t=r.result.transaction('h',mode),q=fn(t.objectStore('h'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}});
+  r.onerror=()=>ko(r.error);r.onsuccess=()=>{try{const t=r.result.transaction('h',mode),q=fn(t.objectStore('h'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)}catch(e){ko(e)}}});
 async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))}catch(e){}
   if(h&&(await h.queryPermission({mode:'readwrite'})==='granted'||await h.requestPermission({mode:'readwrite'})==='granted'))return h;
   if(!window.showDirectoryPicker)throw new Error('questo browser non può scrivere nella cartella: usa Edge o Chrome');
@@ -204,13 +215,22 @@ async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))
   try{await h.getFileHandle('index.html')}catch(e){throw new Error('nella cartella scelta non c\'è index.html')}
   try{await idb('readwrite',st=>st.put(h,'dir'))}catch(e){}return h}
 const alertMsg=t=>['czmsg','vermsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t});
-async function writeShared(ids){try{const dir=await getDir();let disk={};
-    try{const f=await(await dir.getFileHandle('manuali.js')).getFile(),t=await f.text();disk=JSON.parse(t.slice(t.indexOf('=')+1).replace(/;\s*$/,''))||{}}catch(e){}
-    for(const k of ids){if(SH[k])disk[k]=SH[k];else delete disk[k]}
-    const w=await(await dir.getFileHandle('manuali.js',{create:true})).createWritable();
-    await w.write('window.CONTI_MANUALI='+JSON.stringify(disk,null,1)+';\n');await w.close();
-    SH=disk;refreshAll();alertMsg('Salvato nella cartella condivisa: lo vedono tutti ricaricando la pagina')}
-  catch(e){alertMsg('Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova o usa "Salva i miei inserimenti".')}}
+async function readJs(dir,name){try{const f=await(await dir.getFileHandle(name)).getFile();return parseJs(await f.text())||{}}catch(e){return{}}}
+async function writeTxt(dir,name,txt){const w=await(await dir.getFileHandle(name,{create:true})).createWritable();await w.write(txt);await w.close()}
+// Salva la scheda tab: m è l'insieme completo dopo le modifiche. Restituisce il messaggio per l'utente.
+async function saveTab(tab,m){const F=FILES[tab];
+  if(!SH){try{localStorage.setItem(MK,JSON.stringify(m))}catch(e){}
+    try{const r=await saveFile(new TextEncoder().encode(jsText(tab,sub(m,tab))),`${F.name}_${stamp()}.js`);return'Salvato su questo dispositivo. Copia di backup: '+(r||'file scaricato').replace('File Excel','File')}
+    catch(e){return'Salvato su questo dispositivo, ma la copia di backup non è riuscita: '+(e.message||e)}}
+  const ids=[...new Set([...Object.keys(SH),...Object.keys(m)])].filter(k=>tabOf(k)===tab&&(JSON.stringify(SH[k])!==JSON.stringify(m[k])||k in LEG));
+  try{const dir=await getDir(),disk=await readJs(dir,F.name+'.js');
+    for(const k of ids){if(m[k])disk[k]=m[k];else delete disk[k]}
+    const txt=jsText(tab,disk);await writeTxt(dir,F.name+'.js',txt);
+    let bk='';try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`${F.name}_${stamp()}.js`,txt);bk=' Copia di backup in backup\\'+F.name+'_'+stamp()+'.js.'}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
+    if(Object.keys(LEG).some(k=>tabOf(k)===tab)){Object.keys(LEG).filter(k=>tabOf(k)===tab).forEach(k=>delete LEG[k]);try{await writeTxt(dir,'manuali.js','window.CONTI_MANUALI='+JSON.stringify(LEG,null,1)+';\n')}catch(e){}}
+    Object.keys(SH).filter(k=>tabOf(k)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk);
+    return`Salvato in ${F.name}.js nella cartella condivisa: lo vedono tutti ricaricando la pagina.`+bk}
+  catch(e){return'Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova.'}}
 const ORIG=JSON.parse(JSON.stringify(D.products));
 const sig=o=>JSON.stringify([o.rates||{},o.promo||{}]);
 const confOk=(m,o)=>!!(m&&m.confirmed&&m.confirmed.by&&m.confirmed.of===sig(o));
@@ -257,20 +277,7 @@ function render(){
   if(!$('q').value.trim())headline(R,stats);
 }
 function headline(R,stats){
-  const best=R.filter(r=>r.v['12m'][0]!=null).sort((a,b)=>b.v['12m'][0]-a.v['12m'][0])[0];
-  const ref=D.products.find(p=>p.id===refId);const rv=ref?val(ref,'12m',$('promo').checked)[0]:null;
-  const med=median(stats['12m'].xs);
-  const top60=R.filter(r=>r.v['60m'][0]!=null).sort((a,b)=>b.v['60m'][0]-a.v['60m'][0])[0];
-  if(best)$('title').textContent=`A 12 mesi si arriva al ${fmt(best.v['12m'][0])}%, la mediana è ${fmt(med)}%`;
-  $('lead').textContent=`Tassi lordi annui pubblicati da ${new Set(D.products.map(p=>p.bank)).size} banche italiane (${D.products.length} prodotti), tassi cambiati l'ultima volta il ${dIt(D.checked_on)}. Il riferimento evidenziato è ${ref?ref.product:'—'}.`;
-  const lr=D.last_run;$('lastrun').textContent=lr?`Ultimo controllo automatico: ${dIt(lr.at.slice(0,10))} alle ${lr.at.slice(11,16)} (${lr.where}) – ${lr.changes?lr.changes+' variazioni':'nessuna variazione'}, ${lr.problems} da verificare.`:(D.auto_checked_on?`Ultimo controllo automatico: ${dIt(D.auto_checked_on)}.`:'');
-  const figs=[
-    best&&[fmt(best.v['12m'][0])+'%',`miglior 12 mesi: ${best.p.bank}`],
-    [fmt(med)+'%','mediana 12 mesi'],
-    top60&&[fmt(top60.v['60m'][0])+'%',`miglior 60 mesi: ${top60.p.bank}`],
-    rv!=null&&[fmt(rv)+'%',`${ref.product} a 12 mesi (${rv-med>=0?'+':''}${fmt(rv-med)} sulla mediana)`,'ref']
-  ].filter(Boolean);
-  $('figs').innerHTML=figs.map(([b,s,k])=>`<div class="fig ${k||''}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const lr=D.last_run;$('lastrun').textContent=lr?`Dati aggiornati il ${dIt(lr.at.slice(0,10))} alle ${lr.at.slice(11,16)} (controllo automatico, ${lr.where})`:`Dati aggiornati il ${dIt(D.auto_checked_on||D.checked_on)}`;
   const k=t=>D.products.filter(p=>p.kind===t).length;
   $('rel').innerHTML=[`${k('ufficiale')} prodotti letti da siti o fogli informativi ufficiali.`,`${k('secondaria')} da comparatori (SOStariffe, Facile.it, FinanzaDigitale) dove il sito della banca non era leggibile in automatico.`,`${k('non trovato')} senza dati: ${D.products.filter(p=>p.kind==='non trovato').map(p=>p.bank).join(', ')||'nessuno'}.`,'Alcuni fogli hanno date vecchie o offerte forse scadute: lo dice la nota di ogni riga. Verifica sempre sul sito della banca prima di vincolare.'].map(x=>`<li>${esc(x)}</li>`).join('');
 }
@@ -311,9 +318,12 @@ async function buildXlsx(){
   ws.columns.forEach((col,i)=>col.width=i===0?30:i===1?38:i<2+C.length?8:i===2+C.length+2?60:i===2+C.length+3?70:i===2+C.length+4?50:14);
   const ch=changes($('cdate').value||firstSnap());const w2=wb.addWorksheet('Variazioni');
   w2.addRow([ch.base?`Variazioni dal ${dIt(ch.base)} al ${dIt(D.checked_on)}`:'Nessun dato storico precedente']).font={bold:true,size:13};
-  const h2=w2.addRow(['Banca','Prodotto','Variazione','Durata','Prima','Ora','Differenza']);h2.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
-  ch.rows.filter(r=>r.c&&r.diff!==0).forEach(r=>{const x=w2.addRow([r.bank,r.product,r.what,r.col||'',r.before??'',r.after??'',r.diff??'']);if(r.diff!=null){x.getCell(7).numFmt='+0.00;-0.00';x.getCell(7).font={color:{argb:r.diff>0?'FF1A7F45':'FFC0002E'},bold:true}}});
-  w2.columns.forEach((c,i)=>c.width=[30,38,26,10,30,30,12][i]);
+  const h2=w2.addRow(['Banca','Prodotto','Variazione','Durata','Prima','Ora','Differenza','Origine']);h2.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
+  ch.rows.filter(r=>r.c&&r.diff!==0).forEach(r=>{const x=w2.addRow([r.bank,r.product,r.what,r.col||'',r.before??'',r.after??'',r.diff??'',r.man?'A mano':'Automatico']);if(r.diff!=null){x.getCell(7).numFmt='+0.00;-0.00';x.getCell(7).font={color:{argb:r.diff>0?'FF1A7F45':'FFC0002E'},bold:true}}});
+  const ml=manualLog(ch.base);if(ml.length){w2.addRow([]);w2.addRow([`Inserimenti e conferme a mano${ch.base?' dal '+dIt(ch.base):''}`]).font={bold:true,size:13};
+    const h4=w2.addRow(['Banca','Prodotto','Tipo','Tassi','Chi','Quando','Nota','Stato']);h4.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
+    ml.forEach(x=>w2.addRow([x.bank,x.product,x.tipo,x.det,x.by,dIt0(x.day),x.note,x.valid?'valida':'conferma decaduta']))}
+  w2.columns.forEach((c,i)=>c.width=[30,38,26,30,16,14,30,16][i]);
   if($('stref').options.length){const S=stCalc(),w3=wb.addWorksheet('Statistiche');
     w3.addRow([`${S.ref.bank} - ${S.ref.product} confrontato con il campione (${$('stset').selectedOptions[0].text}${S.best?', un valore per banca':''}${S.promo?', promozioni incluse':''}), dati del ${dIt(D.checked_on)}`]).font={bold:true,size:13};
     const h3=w3.addRow(['Durata',S.ref.product,'Media','Mediana','25° perc.','75° perc.','Min','Max','Diff. mediana','Diff. media','Posizione','Conti nel campione','Batte il %','Migliore']);h3.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
@@ -344,15 +354,22 @@ function changes(date){
   D.products.forEach(p=>{const o=old[p.id];
     if(!o){rows.push({id:p.id,bank:p.bank,product:p.product,what:'Nuovo prodotto'});return}
     C.forEach(c=>{const a=eff(o,c),b=eff(p,c);if(a===b||(a==null&&b==null))return;
-      rows.push({id:p.id,c,bank:p.bank,product:p.product,what:a==null?'Durata aggiunta':b==null?'Durata tolta':'Tasso cambiato',col:L[c],before:a,after:b,diff:a!=null&&b!=null?Math.round((b-a)*100)/100:null})});
+      rows.push({id:p.id,c,man:!!(p.manual&&p.manual.includes(c)),bank:p.bank,product:p.product,what:a==null?'Durata aggiunta':b==null?'Durata tolta':'Tasso cambiato',col:L[c],before:a,after:b,diff:a!=null&&b!=null?Math.round((b-a)*100)/100:null})});
     if('offer' in o&&(o.offer||'')!==(p.offer||''))rows.push({id:p.id,off:1,bank:p.bank,product:p.product,what:p.offer?(o.offer?'Offerta cambiata':'Nuova offerta'):'Offerta terminata',before:o.offer||'',after:p.offer||''})});
   D.history[base].forEach(o=>{if(!cur[o.id])rows.push({id:o.id,gone:1,bank:o.bank,product:o.product,what:'Prodotto non più presente'})});
   return{base,rows}}
+// Inserimenti e conferme a mano (schede Da censire e Da verificare) salvati dal giorno base in poi
+function manualLog(base){const M=loadM(),out=[];
+  for(const[id,m]of Object.entries(M)){const day=m.saved||m.date||'';if(base&&day&&day<base)continue;const o=ORIG.find(x=>x.id===id),p=D.products.find(x=>x.id===id)||o||{bank:m.bank,product:m.product};if(!p)continue;
+    const rs=Object.entries(m.rates||{}).filter(([,v])=>v!=null).map(([c,v])=>`${L[c]} ${fmt(v)}${o&&o.rates&&o.rates[c]!=null?' (letto '+fmt(o.rates[c])+')':''}`);
+    const tipo=!o?'Conto aggiunto a mano':m.confirmed?(rs.length?'Correzione e conferma':'Conferma dei tassi letti'):'Inserimento a mano';
+    out.push({id,bank:p.bank||m.bank,product:p.product||m.product||'',tipo,det:rs.join(', ')||(m.confirmed?'tassi letti confermati':''),by:(m.confirmed&&m.confirmed.by)||m.by||'',day,note:m.note||'',valid:!m.confirmed||!o||confOk(m,o)})}
+  return out.sort((a,b)=>(b.day||'').localeCompare(a.day||'')||a.bank.localeCompare(b.bank))}
 function dcol(d,mx){const t=Math.min(1,Math.abs(d)/(mx||1)),a=d>0?[216,240,222]:[249,214,220],b=d>0?[26,127,69]:[192,0,46],k=.25+.75*t;
   return[`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k))})`,k>.55?'#fff':'#111']}
 function logoCell(bank,product,extra){return`<td class="name" title="${esc(bank+' · '+product)}">${D.logos&&D.logos[bank]?`<img class="logo" src="${D.logos[bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(bank)}${extra||''}<small>${esc(product)}</small></td>`}
 function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
-  if(!ch.base){$('cinfo').textContent='';$('chglist').innerHTML='';$('chg').innerHTML=`<p style="padding:12px">Non ci sono ancora dati salvati prima del ${esc(dIt(d))}. Il primo archivio è del ${esc(dIt(firstSnap()))}: dal prossimo aggiornamento potrai confrontare con quella data.</p>`;return}
+  if(!ch.base){$('cinfo').textContent='';$('chglist').innerHTML='';$('chgman').innerHTML='';$('chg').innerHTML=`<p style="padding:12px">Non ci sono ancora dati salvati prima del ${esc(dIt(d))}. Il primo archivio è del ${esc(dIt(firstSnap()))}: dal prossimo aggiornamento potrai confrontare con quella data.</p>`;return}
   const ids=[...new Set(ch.rows.filter(r=>r.c&&r.diff!==0).map(r=>r.id))],nt=ch.rows.filter(r=>r.diff!=null).length;
   $('cinfo').textContent=`Confronto tra il ${dIt(ch.base)} e il ${dIt(D.checked_on)}: ${ids.length} conti con tassi cambiati, ${nt} tassi cambiati (nuovi prodotti e offerte nell'elenco dettagliato)`;
   if(!ids.length){$('chg').innerHTML='<p style="padding:12px">Nessun tasso cambiato.</p>'}
@@ -361,13 +378,14 @@ function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
   const head=`<thead><tr><th class="name">Banca / prodotto</th>${C.map(c=>`<th>${esc(L[c])}</th>`).join('')}<th class="name">Offerta speciale</th></tr></thead>`;
   const body=G.map(g=>{const st=g.rs.find(r=>r.what==='Nuovo prodotto')?' <span class="tag a">nuovo prodotto</span>':g.rs.find(r=>r.gone)?' <span class="tag n">non più presente</span>':'';
     const cells=C.map(c=>{const r=g.rs.find(x=>x.c===c);if(!r)return'<td class="c e"></td>';const tt=esc(`${L[c]}: ${pct(r.before)} → ${pct(r.after)}`);
-      if(r.diff!=null){const[bg,fg]=dcol(r.diff,mx);return`<td class="c d" title="${tt}" style="background:${bg};color:${fg}">${r.diff>0?'+':''}${fmt(r.diff)}</td>`}
-      return`<td class="c" title="${tt}" style="font-size:11px">${r.after!=null?'nuova<br>'+fmt(r.after):'tolta'}</td>`}).join('');
+      const mk=r.man?'<sup>m</sup>':'',tm=r.man?' (inserito a mano)':'';if(r.diff!=null){const[bg,fg]=dcol(r.diff,mx);return`<td class="c d" title="${tt}${tm}" style="background:${bg};color:${fg}">${r.diff>0?'+':''}${fmt(r.diff)}${mk}</td>`}
+      return`<td class="c" title="${tt}${tm}" style="font-size:11px">${r.after!=null?'nuova<br>'+fmt(r.after):'tolta'}${mk}</td>`}).join('');
     const o=g.rs.find(r=>r.off);return`<tr>${logoCell(g.bank,g.product,st)}${cells}<td class="offc" title="${o?esc('Prima: '+(o.before||'nessuna')+' — Ora: '+(o.after||'nessuna')):''}"><div>${o?esc(o.what+(o.after?': '+o.after:'')):''}</div></td></tr>`}).join('');
   const cnt=(n,f)=>`<tr><td class="name">${n}</td>${C.map(c=>{const v=f(ch.rows.filter(r=>r.c===c&&r.diff!=null));return`<td>${v}</td>`}).join('')}<td></td></tr>`;
   const foot=`<tfoot>${cnt('Rialzi',x=>x.filter(r=>r.diff>0).length||'')}${cnt('Ribassi',x=>x.filter(r=>r.diff<0).length||'')}${cnt('Variazione media',x=>x.length?(x.reduce((a,r)=>a+r.diff,0)/x.length>0?'+':'')+fmt(x.reduce((a,r)=>a+r.diff,0)/x.length):'')}</tfoot>`;
   $('chg').innerHTML=`<table>${head}<tbody>${body}</tbody>${foot}</table>`}
   const f=v=>typeof v==='number'?fmt(v)+'%':esc(v??'');
+  const ml=manualLog(ch.base);$('chgman').innerHTML=ml.length?`<h2 style="margin:18px 0 8px">Inserimenti e conferme a mano dal ${dIt(ch.base)}</h2><div class="scroll"><table><thead><tr><th class="name">Banca / prodotto</th><th>Tipo</th><th class="name">Tassi</th><th>Chi</th><th>Quando</th><th class="name">Nota</th></tr></thead><tbody>${ml.map(x=>`<tr><td class="name">${esc(x.bank)}<small>${esc(x.product)}</small></td><td>${esc(x.tipo)}${x.valid?'':' <span class="tag n">decaduta</span>'}</td><td class="name" style="white-space:normal">${esc(x.det)}</td><td>${esc(x.by)}</td><td>${esc(dIt0(x.day))}</td><td class="name" style="white-space:normal">${esc(x.note)}</td></tr>`).join('')}</tbody></table></div><p class="lead">Le celle con <sup>m</sup> nella griglia sono valori inseriti o corretti a mano.</p>`:'<p class="lead">Nessun inserimento o conferma a mano in questo periodo.</p>';
   $('chglist').innerHTML=`<div class="scroll"><table><thead><tr><th>Banca / prodotto</th><th>Variazione</th><th>Durata</th><th>Prima</th><th>Ora</th><th>Diff.</th></tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r.bank)}<br><small>${esc(r.product)}</small></td><td>${esc(r.what)}</td><td>${esc(r.col||'')}</td><td>${f(r.before)}</td><td>${f(r.after)}</td><td class="${r.diff>0?'up':r.diff<0?'down':''}">${r.diff!=null?(r.diff>0?'+':'')+fmt(r.diff):''}</td></tr>`).join('')}</tbody></table></div>`}
 function renderOff(){const O=D.products.filter(p=>p.offer).sort((a,b)=>a.bank.localeCompare(b.bank));
   $('offt').innerHTML=`<thead><tr><th>Banca / prodotto</th><th>Offerta speciale</th><th>Fonte</th></tr></thead><tbody>${O.map(p=>`<tr><td>${esc(p.bank)}<br><small>${esc(p.product)}</small></td><td>${esc(p.offer)}</td><td><a href="${esc(p.source)}" target="_blank" rel="noopener">fonte</a> ${esc(dIt(p.doc_date))}</td></tr>`).join('')}</tbody>`}
@@ -392,25 +410,28 @@ function renderVer(){const M=loadM(),P=ORIG.filter(o=>o.stale||o.verify).sort((a
     <div class="grid">${C.map(c=>`<label>${esc(L[c])}<input type="number" step="0.01" min="0" max="10" data-c="${c}" value="${cur(c)!=null?cur(c):''}" ${o.rates[c]!=null?`placeholder="${fmt(o.rates[c])}" title="Letto in automatico: ${fmt(o.rates[c])}"`:''}></label>`).join('')}</div>
     <div class="conf"><label><input type="checkbox" data-k="conf" ${ok?'checked':''}> Confermo i tassi</label>${ok?`<span class="ok">Confermato da ${esc(m.confirmed.by)} il ${esc(dIt0(m.confirmed.date))}</span>`:''}${old}</div>
     <div class="grid"><label class="wide">Nota<input type="text" data-k="note" value="${esc(m.note||'')}"></label></div>
-    <button type="button" data-a="save">Salva</button> <button type="button" data-a="del">Annulla conferma e modifiche</button></div>`}).join(''):'<p>Nessun conto da verificare.</p>'}
-$('verlist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.cz'),id=box.dataset.id,M=loadM(),o=ORIG.find(x=>x.id===id);
-  if(b.dataset.a==='del'){delete M[id];saveM(M);$('vermsg').textContent='Conferma e modifiche annullate';refreshAll();return}
-  const by=$('verby').value.trim();if(!by){$('vermsg').textContent='Scrivi il tuo nome prima di salvare';$('verby').focus();return}
-  const rates={};let bad=0;box.querySelectorAll('input[data-c]').forEach(i=>{const c=i.dataset.c;if(i.value===''){return}const v=parseFloat(i.value.replace(',','.'));if(!(v>=0&&v<=10)){bad++;return}if(o.rates[c]==null||Math.abs(v-o.rates[c])>1e-9)rates[c]=v});
-  if(bad){$('vermsg').textContent='Ci sono valori non validi (tra 0 e 10)';return}
-  const conf=box.querySelector('input[data-k=conf]').checked,note=box.querySelector('input[data-k=note]').value.trim(),today=new Date().toISOString().slice(0,10);
-  if(!conf&&!Object.keys(rates).length&&!note){delete M[id];saveM(M);$('vermsg').textContent='Niente da salvare: spunta la conferma o modifica un tasso';refreshAll();return}
-  const m={rates,saved:today,date:today,by,source:o.source||''};if(note)m.note=note;
-  if(conf||Object.keys(rates).length)m.confirmed={by,date:today,of:sig(o)};
-  M[id]=m;try{localStorage.setItem('contiDepositoNome',by)}catch(e){}saveM(M);
-  $('vermsg').textContent=Object.keys(rates).length?'Salvato: '+Object.keys(rates).length+' tassi modificati, conto confermato':'Conto confermato';refreshAll()});
+    <button type="button" data-a="del">Annulla conferma e modifiche</button></div>`}).join(''):'<p>Nessun conto da verificare.</p>'}
+$('verlist').addEventListener('click',async e=>{const b=e.target.closest('button[data-a=del]');if(!b)return;const id=b.closest('.cz').dataset.id,M=loadM();
+  delete M[id];$('vermsg').textContent='Salvo…';$('vermsg').textContent='Conferma e modifiche annullate. '+await saveTab('ver',M);refreshAll()});
+$('versave').addEventListener('click',async()=>{const M=loadM(),by=$('verby').value.trim(),today=new Date().toISOString().slice(0,10);let n=0,bad=0,need=0;const upd={};
+  $('verlist').querySelectorAll('.cz[data-id]').forEach(box=>{const id=box.dataset.id,o=ORIG.find(x=>x.id===id),old=M[id]||{};
+    const rates={};box.querySelectorAll('input[data-c]').forEach(i=>{const c=i.dataset.c;if(i.value==='')return;const v=parseFloat(i.value.replace(',','.'));if(!(v>=0&&v<=10)){bad++;return}if(o.rates[c]==null||Math.abs(v-o.rates[c])>1e-9)rates[c]=v});
+    const conf=box.querySelector('input[data-k=conf]').checked,note=box.querySelector('input[data-k=note]').value.trim();
+    const wasOk=confOk(old,o);if(JSON.stringify(old.rates||{})===JSON.stringify(rates)&&(old.note||'')===note&&conf===wasOk)return;
+    if(!conf&&!Object.keys(rates).length&&!note){if(M[id]){upd[id]=null;n++}return}
+    need++;const m={rates,saved:today,date:today,by,source:o.source||''};if(note)m.note=note;if(conf||Object.keys(rates).length)m.confirmed={by,date:today,of:sig(o)};upd[id]=m;n++});
+  if(bad){$('vermsg').textContent='Ci sono valori non validi (tra 0 e 10): correggili e premi di nuovo Salva';return}
+  if(need&&!by){$('vermsg').textContent='Scrivi il tuo nome prima di salvare';$('verby').focus();return}
+  if(!n){$('vermsg').textContent='Nessuna modifica da salvare';return}
+  for(const[k,v]of Object.entries(upd)){if(v)M[k]=v;else delete M[k]}try{if(by)localStorage.setItem('contiDepositoNome',by)}catch(e){}
+  $('vermsg').textContent='Salvo…';const r=await saveTab('ver',M);refreshAll();$('vermsg').textContent=`${n} conti aggiornati. `+r});
 function renderCz(){const M=loadM(),P=D.products.filter(needs).sort((a,b)=>a.bank.localeCompare(b.bank));
   $('czlist').innerHTML=P.length?P.map(p=>{const m=M[p.id]||{},o=ORIG.find(x=>x.id===p.id)||{rates:{}};
     const why=p.added_by_hand?'aggiunto a mano':(p.stale||p.verify)?'da verificare: '+(p.stale||p.verify):!Object.keys(o.rates).length?'nessun dato trovato':'';
     return`<div class="cz" data-id="${esc(p.id)}"><h3>${esc(p.bank)} · ${esc(p.product)}</h3><small>${esc(why)}${p.notes?' — '+esc(p.notes):''}</small>
     <div class="grid">${C.map(c=>`<label>${esc(L[c])}<input type="number" step="0.01" min="0" max="10" data-c="${c}" value="${o.rates[c]!=null&&!(o.stale||o.verify)?'':(m.rates&&m.rates[c]!=null?m.rates[c]:'')}" ${o.rates[c]!=null?`placeholder="${fmt(o.rates[c])}"`:''} ${o.rates[c]!=null&&!(o.stale||o.verify)?'disabled title="Dato già letto dalla banca"':''}></label>`).join('')}</div>
     <div class="grid"><label class="wide">Fonte (link)<input type="url" data-k="source" value="${esc(m.source||'')}"></label><label>Data<input type="date" data-k="date" value="${esc(m.date||'')}"></label><label class="wide">Nota<input type="text" data-k="note" value="${esc(m.note||'')}"></label></div>
-    <button type="button" data-a="save">Salva</button> <button type="button" data-a="del">Cancella i miei dati</button></div>`}).join(''):'<p>Nessun conto da censire.</p>'}
+    <button type="button" data-a="del">Cancella i miei dati</button></div>`}).join(''):'<p>Nessun conto da censire.</p>'}
 // ---- Statistiche: campione (o banche scelte) contro il riferimento, tutto calcolato nella pagina ----
 const GK='contiDepositoGruppo';let stPick=null;try{stPick=JSON.parse(localStorage.getItem(GK)||'null')}catch(e){}
 const q=(xs,p)=>{const s=[...xs].sort((a,b)=>a-b);if(!s.length)return null;const h=(s.length-1)*p,l=Math.floor(h);return s[l]+(s[Math.min(l+1,s.length-1)]-s[l])*(h-l)};
@@ -477,19 +498,28 @@ $('st').addEventListener('mousemove',e=>{const h=e.target.closest('.sthit');if(!
 $('st').addEventListener('mouseleave',()=>tip.style.display='none');
 $('xlsx3').addEventListener('click',()=>exportX($('stmsg')));
 function refreshAll(){applyM();fillRef();render();renderOff();renderCz();renderVer();renderChg();renderSt()}
-$('czlist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const box=b.closest('.cz'),id=box.dataset.id,M=loadM();
-  if(b.dataset.a==='del'){delete M[id];saveM(M);$('czmsg').textContent='Dati cancellati';refreshAll();return}
-  const rates={};box.querySelectorAll('input[data-c]').forEach(i=>{if(!i.disabled&&i.value!==''){const v=parseFloat(i.value.replace(',','.'));if(v>=0&&v<=10)rates[i.dataset.c]=v}});
-  const m=Object.assign(M[id]||{},{rates});box.querySelectorAll('input[data-k]').forEach(i=>m[i.dataset.k]=i.value.trim());
-  m.saved=new Date().toISOString().slice(0,10);if(!m.date)m.date=m.saved;const by=$('czby').value.trim();if(by){m.by=by;try{localStorage.setItem('contiDepositoNome',by)}catch(e){}}M[id]=m;saveM(M);$('czmsg').textContent='Salvato: '+Object.keys(rates).length+' tassi';refreshAll()});
+$('czlist').addEventListener('click',async e=>{const b=e.target.closest('button[data-a=del]');if(!b)return;const id=b.closest('.cz').dataset.id,M=loadM();
+  delete M[id];$('czmsg').textContent='Salvo…';$('czmsg').textContent='Dati cancellati. '+await saveTab('cz',M);refreshAll()});
+$('czsave').addEventListener('click',async()=>{const M=loadM(),by=$('czby').value.trim(),today=new Date().toISOString().slice(0,10);let n=0,bad=0;
+  $('czlist').querySelectorAll('.cz[data-id]').forEach(box=>{const id=box.dataset.id,old=M[id]||{};
+    const rates={};box.querySelectorAll('input[data-c]').forEach(i=>{if(i.disabled||i.value==='')return;const v=parseFloat(i.value.replace(',','.'));if(v>=0&&v<=10)rates[i.dataset.c]=v;else bad++});
+    const f={};box.querySelectorAll('input[data-k]').forEach(i=>f[i.dataset.k]=i.value.trim());
+    if(JSON.stringify(old.rates||{})===JSON.stringify(rates)&&(old.source||'')===f.source&&(old.date||'')===f.date&&(old.note||'')===f.note)return;
+    if(!Object.keys(rates).length&&!f.source&&!f.note&&!old.bank){if(M[id]){delete M[id];n++}return}
+    const m=Object.assign({},old,{rates},f);m.saved=today;if(!m.date)m.date=today;if(by)m.by=by;M[id]=m;n++});
+  if(bad){$('czmsg').textContent='Ci sono valori non validi (tra 0 e 10): correggili e premi di nuovo Salva';return}
+  if(!n){$('czmsg').textContent='Nessuna modifica da salvare';return}
+  try{if(by)localStorage.setItem('contiDepositoNome',by)}catch(e){}
+  $('czmsg').textContent='Salvo…';const r=await saveTab('cz',M);refreshAll();$('czmsg').textContent=`${n} conti aggiornati. `+r});
 $('czadd').addEventListener('click',()=>{const b=$('cznb').value.trim(),pr=$('cznp').value.trim();if(!b){$('czmsg').textContent='Scrivi almeno il nome della banca';return}
-  const M=loadM(),id='man-'+(b+'-'+pr).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');M[id]=Object.assign(M[id]||{},{bank:b,product:pr});saveM(M);$('cznb').value=$('cznp').value='';$('czmsg').textContent='Aggiunto: inserisci i tassi qui sotto e premi Salva';refreshAll()});
-const czText=()=>JSON.stringify({tipo:'inserimenti-conti-deposito',salvato:new Date().toISOString().slice(0,10),dati:loadM()},null,1);
-$('czexp').addEventListener('click',async()=>{try{await saveFile(new TextEncoder().encode(czText()),'inserimenti-conti-deposito.json');$('czmsg').textContent='File salvato'}catch(e){$('czmsg').textContent='Non riesco a salvare il file: usa "Copia inserimenti"'}});
-$('czcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(czText());$('czmsg').textContent='Copiato negli appunti'}catch(e){$('czimp').value=czText();$('czimp').closest('details').open=true;$('czmsg').textContent='Copia non permessa: il testo è nel riquadro Importa, selezionalo e copialo'}});
-$('czdo').addEventListener('click',()=>{try{const x=JSON.parse($('czimp').value),d=x.dati||x,M=loadM();let n=0;for(const[k,v]of Object.entries(d)){if(v&&typeof v==='object'){M[k]=v;n++}}saveM(M);$('czimp').value='';$('czmsg').textContent='Importati '+n+' conti';refreshAll()}catch(e){$('czmsg').textContent='Testo non valido'}});
-if(window.KIT)$('czwhere').textContent='vengono salvati nel file manuali.js della cartella condivisa e li vedono tutti i colleghi (la prima volta il browser chiede di scegliere la cartella e di consentire la modifica)';
+  const M=loadM(),id='man-'+(b+'-'+pr).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');M[id]=Object.assign(M[id]||{},{bank:b,product:pr});$('cznb').value=$('cznp').value='';saveTab('cz',M).then(r=>{refreshAll();$('czmsg').textContent='Aggiunto: inserisci i tassi qui sotto e premi Salva. '+r})});
+$('czfile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('czimp').value=await f.text()});
+$('czdo').addEventListener('click',async()=>{let d;try{d=parseJs($('czimp').value)}catch(e){$('czmsg').textContent='Contenuto non valido';return}
+  const M=loadM();let n=0;for(const[k,v]of Object.entries(d)){if(v&&typeof v==='object'){M[k]=v;n++}}
+  $('czmsg').textContent='Salvo…';const r1=await saveTab('cz',M),r2=await saveTab('ver',M);$('czimp').value='';$('czfile').value='';refreshAll();$('czmsg').textContent='Importati '+n+' conti. '+r1+(r2!==r1?' '+r2:'')});
+if(window.KIT){$('czwhere').textContent='vengono salvati nel file censire.js della cartella condivisa e li vedono tutti i colleghi (la prima volta il browser chiede di scegliere la cartella e di consentire la modifica); la copia di backup va nella sottocartella backup';$('verwhere').textContent='nel file condiviso della cartella di rete';}
 try{$('czby').value=$('verby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
+['czby','verby'].forEach(i=>$(i).addEventListener('input',e=>{['czby','verby'].forEach(j=>{if(j!==i)$(j).value=e.target.value})}));
 fillRef();render();renderCz();renderVer();renderSt();
 }
 </script>

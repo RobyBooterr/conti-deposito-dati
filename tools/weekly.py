@@ -67,17 +67,19 @@ def write_prompt(base, rates, texts, sources, changes, problems, today):
             "Esito del controllo automatico di oggi:\n" +
             "\n".join(f"- variazione: {c}" for c in changes) + "\n" +
             "\n".join(f"- da verificare: {c}" for c in problems) + "\n\n")
-    man = base.parent / "manuali.js" if base.name == "data" else base / "manuali.js"
-    if man.exists():
+    folder = base.parent if base.name == "data" else base
+    M = {}
+    for name in ("manuali.js", "censire.js", "verifiche.js"):  # dati a mano scritti dalla pagina
         try:
-            t = man.read_text(encoding="utf-8")
-            M = json.loads(t[t.index("=") + 1:].strip().rstrip(";"))
-            head += "Dati inseriti a mano dai colleghi (verifica che siano ancora validi):\n" + "\n".join(
-                f"- {k}: {v.get('bank', '')} {v.get('product', '')} {v.get('rates', {})} da {v.get('by', '?')} il {v.get('saved', v.get('date', '?'))}"
-                + (" (confermato a mano)" if v.get('confirmed') else "")
-                for k, v in M.items()) + "\n\n"
+            t = (folder / name).read_text(encoding="utf-8")
+            M.update(json.loads(t[t.index("=") + 1:].strip().rstrip(";")))
         except (ValueError, OSError):
             pass
+    if M:
+        head += "Dati inseriti o confermati a mano dai colleghi (verifica che siano ancora validi):\n" + "\n".join(
+            f"- {k}: {v.get('bank', '')} {v.get('product', '')} {v.get('rates', {})} da {v.get('by', '?')} il {v.get('saved', v.get('date', '?'))}"
+            + (" (confermato a mano)" if v.get('confirmed') else "")
+            for k, v in M.items()) + "\n\n"
     no_src = [p for p in rates["products"] if p.get("kind") != "ufficiale" or p.get("source") not in texts]
     tail = ("\n\nProdotti senza estratto (simulatori, comparatori o fonti non lette): verificali sul sito "
             "della banca se puoi:\n" +

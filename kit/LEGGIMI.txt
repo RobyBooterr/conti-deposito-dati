@@ -10,14 +10,15 @@ server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
           Contiene: index.html e Confronta_conti.html (stessa pagina), data.js, exceljs.min.js,
           ContiDeposito.ico (icona per il collegamento:
           tasto destro sul collegamento > Proprietà > Cambia icona > Sfoglia).
-          In rete NON va messo né cancellato manuali.js: lo crea la pagina quando un collega salva
-          un dato a mano (non è nello zip, quindi estrarre lo zip non lo sovrascrive).
+          In rete NON vanno messi né cancellati censire.js, verifiche.js, la cartella backup e il vecchio
+          manuali.js: li crea la pagina quando un collega salva (non sono nello zip, quindi
+          estrarre lo zip non li sovrascrive).
 
 Flusso giornaliero
 1. Sul PC: aggiorna.bat (o in automatico con pianifica.bat) aggiorna locale\data.js.
 2. Copia a mano da locale\ alla cartella di rete il file data.js (sovrascrivendolo).
    index.html ed exceljs.min.js vanno ricopiati solo quando arriva un nuovo pacchetto
-   (index.html anche come Confronta_conti.html). Non toccare manuali.js in rete.
+   (index.html anche come Confronta_conti.html). Non toccare censire.js, verifiche.js e backup\ in rete.
 3. Apri la pagina in rete e controlla la riga "Ultimo controllo automatico": deve avere
    la data e l'ora dell'ultimo aggiornamento fatto sul PC.
 
@@ -52,12 +53,12 @@ Come si usa
 4. Apri index.html nel browser.
 5. Ogni lunedì apri controllo-settimanale.txt, copia tutto e incollalo in Copilot Chat:
    ricontrolla sul sito della banca solo le righe che ti segnala.
-6. Scheda "Da censire" della pagina: conti senza dati o da verificare, dove chiunque può inserire i
-   tassi a mano. Vengono salvati nel file manuali.js di questa cartella e li vedono tutti (ricaricando
-   la pagina). La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire la modifica:
-   scegli questa cartella. I dati inseriti a mano compaiono come "da verificare - inseriti a mano";
-   se l'estrazione rilegge il dato dalla banca, vale quello della banca.
-   Quando installi un pacchetto nuovo sopra questo NON cancellare manuali.js (non è nello zip).
+6. Schede "Da censire" (conti senza dati) e "Da verificare" (conti da confermare o correggere):
+   il pulsante "Salva (con copia di backup)" salva tutta la scheda nel file censire.js o verifiche.js
+   di questa cartella, e li vedono tutti ricaricando la pagina; ogni volta mette anche una copia con
+   data e ora in backup\. La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire
+   la modifica: scegli questa cartella. Il vecchio manuali.js viene svuotato man mano nei file nuovi.
+   Quando installi un pacchetto nuovo NON cancellare censire.js, verifiche.js e backup\.
 
 Per l'IT
 --------
