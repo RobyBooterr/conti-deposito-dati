@@ -9,6 +9,8 @@ on:
 permissions:
   contents: write
 concurrency: aggiorna
+env:
+  TZ: Europe/Rome   # orari dei log in ora italiana
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
