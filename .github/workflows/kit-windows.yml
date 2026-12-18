@@ -2,7 +2,7 @@ name: Pacchetto Windows
 on:
   push:
     branches: [main]
-    paths: ["tools/**", "kit/**", ".github/workflows/kit-windows.yml"]
+    paths: ["tools/**", "kit/**", "docs/**", "data/rates.json", ".github/workflows/kit-windows.yml"]
   workflow_dispatch:
 permissions:
   contents: write
