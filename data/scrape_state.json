@@ -2259,5 +2259,33 @@
    }
   },
   "checked": "2026-12-18"
+ },
+ "https://bancapopolaredelcassinate.it/scarica-documento/21368/": {
+  "sha": "baaea6c1b6a25888ff5efb756cbe2082f68ddd7d73e58507b2e2fa3e4a8117af",
+  "anchors": {
+   "cassinate": {
+    "rates": {
+     "12m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso fisso: § (Opzione valida per i vincoli costituiti",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-18"
  }
 }
