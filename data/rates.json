@@ -1017,7 +1017,8 @@
    "on_cc": true,
    "auto_checked": "2026-12-17",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-18"
+   "stale": "Fonte non raggiungibile il 2026-12-18",
+   "verify": "Roby 18/12: i tassi in tabella potrebbero essere quelli del Conto Deposito e non dell'ioinpiù (manca la promozione sulle somme libere). La pagina prodotto ioinBanca indica 12 mesi al 4,50% in promozione, il foglio fotografato il 17/12 2,50%. Da ricontrollare sul foglio ioinpiù della pagina Trasparenza."
   },
   {
    "id": "ing",
