@@ -1010,11 +1010,10 @@
    "kind": "ufficiale",
    "source": "https://bancapopolaredelcassinate.it/scarica-documento/21368/",
    "doc_date": "2026-09-30",
-   "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato da Roby il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta).",
+   "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato da Roby il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta). Attenzione: la pagina prodotto ioinBanca pubblicizza 12 mesi al 4,50%, il foglio informativo riporta 2,50% (in tabella il dato del foglio).",
    "on_cc": true,
    "auto_checked": "2026-12-18",
-   "initial": true,
-   "verify": "La pagina prodotto ioinBanca indica 12 mesi al 4,50%, il foglio informativo ioinpiù 2,50%: in tabella c'è il dato del foglio informativo."
+   "initial": true
   },
   {
    "id": "ing",
