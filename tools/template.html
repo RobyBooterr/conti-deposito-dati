@@ -44,7 +44,7 @@ tr.ref td.name{color:var(--acc);font-weight:600}
 tr.ref td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
 td.src{font-size:11px;text-align:left;line-height:1.15}
 td.offc{font-size:11px;line-height:1.15;text-align:left;white-space:normal;min-width:150px;max-width:220px;color:var(--ink)}
-td.offc div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+td.offc div{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:99px;border:1px solid currentColor}
 .tag.s{color:#b35c00}.tag.n{color:#c0002e}.tag.m{color:#5b3cc4}
 tfoot td{font-weight:600;background:var(--ink);color:var(--bg)}
@@ -310,12 +310,15 @@ const $=id=>document.getElementById(id);
 let sortCol='12m',refId=D.reference_id;
 const stops=[[215,48,31],[254,224,139],[26,152,80]];
 function color(t){const s=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=stops[s],b=stops[s+1];const c=a.map((x,i)=>Math.round(x+(b[i]-x)*u));const lum=(.299*c[0]+.587*c[1]+.114*c[2])/255;return[`rgb(${c})`,lum<.55?'#fff':'#111']}
+// testo della colonna Offerta speciale: termini dell'offerta e, per le durate in promozione, il tasso a regime
+function regime(p){const cs=C.filter(c=>p.promo&&p.promo[c]!=null);return cs.length?'A regime: '+cs.map(c=>`${L[c]} ${(p.rates||{})[c]!=null?fmt(p.rates[c])+'%':'non indicato'}`).join(', ')+'.':''}
+function offTxt(p){const r=regime(p),o=(p.offer||'').trim();return o&&r?o.replace(/[.\s]*$/,'.')+' '+r:o||r}
 function val(p,c,promo){if(promo&&p.promo&&p.promo[c]!=null)return[p.promo[c],true];const v=p.rates[c];return[v==null?null:v,false]}
 function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
 // i conti senza nessun tasso (né letto né inserito a mano) restano solo nella scheda Da censire
 const hasData=p=>C.some(c=>(p.rates||{})[c]!=null||(p.promo||{})[c]!=null);
 function rows(){const promo=$('promo').checked,sec=$('sec').checked;
-  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase();return D.products.filter(p=>hasData(p)&&(sec||p.kind!=='secondaria')&&(!oo||p.offer)&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
+  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase();return D.products.filter(p=>hasData(p)&&(sec||p.kind!=='secondaria')&&(!oo||offTxt(p))&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
 function render(){
   const R=rows();
   R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
@@ -325,7 +328,7 @@ function render(){
     const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
     const st=p.confirmed?`<span class="tag ok" title="${esc(p.confirmed)}">${p.corrected?'corretto':'confermato'} a mano</span> `:p.flagged?`<span class="tag s" title="${esc(p.flagged)}">segnalato</span> `:(p.stale||p.verify)?`<span class="tag n" title="${esc(p.stale||p.verify)}">da verificare</span> `:'';
     const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):.5;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}${p.manual&&p.manual.includes(c)?'<sup>m</sup>':''}</td>`}).join('');
-    return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}"><button type="button" class="fix" data-fix="${esc(p.id)}" title="Segnala o correggi questo conto" aria-label="Segnala o correggi ${esc(p.bank+' '+p.product)}">✎</button>${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(p.offer||'')}"><div>${esc(p.offer||'')}</div></td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br><span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
+    return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}"><button type="button" class="fix" data-fix="${esc(p.id)}" title="Segnala o correggi questo conto" aria-label="Segnala o correggi ${esc(p.bank+' '+p.product)}">✎</button>${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(offTxt(p))}"><div>${esc(offTxt(p))}</div></td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br><span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
   const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td><td></td></tr>`;
   const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
   $('t').innerHTML=head+`<tbody>${body}</tbody>`+foot;
@@ -361,7 +364,7 @@ async function buildXlsx(){
   const R=rows();R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
   const st={};C.forEach(c=>{const xs=R.map(r=>r.v[c][0]).filter(x=>x!=null);st[c]={xs,min:Math.min(...xs),max:Math.max(...xs)}});
   R.forEach(({p,v})=>{
-    const r=ws.addRow([p.bank,p.product,...C.map(c=>v[c][0]),p.kind,p.doc_date?dIt(p.doc_date):'',p.source?{text:p.source,hyperlink:p.source}:'',p.notes||'',p.offer||'',p.initial===false?'No':'Sì']);
+    const r=ws.addRow([p.bank,p.product,...C.map(c=>v[c][0]),p.kind,p.doc_date?dIt(p.doc_date):'',p.source?{text:p.source,hyperlink:p.source}:'',p.notes||'',offTxt(p),p.initial===false?'No':'Sì']);
     C.forEach((c,i)=>{const[x,isP]=v[c];const cell=r.getCell(3+i);cell.alignment={horizontal:'center'};if(x==null)return;cell.numFmt='0.00'+(isP?'"*"':'');
       const t=st[c].max>st[c].min?(x-st[c].min)/(st[c].max-st[c].min):.5;const[bg,fg]=color(t);
       cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:argb(bg)}};cell.font={color:{argb:fg==='#fff'?'FFFFFFFF':'FF111111'}}});
@@ -447,8 +450,8 @@ function renderChg(){const d=$('cfrom').value||firstSnap(),ch=changes(d,$('cto')
   const f=v=>typeof v==='number'?fmt(v)+'%':esc(v??'');
   const ml=manualLog(ch.base,ch.toDay);$('chgman').innerHTML=ml.length?`<h2 style="margin:18px 0 8px">Inserimenti e conferme a mano dal ${dIt(ch.base)} al ${dIt(ch.toDay)}</h2><div class="scroll"><table><thead><tr><th class="name">Banca / prodotto</th><th>Tipo</th><th class="name">Tassi</th><th>Chi</th><th>Quando</th><th class="name">Nota</th></tr></thead><tbody>${ml.map(x=>`<tr><td class="name">${esc(x.bank)}<small>${esc(x.product)}</small></td><td>${esc(x.tipo)}${x.valid?'':' <span class="tag n">decaduta</span>'}</td><td class="name" style="white-space:normal">${esc(x.det)}</td><td>${esc(x.by)}</td><td>${esc(dIt0(x.day))}</td><td class="name" style="white-space:normal">${esc(x.note)}</td></tr>`).join('')}</tbody></table></div><p class="lead">Le celle con <sup>m</sup> nella griglia sono valori inseriti o corretti a mano.</p>`:'<p class="lead">Nessun inserimento o conferma a mano in questo periodo.</p>';
   $('chglist').innerHTML=`<div class="scroll"><table><thead><tr><th>Banca / prodotto</th><th>Variazione</th><th>Durata</th><th>Prima</th><th>Ora</th><th>Diff.</th></tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r.bank)}<br><small>${esc(r.product)}</small></td><td>${esc(r.what)}</td><td>${esc(r.col||'')}</td><td>${f(r.before)}</td><td>${f(r.after)}</td><td class="${r.diff>0?'up':r.diff<0?'down':''}">${r.diff!=null?(r.diff>0?'+':'')+fmt(r.diff):''}</td></tr>`).join('')}</tbody></table></div>`}
-function renderOff(){const O=D.products.filter(p=>p.offer).sort((a,b)=>a.bank.localeCompare(b.bank));
-  $('offt').innerHTML=`<thead><tr><th>Banca / prodotto</th><th>Offerta speciale</th><th>Fonte</th></tr></thead><tbody>${O.map(p=>`<tr><td>${esc(p.bank)}<br><small>${esc(p.product)}</small></td><td>${esc(p.offer)}</td><td><a href="${esc(p.source)}" target="_blank" rel="noopener">fonte</a> ${esc(dIt(p.doc_date))}</td></tr>`).join('')}</tbody>`}
+function renderOff(){const O=D.products.filter(p=>offTxt(p)).sort((a,b)=>a.bank.localeCompare(b.bank));
+  $('offt').innerHTML=`<thead><tr><th>Banca / prodotto</th><th>Offerta speciale</th><th>Fonte</th></tr></thead><tbody>${O.map(p=>`<tr><td>${esc(p.bank)}<br><small>${esc(p.product)}</small></td><td>${esc(offTxt(p))}</td><td><a href="${esc(p.source)}" target="_blank" rel="noopener">fonte</a> ${esc(dIt(p.doc_date))}</td></tr>`).join('')}</tbody>`}
 function renderUni(){const U=D.universe||{},banks=[...new Set(D.products.map(p=>p.bank))].sort(),on=banks.filter(b=>D.products.some(p=>p.bank===b&&p.on_cc)),off=banks.filter(b=>!on.includes(b));
   $('uni').innerHTML=`<p>${esc(U.rule||'')}</p><h2>Su ConfrontaConti (${on.length})</h2><ul class="cols">${on.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
   <h2>Seguite dal sito della banca (${off.length})</h2><p class="lead">Della tua lista di partenza o uscite da ConfrontaConti.</p><ul class="cols">${off.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
