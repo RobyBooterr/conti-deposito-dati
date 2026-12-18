@@ -8,7 +8,7 @@ Regole di prudenza:
 - se un dato non si riesce a rileggere il prodotto resta col valore dell'ultima verifica
   e viene marcato "da verificare" (campo stale), così l'app lo segnala;
 - dopo ogni giro le ancore vengono ricalcolate sul documento nuovo.
-Scrive data/last_run.md e, se qualcosa è cambiato, una fotografia in data/history/.
+Scrive data/last_run.md e, a ogni giro, la fotografia del giorno in data/history/ (serve al confronto tra date).
 """
 import datetime as dt
 import hashlib
@@ -155,8 +155,9 @@ def main() -> None:
                          "changes": len(changes), "problems": len(problems)}
     if changes:
         rates["checked_on"] = today
-        (DATA / "history").mkdir(exist_ok=True)
-        (DATA / "history" / f"{today}.json").write_text(json.dumps(rates, ensure_ascii=False, indent=1), encoding="utf-8")
+    # fotografia di ogni giorno (l'ultimo giro della giornata sovrascrive): le Variazioni confrontano due date qualsiasi
+    (DATA / "history").mkdir(exist_ok=True)
+    (DATA / "history" / f"{today}.json").write_text(json.dumps(rates, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA / "rates.json").write_text(json.dumps(rates, ensure_ascii=False, indent=1), encoding="utf-8")
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
     rep = [f"# Controllo automatico del {today}", "", f"## Variazioni ({len(changes)})", *[f"- {c}" for c in changes],

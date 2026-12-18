@@ -173,7 +173,8 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
   </section>
   <section class="view" id="v-chg" hidden>
     <div class="bar">
-      <label>Confronta con il <input type="date" id="cdate"></label>
+      <label>Dal <select id="cfrom"></select></label>
+      <label>Al <select id="cto"></select></label>
       <span id="cinfo" class="lead" style="margin:0"></span>
       <button id="xlsx2" type="button">Esporta Excel</button>
     </div>
@@ -370,8 +371,8 @@ async function buildXlsx(){
   agg.forEach(([n,fn])=>{const r=ws.addRow([n,'',...C.map(c=>st[c].xs.length?Math.round(fn(st[c].xs)*100)/100:null)]);
     r.eachCell({includeEmpty:true},(c,i)=>{if(i>2+C.length)return;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}};if(i>2){c.numFmt='0.00';c.alignment={horizontal:'center'}}})});
   ws.columns.forEach((col,i)=>col.width=i===0?30:i===1?38:i<2+C.length?8:i===2+C.length+2?60:i===2+C.length+3?70:i===2+C.length+4?50:14);
-  const ch=changes($('cdate').value||firstSnap());const w2=wb.addWorksheet('Variazioni');
-  w2.addRow([ch.base?`Variazioni dal ${dIt(ch.base)} al ${dIt(D.checked_on)}`:'Nessun dato storico precedente']).font={bold:true,size:13};
+  const ch=changes($('cfrom').value,$('cto').value);const w2=wb.addWorksheet('Variazioni');
+  w2.addRow([ch.base?`Variazioni dal ${dIt(ch.base)} al ${dIt(ch.toDay)}`:'Nessun dato storico precedente']).font={bold:true,size:13};
   const h2=w2.addRow(['Banca','Prodotto','Variazione','Durata','Prima','Ora','Differenza','Origine']);h2.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
   ch.rows.filter(r=>r.c&&r.diff!==0).forEach(r=>{const x=w2.addRow([r.bank,r.product,r.what,r.col||'',r.before??'',r.after??'',r.diff??'',r.man?'A mano':'Automatico']);if(r.diff!=null){x.getCell(7).numFmt='+0.00;-0.00';x.getCell(7).font={color:{argb:r.diff>0?'FF1A7F45':'FFC0002E'},bold:true}}});
   const ml=manualLog(ch.base);if(ml.length){w2.addRow([]);w2.addRow([`Inserimenti e conferme a mano${ch.base?' dal '+dIt(ch.base):''}`]).font={bold:true,size:13};
@@ -399,22 +400,27 @@ async function exportX(msg){msg.textContent='Preparo il file…';
 $('xlsx').addEventListener('click',()=>exportX($('copied')));
 $('xlsx2').addEventListener('click',()=>exportX($('cinfo')));
 const snaps=Object.keys(D.history||{}).sort();
-const firstSnap=()=>snaps[0]||D.checked_on;
+const NOW=(D.last_run&&D.last_run.at||D.auto_checked_on||D.checked_on||'').slice(0,10);
+const days=[...new Set([...(D.history_days||snaps)])].filter(d=>d<NOW).sort();
+const firstSnap=()=>days[0]||snaps[0]||D.checked_on;
+const snapAt=d=>[...snaps].reverse().find(x=>x<=d)||null;
 function eff(p,c){return p.promo&&p.promo[c]!=null?p.promo[c]:(p.rates||{})[c]}
-function changes(date){
-  const base=[...snaps].reverse().find(d=>d<=date&&d<D.checked_on)||null;
-  if(!base)return{base:null,rows:[]};
-  const old=Object.fromEntries(D.history[base].map(p=>[p.id,p])),cur=Object.fromEntries(D.products.map(p=>[p.id,p])),rows=[];
-  D.products.forEach(p=>{const o=old[p.id];
+// confronto tra la situazione del giorno "from" e quella del giorno "to" ('now' = dati attuali, con gli inserimenti a mano)
+function changes(from,to){to=to||'now';
+  const sb=snapAt(from),base=sb?from:null,toDay=to==='now'?NOW:to;
+  if(!base||from>=toDay)return{base,toDay,rows:[]};
+  const TP=to==='now'?D.products:(D.history[snapAt(to)]||[]);
+  const old=Object.fromEntries(D.history[sb].map(p=>[p.id,p])),cur=Object.fromEntries(TP.map(p=>[p.id,p])),rows=[];
+  TP.forEach(p=>{const o=old[p.id];
     if(!o){rows.push({id:p.id,bank:p.bank,product:p.product,what:'Nuovo prodotto'});return}
     C.forEach(c=>{const a=eff(o,c),b=eff(p,c);if(a===b||(a==null&&b==null))return;
       rows.push({id:p.id,c,man:!!(p.manual&&p.manual.includes(c)),bank:p.bank,product:p.product,what:a==null?'Durata aggiunta':b==null?'Durata tolta':'Tasso cambiato',col:L[c],before:a,after:b,diff:a!=null&&b!=null?Math.round((b-a)*100)/100:null})});
     if('offer' in o&&(o.offer||'')!==(p.offer||''))rows.push({id:p.id,off:1,bank:p.bank,product:p.product,what:p.offer?(o.offer?'Offerta cambiata':'Nuova offerta'):'Offerta terminata',before:o.offer||'',after:p.offer||''})});
-  D.history[base].forEach(o=>{if(!cur[o.id])rows.push({id:o.id,gone:1,bank:o.bank,product:o.product,what:'Prodotto non più presente'})});
-  return{base,rows}}
+  D.history[sb].forEach(o=>{if(!cur[o.id])rows.push({id:o.id,gone:1,bank:o.bank,product:o.product,what:'Prodotto non più presente'})});
+  return{base,toDay,rows}}
 // Inserimenti e conferme a mano (schede Da censire e Da verificare) salvati dal giorno base in poi
-function manualLog(base){const M=loadM(),out=[];
-  for(const[id,m]of Object.entries(M)){const day=m.saved||m.date||'';if(base&&day&&day<base)continue;const o=ORIG.find(x=>x.id===id),p=D.products.find(x=>x.id===id)||o||{bank:m.bank,product:m.product};if(!p)continue;
+function manualLog(base,toDay){const M=loadM(),out=[];
+  for(const[id,m]of Object.entries(M)){const day=m.saved||m.date||'';if(base&&day&&day<base)continue;if(toDay&&day&&day>toDay)continue;const o=ORIG.find(x=>x.id===id),p=D.products.find(x=>x.id===id)||o||{bank:m.bank,product:m.product};if(!p)continue;
     const rs=Object.entries(m.rates||{}).filter(([,v])=>v!=null).map(([c,v])=>`${L[c]} ${fmt(v)}${o&&o.rates&&o.rates[c]!=null?' (letto '+fmt(o.rates[c])+')':''}`);
     const tipo=!o?'Conto aggiunto a mano':m.flag?(m.confirmed?(rs.length?'Correzione di un dato automatico':'Dato automatico confermato'):'Segnalazione'):m.confirmed?(rs.length?'Correzione e conferma':'Conferma dei tassi letti'):'Inserimento a mano';
     out.push({id,bank:p.bank||m.bank,product:p.product||m.product||'',tipo,det:rs.join(', ')||(m.confirmed?'tassi letti confermati':''),by:(m.confirmed&&m.confirmed.by)||m.by||'',day,note:m.note||'',valid:!m.confirmed||!o||confOk(m,o)})}
@@ -422,10 +428,10 @@ function manualLog(base){const M=loadM(),out=[];
 function dcol(d,mx){const t=Math.min(1,Math.abs(d)/(mx||1)),a=d>0?[216,240,222]:[249,214,220],b=d>0?[26,127,69]:[192,0,46],k=.25+.75*t;
   return[`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*k))})`,k>.55?'#fff':'#111']}
 function logoCell(bank,product,extra){return`<td class="name" title="${esc(bank+' · '+product)}">${D.logos&&D.logos[bank]?`<img class="logo" src="${D.logos[bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(bank)}${extra||''}<small>${esc(product)}</small></td>`}
-function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
-  if(!ch.base){$('cinfo').textContent='';$('chglist').innerHTML='';$('chgman').innerHTML='';$('chg').innerHTML=`<p style="padding:12px">Non ci sono ancora dati salvati prima del ${esc(dIt(d))}. Il primo archivio è del ${esc(dIt(firstSnap()))}: dal prossimo aggiornamento potrai confrontare con quella data.</p>`;return}
+function renderChg(){const d=$('cfrom').value||firstSnap(),ch=changes(d,$('cto').value);
+  if(!ch.base||d>=ch.toDay){$('cinfo').textContent='';$('chglist').innerHTML='';$('chgman').innerHTML='';$('chg').innerHTML=`<p style="padding:12px">${!ch.base?`Non ci sono dati salvati al ${esc(dIt(d))}: il primo archivio è del ${esc(dIt(firstSnap()))}.`:'Scegli una data "Dal" precedente alla data "Al".'}</p>`;return}
   const ids=[...new Set(ch.rows.filter(r=>r.c&&r.diff!==0).map(r=>r.id))],nt=ch.rows.filter(r=>r.diff!=null).length;
-  $('cinfo').textContent=`Confronto tra il ${dIt(ch.base)} e il ${dIt(D.checked_on)}: ${ids.length} conti con tassi cambiati, ${nt} tassi cambiati (nuovi prodotti e offerte nell'elenco dettagliato)`;
+  $('cinfo').textContent=`Confronto tra il ${dIt(ch.base)} e il ${dIt(ch.toDay)}: ${ids.length} conti con tassi cambiati, ${nt} tassi cambiati (nuovi prodotti e offerte nell'elenco dettagliato)`;
   if(!ids.length){$('chg').innerHTML='<p style="padding:12px">Nessun tasso cambiato.</p>'}
   const mx=Math.max(...ch.rows.filter(r=>r.diff!=null).map(r=>Math.abs(r.diff)),.01),pct=v=>v==null?'—':fmt(v)+'%';
   if(ids.length){const G=ids.map(id=>{const rs=ch.rows.filter(r=>r.id===id);return{id,rs,bank:rs[0].bank,product:rs[0].product}}).sort((a,b)=>a.bank.localeCompare(b.bank)||a.product.localeCompare(b.product));
@@ -439,7 +445,7 @@ function renderChg(){const d=$('cdate').value||firstSnap(),ch=changes(d);
   const foot=`<tfoot>${cnt('Rialzi',x=>x.filter(r=>r.diff>0).length||'')}${cnt('Ribassi',x=>x.filter(r=>r.diff<0).length||'')}${cnt('Variazione media',x=>x.length?(x.reduce((a,r)=>a+r.diff,0)/x.length>0?'+':'')+fmt(x.reduce((a,r)=>a+r.diff,0)/x.length):'')}</tfoot>`;
   $('chg').innerHTML=`<table>${head}<tbody>${body}</tbody>${foot}</table>`}
   const f=v=>typeof v==='number'?fmt(v)+'%':esc(v??'');
-  const ml=manualLog(ch.base);$('chgman').innerHTML=ml.length?`<h2 style="margin:18px 0 8px">Inserimenti e conferme a mano dal ${dIt(ch.base)}</h2><div class="scroll"><table><thead><tr><th class="name">Banca / prodotto</th><th>Tipo</th><th class="name">Tassi</th><th>Chi</th><th>Quando</th><th class="name">Nota</th></tr></thead><tbody>${ml.map(x=>`<tr><td class="name">${esc(x.bank)}<small>${esc(x.product)}</small></td><td>${esc(x.tipo)}${x.valid?'':' <span class="tag n">decaduta</span>'}</td><td class="name" style="white-space:normal">${esc(x.det)}</td><td>${esc(x.by)}</td><td>${esc(dIt0(x.day))}</td><td class="name" style="white-space:normal">${esc(x.note)}</td></tr>`).join('')}</tbody></table></div><p class="lead">Le celle con <sup>m</sup> nella griglia sono valori inseriti o corretti a mano.</p>`:'<p class="lead">Nessun inserimento o conferma a mano in questo periodo.</p>';
+  const ml=manualLog(ch.base,ch.toDay);$('chgman').innerHTML=ml.length?`<h2 style="margin:18px 0 8px">Inserimenti e conferme a mano dal ${dIt(ch.base)} al ${dIt(ch.toDay)}</h2><div class="scroll"><table><thead><tr><th class="name">Banca / prodotto</th><th>Tipo</th><th class="name">Tassi</th><th>Chi</th><th>Quando</th><th class="name">Nota</th></tr></thead><tbody>${ml.map(x=>`<tr><td class="name">${esc(x.bank)}<small>${esc(x.product)}</small></td><td>${esc(x.tipo)}${x.valid?'':' <span class="tag n">decaduta</span>'}</td><td class="name" style="white-space:normal">${esc(x.det)}</td><td>${esc(x.by)}</td><td>${esc(dIt0(x.day))}</td><td class="name" style="white-space:normal">${esc(x.note)}</td></tr>`).join('')}</tbody></table></div><p class="lead">Le celle con <sup>m</sup> nella griglia sono valori inseriti o corretti a mano.</p>`:'<p class="lead">Nessun inserimento o conferma a mano in questo periodo.</p>';
   $('chglist').innerHTML=`<div class="scroll"><table><thead><tr><th>Banca / prodotto</th><th>Variazione</th><th>Durata</th><th>Prima</th><th>Ora</th><th>Diff.</th></tr></thead><tbody>${ch.rows.map(r=>`<tr><td>${esc(r.bank)}<br><small>${esc(r.product)}</small></td><td>${esc(r.what)}</td><td>${esc(r.col||'')}</td><td>${f(r.before)}</td><td>${f(r.after)}</td><td class="${r.diff>0?'up':r.diff<0?'down':''}">${r.diff!=null?(r.diff>0?'+':'')+fmt(r.diff):''}</td></tr>`).join('')}</tbody></table></div>`}
 function renderOff(){const O=D.products.filter(p=>p.offer).sort((a,b)=>a.bank.localeCompare(b.bank));
   $('offt').innerHTML=`<thead><tr><th>Banca / prodotto</th><th>Offerta speciale</th><th>Fonte</th></tr></thead><tbody>${O.map(p=>`<tr><td>${esc(p.bank)}<br><small>${esc(p.product)}</small></td><td>${esc(p.offer)}</td><td><a href="${esc(p.source)}" target="_blank" rel="noopener">fonte</a> ${esc(dIt(p.doc_date))}</td></tr>`).join('')}</tbody>`}
@@ -450,7 +456,11 @@ function renderUni(){const U=D.universe||{},banks=[...new Set(D.products.map(p=>
   <h2>Escluse (${(U.excluded||[]).length})</h2><p class="lead">${esc(U.excluded_note||'')}</p><ul class="cols">${(U.excluded||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
   <p class="lead">Elenco banche controllato il ${esc(dIt(U.checked_on))} su <a href="${esc(U.source)}" target="_blank" rel="noopener">ConfrontaConti</a>.</p>`}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v)}));
-$('cdate').value=firstSnap();$('cdate').max=D.checked_on;$('cdate').addEventListener('change',renderChg);
+{const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+ $('cfrom').innerHTML=days.map(d=>opt(d,dIt(d))).join('')||opt(firstSnap(),dIt(firstSnap()));
+ $('cto').innerHTML=days.slice(1).map(d=>opt(d,dIt(d))).join('')+opt('now',dIt(NOW)+' (ultimi dati)');
+ const wk=new Date(new Date(NOW+'T12:00')-7*864e5).toISOString().slice(0,10);$('cfrom').value=[...days].reverse().find(d=>d<=wk)||firstSnap();$('cto').value='now';
+ ['cfrom','cto'].forEach(i=>$(i).addEventListener('change',renderChg))}
 renderChg();renderOff();renderUni();
 if(window.AndroidBridge){const b=$('upd');b.hidden=false;b.addEventListener('click',()=>{$('copied').textContent='Scarico gli ultimi dati…';AndroidBridge.refresh()})}
 window.onRefreshDone=m=>{$('copied').textContent=m};
@@ -537,7 +547,7 @@ function renderSt(){if(!$('stref').options.length){$('stref').innerHTML=$('ref')
     return`<tr><td class="name">${esc(x.label)} <small style="display:inline;margin:0">(${x.n})</small></td><td style="color:var(--acc);font-weight:600">${x.ref!=null?fmt(x.ref):'—'}</td><td>${x.mean!=null?fmt(x.mean):''}</td><td>${x.med!=null?fmt(x.med):''}</td><td>${x.q1!=null?fmt(x.q1):''}</td><td>${x.q3!=null?fmt(x.q3):''}</td><td>${x.min!=null?fmt(x.min):''}</td><td>${x.max!=null?fmt(x.max):''}</td><td class="d" style="background:${bg};color:${fg}">${sgn(x.dmed)}</td><td>${sgn(x.dmean)}</td><td>${x.pos?x.pos+'° su '+(x.n+1):''}</td><td>${x.below!=null?x.below+'%':''}</td><td class="name">${esc(x.best)}</td></tr>`}).join('')}</tbody></table></div>`;
   const it=cr.items,mxv=Math.max(...it.map(x=>x.v),cr.ref||0,.01),mnv=Math.min(...it.map(x=>x.v),cr.ref??99),list=[...it.map(x=>({n:x.p.bank,pr:x.p.product,v:x.v})),...(cr.ref!=null?[{n:ref.bank,pr:ref.product,v:cr.ref,ref:1}]:[])].sort((a,b)=>b.v-a.v);
   const rank=`<div class="scroll" style="max-height:520px;overflow:auto"><table><tbody>${list.map((x,i)=>`<tr${x.ref?' class="ref"':''}><td style="width:2em">${i+1}</td><td class="name" title="${esc(x.n+' · '+x.pr)}">${esc(x.n)}<small style="margin-left:0">${esc(x.pr)}</small></td><td style="width:45%;text-align:left"><span class="stbar${x.ref?' ref':''}" style="width:${(mxv>mnv?8+(x.v-mnv)/(mxv-mnv)*77:50).toFixed(1)}%"></span> ${fmt(x.v)}</td></tr>`).join('')}</tbody></table></div>`;
-  const snapsAll=[...Object.keys(D.history||{}).sort().filter(d=>d<D.checked_on).map(d=>[d,D.history[d]]),[D.checked_on,D.products]];
+  const snapsAll=[...Object.keys(D.history||{}).sort().filter(d=>d<NOW).map(d=>[d,D.history[d]]),[NOW,D.products]];
   const trend=snapsAll.map(([d,P])=>{const rp=P.find(p=>p.id===ref.id),rv=rp?sv(rp,col,S.promo):null,xs=stSample(P,S.set,S.promo,S.best,ref)[col].map(x=>x.v),m=xs.length?median(xs):null;return{d,rv,m,n:xs.length,dd:rv!=null&&m!=null?rv-m:null}});
   const tr=`<div class="scroll"><table><thead><tr><th class="name">Data</th><th>${esc(ref.product)}</th><th>Mediana</th><th>Differenza</th><th>Conti</th></tr></thead><tbody>${trend.map(x=>`<tr><td class="name">${dIt(x.d)}</td><td>${x.rv!=null?fmt(x.rv):'—'}</td><td>${x.m!=null?fmt(x.m):'—'}</td><td class="${x.dd>0?'up':x.dd<0?'down':''}">${sgn(x.dd)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div>`;
   $('st').innerHTML=`<p class="lead" style="margin:0 0 10px">${esc(ref.bank)} · ${esc(ref.product)} confrontato con ${esc(setName)}${S.set==='pick'&&stPick?' ('+stPick.length+')':''}: ${S.best?'per ogni banca il suo tasso migliore':'tutti i prodotti'}, ${S.promo?'promozioni incluse':'senza promozioni'}, esclusi i conti da verificare non confermati e gli altri prodotti della stessa banca. Calcoli fatti dalla pagina sui dati del ${dIt(D.checked_on)}. La "Media 3-60m" di un conto è la media dei tassi che offre da 3 a 60 mesi (A vista e 33gg esclusi), calcolata solo per i conti che offrono almeno ${AVGMIN} di queste durate.</p>
@@ -627,7 +637,7 @@ renderSrc();
 function badges(){[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
   let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni nel periodo':' conti')})}
 {const _r=refreshAll;refreshAll=function(){_r();badges()}}
-['cdate'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(badges,0))});
+['cfrom','cto'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(badges,0))});
 // avviso se i dati sono vecchi (pagina in rete e app; la versione web si aggiorna una volta a settimana)
 {const at=(D.last_run&&D.last_run.at||D.auto_checked_on||'').slice(0,10),days=at?Math.floor((Date.now()-new Date(at+'T12:00'))/864e5):0;
  if(days>=2&&(window.KIT||window.AndroidBridge)){const w=$('oldwarn');w.hidden=false;

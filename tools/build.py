@@ -44,11 +44,18 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
         data["sources"] = sources
     if sources_info:
         data["sources_info"] = sources_info
-    hist = {}
+    # una fotografia al giorno in data/history; nella pagina vanno solo quelle diverse dalla precedente
+    # (un giorno senza fotografia propria vale come l'ultima fotografia precedente), più l'elenco di tutti i giorni
+    hist, days, prev = {}, [], None
     for f in sorted((data_dir / "history").glob("*.json")):
         h = json.loads(f.read_text(encoding="utf-8"))
-        hist[f.stem] = [{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x} for x in h["products"]]
+        snap = [{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x} for x in h["products"]]
+        days.append(f.stem)
+        if snap != prev:
+            hist[f.stem] = snap
+            prev = snap
     data["history"] = hist
+    data["history_days"] = days
     logos = data_dir / "logos.json"
     if logos.exists():
         data["logos"] = json.loads(logos.read_text(encoding="utf-8"))
