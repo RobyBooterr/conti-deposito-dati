@@ -72,7 +72,9 @@ Una durata diversa va messa nella colonna più vicina, spiegandolo nelle `notes`
    `source`, `doc_date`, `rates` e `promo`. Se la fonte è nuova, aggiorna anche `tools/sources.json`
    (url, banca, id dei prodotti che contiene).
 3. Controlla l'elenco di Confronta Conti, alla ricerca di banche nuove o uscite.
-4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute.
+4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute. Regola di Roby (18/12/2026): se trovi una
+   promozione, anche solo sulla pagina prodotto della banca, usala in tabella mettendo il tasso in `promo`
+   e spiegando condizioni, scadenza e fonte in `offer`.
 5. Metti in `checked_on` la data di oggi e salva una copia del file in `data/history/AAAA-MM-GG.json`:
    serve alla scheda "Variazioni" dell'app.
 6. Esegui `python3 tools/build.py` per rigenerare `data.json`, poi fai il commit su `main`.
