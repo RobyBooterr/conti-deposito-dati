@@ -1014,7 +1014,10 @@
    "on_cc": true,
    "auto_checked": "2026-12-18",
    "initial": true,
-   "verify": "La pagina prodotto ioinBanca indica 12 mesi al 4,50%, il foglio informativo ioinpiù 2,50%: in tabella c'è il dato del foglio informativo."
+   "promo": {
+    "12m": 4.5
+   },
+   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca)."
   },
   {
    "id": "ing",
@@ -1398,7 +1401,7 @@
  },
  "auto_checked_on": "2026-12-18",
  "last_run": {
-  "at": "2026-12-18T09:38",
+  "at": "2026-12-18T10:10",
   "where": "GitHub",
   "changes": 0,
   "problems": 5
