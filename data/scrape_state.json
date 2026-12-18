@@ -1520,7 +1520,7 @@
     }
    }
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf": {
   "sha": "c93daf951a785c13a69a1bf9060520798d575ac17c43b984f96573c5a7bdd016",
@@ -1624,7 +1624,7 @@
     }
    }
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc": {
   "sha": "38f7910928334a3d24aac79a318dda8236b36fd5648972fcee5d36fd16dbd0e6",
@@ -1682,7 +1682,7 @@
     }
    }
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  "https://www.iblbanca.it/conto_vincolato.html": {
   "sha": "0e49509a002252839b7b0d227f4a12ac3366daef19891fa81b7057534d42dc10",
@@ -1845,7 +1845,7 @@
   "checked": "2026-12-18"
  },
  "https://www.bancapromos.it/it/retail/privati/conti/contodepositoonline": {
-  "sha": "b96749323a6a4de6752021850cce757215639365dfc46215f62066d98af7549f",
+  "sha": "5ac6605ee0c4d4ee401bc10a9a65fe948a126d21d3d229f3e93541e53fb2e098",
   "anchors": {
    "promos": {
     "rates": {
@@ -2223,7 +2223,7 @@
   "checked": "2026-12-18"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "61d1279d2a42883d91144ec17bc64277656272f64d05c7594902d2cf403570da",
+  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
   "anchors": {
    "bper": {
     "rates": {
@@ -2258,6 +2258,6 @@
     }
    }
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  }
 }

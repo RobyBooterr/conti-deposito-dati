@@ -441,8 +441,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-18"
+   "auto_checked": "2026-12-18"
   },
   {
    "id": "cf-young-ns",
@@ -463,8 +462,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-18"
+   "auto_checked": "2026-12-18"
   },
   {
    "id": "cf-sv",
@@ -484,8 +482,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-18"
+   "auto_checked": "2026-12-18"
   },
   {
    "id": "cf-young-sv",
@@ -505,8 +502,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-18"
+   "auto_checked": "2026-12-18"
   },
   {
    "id": "cherry-vinc",
@@ -526,7 +522,8 @@
    "doc_date": "2026-11-20",
    "on_cc": true,
    "auto_checked": "2026-12-18",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-18"
   },
   {
    "id": "cherry-recall",
@@ -541,7 +538,8 @@
    "doc_date": "2026-11-19",
    "on_cc": true,
    "auto_checked": "2026-12-18",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-18"
   },
   {
    "id": "tyche",
@@ -728,8 +726,7 @@
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-17",
-   "stale": "Fonte non raggiungibile il 2026-12-18"
+   "auto_checked": "2026-12-18"
   },
   {
    "id": "mbpremier",
@@ -1015,9 +1012,8 @@
    "doc_date": "2026-12-17",
    "notes": "Foglio informativo ioinpiù dalla pagina Trasparenza di ioinBanca (letto il 17/12/2026): tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi.",
    "on_cc": true,
-   "auto_checked": "2026-12-17",
+   "auto_checked": "2026-12-18",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-18",
    "verify": "Roby 18/12: i tassi in tabella potrebbero essere quelli del Conto Deposito e non dell'ioinpiù (manca la promozione sulle somme libere). La pagina prodotto ioinBanca indica 12 mesi al 4,50% in promozione, il foglio fotografato il 17/12 2,50%. Da ricontrollare sul foglio ioinpiù della pagina Trasparenza."
   },
   {
@@ -1402,9 +1398,9 @@
  },
  "auto_checked_on": "2026-12-18",
  "last_run": {
-  "at": "2026-12-18T07:05",
+  "at": "2026-12-18T09:32",
   "where": "GitHub",
   "changes": 0,
-  "problems": 7
+  "problems": 5
  }
 }
