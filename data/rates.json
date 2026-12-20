@@ -91,7 +91,7 @@
    "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "illimity-prem-ns",
@@ -109,9 +109,9 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "promo": {
     "av": 2.0
@@ -136,9 +136,9 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
@@ -158,9 +158,9 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "promo": {
     "av": 2.0
@@ -185,9 +185,9 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
@@ -208,10 +208,10 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "notes": "La pagina indica le tabelle come 'in attesa di approvazione'.",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -231,10 +231,10 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "notes": "La pagina indica le tabelle come 'in attesa di approvazione'.",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -243,9 +243,9 @@
    "product": "Rendimax svincolabile posticipato",
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "rates": {
     "6m": 2.15,
@@ -268,9 +268,9 @@
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -289,7 +289,7 @@
    "source": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
    "doc_date": "2026-12-03",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -310,7 +310,7 @@
    "notes": "Foglio informativo n. 78 dal 03/12/2026. Al rinnovo del vincolo: 0,50% (3m), 0,75% (6m), 1,75% (12-36m).",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "aidexa-flexi",
@@ -325,7 +325,7 @@
    "notes": "Foglio informativo n. 34 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 1,00%. Svincolo con preavviso di 32 giorni.",
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -342,7 +342,7 @@
    "offer": "3,55% fino al 31/03/2028, poi 0,50%",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "solution-yes",
@@ -363,7 +363,7 @@
    "doc_date": "2026-12-09",
    "notes": "Foglio informativo ufficiale, copia ospitata dal gruppo MutuiOnline.",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -381,7 +381,7 @@
    "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-12-19",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
   },
@@ -401,7 +401,7 @@
    "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-12-19",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
   },
@@ -418,7 +418,7 @@
    "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-12-19",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
   },
@@ -441,7 +441,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "cf-young-ns",
@@ -462,7 +462,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "cf-sv",
@@ -482,7 +482,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "cf-young-sv",
@@ -502,7 +502,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "cherry-vinc",
@@ -523,7 +523,7 @@
    "on_cc": true,
    "auto_checked": "2026-12-18",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-19"
+   "stale": "Fonte non raggiungibile il 2026-12-20"
   },
   {
    "id": "cherry-recall",
@@ -539,7 +539,7 @@
    "on_cc": true,
    "auto_checked": "2026-12-18",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-19"
+   "stale": "Fonte non raggiungibile il 2026-12-20"
   },
   {
    "id": "tyche",
@@ -562,7 +562,7 @@
    "on_cc": true,
    "initial": true,
    "fi_source": "https://www.facile.it/banche-finanziarie/contote.html",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "tyche-flex",
@@ -577,7 +577,7 @@
    "notes": "Foglio informativo ed. 17/11/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (1,75% con BCE al 2,50%). Preavviso 32 giorni.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "bancapiu",
@@ -591,7 +591,7 @@
    "doc_date": "2026-12-10",
    "notes": "La pagina pubblica solo il 24 mesi; il foglio informativo PDF non è raggiungibile in automatico.",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -624,7 +624,7 @@
    "doc_date": "2026-12-07",
    "notes": "Esiste anche 4 mesi al 3,70%.",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -666,7 +666,7 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "tinaba-start",
@@ -688,7 +688,7 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "poste",
@@ -702,7 +702,7 @@
    "doc_date": "2026-11-13",
    "notes": "Riservato a chi accredita la pensione INPS sul libretto.",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -726,7 +726,7 @@
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "mbpremier",
@@ -747,7 +747,7 @@
    "notes": "Promo 12m 4% su vincoli di nuova liquidità ≥ 20.000 € dal 1 al 31/12/2026.",
    "offer": "12 mesi al 4% su nuova liquidità ≥ 20.000 € (dicembre 2026)",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -772,7 +772,7 @@
    "initial": true,
    "fi_source": "https://www.sostariffe.it/conto-deposito/megliobanca/",
    "notes": "Vincoli con cedola unica a scadenza, dalla pagina ufficiale (16/12/2026). A vista 1,99% da comparatore (Turbo Cash), da verificare.",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "sistema-ns",
@@ -796,7 +796,7 @@
    "auto_checked": "2026-12-16",
    "initial": true,
    "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca.",
-   "stale": "Fonte non raggiungibile il 2026-12-19"
+   "stale": "Fonte non raggiungibile il 2026-12-20"
   },
   {
    "id": "sistema-sv",
@@ -818,7 +818,7 @@
    "auto_checked": "2026-12-16",
    "initial": true,
    "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca.",
-   "stale": "Fonte non raggiungibile il 2026-12-19"
+   "stale": "Fonte non raggiungibile il 2026-12-20"
   },
   {
    "id": "sistema-flex",
@@ -839,7 +839,7 @@
    "initial": true,
    "auto_checked": "2026-12-16",
    "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca.",
-   "stale": "Fonte non raggiungibile il 2026-12-19"
+   "stale": "Fonte non raggiungibile il 2026-12-20"
   },
   {
    "id": "contoforte",
@@ -879,7 +879,7 @@
    "source": "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf",
    "doc_date": "2026-11-17",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -901,7 +901,7 @@
    "on_cc": false,
    "initial": true,
    "verify": "Foglio informativo del 12/05/2026: i comparatori a dicembre riportano tassi diversi (12m 3,10%). Controllare se esiste un foglio più recente.",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "vivi-extra",
@@ -918,9 +918,9 @@
    },
    "kind": "ufficiale",
    "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf"
   },
@@ -939,9 +939,9 @@
    },
    "kind": "ufficiale",
    "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf"
   },
@@ -959,7 +959,7 @@
    "doc_date": null,
    "notes": "La pagina non riporta una data di aggiornamento.",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -976,7 +976,7 @@
    "doc_date": null,
    "notes": "La pagina non riporta una data di aggiornamento.",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -993,7 +993,7 @@
    "source": "https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf",
    "doc_date": "2026-08-05",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -1012,7 +1012,7 @@
    "doc_date": "2026-09-30",
    "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato da Roby il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta).",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "promo": {
     "12m": 4.5
@@ -1037,7 +1037,7 @@
    "notes": "Vincoli dal foglio informativo del 23/02/2025 (vecchio, da verificare). A vista: promo 4% per 12 mesi con accredito stipendio, apertura entro 20/12/2026 (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
    "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "verify": "Tassi dei vincoli dal foglio informativo del 23/02/2025: la banca non pubblica una tabella più recente"
   },
@@ -1056,7 +1056,7 @@
    "source": "https://www.santanderconsumer.it/conto-deposito-vincolato",
    "doc_date": "2026-11-03",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf"
   },
@@ -1077,10 +1077,10 @@
    },
    "kind": "ufficiale",
    "source": "https://www.ibonline.it/privati/contodeposito/",
-   "doc_date": "2026-12-19",
+   "doc_date": "2026-12-20",
    "notes": "Esiste anche 1 mese al 2,00%.",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true,
    "fi_source": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf"
   },
@@ -1107,7 +1107,7 @@
    "notes": "A vista 1,25% per nuovi clienti fino al 31/12/2026.",
    "offer": "Somme libere all'1,25% per nuovi clienti fino al 31/12/2026",
    "on_cc": false,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -1125,7 +1125,7 @@
    "doc_date": null,
    "notes": "A vista 0,50% solo con pacchetto Elite (0% Classic). Pagina senza data. La promo 3,50% a 6 mesi per nuovi clienti è scaduta il 14/12/2026.",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -1153,7 +1153,7 @@
    "notes": "Promo su liquidità nuova da altre banche, plafond 300 mln €.",
    "offer": "6 mesi al 4% su nuova liquidità (plafond 300 mln €)",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -1169,7 +1169,7 @@
    "source": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
    "doc_date": "2026-12-02",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -1225,7 +1225,7 @@
    "notes": "Promo 3% su nuove somme fino al 30/12/2026; dal 01/01/2027 tasso 2,50%.",
    "offer": "3% su nuove somme fino al 30/12/2026",
    "on_cc": true,
-   "auto_checked": "2026-12-19",
+   "auto_checked": "2026-12-20",
    "initial": true
   },
   {
@@ -1243,7 +1243,7 @@
    "on_cc": true,
    "initial": true,
    "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "credem",
@@ -1264,7 +1264,7 @@
    "offer": "6 mesi fino al 4,25% e 12 mesi al 3,50% per nuovi clienti con condizioni",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "bper",
@@ -1281,7 +1281,7 @@
    "on_cc": true,
    "initial": false,
    "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online.",
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "etica",
@@ -1299,7 +1299,7 @@
    "doc_date": "2026-08-12",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-19"
+   "auto_checked": "2026-12-20"
   },
   {
    "id": "caauto",
@@ -1399,11 +1399,11 @@
   "rule": "Si considerano tutte le banche presenti su ConfrontaConti con un conto deposito. Una banca che esce da ConfrontaConti resta in tabella con i dati presi dal suo sito.",
   "left": []
  },
- "auto_checked_on": "2026-12-19",
+ "auto_checked_on": "2026-12-20",
  "last_run": {
-  "at": "2026-12-19T06:47",
+  "at": "2026-12-20T06:46",
   "where": "GitHub",
-  "changes": 14,
+  "changes": 0,
   "problems": 5
  }
 }

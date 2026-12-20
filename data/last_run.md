@@ -1,20 +1,6 @@
-# Controllo automatico del 2026-12-19
+# Controllo automatico del 2026-12-20
 
-## Variazioni (14)
-- IBL Banca – Vincolato - interessi a scadenza 3m: 2.0 → 2.25 (pagina)
-- IBL Banca – Vincolato - interessi a scadenza 6m: 3.1 → 3.5 (pagina)
-- IBL Banca – Vincolato - interessi a scadenza 12m: 3.5 → 3.75 (pagina)
-- IBL Banca – Vincolato - interessi a scadenza 18m: 3.45 → 3.75 (pagina)
-- IBL Banca – Vincolato - interessi a scadenza 24m: 3.6 → 3.75 (pagina)
-- IBL Banca – Vincolato - cedola trimestrale 6m: 3.1 → 3.5 (pagina)
-- IBL Banca – Vincolato - cedola trimestrale 12m: 3.5 → 3.75 (pagina)
-- IBL Banca – Vincolato - cedola trimestrale 18m: 3.45 → 3.75 (pagina)
-- IBL Banca – Vincolato - cedola trimestrale 24m: 3.6 → 3.75 (pagina)
-- IBL Banca – Vincolato - cedola trimestrale 36m: 3.6 → 3.75 (pagina)
-- IBL Banca – Vincolato - cedola trimestrale 48m: 3.75 → 3.85 (pagina)
-- IBL Banca – Svincolabile - interessi a scadenza 6m: 2.7 → 3.1 (pagina)
-- IBL Banca – Svincolabile - interessi a scadenza 12m: 2.95 → 3.2 (pagina)
-- IBL Banca – Svincolabile - interessi a scadenza 24m: 3.2 → 3.35 (pagina)
+## Variazioni (0)
 
 ## Da verificare (5)
 - Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/privati-e-famigli)
