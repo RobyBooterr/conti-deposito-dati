@@ -49,7 +49,8 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     hist, days, prev = {}, [], None
     for f in sorted((data_dir / "history").glob("*.json")):
         h = json.loads(f.read_text(encoding="utf-8"))
-        snap = [{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x} for x in h["products"]]
+        snap = [{**{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x},
+                 **({"dv": 1} if x.get("stale") or x.get("verify") else {})} for x in h["products"]]
         days.append(f.stem)
         if snap != prev:
             hist[f.stem] = snap
