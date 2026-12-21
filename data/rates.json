@@ -441,8 +441,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "cf-young-ns",
@@ -463,8 +462,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "cf-sv",
@@ -484,8 +482,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "cf-young-sv",
@@ -505,8 +502,7 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "cherry-vinc",
@@ -526,7 +522,8 @@
    "doc_date": "2026-11-20",
    "on_cc": true,
    "auto_checked": "2026-12-21",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "cherry-recall",
@@ -541,7 +538,8 @@
    "doc_date": "2026-11-19",
    "on_cc": true,
    "auto_checked": "2026-12-21",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "tyche",
@@ -668,8 +666,7 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-21",
-   "stale": "Il 2026-12-21 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 18m, 24m"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "tinaba-start",
@@ -691,8 +688,7 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-21",
-   "stale": "Il 2026-12-21 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 24m, 18m"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "poste",
@@ -715,23 +711,22 @@
    "product": "Conto Rifugio",
    "rates": {
     "av": 2.5,
-    "6m": 3.0,
-    "12m": 3.3,
-    "18m": 3.3,
-    "24m": 3.3,
-    "36m": 3.35,
-    "48m": 3.35,
-    "60m": 3.4
+    "6m": 3.25,
+    "12m": 3.6,
+    "18m": 3.6,
+    "24m": 3.6,
+    "36m": 3.6,
+    "48m": 3.6,
+    "60m": 3.6
    },
    "kind": "ufficiale",
    "source": "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc",
-   "doc_date": "2026-11-02",
+   "doc_date": "2026-12-21",
    "notes": "Libero 2,50% fino al 31/03/2027, poi 1,00%.",
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-21",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "mbpremier",
@@ -1016,8 +1011,7 @@
    "promo": {
     "12m": 4.5
    },
-   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca).",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca)."
   },
   {
    "id": "ing",
@@ -1401,9 +1395,9 @@
  },
  "auto_checked_on": "2026-12-21",
  "last_run": {
-  "at": "2026-12-21T09:13",
+  "at": "2026-12-21T11:11",
   "where": "GitHub",
-  "changes": 0,
-  "problems": 8
+  "changes": 7,
+  "problems": 4
  }
 }

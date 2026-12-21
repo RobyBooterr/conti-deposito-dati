@@ -660,7 +660,7 @@
   "checked": "2026-12-21"
  },
  "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf": {
-  "sha": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+  "sha": "14bd7dc34d6fc811a28dbe667c882970a679fa5bcae4f9f7b611e50c815c364e",
   "anchors": {
    "tinaba-start": {
     "rates": {
@@ -1627,7 +1627,7 @@
   "checked": "2026-12-21"
  },
  "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc": {
-  "sha": "38f7910928334a3d24aac79a318dda8236b36fd5648972fcee5d36fd16dbd0e6",
+  "sha": "7d48fccfd989429d88cdd7b01f9d7b8b53e955d4958ca8eae01cb39f4126b203",
   "anchors": {
    "rifugio": {
     "rates": {
@@ -1649,18 +1649,6 @@
       "j": 0,
       "s": 2
      },
-     "36m": {
-      "ctx": "Tasso fisso: §",
-      "k": 4,
-      "j": 0,
-      "s": 2
-     },
-     "60m": {
-      "ctx": "Tasso fisso: §",
-      "k": 6,
-      "j": 0,
-      "s": 2
-     },
      "18m": {
       "ctx": "Tasso fisso: §",
       "k": 2,
@@ -1673,9 +1661,21 @@
       "j": 0,
       "s": 2
      },
+     "36m": {
+      "ctx": "Tasso fisso: §",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
      "48m": {
       "ctx": "Tasso fisso: §",
       "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Tasso fisso: §",
+      "k": 6,
       "j": 0,
       "s": 2
      }
@@ -2223,7 +2223,7 @@
   "checked": "2026-12-21"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "55ada9686643ca634a44415b6fa1f94869eabb2ecf8b04f949bfe1e307a0d5b6",
+  "sha": "6915d8cff9b6464ae5342b81e5aa3b813f0b388d564e1eba3491a770b57bcd3d",
   "anchors": {
    "bper": {
     "rates": {

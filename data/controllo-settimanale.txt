@@ -1,4 +1,4 @@
-======== PARTE 1 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 1 DI 15: incollala nella chat e aspetta la risposta ========
 CONTROLLO SETTIMANALE CONTI DEPOSITO – 2026-12-21
 
 Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
@@ -12,15 +12,17 @@ Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabil
 scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 Esito del controllo automatico di oggi:
-
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 6m: 3.0 → 3.25 (foglio informativo)
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 12m: 3.3 → 3.6 (foglio informativo)
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 36m: 3.35 → 3.6 (foglio informativo)
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 60m: 3.4 → 3.6 (foglio informativo)
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 18m: 3.3 → 3.6 (foglio informativo)
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 24m: 3.3 → 3.6 (foglio informativo)
+- variazione: Mediocredito Trentino-Alto Adige – Conto Rifugio 48m: 3.35 → 3.6 (foglio informativo)
+- da verificare: Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/privati-e-famigli)
 - da verificare: BBVA Italia: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bbva.it/persone/prodotti/rispar)
-- da verificare: Banca CF+: fonte non raggiungibile (HTTPSConnectionPool(host='www.bancacfplus.it', port=443): Max retries exceeded w)
-- da verificare: Banca CF+: fonte non raggiungibile (HTTPSConnectionPool(host='www.bancacfplus.it', port=443): Max retries exceeded w)
+- da verificare: Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/wp-content/upload)
 - da verificare: Guber Banca: fonte non raggiungibile (HTTPSConnectionPool(host='guber.it', port=443): Max retries exceeded with url: /)
-- da verificare: Mediocredito Trentino-Alto Adige: fonte non raggiungibile (HTTPSConnectionPool(host='mediocredito.it', port=443): Max retries exceeded with)
-- da verificare: Banca Popolare del Cassinate: fonte non raggiungibile (HTTPSConnectionPool(host='bancapopolaredelcassinate.it', port=443): Max retries )
-- da verificare: Tinaba (Banca Profilo) – Start: non ritrovato 3m, 6m, 12m, 24m, 18m
-- da verificare: Tinaba (Banca Profilo) – Premium: non ritrovato 3m, 6m, 12m, 18m, 24m
 
 ### Fonte: MeglioBanca (pagina)
 https://www.megliobanca.it/prodotti/conto-deposito/
@@ -256,7 +258,7 @@ Apri ora il Conto Deposito Online
 
 
 
-======== PARTE 2 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 2 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -446,7 +448,7 @@ Ti ricordiamo infine che, ai sensi degli articoli 15 e ss. del GDPR, hai diritto
 
 
 
-======== PARTE 3 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 3 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -456,72 +458,6 @@ Confronta i valori registrati con il testo. Segnala SOLO:
 - promozioni scadute o nuove promozioni con la data.
 Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
 scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
-### Fonte: Cherry Bank (pagina)
-https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/
-Valori registrati:
-- Cherry Bank – Cherry Box (libero) / Recall (preavviso 32gg): a vista 0,25%; 33 giorni/preavviso 1,75%
-Estratto del testo:
-Cherry Recall
-Massima libertà nella gestione del capitale e possibilità di richiamo della somma desiderata con un preavviso di 32 giorni. Vincolo al tasso dell’1,75%.
-Approfondisci
-Cherry Vincolato
-Con un rendimento lordo annuo fino al 4,35% e la libertà di scegliere tra sette scadenze differenti, è il vincolo facile, sicuro e redditizio.
-Approfondisci
-Approfondisci
-Cherry Recall: il vincolo con tasso all’1,75%
-Offre la possibilità di smobilizzare il risparmio , anche solo parzialmente, rispettando il termine di preavviso di 32 giorni . La soluzione di vincolo Cherry Recall offre un rendimento dell’ 1,75% lordo annuo e la possibilità di alimentare il conto deposito quando lo si desidera.
-Condizioni del conto deposito svincolabile
-Cherry Recall​
-Il rendimento netto, indicativo del guadagno in relazione all’intero periodo considerato, può subire una variazione alla scadenza del vincolo in base a eventuali cambiamenti delle tassazioni in vigore. Imposta di bollo a carico del cliente. Condizioni contrattuali consultabili su foglio informativo 
-Attivazione conto deposito e singoli vincoli
-Tasso lordo annuo
-1,75%
-Svincolo anticipato
-Previsto. Preavviso di 32 giorni.
-Importo massimo Cherry Recall
-Trimestrale o alla chiusura del rapporto
-Cherry Vincolato: il vincolo con tasso fino al 4,35%
-Alto rendimento , con la soluzione di conto deposito Cherry Vincolato. Sette scadenze differenti per far crescere i propri risparmi proporzionalmente alla durata del vincolo, con tassi di interesse dal 4,00% al 4,35% lordo .
-Durata
-6 mesi
-12 mesi
-18 mesi
-Cherry Vincolato
-4,00%
-4,05%
-4,05%
-24 mesi
-36 mesi
-48 mesi
-60 mesi
-4,10%
-4,10%
-4,20%
-4,35%
-Condizioni del conto deposito Cherry Vincolato
-Il rendimento netto, indicativo del guadagno in relazione all’intero periodo considerato, può subire una variazione alla scadenza del vincolo in base a eventuali cambiamenti delle tassazioni in vigore. Imposta di bollo a carico del cliente. Condizioni contrattuali consultabili su foglio informativo 
-Attivazione conto deposito e singoli vincoli
-Tasso lordo annuo
-Da 4,00% a 4,35%
-Durate a scelta per vincolo
-6, 12, 18, 24, 36, 48, 60 mesi
-Svincolo anticipato
-Trimestrale
-Cherry Box: il vincolo con tasso allo 0,25%
-La soluzione di conto deposito che garantisce la maggiore libertà per lo svincolo dei propri risparmi: Cherry Box offre infatti la possibilità di smobilizzare i propri risparmi in qualsiasi momento. Il rendimento lordo offerto è di 0,25%.
-Condizioni del conto deposito Cherry Box Libero
-Il rendimento netto, indicativo del guadagno in relazione all’intero periodo considerato, può subire una variazione alla scadenza del vincolo in base a eventuali cambiamenti delle tassazioni in vigore. Imposta di bollo a carico del cliente. Condizioni contrattuali consultabili su foglio informativo 
-Attivazione conto deposito e singoli vincoli
-Tasso lordo annuo
-0,25%
-Svincolo anticipato
-Durata
-Per quanti mesi vorresti vincolare la somma?
-6
-Come aprire il conto corrente online per accedere al conto deposito
-La procedura è veloce, intuitiva e 100% digitale.
-Step
 
 ### Fonte: Banca Più (ex Banca Privata Leasing) (pagina)
 https://www.bancaprivataleasing.it/privati/conti-deposito/
@@ -597,19 +533,6 @@ SEMPLICE E SICURO : Extraclick si appoggia al tuo conto corrente (il Conto di Re
 100% DIGITALE: apertura 100% online con firma digitale e identificazione a distanza tramite SPID . Ti bastano pochi click e non occorre stampare alcun documento.
 Per ulteriori informazioni o supporto in fase di apertura del conto scrivici a INFOEXTRACLICK@EXTRABANCA.EU oppure telefonicamente allo 0227727679.
 
-
-
-======== PARTE 4 DI 13: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
 ### Fonte: Poste Italiane (pagina)
 https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione
 Valori registrati:
@@ -645,6 +568,19 @@ Documentazione
 Condizioni generali di contratto (PDF) - Per Libretti Smart aperti dal 14 aprile 2025
 Condizioni generali di contratto (PDF) - Per Libretti Smart aperti fino al 13 aprile 2025
 Avviso condizioni (PDF)
+
+
+
+======== PARTE 4 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Mediobanca Premier (ex CheBanca!) (pagina)
 https://www.mediobancapremier.com/public/conti/conto-deposito
@@ -812,7 +748,7 @@ Come faccio ad attivare le Linee Vincolate e la Linea Libera?
 
 
 
-======== PARTE 5 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 5 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -981,7 +917,7 @@ L'imposta di bollo è, per legge, a carico del cliente. Noi agiamo come sostitut
 
 
 
-======== PARTE 6 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 6 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1221,7 +1157,7 @@ Con l’operazione di svincolo, la partita vincolata viene riversata sul
 
 
 
-======== PARTE 7 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 7 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1232,82 +1168,316 @@ Confronta i valori registrati con il testo. Segnala SOLO:
 Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
 scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
-### Fonte: Cherry Bank (foglio informativo)
-https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf
+### Fonte: Banca CF+ (foglio informativo)
+https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf
 Valori registrati:
-- Cherry Bank – Cherry Vincolato: 6m 4,0%; 12m 4,05%; 18m 4,05%; 24m 4,1%; 36m 4,1%; 48m 4,2%; 60m 4,35%
+- Banca CF+ – Conto Deposito non svincolabile: a vista 0,2%; 6m 2,8%; 12m 3,25%; 18m 3,25%; 24m 3,3%; 36m 3,3%; 48m 3,3%; 60m 3,3%
+- Banca CF+ – Conto Deposito svincolabile: a vista 0,2%; 12m 3,05%; 18m 3,05%; 24m 3,1%; 36m 3,1%; 48m 3,1%; 60m 3,1%
 Estratto del testo:
-effettuare una operazione di vincolo avente ad oggetto un determinato Importo presente sul Conto Corrente per un periodo di tempo
-definito. Gli interessi saranno liquidati trimestralmente in via posticipata, la  liquidazione avverrà ogni tre mesi a partire dalla data di accensione
-del vincolo. Al termine del vincolo il predetto Importo vincolato viene restituito dalla Banca maggiorato degli interessi maturati al tasso
-Il CONTO DEPOSITO CHERRY VINCOLATO è caratterizzato:
-ŏ dall'indisponibilità dell’importo vincolato dal cliente dalla Data di Decorrenza fino alla Data di Scadenza;
-ŏ dalla liquidazione nel Conto Corrente Online Cherry Bank degli interessi maturati sull’Importo trimestralmente in via posticipata e alla Data
-di Scadenza;
-ŏ dalla Durata del vincolo, dipendente dalla scelta effettuata dal cliente, pari a 6, 12, 18, 24, 36, 48, 60 mesi;
-ŏ dall’applicazione di un unico tasso creditore per tutta la Durata dell’operazione Conto Deposito Cherry Vincolato.
-ŏ rischio di controparte, cioè l’eventualità che la banca non sia in grado di rimborsare al depositante, in tutto o in parte, l’Importo alla Data
-di Scadenza. Per questo Cherry Bank aderisce al Fondo Interbancario di Tutela dei Depositi che assicura a ciascun depositante una
-copertura fino a 100.000,00 euro;
-ŏ variabilità dei tassi di interesse, trattandosi di Importi che vengono vincolati a tasso fisso, con conseguente impossibilità di beneficiare di un
-eventuale rialzo dei tassi di interesse fino a scadenza dell’operazione Conto Deposito Cherry Vincolato.
-M380-FIA-CV-ONLINE024 aggiornato al 20/11/2026 ore 9:00 Pagina 2 di 6
-DURATA
-(mesi)
-6, 12, 18, 24, 36, 48, 60
-L’addebito dell’imposta avviene sul conto corrente, annualmente al 31/12 o in sede
-di scadenza dell’operazione
-FISSE
-mediante cedola
-6 mesi
-12 mesi
-18 mesi
-24 mesi
-36 mesi
-48 mesi
-60 mesi
-4,00%
-4,05%
-4,05%
-4,10%
-4,10%
-4,20%
-4,35%
-CAPITALIZ-
-Cherry Vincolato della somma vincolata e/o degli interessi netti maturati:
-a scadenza della cedola
-scadenza dell'operazione
-Data scadenza della cedola
-Data scadenza dell'operazione
-RECESSO E RECLAMI
-In caso di esercizio del diritto di recesso, l’operazione Conto Deposito Cherry Vincolato e i pagamenti disposti dal cliente o dallo stesso ricevuti
-si intenderanno validi ed efficaci nei suoi confronti sino alla ricezione della comunicazione di recesso da parte della Banca.
-In caso di recesso, validamente esercitato dal Cliente, il rapporto sarà chiuso entro il termine massimo di 2 giorni lavorativi da quello in cui la
-relativa comunicazione è pervenuta alla parte destinataria.
-Diritto di Ripensamento
-Il cliente, in quanto consumatore, entro 14 giorni dalla sottoscrizione a distanza del Contratto Conto Deposito Cherry Vincolato ha la facoltà di
-esercitare il diritto al ripensamento, mediante invio di apposita comunicazione via PEC all’indirizzo recesso@pec.cherrybank.it o via
-2.1) L’Ufficio Reclami dovrà rispondere entro il termine massimo di:
--¬15 (quindici) giorni lavorativi dal ricevimento di un reclamo riguardante la prestazione di servizi di pagamento. Con riferimento a tali
-tipologie di reclamo, qualora la Banca non possa rispondere entro il termine indicato per motivi indipendenti dalla sua volontà, invierà
-una risposta interlocutoria, indicando chiaramente le ragioni del ritardo nella risposta al reclamo e specificando il termine entro il quale il
-Cliente otterrà una risposta definitiva, non superiore ai 35 (trentacinque) giorni lavorativi. Qualora il reclamo abbia ad oggetto l'esercizio
-del diritto di rimborso di somme relative a operazioni di pagamento autorizzate e disposte ad iniziativa del beneficiario o per il suo tramite
-tale termine l'intero importo dell'operazione di pagamento ovvero fornirà una giustificazione per il rifiuto del rimborso medesimo.
--¬60 (sessanta) giorni di calendario dal ricevimento di un reclamo riguardante tematiche diverse dalla prestazione dei servizi di pagamento.
-M380-FIA-CV-ONLINE024 aggiornato al 20/11/2026 ore 9:00 Pagina 5 di 6
-a)¬adire gratuitamente l’“Arbitro Bancario Finanziario" (di seguito “ABF”) seguendo le modalità indicate all’indirizzo www.
-arbitrobancariofinanziario.it. Il ricorso all’ABF potrà essere presentato decorsi almeno 60 giorni e non oltre 12 mesi dalla presentazione del
-reclamo alla banca o all’intermediario finanziario purché abbia ad oggetto la medesima contestazione ed in relazione a controversie di
-Cherry Vincolato
-indica il servizio accessorio al Contratto di Conto Corrente che permette al Cliente di vincolare a scadenza
-Importi presenti sul Conto Corrente per un periodo di tempo a scelta del Cliente tra quelli indicati nel presente
-Data di Decorrenza indica la data di conclusione del Contratto Conto Deposito Cherry Vincolato.
-Data di Scadenza indica la data di scadenza del Conto Deposito Cherry Vincolato per decorso della Durata.
-Durata indica il periodo durante il quale le somme depositate sono vincolate. È pari alla durata del Conto Deposito
-indica le spese fisse per la gestione dell’operazione di Conto Deposito Cherry Vincolato addebitate in un’unica
-soluzione alla scadenza dell’operazione o alla data di estinzione anticipata.
-Tasso creditore annuo
+Il Conto Deposito è un contratto di deposito in forza del quale la Banca acquista la proprietà delle somme depositate
+dal Cliente e si obbliga a restituirle a richiesta del medesimo o alla scadenza dell'eventuale termine convenuto,
+riconoscendo su tali somme una remunerazione corrispondente agli interessi pattuiti e maturati.
+vincolo prescelta. Gli interessi sulle somme vincolate sono liquidati periodicamente in funzione della durata del Vincolo.
+Alla scadenza dei Vincoli pattuiti, il Cliente potrà lasciare depositate le somme svincolate sul Conto Deposito,
+usufruendo del Tasso Giacenza Libera.
+Foglio Informativo riporta altresì la misura minima e/o massima dell’importo che può essere oggetto di svincolo da
+parte del Cliente. La richiesta di svincolo si intende efficace decorso il termine di preavviso giorni e comporta, secondo
+quanto specificatamente previsto per il relativo Vincolo, la perdita totale o parziale degli interessi maturati sulle somme
+deposito annualmente al 31/12 o in sede di
+scadenza/estinzione anticipata dell’operazione
+Ritenuta fiscale sugli interessi maturati Secondo la normativa tempo per tempo vigente
+saranno riportate in apposite comunicazioni rese tempo per tempo disponibili al Cliente.
+1 Il calcolo degli interessi è effettuato sulla base del numero effettivo di giorni di durata del vincolo. I tassi di interesse indicati sono al lordo delle
+imposte tempo per tempo vigenti.
+depositate – 1
+Tasso Giacenza Libera 0,20%
+Tassi Risparmio Vincolato sui vincoli attivati dal 15 luglio 20262:
+Tasso Risparmio Vincolato
+Vincolo a 6 mesi: 2,80%
+Vincolo a 12 mesi: 3,25%
+Vincolo a 18 mesi: 3,25%
+Vincolo a 24 mesi: 3,30%
+Vincolo a 36 mesi: 3,30%
+Vincolo a 48 mesi: 3,30%
+Vincolo a 60 mesi: 3,30%
+Base di calcolo Divisore anno civile
+Vincolato
+Cedole posticipate trimestrali o annuali per tutte le scadenze.
+Per la scadenza a 6 mesi è prevista cedola unica a scadenza.
+Per la scadenza a 18 mesi è prevista la cedola trimestrale
+posticipata o quella unica a scadenza.
+Accredito degli interessi Accredito sul Conto Deposito con valuta pari alla data di liquidazione
+Interessi sulle somme Deposito Vincolato Svincolabile
+3 Il calcolo degli interessi è effettuato sulla base del numero effettivo di giorni di durata del vincolo. I tassi di interesse indicati sono al lordo delle
+imposte tempo per tempo vigenti.
+depositate3
+Tasso Giacenza Libera 0,20%
+Tassi Risparmio Vincolato sui vincoli attivati dal 15 luglio 20264:
+svincolo
+Vincolo a 12 mesi: 3,05% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 18 mesi: 3,05% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 24 mesi: 3,10% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 36 mesi: 3,10% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 48 mesi: 3,10% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 60 mesi: 3,10% Sì 32 giorni
+Sulle somme
+Tasso Risparmio
+Vincolato A scadenza vincolo
+Accredito degli interessi Accredito sul Conto Deposito con valuta pari alla data di
+depositate
+Tasso Deposito Libero5   1%
+Ritenuta fiscale sugli interessi maturati
+Nella misura protempore in vigore, attualmente
+26%
+Calcolo degli interessi  Giorni effettivi di deposito incluso il termine di preavviso
+Base di calcolo 365
+Termine di Preavviso per il Deposito
+Flessibile 32 giorni
+Banca CF+ S.p.A.
+Deposito Vincolato e del Deposito Vincolato-Svincolabile
+Promozione valida dal 01.09.2026 al 30.09.2026*
+Incremento applicato solo sui nuovi vincoli attivati tra il 01.09.2026 e il 30.09.2026 dai
+Dettaglio dell’incremento dei tassi:
+Tipologia di deposito Scadenza del vincolo Incremento del tasso
+Deposito Vincolato 6 mesi + 0,15%
+Deposito Vincolato
+12, 18, 24, 36, 48, 60
+mesi + 0,10%
+Deposito Flessibile
+Tasso promozionale: 2,50%* sulle somme depositate valido fino al 30/09/2026.
+*Tasso annuo lordo applicato sulle somme depositate sul Deposito Flessibile da coloro che sottoscrivono il
+apertura di un Conto Deposito Banca CF+ entro il periodo promozionale indicato.
+Dal 1°ottobre 2026 al 31 dicembre 2026 il tasso annuo lordo applicato sarà almeno 2,50%.
+I tassi promozionali includono il Tasso di Deposito Libero.
+mancato perfezionamento del contratto
+Entro 30 (trenta) giorni dalla ricezione del
+bonifico. La valuta di accredito dipende
+In fase di accensione del rapporto, il Cliente può recedere, senza penali, dal Contratto nel termine di 14 (quattordici)
+giorni dalla data di conclusione (c.d. diritto di ripensamento) ai sensi dell’art. 59-octies del D.Lgs. 6 settembre 2005, n.
+206 (Codice del Consumo), come introdotto e modificato dal D.Lgs. 31 dicembre 2025, n. 209, applicabile ai contratti
+funzionalità digitale, dal momento della trasmissione della dichiarazione di ripensamento online. In tale ipotesi, la
+Banca provvede a restituire le somme depositate senza corresponsione di interessi entro 15 (quindici) giorni dal
+momento in cui ha effetto l’esercizio del diritto di ripensamento. In caso di rapporto cointestato, il diritto di ripensamento
+Il recesso dovrà essere esercitato con lettera raccomandata con ricevuta di ritorno oppure tramite posta elettronica
+certificata all’indirizzo bancacfplus@legalmail.it e ha effetto dalla data di scadenza dei vincoli eventualmente attivi nel
+caso di Deposito Vincolato o Deposito Vincolato – Svincolabile ovvero, nel caso di Deposito Flessibile, decorsi 32 giorni
+dal momento in cui la Banca riceve la comunicazione.
+La Banca rende disponibili le somme sul Conto d’appoggio entro 15 (quindici) giorni dal momento in cui ha effetto
+l'esercizio del diritto di recesso, fatto salvo l'adempimento di tutti gli obblighi contrattuali
+La Banca si riserva la facoltà di recedere in qualunque momento dal contratto, dandone comunicazione scritta al
+Cliente in formato cartaceo o altro supporto durevole, con un preavviso minimo di 2 (due) mesi.
+Qualora vi sia un giustificato motivo (esempio: insolvenza del Cliente, sospetta frode, emissione di decreto ingiuntivo;
+reclami.bancacfplus@legalmail.it
+
+### Fonte: Banca CF+ (foglio informativo)
+https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf
+Valori registrati:
+- Banca CF+ – Young non svincolabile: a vista 0,2%; 6m 2,9%; 12m 3,25%; 18m 3,25%; 24m 3,3%; 36m 3,3%; 48m 3,3%; 60m 3,3%
+- Banca CF+ – Young svincolabile: a vista 0,2%; 12m 3,05%; 18m 3,05%; 24m 3,1%; 36m 3,1%; 48m 3,1%; 60m 3,1%
+Estratto del testo:
+forza del quale la Banca acquista la proprietà delle somme depositate dal Cliente e si obbliga a restituirle a
+richiesta del medesimo o alla scadenza dell'eventuale termine convenuto, riconoscendo su tali somme una
+remunerazione corrispondente agli interessi pattuiti e maturati.
+Al venir meno del requisito sopra descritto, un mese dopo il compimento del 36° anno di età, (la “Perdita del
+Requisito”) restano ferme, fino alla loro naturale scadenza, le condizioni economiche applicate ai Depositi
+già costituiti alla data di perdita del requisito mentre per le nuove somme depositate e per gli eventuali rinnovi
+funzione della durata del Vincolo.
+Alla scadenza dei Vincoli pattuiti, il Cliente potrà lasciare depositate le somme svincolate sul Conto Deposito
+Young, usufruendo del Tasso Giacenza Libera.
+essere oggetto di svincolo da parte del Cliente. La richiesta di svincolo si intende efficace decorso il termine
+di preavviso giorni e comporta, secondo quanto specificatamente previsto per il relativo Vincolo, la perdita
+totale o parziale degli interessi maturati sulle somme oggetto di svincolo fino alla data della richiesta
+Deposito Young annualmente al 31/12 o in sede
+di scadenza/estinzione anticipata
+dell’operazione
+Vincolo.
+1 Il calcolo degli interessi è effettuato sulla base del numero effettivo di giorni di durata del vincolo. I tassi di interesse indicati sono al
+lordo delle imposte tempo per tempo vigenti.
+depositate – 1
+Tasso Giacenza Libera 0,20%
+Tassi Risparmio Vincolato sui vincoli attivati dal 15 luglio 20262:
+Tasso Risparmio Vincolato
+Vincolo a 6 mesi: 2,90%
+Vincolo a 12 mesi: 3,25%
+Vincolo a 18 mesi: 3,25%
+Vincolo a 24 mesi: 3,30%
+Vincolo a 36 mesi: 3,30%
+Vincolo a 48 mesi: 3,30%
+Vincolo a 60 mesi: 3,30%
+Base di calcolo Divisore anno civile
+Vincolato
+Cedole posticipate trimestrali o annuali per tutte le scadenze.
+Per la scadenza a 6 mesi è prevista cedola unica a scadenza.
+Per la scadenza a 18 mesi è prevista la cedola trimestrale
+posticipata o quella unica a scadenza.
+Accredito degli interessi Accredito sul Conto Deposito Young con valuta pari alla data di liquidazione
+Interessi sulle somme Deposito Vincolato Svincolabile
+3 Il calcolo degli interessi è effettuato sulla base del numero effettivo di giorni di durata del vincolo. I tassi di interesse indicati sono al
+lordo delle imposte tempo per tempo vigenti.
+depositate3
+Tasso Giacenza Libera 0,20%
+Tassi Risparmio Vincolato sui vincoli attivati dal 15 luglio 20264:
+svincolo
+Vincolo a 12 mesi: 3,05% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 18 mesi: 3,05% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 24 mesi: 3,10% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 36 mesi: 3,10% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 48 mesi: 3,10% Sì 32 giorni
+Sulle somme
+interessi
+Vincolo a 60 mesi: 3,10% Sì 32 giorni
+Sulle somme
+Tasso Risparmio
+Vincolato A scadenza vincolo
+Accredito degli interessi Accredito sul Conto Deposito Young con valuta pari alla
+depositate
+Tasso Deposito Libero5   1%
+Ritenuta fiscale sugli interessi maturati
+Nella misura protempore in vigore, attualmente
+26%
+Calcolo degli interessi  Giorni effettivi di deposito incluso il termine di preavviso
+Base di calcolo 365
+Termine di Preavviso per il Deposito
+Flessibile 32 giorni
+Importo minimo svincolabile Nessuno
+Deposito Vincolato e del Deposito Vincolato-Svincolabile
+Promozione valida dal 01.09.2026 al 30.09.2026*
+Incremento applicato solo sui nuovi vincoli attivati tra il 01.09.2026 e il 30.09.2026 dai
+Dettaglio dell’incremento dei tassi:
+Tipologia di deposito Scadenza del vincolo Incremento del tasso
+Deposito Vincolato 6 mesi + 0,05%
+Deposito Vincolato
+12, 18, 24, 36, 48, 60
+mesi + 0,10%
+Banca CF+ S.p.A.
+Deposito Flessibile
+Tasso promozionale: 2,50%* sulle somme depositate valido fino al 30/09/2026.
+*Tasso annuo lordo applicato sulle somme depositate sul Deposito Flessibile da coloro che sottoscrivono il
+apertura di un Conto Deposito Banca CF+ entro il periodo promozionale indicato.
+Dal 1°ottobre 2026 al 31 dicembre 2026 il tasso annuo lordo applicato sarà almeno 2,50%.
+I tassi promozionali includono il Tasso di Deposito Libero.
+mancato perfezionamento del contratto
+Entro 30 (trenta) giorni dalla ricezione del
+bonifico. La valuta di accredito dipende
+In fase di accensione del rapporto, il Cliente può recedere, senza penali, dal Contratto nel termine di 14
+(quattordici) giorni dalla data di conclusione (c.d. diritto di ripensamento) ai sensi dell’art. 59-octies del D.Lgs.
+6 settembre 2005, n. 206 (Codice del Consumo), come introdotto e modificato dal D.Lgs. 31 dicembre 2025,
+tale ipotesi, la Banca provvede a restituire le somme depositate senza corresponsione di interessi entro 15
+(quindici) giorni dal momento in cui ha effetto l’esercizio del diritto di ripensamento. In caso di rapporto
+cointestato, il diritto di ripensamento può essere esercitato da uno qualsiasi dei cointestatari.
+Il recesso dovrà essere esercitato con lettera raccomandata con ricevuta di ritorno oppure tramite posta
+elettronica certificata all’indirizzo bancacfplus@legalmail.it e ha effetto dalla data di scadenza dei vincoli
+eventualmente attivi nel caso di Deposito Vincolato o Deposito Vincolato – Svincolabile ovvero, nel caso di
+Deposito Flessibile, decorsi 32 giorni dal momento in cui la Banca riceve la comunicazione.
+La Banca rende disponibili le somme sul Conto d’appoggio entro 15 (quindici) giorni dal momento in cui ha
+effetto l'esercizio del diritto di recesso, fatto salvo l'adempimento di tutti gli obblighi contrattuali
+La Banca si riserva la facoltà di recedere in qualunque momento dal contratto, dandone comunicazione
+scritta al Cliente in formato cartaceo o altro supporto durevole, con un preavviso minimo di 2 (due) mesi.
+Qualora vi sia un giustificato motivo (esempio: insolvenza del Cliente, sospetta frode, emissione di decreto
+reclami.bancacfplus@legalmail.it
+Qualora l'Ufficio Reclami non abbia fornito risposta nel termine di 60 (sessanta) giorni, la risposta non sia
+
+
+
+======== PARTE 8 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
+
+### Fonte: Mediocredito Trentino-Alto Adige (foglio informativo)
+https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc
+Valori registrati:
+- Mediocredito Trentino-Alto Adige – Conto Rifugio: a vista 2,5%; 6m 3,25%; 12m 3,6%; 18m 3,6%; 24m 3,6%; 36m 3,6%; 48m 3,6%; 60m 3,6%
+Estratto del testo:
+Conto Rifugio è un contratto di deposito in forza del quale la Banca acquista la proprietà delle somme depositate dal
+Cliente e si obbliga a restituirle a richiesta del medesimo, alla scadenza dell'eventuale termine convenuto,
+riconoscendo su tali somme una remunerazione corrispondente agli interessi pattuiti e maturati. La valuta di
+Non è possibile modificare la durata di un vincolo pattuito, né richiedere anticipatamente la restituzione delle
+somme assoggettate a vincolo. Alla scadenza dei vincoli pattuiti, il Cliente potrà lasciare depositate le somme
+svincolate sul Conto Deposito, usufruendo del Tasso Giacenza Libera.
+Tasso Avere
+2,5%
+valido fino al 31/03/2027
+Successivamente - salvo diversa comunicazione - tasso
+1,00%
+Risparmio Vincolato (2)
+Tasso Avere
+RIFUGIO 6 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,25%
+RIFUGIO 12 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,6%
+RIFUGIO 18 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,6%
+RIFUGIO 24 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,6%
+RIFUGIO 36 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,6%
+RIFUGIO 48 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,6%
+RIFUGIO 60 MESI LIQUIDAZIONE A SCADENZA:
+Tasso fisso: 3,6%
+RIFUGIO 50 MESI LIQUIDAZIONE PERIODICA:
+Tasso fisso: 3,6%
+RIFUGIO 72 MESI LIQUIDAZIONE PERIODICA:
+Tasso fisso: 3,6%
+(1) In caso di costituzione del vincolo, il Tasso Risparmio Vincolato si applica per l'intero periodo di vincolo. Il calcolo
+degli interessi è effettuato sulla base del numero effettivo di giorni di durata del vincolo.
+(2) I tassi indicati sono quelli attualmente in vigore; per conoscere le condizioni economiche di ogni singolo deposito
+Giacenza libera Trimestrale (31/03 – 30/06 – 30/09 – 31/12)
+Risparmio vincolato con liquidazione a scadenza Cedola unica alla scadenza del vincolo
+Risparmio vincolato con liquidazione periodica 30/06 e 31/12 con ultima liquidazione alla data di scadenza del vincolo
+Base di calcolo Divisore anno civile (act/act)
+perfezionamento del contratto
+Entro 30 (trenta) giorni dalla ricezione del bonifico. La
+valuta di accredito dipende dalle condizioni applicate dalla
+Recesso dal contratto
+Il Cliente può recedere, senza penali e senza indicarne il motivo, dal Contratto entro 14 (quattordici) giorni dalla data di
+conclusione dello stesso (c.d. diritto di ripensamento). Il recesso ha effetto dal momento in cui la Banca riceve la
+In caso di esercizio del diritto di ripensamento, la Banca provvede a restituire al Cliente le somme eventualmente
+depositate, senza corresponsione di interessi, entro 15 (quindici) giorni dalla ricezione della relativa comunicazione,
+mediante accredito sul conto corrente di appoggio indicato dal Cliente.
+comunicazione scritta inviata alla Banca con lettera raccomandata con ricevuta di ritorno.
+Nel caso in cui sul Conto Deposito siano presenti somme vincolate, il recesso produce effetto alla data di scadenza dei
+vincoli in essere; in assenza di vincoli, il recesso produce effetto dal momento in cui la Banca riceve la relativa
+comunicazione. La Banca rende disponibili le somme sul conto corrente di appoggio entro 15 (quindici) giorni dalla
+data di efficacia del recesso, fermo restando l'adempimento di tutti gli obblighi contrattuali a carico del Cliente.
+FOGLIO INFORMATIVO - Aggiornato al: 21/12/2026 (ZF/000000940)
+altro supporto durevole, con un preavviso minimo di 2 (due) mesi. In presenza di un giustificato motivo, il recesso della
+Banca ha effetto immediato.
+Tempi massimi di chiusura del rapporto contrattuale
+n. 10 giorni dalla data di ricezione della richiesta di chiusura sottoscritta dal Cliente.
+Reclami
+reclami@mediocredito.it , posta elettronica certificata – P.E.C.: mctaa@legalmail.it ), che deve rispondere entro 60
+giorni dal ricevimento.
+Se il cliente non è soddisfatto o non ha ricevuto risposta entro i 60 giorni, prima di ricorrere al giudice è tenuto a
+rivolgersi a:
+Ciascun giorno di calendario ad eccezione del sabato, della domenica e degli
+altri giorni in cui gli enti creditizi che operano sulla piazza di Trento non sono
+aperti per lo svolgimento della loro normale attività
 
 ### Fonte: Banca Sistema (foglio informativo)
 https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf
@@ -1428,7 +1598,7 @@ La Banca rende disponibili le somme sul Conto d’appoggio entro 15 giorni dal m
 
 
 
-======== PARTE 8 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 9 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1622,7 +1792,7 @@ possa rispondere entro 15 giornate lavorative, invierà al cliente una risposta 
 
 
 
-======== PARTE 9 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 10 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1632,6 +1802,105 @@ Confronta i valori registrati con il testo. Segnala SOLO:
 - promozioni scadute o nuove promozioni con la data.
 Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
 scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
+
+### Fonte: Banca Popolare del Cassinate (foglio informativo)
+https://bancapopolaredelcassinate.it/scarica-documento/21368/
+Valori registrati:
+- Banca Popolare del Cassinate – ioinpiù vincolato: a vista 0,75%; 6m 4,0%; 12m 2,5%; 24m 2,0%; 36m 2,0%; 12m promo 4,5%
+Estratto del testo:
+ulteriori rispetto a quelle già a disposizione del Cliente sul conto di appoggio o su altri rapporti
+aperti presso la Banca fino al trentesimo giorno antecedente la richiesta di accensione del Conto
+Deposito.
+ed il Cliente. Conseguentemente il Cliente non può in alcun modo ottenere la disponibilità,
+neppure in misura parziale, delle somme vincolate, in via anticipata rispetto alla scadenza pattuita,
+salvo che sia diversamente previsto.
+o Alla scadenza del vincolo le somme vincolate, più gli interessi maturati sulle stesse, vengono
+automaticamente accreditati sul CONTO DEPOSITO del Cliente.
+o Le singole partite vincolate possono essere svincolate dal depositante prima della scadenza
+contrattuale del vincolo, ove ciò sia previsto in base alla durata del vincolo, fermo restando il
+Somme non vincolate
+Tasso Creditore Lordo 0,75%
+Somme vincolate sul CONTO DEPOSITO
+6 MESI PARTITA VINCOLATA:
+Tasso fisso: 4 , 0 0  % (Opzione valida per i vincoli costituiti
+entro il 31.12.2026 e/o fino ad esaurimento del plafond
+disponibile)
+12 MESI PARTITA VINCOLATA:
+Tasso fisso: 2,50 % (Opzione valida per i vincoli costituiti
+entro il 31.12.2026 e/o fino ad esaurimento del plafond
+Tasso Creditore Lordo disponibile)
+24 MESI PARTITA VINCOLATA
+Tasso fisso: 2,00 % (Opzione valida per i vincoli costituiti
+entro il 31.12.2026 e/o fino ad esaurimento del plafond
+disponibile)
+36 MESI PARTITA VINCOLATA:
+Tasso fisso: 2,00 % (Opzione valida per i vincoli costituiti
+entro il 31.12.2026 e/o fino ad esaurimento del plafond
+Penale per estinzione anticipata vincolo (*)
+50% del tasso concordato.
+La possibilità di estinzione anticipata, totale, con diritto alla
+del contratto. Svincolo anticipato non previsto sulle partite
+vincolate a 6 e 12 mesi.
+Oneri fiscali Le imposte e i bolli sono a carico del titolare del rapporto nella misura tempo per tempo stabilita dalla
+ed il Cliente. Conseguentemente il Cliente non può in alcun modo ottenere la disponibilità, neppure in
+misura parziale, delle somme vincolate, in via anticipata rispetto alla scadenza pattuita, salvo che sia
+diversamente previsto.
+Eventuali svincoli anticipati, ove possibili in base alla durata del vincolo pattuito, possono avvenire con un
+preavviso di 33 (trentatre) giorni, sull’importo totale vincolato, con applicazione della penale del 50% del tasso
+di interesse concordato. La disposizione è da effettuarsi utilizzando l’apposito modul
+Importo massimo (per vincolo**) € 500.000,00
+GIORNI
+Valuta su prelievi e versamenti In giornata
+vincolate
+Alla scadenza del vincolo
+Durata del contratto Indeterminata
+con semplice comunicazione scritta alla Banca, anche a firma di uno solo dei cointestatari, fermo restando
+che il cliente non potrà disporre della somma vincolata, neanche in misura parziale, prima della scadenza
+del vincolo, salvo quanto previsto in caso di svincolo di anticipato.
+In particolare, in caso di recesso anticipato con partite vincolate ancora in essere, queste ultime dovranno
+essere preventivamente estinte o alla naturale scadenza oppure, ove ciò sia consentito in base al vincolo
+pattuito, con conseguente applicazione del minor tasso concordato in caso di svincolo anticipato; in ogni
+La facoltà di recesso spetta anche alla Banca, che invece deve darne comunicazione scritta al Cliente con
+un preavviso di due mesi, fatta eccezione per il caso di giustificato motivo, nel quale il recesso ha effetto
+immediato.
+FOGLIO INFORMATIVO – Aggiornato il 30.09.2026
+e senza dover indicare il motivo, entro 14 giorni (30 giorni per le forme pensionistiche complementari). Il
+termine decorre dalla data di conclusione del contratto oppure, se successivo, dal giorno in cui il cliente
+• In caso di recesso, il cliente è tenuto a corrispondere unicamente l'importo del servizio effettivamente
+reso fino al momento del recesso; tale importo può essere richiesto solo se la Banca prova di aver
+previamente informato il cliente del relativo ammontare. La Banca rimborsa al cliente tutti gli importi
+da questi versati in esecuzione del contratto, al netto di quanto eventualmente dovuto, entro 30 giorni
+dalla data di ricevimento della comunicazione di recesso.
+Tempi massimi di chiusura del rapporto contrattuale
+n. 15 giorni dalla data di ricezione della richiesta di chiusura sottoscritta dal Cliente.
+Reclami
+che risponde entro 60 dal ricevimento. Nel caso in cui il reclamo riguardi un servizio a pagamento, la banca
+risponde entro 15 giorni lavorativi dal ricevimento. Qualora la banca, per ragioni eccezionali, non possa
+rispondere entro 15 giornate lavorative, invierà al cliente una risposta interlocutoria, in cui indicherà in
+ulteriori rispetto a quelle già a disposizione del Cliente sul conto
+di appoggio o su altri rapporti aperti presso la Banca fino al
+trentesimo giorno antecedente la richiesta di accensione del
+per la durata definita dal Cliente, scegliendo tra quelle proposte
+dalla Banca e, in ogni caso, per almeno 6 mesi. Il Cliente può
+creare sul medesimo CONTO DEPOSITO più partite vincolate,
+a) con la richiesta del Cliente, presentata presso gli sportelli
+della Banca, prima della scadenza pattuita tra Cliente e
+Banca in sede di vincolo (svincolo straordinario
+Banca in sede di vincolo (svincolo ordinario alla
+scadenza).
+Con l’operazione di svincolo, la partita vincolata viene riversata sul
+Cliente.
+Nel caso di svincolo ordinario alla scadenza, i fondi sono
+riaccreditati sul CONTO DEPOSITO, incrementati degli interessi
+richiesto dal cliente solo nel caso in cui il vincolo abbia una durata
+minima di almeno 24 mesi fermo restando il riaccredito dei fondi
+vincolati sul CONTO DEPOSITO, la liquidazione degli interessi
+Svincolo anticipato non previsto sulle partite
+vincolate a 6 e 12 mesi.
+Versamento operazione con la quale vengono immessi fondi nel CONTO
+differente rispetto            a quella riconosciuta ai fondi giacenti sul
+CONTO DEPOSITO. Il vincolo ha durata minima di 6 mesi e
+massima di 60 mesi.
 
 ### Fonte: ING (foglio informativo)
 https://secureca.ing.it/PDF/DepositoArancio/FI/FIDA_250223.pdf
@@ -1683,6 +1952,19 @@ un ammontare derivante da un’operazione immobiliare e relativa ad un immobile 
 http://www.dnb.nl, rimborserà i Suoi depositi (fino a 100.000 euro).
 In caso di mancato rimborso, entro i termini sopraindicati (7 giorni lavorativi), potrà contattare il Sistema di Garanzia
 sopra menzionato, per richiedere il rimborso a Lei dovuto.
+
+
+
+======== PARTE 11 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca Macerata (foglio informativo)
 https://www.bancamacerata.it/media/UserFiles/ftp/CONTOIODEPOSITOCONSUMATORIPREMIUM.pdf
@@ -1756,19 +2038,6 @@ Con l’operazione di svincolo, la partita vincolata viene riversata sul
 CONTO DEPOSITO e rientra così nella libera disponibilità del Cliente.
 Nel caso di svincolo ordinario alla scadenza, i fondi sono riaccreditati sul
 CONTO DEPOSITO, incrementati degli interessi maturati in ragione del
-
-
-
-======== PARTE 10 DI 13: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca AideXa (foglio informativo)
 https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf
@@ -1880,6 +2149,19 @@ L'addebito dell’importo dovuto a titolo di imposta di bollo avviene a scadenza
 vincolo e a chiusura rapporto.
 Condizioni Economiche: esempi di calcolo
 CALCOLO DEGLI INTERESSI IN CASO DI PRELIEVO PARZIALE EFFETTUATO PRIMA DELLA SCADENZA DEL VINCOLO
+
+
+
+======== PARTE 12 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca AideXa (foglio informativo)
 https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf
@@ -2010,19 +2292,6 @@ recedendo dallo stesso Contratto.
 L’esercizio del recesso non comporta alcuna penalità e non è necessario indicarne il motivo.
 La Banca s’impegna a dar corso alla richiesta entro massimo 10 (dieci) giorni lavorativi successivi alla ricezione della richiesta.
 
-
-
-======== PARTE 11 DI 13: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
 ### Fonte: Banca AideXa (foglio informativo)
 https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf
 Valori registrati:
@@ -2140,6 +2409,19 @@ Cliente, quindi, esegue un versamento pari a 10.000€ (giacenza massima 250.000
 Al 31 ottobre il Cliente matura sulla somma di 240.000€ gli interessi al 3,00% e, dal 1° novembre al 31dicembre (data di fine
 periodo di liquidazione con riferimento del trimestre ottobre – dicembre), il Cliente riceverà sul Conto Deposito X Risparmio
 
+
+
+======== PARTE 13 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
+
 ### Fonte: Banca Progetto (foglio informativo)
 https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf
 Valori registrati:
@@ -2195,19 +2477,6 @@ mancata risposta da parte della Banca, il Cliente può rivolgersi all’ Arbitra
 accreditati sul Conto Progetto, al netto delle ritenute fiscali.
 Valuta sui versamenti/accrediti: numero di giorni intercorrenti tra la data del versamento e la data dalla quale iniziano ad essere accreditati gli
 interessi.
-
-
-
-======== PARTE 12 DI 13: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Tyche Bank (foglio informativo)
 https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf
@@ -2292,6 +2561,19 @@ di mancato esercizio del diritto recesso nei 14 giorni di calendario decorrenti 
 i propri effetti.
 La Banca ha altresì la facoltà di risolvere iI Contratto, ai sensi e per gli effetti dell’art. 1456 del Codice Civile (clausola
 risolutiva espressa), qualora per 3 (tre) mesi consecutivi non vi siano somme depositate su ContoTe veicolate nei Depositi,
+
+
+
+======== PARTE 14 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Igea Digital Bank (foglio informativo)
 https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf
@@ -2395,11 +2677,75 @@ Valori registrati:
 - Tinaba (Banca Profilo) – Start: 3m 2,1%; 6m 2,2%; 12m 2,5%; 18m 2,5%; 24m 2,6%
 - Tinaba (Banca Profilo) – Premium: 3m 2,6%; 6m 2,7%; 12m 3,2%; 18m 3,15%; 24m 3,2%
 Estratto del testo:
+DEPOSITO VINCOLATO  pagina 2
+Entro 2 (due) giorni lavorativi dalla scadenza del vincolo, le somme vincolate, più gli interessi maturati sulle stesse,
+vengono automaticamente accreditati, con pari valuta, sul Wallet del Cliente.
+Ove scelto il Deposito Vincolato con facoltà di svincolo il Cliente può estinguere le somme vincolate – parzialmente o
+totalmente – prima della scadenza contrattuale del vincolo a fronte di un azzeramento dei tassi come indicato nelle
+condizioni economiche, con accredito delle somme svincolate sul Wallet.
+parziale o totale, dell’importo pattuito oggetto del vincolo. Fatte salve le facoltà della Banca previste nel Contratto di
+Wallet, non è consentita la chiusura del Wallet fino alla data di scadenza del vincolo nel caso in cui il Cliente abbia scelto
+il Deposito Vincolato ordinario, mentre, in caso di scelta del Deposito Vincolato con facoltà di svincolo, la chiusura del
+Con riferimento alla valuta di addebito sul Wallet della somma da vincolare e alla valuta di accredito sul Wallet della somma
+vincolata e degli interessi netti maturati (in caso di scadenza del vincolo) o esclusivamente della somma vincolata (in caso
+di estinzione anticipata), si precisa che:
+- Il Cliente può costituire il Deposito vincolato solo sulle somme conferite alla Banca entro 10 (dieci) giorni dalla
+sottoscrizione del Contratto, con trasferimento di liquidità dal proprio Wallet. Non saranno calcolati i movimenti
+derivanti da accrediti in relazione a somme provenienti da altri rapporti bancari e/o d’investimento con la Banca
+accreditati sul Wallet nei 7 giorni antecedenti alla sottoscrizione del Contratto;
+- Il Cliente è consapevole che, alla scadenza del vincolo, l’accredito delle somme sul Wallet avverrà entro
+10 (dieci) giorni dalla data di scadenza del vincolo;
+- In caso di chiusura del deposito, la Banca provvede entro massimo 10 giorni lavorativi dalla data di efficacia del
+recesso all’accredito della somma di denaro depositata e degli eventuali interessi, al netto delle imposte e delle
+Il conto deposito con facoltà di svicolo prevede che il Cliente possa effettuare svincoli anticipati delle somme vincolate
+rispetto alla scadenza del vincolo stesso, alle condizioni di estinzione anticipata previste nella successiva sezione 3 -
+Svincoli Anticipati.
+Imposta di bollo: a carico del cliente.
+I seguenti tassi creditori sono validi sulle somme vincolate entro il 15 ottobre 2026.
+Foglio Informativo n. 2  Data di aggiornamento: ottobre 2026
+(Tinaba Premium**)
+Vincolo a 3 mesi con tasso fisso, con facoltà di svincolo
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 2,10% 2,60%
+Vincolo a 6 mesi con tasso fisso, con facoltà di svincolo
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 2,20% 2,70%
+Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 2,50% 3,20%
+Vincolo a 18 mesi con tasso fisso, con facoltà di svincolo
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2)
+2,50%
+3,15%
+Vincolo a 24 mesi con tasso fisso, con facoltà di svincolo
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 2,60% 3,20%
+(2) al lordo della ritenuta fiscale pro-tempore vigente.
+(**) I Clienti “Tinaba Premium” godranno dell’applicazione dei tassi agevolati riportati nel presente prospetto alla colonna “Tinaba Premium”, a fronte
+della sottoscrizione di specifica convenzione e attivazione della c.d. “membership Tinaba Premium” e mantenimento della stessa sino alla scadenza del
+vincolo sottoscritto.
+3 Svincoli anticipati
+Ove scelta tale tipologia di prodotto, in caso di svincolo parziale o totale delle somme vincolate prima della scadenza del
+vincolo stesso, si applicano le seguenti condizioni:
+vengono ricalcolati sulle somme che residuano a seguito dello svincolo sin dall'inizio del periodo di vincolo ovvero
+dalla precedente capitalizzazione. Restano invariati la scadenza del periodo di vincolo e il tasso di remunerazione
+concordato all’inizio del periodo di vincolo.
+dei Contratti, il Cliente Consumer ai sensi e per gli effetti di cui all’art. 59-octies del Codice del Consumo dispone di un
+termine di 14 (quattordici) giorni per recedere dai Contratti senza motivazioni e oneri (c.d. “diritto di ripensamento”),
+tenuto conto di quanto previsto dall’art. 59-novies del codice del Consumo.
+Il diritto di recesso come supra descritto si considera esercitato dal Cliente entro il termine di recesso previsto se la
+dichiarazione di recesso online è trasmessa dallo stesso consumatore prima della scadenza del termine di recesso.
+Nel caso in cui il Cliente non sia “Consumatore” o nel caso in cui il Cliente “Consumatore” abbia intenzione di esercitare il
+diritto di recesso anche oltre i predetti 14 giorni, il Cliente potrà comunicare il recesso mediante posta ordinaria o lettera
+raccomandata con ricevuta di ritorno all’indirizzo della sede legale di Banca Profilo S.p.A., Via Cerva, 28 – 20122 Milano o
+tramite posta elettronica o posta elettronica certificata (PEC) agli indirizzi canali_digitali@bancaprofilo.it e
+canalidigitali_bprofilo@legalmail.it, con un preavviso scritto di almeno 15 giorni fermo restando che sarà applicata una
+penale pari all’azzeramento del tasso di interesse sul Deposito Vincolato con svincolo scelto dal Cliente, in base ai tassi
+Il recesso comporta la chiusura del Deposito Vincolato dal momento in cui l’altra parte riceve la comunicazione, o decorsi
+i giorni di preavviso – se richiesti – una volta ricevuta la comunicazione. A partire da tale momento il recesso diviene
+efficace. In caso di recesso dal Contratto, la Banca e il Cliente hanno diritto di esigere il pagamento di tutto quanto sia
+reciprocamente dovuto.
+In caso di chiusura del deposito, la Banca provvede entro massimo 2 giorni lavorativi dalla data di efficacia del recesso
 
 
 
-
-======== PARTE 13 DI 13: incollala nella chat e aspetta la risposta ========
+======== PARTE 15 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -2478,17 +2824,13 @@ Prodotti senza estratto (simulatori, comparatori o fonti non lette): verificali 
 - Banca Ifis – Rendimax vincolato anticipato: a vista 0,25%; 6m 2,65%; 9m 2,9%; 12m 3,85%; 18m 3,1%; 24m 3,3%; 36m 3,25%; 48m 3,4%; 60m 3,4% [ufficiale, https://www.illimity.bancaifis.it/conto-deposito-rendimax/]
 - Banca Ifis – Rendimax svincolabile posticipato: 6m 2,15%; 9m 2,4%; 12m 3,4%; 18m 2,65%; 24m 2,9%; 36m 2,9%; 48m 3,15%; 60m 3,15% [ufficiale, https://www.illimity.bancaifis.it/conto-deposito-rendimax/]
 - Banca Ifis – Rendimax Like (preavviso 33gg): 33 giorni/preavviso 1,25% [ufficiale, https://www.illimity.bancaifis.it/conto-deposito-rendimax/]
-- Banca CF+ – Conto Deposito non svincolabile: a vista 0,2%; 6m 2,8%; 12m 3,25%; 18m 3,25%; 24m 3,3%; 36m 3,3%; 48m 3,3%; 60m 3,3% [ufficiale, https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf]
-- Banca CF+ – Young non svincolabile: a vista 0,2%; 6m 2,9%; 12m 3,25%; 18m 3,25%; 24m 3,3%; 36m 3,3%; 48m 3,3%; 60m 3,3% [ufficiale, https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf]
-- Banca CF+ – Conto Deposito svincolabile: a vista 0,2%; 12m 3,05%; 18m 3,05%; 24m 3,1%; 36m 3,1%; 48m 3,1%; 60m 3,1% [ufficiale, https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf]
-- Banca CF+ – Young svincolabile: a vista 0,2%; 12m 3,05%; 18m 3,05%; 24m 3,1%; 36m 3,1%; 48m 3,1%; 60m 3,1% [ufficiale, https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf]
+- Cherry Bank – Cherry Vincolato: 6m 4,0%; 12m 4,05%; 18m 4,05%; 24m 4,1%; 36m 4,1%; 48m 4,2%; 60m 4,35% [ufficiale, https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf]
+- Cherry Bank – Cherry Box (libero) / Recall (preavviso 32gg): a vista 0,25%; 33 giorni/preavviso 1,75% [ufficiale, https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/]
 - Banca Più (ex Banca Privata Leasing) – Deposito Comfort (svincolabile, preavviso 32gg): nessun tasso registrato [non trovato, https://www.bancapiu.com/conto-deposito/]
 - Guber Banca – Conto D102 Social: a vista 0,1%; 12m 4,0%; 18m 4,0%; 24m 4,1%; 36m 4,0%; 48m 3,8%; 60m 3,8% [ufficiale, https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_03.12.2026.pdf]
-- Mediocredito Trentino-Alto Adige – Conto Rifugio: a vista 2,5%; 6m 3,0%; 12m 3,3%; 18m 3,3%; 24m 3,3%; 36m 3,35%; 48m 3,35%; 60m 3,4% [ufficiale, https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc]
 - BCC Financing (ex MedioCredito FVG) – ContoForte: a vista 0,1%; 3m 2,0%; 6m 2,0%; 12m 2,0%; 18m 2,0%; 24m 2,0% [ufficiale, https://img.mavriq.com/documenti/CCO/pdf/324/foglio-informativo-contoforte.pdf?v=202606080055]
 - ViviBanca – ViViConto Extra (non svincolabile): 6m 4,0%; 12m 4,15%; 18m 4,3%; 24m 3,85%; 36m 3,0%; 48m 3,0%; 60m 3,0% [ufficiale, https://vivibanca.it/viviconto/conto-deposito-viviconto]
 - ViviBanca – ViViConto Plus (svincolabile): 6m 1,0%; 12m 1,25%; 18m 1,5%; 24m 1,75%; 36m 2,0%; 48m 2,25%; 60m 2,5% [ufficiale, https://vivibanca.it/viviconto/conto-deposito-viviconto]
-- Banca Popolare del Cassinate – ioinpiù vincolato: a vista 0,75%; 6m 4,0%; 12m 2,5%; 24m 2,0%; 36m 2,0%; 12m promo 4,5% [ufficiale, https://bancapopolaredelcassinate.it/scarica-documento/21368/]
 - Imprebanca – ibonline conto deposito: a vista 0,0%; 33 giorni/preavviso 2,0%; 3m 2,2%; 6m 2,25%; 12m 2,3%; 24m 2,3%; 36m 2,4%; 48m 2,4%; 60m 2,5% [ufficiale, https://www.ibonline.it/privati/contodeposito/]
 - Banca Finint – Deposito Vincolato Finint Online: nessun tasso registrato [non trovato, https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf]
 - BBVA Italia – Deposito Flessibile: 6m 2,8%; 12m 3,1%; 24m 3,4%; 36m 3,6%; 48m 3,7%; 60m 3,8% [ufficiale, https://www.bbva.it/persone/prodotti/risparmio-e-investimenti/deposito-flessibile.html]
