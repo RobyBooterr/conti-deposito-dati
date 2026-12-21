@@ -793,7 +793,7 @@
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
    "doc_date": "2026-12-18",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
+   "auto_checked": "2026-12-21",
    "initial": true
   },
   {
@@ -813,7 +813,7 @@
    "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
    "doc_date": "2026-12-18",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
+   "auto_checked": "2026-12-21",
    "initial": true
   },
   {
@@ -833,7 +833,7 @@
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per chi apre il conto entro quella data, poi 3,50% dal 01/01 al 31/03/2027 e almeno 2,50% dal 01/04 al 30/06/2027.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-16"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "contoforte",
@@ -1395,9 +1395,9 @@
  },
  "auto_checked_on": "2026-12-21",
  "last_run": {
-  "at": "2026-12-21T07:09",
+  "at": "2026-12-21T07:55",
   "where": "GitHub",
   "changes": 0,
-  "problems": 5
+  "problems": 4
  }
 }

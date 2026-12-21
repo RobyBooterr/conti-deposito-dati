@@ -1,4 +1,4 @@
-======== PARTE 1 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 1 DI 15: incollala nella chat e aspetta la risposta ========
 CONTROLLO SETTIMANALE CONTI DEPOSITO – 2026-12-21
 
 Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
@@ -17,7 +17,6 @@ Esito del controllo automatico di oggi:
 - da verificare: BBVA Italia: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bbva.it/persone/prodotti/rispar)
 - da verificare: Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/wp-content/upload)
 - da verificare: Guber Banca: fonte non raggiungibile (HTTPSConnectionPool(host='guber.it', port=443): Max retries exceeded with url: /)
-- da verificare: Banca Sistema: fonte non raggiungibile (404 Client Error: Not Found for url: https://www.bancasistema.it/uploads/FI_Cont)
 
 ### Fonte: MeglioBanca (pagina)
 https://www.megliobanca.it/prodotti/conto-deposito/
@@ -253,7 +252,7 @@ Apri ora il Conto Deposito Online
 
 
 
-======== PARTE 2 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 2 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -443,7 +442,7 @@ Ti ricordiamo infine che, ai sensi degli articoli 15 e ss. del GDPR, hai diritto
 
 
 
-======== PARTE 3 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 3 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -566,7 +565,7 @@ Avviso condizioni (PDF)
 
 
 
-======== PARTE 4 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 4 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -743,7 +742,7 @@ Come faccio ad attivare le Linee Vincolate e la Linea Libera?
 
 
 
-======== PARTE 5 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 5 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -912,7 +911,7 @@ L'imposta di bollo è, per legge, a carico del cliente. Noi agiamo come sostitut
 
 
 
-======== PARTE 6 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 6 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1152,7 +1151,7 @@ Con l’operazione di svincolo, la partita vincolata viene riversata sul
 
 
 
-======== PARTE 7 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 7 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1392,7 +1391,7 @@ Qualora l'Ufficio Reclami non abbia fornito risposta nel termine di 60 (sessanta
 
 
 
-======== PARTE 8 DI 14: incollala nella chat e aspetta la risposta ========
+======== PARTE 8 DI 15: incollala nella chat e aspetta la risposta ========
 (continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
 lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
 Confronta i valori registrati con il testo. Segnala SOLO:
@@ -1473,6 +1472,136 @@ rivolgersi a:
 Ciascun giorno di calendario ad eccezione del sabato, della domenica e degli
 altri giorni in cui gli enti creditizi che operano sulla piazza di Trento non sono
 aperti per lo svolgimento della loro normale attività
+
+### Fonte: Banca Sistema (foglio informativo)
+https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf
+Valori registrati:
+- Banca Sistema – SI conto! Deposito non svincolabile: a vista 0,2%; 3m 3,5%; 6m 3,75%; 12m 4,15%; 18m 4,15%; 24m 4,15%; 36m 4,0%; 48m 4,0%; 60m 4,0%
+- Banca Sistema – SI conto! Deposito svincolabile: a vista 0,2%; 12m 3,95%; 18m 3,95%; 24m 3,95%; 36m 3,8%; 48m 3,8%; 60m 3,8%
+- Banca Sistema – SI conto! Deposito Flessibile (preavviso 32gg): 33 giorni/preavviso 1,0%; 33 giorni/preavviso promo 3,0%
+Estratto del testo:
+Il Conto Deposito è un contratto di deposito in forza del quale la Banca acquista la proprietà delle
+somme depositate dal Cliente e si obbliga a restituirle a richiesta del medesimo o alla scadenza
+dell’eventuale termine convenuto, riconoscendo sulle somme depositate gli interessi pattuiti e maturati
+trasferimento di somme tra rapporti intestati al medesimo Cliente presso la Banca.
+Alla scadenza del Vincolo oppure, per le tipologie di Deposito che lo consentono, alla data in cui lo svincolo
+diviene efficace, le somme e gli eventuali interessi spettanti sono accreditati sul Conto Deposito libero.
+Il Deposito Vincolato non Svincolabile comporta un rischio di liquidità, in quanto le somme depositate
+non possono essere restituite prima della scadenza del Vincolo, salvo i casi previsti da norme inderogabili,
+dal Contratto o dal presente Foglio Informativo.
+riconoscimento degli interessi sulle somme oggetto di svincolo. Le somme oggetto della richiesta restano
+indisponibili fino al decorso del Termine di Preavviso.
+Anche le somme depositate nel Deposito Flessibile non sono immediatamente disponibili. La loro
+Interessi sulle somme Deposito Vincolato Non Svincolabile
+2 Il calcolo degli interessi è effettuato sulla base del numero effettivo di giorni di durata del deposito. I tassi di interesse indicati
+sono al lordo delle imposte tempo per tempo vigenti.
+Interessi sulle
+somme depositate 2 Tasso Giacenza Libera 0,20%
+Liquidazione degli
+Interessi sulle somme
+depositate 2 Tasso Giacenza Libera 0,20%
+Tassi Risparmio  Vincolato sui vincoli attivati dal 18/12/2026 3 :
+Tasso Risparmio Vincolato
+Vincolo a 3 mesi: 3,50%
+Vincolo a 6 mesi: 3,75%
+Vincolo a 12 mesi: 4,15%
+CONTO DEPOSITO
+ai Vincoli saranno riportate in apposite comunicazioni rese tempo per tempo disponibili al Cliente.
+Vincolo a 18 mesi: 4,15%
+Vincolo a 24 mesi: 4,15%
+Vincolo a 36 mesi: 4,00%
+Vincolo a 48 mesi: 4,00%
+Vincolo a 60 mesi: 4,00%
+Base di calcolo Divisore anno civile
+Vincolato
+Per le scadenze inferiori a 12 mesi è prevista
+cedola unica a scadenza.
+Per la scadenza a 18 mesi è prevista la cedola
+trimestrale posticipata o quella unica a scadenza.
+Per tutte le altre scadenze è prevista la cedola
+trimestrale o annuale posticipata.
+Interessi sulle somme Deposito Vincolato Svincolabile
+4 Il calcolo degli interessi è effettuato sulla base del numero effettivo di giorni di durata del vincolo. I tassi di interesse indicati
+sono al lordo delle imposte tempo per tempo vigenti.
+depositate 4
+Tasso Giacenza Libera 0,20%
+Tassi Risparmio Vincolato sui vincoli attivati dal 18/12/2026 5 :
+Vincolo a
+12 mesi: 3,95% Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi
+Vincolo a
+18 mesi: 3,95% Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi
+Vincolo a
+24 mesi: 3,95% Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi
+Vincolo a
+36 mesi: 3,80% Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi
+Vincolo a
+48 mesi: 3,80% Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi
+Vincolo a
+60 mesi: 3,80% Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi
+Base di
+Tasso Giacenza Libera Trimestre solare
+Tasso Risparmio Vincolato Cedola unica a scadenza vincolo
+Accredito degli interessi Accredito sul Conto Deposito con valuta
+Interessi sulle
+somme depositate  Tasso Deposito Libero 6  1%
+Ritenuta fiscale sugli
+Nella misura pro tempore in vigore,
+attualmente 26%
+Calcolo degli interessi  Giorni effettivi di deposito incluso il termine di preavviso
+Base di calcolo 365
+Termine di Preavviso per il
+Deposito Flessibile 32 giorni
+Importo minimo svincolabile Nessuno
+Tassi Promozionali Deposito Flessibile
+Tasso promozionale: 3,00%* sulle somme depositate valido fino al
+31/12/2026.
+Dal 1° gennaio 2027 al 31 marzo 2027 tasso annuo lordo applicato
+pari al 3,50%.
+Dal 1° aprile 2027 al 30 giugno 2027 tasso annuo lordo applicato
+almeno pari al 2,50%.
+I tassi promozionali includono il Tasso di Deposito Libero.
+qualora:
+-  il contratto non si perfezioni entro 30 giorni
+dalla data di avvio della procedura;
+Per i Contratti conclusi a distanza, in fase di apertura del rapporto, il Cliente Consumatore può esercitare
+il diritto di ripensamento, senza penali e senza indicarne il motivo, entro 14 giorni dalla data di
+conclusione del Contratto ovvero, se successiva, dalla data in cui riceve le condizioni contrattuali e le
+Digitali, non si sia completata l’identificazione
+del Cliente entro 60 giorni dal suo avvio.
+Restituzione delle somme
+corresponsione di interessi, secondo i tempi
+tecnici necessari e comunque entro 15 giorni
+dalla data in cui la richiesta perde efficacia.
+tardivamente 12,00
+Spese di protesto 2,50% con minimo di € 25,00 e massimo € 150,00
+Spese per richiamo dell’assegno 12,00
+Valuta di accredito 1 giorno lavorativo successivo alla data del versamento in conto
+Termine di disponibilità delle somme 4 giorni lavorativi successivi alla data del versamento
+CONTO DEPOSITO
+Pagina 12 di 18 (Ultimo aggiornamento: 18 dicembre 2026)
+La funzionalità resta disponibile per 14 giorni di calendario decorrenti dalla conclusione del Contratto.
+Qualora il termine scada in un giorno festivo, esso è prorogato al primo giorno lavorativo successivo.
+In caso di esercizio del diritto di ripensamento, la Banca restituisce sul Conto d’appoggio le somme
+eventualmente depositate, senza corresponsione di interessi, entro 15 giorni dalla ricezione della
+comunicazione di ripensamento ovvero, in caso di esercizio tramite la funzionalità digitale, dalla
+chiusura del rapporto;
+b) con riferimento ai Depositi Vincolati non Svincolabili, alla data di scadenza dei relativi Vincoli, non
+essendo consentita la restituzione anticipata delle somme vincolate;
+Preavviso e delle condizioni di svincolo indicate nel presente Foglio Informativo.
+La Banca rende disponibili le somme sul Conto d’appoggio entro 15 giorni dal momento in cui il recesso
+
+
+
+======== PARTE 9 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca Valsabbina (foglio informativo)
 https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf
@@ -1579,19 +1708,6 @@ non supera le 35 giornate operative.
 rientranti nella casistica di cui al punto precedente (ad esempio conti correnti, mutui, prestiti personali,
 ecc.).
 
-
-
-======== PARTE 9 DI 14: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
 ### Fonte: Banca Promos (foglio informativo)
 https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf
 Valori registrati:
@@ -1667,6 +1783,19 @@ Reclami
 La Banca risponde al reclamo entro 60 giorni dal ricevimento. Nel caso in cui il reclamo riguardi un servizio di
 pagamento, la banca risponde entro 15 giorni lavorativi dal ricevimento. Qualora la banca, per ragioni eccezionali, non
 possa rispondere entro 15 giornate lavorative, invierà al cliente una risposta interlocutoria, in cui indicherà in modo
+
+
+
+======== PARTE 10 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca Popolare del Cassinate (foglio informativo)
 https://bancapopolaredelcassinate.it/scarica-documento/21368/
@@ -1767,19 +1896,6 @@ differente rispetto            a quella riconosciuta ai fondi giacenti sul
 CONTO DEPOSITO. Il vincolo ha durata minima di 6 mesi e
 massima di 60 mesi.
 
-
-
-======== PARTE 10 DI 14: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
 ### Fonte: ING (foglio informativo)
 https://secureca.ing.it/PDF/DepositoArancio/FI/FIDA_250223.pdf
 Valori registrati:
@@ -1830,6 +1946,19 @@ un ammontare derivante da un’operazione immobiliare e relativa ad un immobile 
 http://www.dnb.nl, rimborserà i Suoi depositi (fino a 100.000 euro).
 In caso di mancato rimborso, entro i termini sopraindicati (7 giorni lavorativi), potrà contattare il Sistema di Garanzia
 sopra menzionato, per richiedere il rimborso a Lei dovuto.
+
+
+
+======== PARTE 11 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca Macerata (foglio informativo)
 https://www.bancamacerata.it/media/UserFiles/ftp/CONTOIODEPOSITOCONSUMATORIPREMIUM.pdf
@@ -1903,19 +2032,6 @@ Con l’operazione di svincolo, la partita vincolata viene riversata sul
 CONTO DEPOSITO e rientra così nella libera disponibilità del Cliente.
 Nel caso di svincolo ordinario alla scadenza, i fondi sono riaccreditati sul
 CONTO DEPOSITO, incrementati degli interessi maturati in ragione del
-
-
-
-======== PARTE 11 DI 14: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca AideXa (foglio informativo)
 https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf
@@ -2027,6 +2143,19 @@ L'addebito dell’importo dovuto a titolo di imposta di bollo avviene a scadenza
 vincolo e a chiusura rapporto.
 Condizioni Economiche: esempi di calcolo
 CALCOLO DEGLI INTERESSI IN CASO DI PRELIEVO PARZIALE EFFETTUATO PRIMA DELLA SCADENZA DEL VINCOLO
+
+
+
+======== PARTE 12 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Banca AideXa (foglio informativo)
 https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf
@@ -2157,19 +2286,6 @@ recedendo dallo stesso Contratto.
 L’esercizio del recesso non comporta alcuna penalità e non è necessario indicarne il motivo.
 La Banca s’impegna a dar corso alla richiesta entro massimo 10 (dieci) giorni lavorativi successivi alla ricezione della richiesta.
 
-
-
-======== PARTE 12 DI 14: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
 ### Fonte: Banca AideXa (foglio informativo)
 https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf
 Valori registrati:
@@ -2287,6 +2403,19 @@ Cliente, quindi, esegue un versamento pari a 10.000€ (giacenza massima 250.000
 Al 31 ottobre il Cliente matura sulla somma di 240.000€ gli interessi al 3,00% e, dal 1° novembre al 31dicembre (data di fine
 periodo di liquidazione con riferimento del trimestre ottobre – dicembre), il Cliente riceverà sul Conto Deposito X Risparmio
 
+
+
+======== PARTE 13 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
+
 ### Fonte: Banca Progetto (foglio informativo)
 https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf
 Valori registrati:
@@ -2342,19 +2471,6 @@ mancata risposta da parte della Banca, il Cliente può rivolgersi all’ Arbitra
 accreditati sul Conto Progetto, al netto delle ritenute fiscali.
 Valuta sui versamenti/accrediti: numero di giorni intercorrenti tra la data del versamento e la data dalla quale iniziano ad essere accreditati gli
 interessi.
-
-
-
-======== PARTE 13 DI 14: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Tyche Bank (foglio informativo)
 https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf
@@ -2439,6 +2555,19 @@ di mancato esercizio del diritto recesso nei 14 giorni di calendario decorrenti 
 i propri effetti.
 La Banca ha altresì la facoltà di risolvere iI Contratto, ai sensi e per gli effetti dell’art. 1456 del Codice Civile (clausola
 risolutiva espressa), qualora per 3 (tre) mesi consecutivi non vi siano somme depositate su ContoTe veicolate nei Depositi,
+
+
+
+======== PARTE 14 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: Igea Digital Bank (foglio informativo)
 https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf
@@ -2536,19 +2665,6 @@ quale il Cliente otterrà una risposta definitiva. In ogni caso il termine per l
 definitiva non supera i 35 (trentacinque) giorni o l’eventuale diverso termine tempo per tempo vigente.
 Se il reclamo è ritenuto fondato, la Banca fornirà al Cliente le indicazioni concernenti le iniziative che la
 
-
-
-======== PARTE 14 DI 14: incollala nella chat e aspetta la risposta ========
-(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
-lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
-Confronta i valori registrati con il testo. Segnala SOLO:
-- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
-  e la frase del testo che lo dimostra);
-- un tasso presente nel testo per una durata che non ho registrato;
-- promozioni scadute o nuove promozioni con la data.
-Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
-scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
-
 ### Fonte: Tinaba (Banca Profilo) (foglio informativo)
 https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf
 Valori registrati:
@@ -2620,6 +2736,19 @@ i giorni di preavviso – se richiesti – una volta ricevuta la comunicazione. 
 efficace. In caso di recesso dal Contratto, la Banca e il Cliente hanno diritto di esigere il pagamento di tutto quanto sia
 reciprocamente dovuto.
 In caso di chiusura del deposito, la Banca provvede entro massimo 2 giorni lavorativi dalla data di efficacia del recesso
+
+
+
+======== PARTE 15 DI 15: incollala nella chat e aspetta la risposta ========
+(continua) Sei un controllore di dati sui conti deposito italiani. Ti do, per ogni fonte, i tassi
+lordi annui che ho registrato e un estratto del testo della fonte (sito o foglio informativo della banca).
+Confronta i valori registrati con il testo. Segnala SOLO:
+- un tasso registrato diverso da quello del testo (indica prodotto, durata, valore registrato, valore nel testo
+  e la frase del testo che lo dimostra);
+- un tasso presente nel testo per una durata che non ho registrato;
+- promozioni scadute o nuove promozioni con la data.
+Non inventare nulla: se il testo non basta per decidere, scrivi "non verificabile". Se tutto corrisponde
+scrivi solo "OK". Rispondi in italiano, in elenco puntato breve.
 
 ### Fonte: BPER Banca (pagina)
 https://www.bper.it/privati/investimenti-risparmio/d-piu
@@ -2693,9 +2822,6 @@ Prodotti senza estratto (simulatori, comparatori o fonti non lette): verificali 
 - Cherry Bank – Cherry Box (libero) / Recall (preavviso 32gg): a vista 0,25%; 33 giorni/preavviso 1,75% [ufficiale, https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/]
 - Banca Più (ex Banca Privata Leasing) – Deposito Comfort (svincolabile, preavviso 32gg): nessun tasso registrato [non trovato, https://www.bancapiu.com/conto-deposito/]
 - Guber Banca – Conto D102 Social: a vista 0,1%; 12m 4,0%; 18m 4,0%; 24m 4,1%; 36m 4,0%; 48m 3,8%; 60m 3,8% [ufficiale, https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_03.12.2026.pdf]
-- Banca Sistema – SI conto! Deposito non svincolabile: a vista 0,2%; 3m 3,5%; 6m 3,75%; 12m 4,15%; 18m 4,15%; 24m 4,15%; 36m 4,0%; 48m 4,0%; 60m 4,0% [ufficiale, https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf]
-- Banca Sistema – SI conto! Deposito svincolabile: a vista 0,2%; 12m 3,95%; 18m 3,95%; 24m 3,95%; 36m 3,8%; 48m 3,8%; 60m 3,8% [ufficiale, https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf]
-- Banca Sistema – SI conto! Deposito Flessibile (preavviso 32gg): 33 giorni/preavviso 1,0%; 33 giorni/preavviso promo 3,0% [ufficiale, https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf]
 - BCC Financing (ex MedioCredito FVG) – ContoForte: a vista 0,1%; 3m 2,0%; 6m 2,0%; 12m 2,0%; 18m 2,0%; 24m 2,0% [ufficiale, https://img.mavriq.com/documenti/CCO/pdf/324/foglio-informativo-contoforte.pdf?v=202606080055]
 - ViviBanca – ViViConto Extra (non svincolabile): 6m 4,0%; 12m 4,15%; 18m 4,3%; 24m 3,85%; 36m 3,0%; 48m 3,0%; 60m 3,0% [ufficiale, https://vivibanca.it/viviconto/conto-deposito-viviconto]
 - ViviBanca – ViViConto Plus (svincolabile): 6m 1,0%; 12m 1,25%; 18m 1,5%; 24m 1,75%; 36m 2,0%; 48m 2,25%; 60m 2,5% [ufficiale, https://vivibanca.it/viviconto/conto-deposito-viviconto]

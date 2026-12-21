@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-19",
+ "checked_on": "2026-12-21",
  "columns": [
   "av",
   "33g",
@@ -790,13 +790,11 @@
     "60m": 4.0
    },
    "kind": "ufficiale",
-   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
-   "doc_date": "2026-12-16",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
+   "doc_date": "2026-12-18",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
-   "initial": true,
-   "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca.",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21",
+   "initial": true
   },
   {
    "id": "sistema-sv",
@@ -812,13 +810,11 @@
     "60m": 3.8
    },
    "kind": "ufficiale",
-   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
-   "doc_date": "2026-12-16",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
+   "doc_date": "2026-12-18",
    "on_cc": true,
-   "auto_checked": "2026-12-16",
-   "initial": true,
-   "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca.",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21",
+   "initial": true
   },
   {
    "id": "sistema-flex",
@@ -831,15 +827,13 @@
     "33g": 3.0
    },
    "kind": "ufficiale",
-   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c.pdf",
-   "doc_date": "2026-12-16",
-   "notes": "Tasso Deposito Libero 1% di base. Promo 3% fino al 31/12/2026 per chi apre il conto in quel periodo, poi almeno 2,50% dal 01/01 al 31/03/2027.",
-   "offer": "Deposito Flessibile al 3% fino al 31/12/2026, poi almeno 2,50% fino al 31/03/2027",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
+   "doc_date": "2026-12-18",
+   "notes": "Tasso Deposito Libero 1% di base. Promo 3% fino al 31/12/2026 per chi apre il conto entro quella data; poi 3,50% dal 01/01 al 31/03/2027 e almeno 2,50% dal 01/04 al 30/06/2027 (foglio informativo del 18/12/2026).",
+   "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per chi apre il conto entro quella data, poi 3,50% dal 01/01 al 31/03/2027 e almeno 2,50% dal 01/04 al 30/06/2027.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-16",
-   "verify": "Il foglio informativo letto il 16/12 mattina (aggiornato al 16/12/2026) è stato rimosso dal sito nel pomeriggio. Ora la banca pubblica un foglio datato 07/11/2026 con tassi più bassi (12 mesi 3,50%), mentre la pagina prodotto dice 'fino al 4,00%'. Da ricontrollare con la banca.",
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21"
   },
   {
    "id": "contoforte",
@@ -1340,7 +1334,7 @@
  ],
  "universe": {
   "source": "https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx",
-  "checked_on": "2026-12-16",
+  "checked_on": "2026-12-21",
   "confrontaconti": [
    "Banca Aidexa",
    "Banca Etica",
@@ -1401,9 +1395,9 @@
  },
  "auto_checked_on": "2026-12-21",
  "last_run": {
-  "at": "2026-12-21T07:09",
+  "at": "2026-12-21T07:55",
   "where": "GitHub",
   "changes": 0,
-  "problems": 5
+  "problems": 4
  }
 }

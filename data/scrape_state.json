@@ -2223,7 +2223,7 @@
   "checked": "2026-12-21"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "61d1279d2a42883d91144ec17bc64277656272f64d05c7594902d2cf403570da",
+  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
   "anchors": {
    "bper": {
     "rates": {
@@ -2282,6 +2282,126 @@
       "k": 2,
       "j": 0,
       "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-21"
+ },
+ "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf": {
+  "sha": "fc3865b63f318940f15c9ad1b40e1f366378eaa59800daa74b9a01460477bcb2",
+  "anchors": {
+   "sistema-ns": {
+    "rates": {
+     "3m": {
+      "ctx": "Vincolo a 3 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Vincolo a 6 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Vincolo a 12 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Vincolo a 18 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Vincolo a 24 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Vincolo a 36 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "Vincolo a 48 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "Vincolo a 60 mesi: §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "av": {
+      "ctx": "somme depositate 2 Tasso Giacenza Libera §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "sistema-sv": {
+    "rates": {
+     "12m": {
+      "ctx": "12 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "18 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "24 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "36 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "48m": {
+      "ctx": "48 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "60m": {
+      "ctx": "60 mesi: § Sì 32 giorni Sulle somme svincolate non sono riconosciuti gli interessi",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "av": {
+      "ctx": "depositate 2 Tasso Giacenza Libera §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "sistema-flex": {
+    "promo": {
+     "33g": {
+      "ctx": "Tasso promozionale: §* sulle somme depositate valido fino al",
+      "k": 0,
+      "j": 0,
+      "s": 1
      }
     }
    }
