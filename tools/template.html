@@ -409,21 +409,29 @@ const firstSnap=()=>days[0]||snaps[0]||D.checked_on;
 const snapAt=d=>[...snaps].reverse().find(x=>x<=d)||null;
 function eff(p,c){return p.promo&&p.promo[c]!=null?p.promo[c]:(p.rates||{})[c]}
 // confronto tra la situazione del giorno "from" e quella del giorno "to" ('now' = dati attuali, con gli inserimenti a mano)
+// fotografia di un giorno con gli inserimenti e le conferme a mano salvati fino a quel giorno compreso
+function histAt(day){const sn=snapAt(day);if(!sn)return[];const P=JSON.parse(JSON.stringify(D.history[sn]||[])),M=loadM();
+  for(const[id,m]of Object.entries(M)){const md=(m.confirmed&&m.confirmed.date)||m.saved||m.date||'';if(!md||md>day)continue;
+    if(m.flag&&!m.confirmed)continue;let p=P.find(x=>x.id===id);
+    if(!p){if(!m.bank||ORIG.find(x=>x.id===id))continue;p={id,bank:m.bank,product:m.product||'',rates:{}};P.push(p)}
+    const r=p.rates||(p.rates={}),ov=!!(p.stale||p.verify||m.flag);p.manual=[];
+    for(const[c,v]of Object.entries(m.rates||{}))if(v!=null&&(r[c]==null||ov)){r[c]=v;p.manual.push(c);if(ov&&p.promo)delete p.promo[c]}}
+  return P}
 function changes(from,to){to=to||'now';
   const sb=snapAt(from),base=sb?from:null,toDay=to==='now'?NOW:to;
   if(!base||from>=toDay)return{base,toDay,rows:[]};
-  const TP=to==='now'?D.products:(D.history[snapAt(to)]||[]);
-  const old=Object.fromEntries(D.history[sb].map(p=>[p.id,p])),cur=Object.fromEntries(TP.map(p=>[p.id,p])),rows=[];
+  const TP=to==='now'?D.products:histAt(to);
+  const old=Object.fromEntries(histAt(from).map(p=>[p.id,p])),cur=Object.fromEntries(TP.map(p=>[p.id,p])),rows=[];
   TP.forEach(p=>{const o=old[p.id];
     if(!o){rows.push({id:p.id,bank:p.bank,product:p.product,what:'Nuovo prodotto'});return}
     C.forEach(c=>{const a=eff(o,c),b=eff(p,c);if(a===b||(a==null&&b==null))return;
       rows.push({id:p.id,c,man:!!(p.manual&&p.manual.includes(c)),bank:p.bank,product:p.product,what:a==null?'Durata aggiunta':b==null?'Durata tolta':'Tasso cambiato',col:L[c],before:a,after:b,diff:a!=null&&b!=null?Math.round((b-a)*100)/100:null})});
     if('offer' in o&&(o.offer||'')!==(p.offer||''))rows.push({id:p.id,off:1,bank:p.bank,product:p.product,what:p.offer?(o.offer?'Offerta cambiata':'Nuova offerta'):'Offerta terminata',before:o.offer||'',after:p.offer||''})});
-  D.history[sb].forEach(o=>{if(!cur[o.id])rows.push({id:o.id,gone:1,bank:o.bank,product:o.product,what:'Prodotto non più presente'})});
+  Object.values(old).forEach(o=>{if(!cur[o.id])rows.push({id:o.id,gone:1,bank:o.bank,product:o.product,what:'Prodotto non più presente'})});
   return{base,toDay,rows}}
 // Inserimenti e conferme a mano (schede Da censire e Da verificare) salvati dal giorno base in poi
 function manualLog(base,toDay){const M=loadM(),out=[];
-  for(const[id,m]of Object.entries(M)){const day=m.saved||m.date||'';if(base&&day&&day<base)continue;if(toDay&&day&&day>toDay)continue;const o=ORIG.find(x=>x.id===id),p=D.products.find(x=>x.id===id)||o||{bank:m.bank,product:m.product};if(!p)continue;
+  for(const[id,m]of Object.entries(M)){const day=(m.confirmed&&m.confirmed.date)||m.saved||m.date||'';if(base&&day&&day<=base)continue;if(toDay&&day&&day>toDay)continue;const o=ORIG.find(x=>x.id===id),p=D.products.find(x=>x.id===id)||o||{bank:m.bank,product:m.product};if(!p)continue;
     const rs=Object.entries(m.rates||{}).filter(([,v])=>v!=null).map(([c,v])=>`${L[c]} ${fmt(v)}${o&&o.rates&&o.rates[c]!=null?' (letto '+fmt(o.rates[c])+')':''}`);
     const tipo=!o?'Conto aggiunto a mano':m.flag?(m.confirmed?(rs.length?'Correzione di un dato automatico':'Dato automatico confermato'):'Segnalazione'):m.confirmed?(rs.length?'Correzione e conferma':'Conferma dei tassi letti'):'Inserimento a mano';
     out.push({id,bank:p.bank||m.bank,product:p.product||m.product||'',tipo,det:rs.join(', ')||(m.confirmed?'tassi letti confermati':''),by:(m.confirmed&&m.confirmed.by)||m.by||'',day,note:m.note||'',valid:!m.confirmed||!o||confOk(m,o)})}
@@ -550,7 +558,7 @@ function renderSt(){if(!$('stref').options.length){$('stref').innerHTML=$('ref')
     return`<tr><td class="name">${esc(x.label)} <small style="display:inline;margin:0">(${x.n})</small></td><td style="color:var(--acc);font-weight:600">${x.ref!=null?fmt(x.ref):'—'}</td><td>${x.mean!=null?fmt(x.mean):''}</td><td>${x.med!=null?fmt(x.med):''}</td><td>${x.q1!=null?fmt(x.q1):''}</td><td>${x.q3!=null?fmt(x.q3):''}</td><td>${x.min!=null?fmt(x.min):''}</td><td>${x.max!=null?fmt(x.max):''}</td><td class="d" style="background:${bg};color:${fg}">${sgn(x.dmed)}</td><td>${sgn(x.dmean)}</td><td>${x.pos?x.pos+'° su '+(x.n+1):''}</td><td>${x.below!=null?x.below+'%':''}</td><td class="name">${esc(x.best)}</td></tr>`}).join('')}</tbody></table></div>`;
   const it=cr.items,mxv=Math.max(...it.map(x=>x.v),cr.ref||0,.01),mnv=Math.min(...it.map(x=>x.v),cr.ref??99),list=[...it.map(x=>({n:x.p.bank,pr:x.p.product,v:x.v})),...(cr.ref!=null?[{n:ref.bank,pr:ref.product,v:cr.ref,ref:1}]:[])].sort((a,b)=>b.v-a.v);
   const rank=`<div class="scroll" style="max-height:520px;overflow:auto"><table><tbody>${list.map((x,i)=>`<tr${x.ref?' class="ref"':''}><td style="width:2em">${i+1}</td><td class="name" title="${esc(x.n+' · '+x.pr)}">${esc(x.n)}<small style="margin-left:0">${esc(x.pr)}</small></td><td style="width:45%;text-align:left"><span class="stbar${x.ref?' ref':''}" style="width:${(mxv>mnv?8+(x.v-mnv)/(mxv-mnv)*77:50).toFixed(1)}%"></span> ${fmt(x.v)}</td></tr>`).join('')}</tbody></table></div>`;
-  const snapsAll=[...Object.keys(D.history||{}).sort().filter(d=>d<NOW).map(d=>[d,D.history[d]]),[NOW,D.products]];
+  const snapsAll=[...Object.keys(D.history||{}).sort().filter(d=>d<NOW).map(d=>[d,histAt(d)]),[NOW,D.products]];
   const trend=snapsAll.map(([d,P])=>{const rp=P.find(p=>p.id===ref.id),rv=rp?sv(rp,col,S.promo):null,xs=stSample(P,S.set,S.promo,S.best,ref)[col].map(x=>x.v),m=xs.length?median(xs):null;return{d,rv,m,n:xs.length,dd:rv!=null&&m!=null?rv-m:null}});
   const tr=`<div class="scroll"><table><thead><tr><th class="name">Data</th><th>${esc(ref.product)}</th><th>Mediana</th><th>Differenza</th><th>Conti</th></tr></thead><tbody>${trend.map(x=>`<tr><td class="name">${dIt(x.d)}</td><td>${x.rv!=null?fmt(x.rv):'—'}</td><td>${x.m!=null?fmt(x.m):'—'}</td><td class="${x.dd>0?'up':x.dd<0?'down':''}">${sgn(x.dd)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div>`;
   $('st').innerHTML=`<p class="lead" style="margin:0 0 10px">${esc(ref.bank)} · ${esc(ref.product)} confrontato con ${esc(setName)}${S.set==='pick'&&stPick?' ('+stPick.length+')':''}: ${S.best?'per ogni banca il suo tasso migliore':'tutti i prodotti'}, ${S.promo?'promozioni incluse':'senza promozioni'}, esclusi i conti da verificare non confermati e gli altri prodotti della stessa banca. Calcoli fatti dalla pagina sui dati del ${dIt(D.checked_on)}. La "Media 3-60m" di un conto è la media dei tassi che offre da 3 a 60 mesi (A vista e 33gg esclusi), calcolata solo per i conti che offrono almeno ${AVGMIN} di queste durate.</p>
