@@ -567,7 +567,7 @@
     }
    }
   },
-  "checked": "2026-12-18"
+  "checked": "2026-12-21"
  },
  "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/": {
   "sha": "bf5f441803d14bc91d53929a0cb9590e74827c511341c73548e62a0d35b6d284",
@@ -589,7 +589,7 @@
     }
    }
   },
-  "checked": "2026-12-18"
+  "checked": "2026-12-21"
  },
  "https://www.bancaprivataleasing.it/privati/conti-deposito/": {
   "sha": "f288fc7f449cf9a83bfc712614ce389a34407fc80560c4390a149c2ecc43f0ea",
@@ -660,7 +660,7 @@
   "checked": "2026-12-21"
  },
  "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf": {
-  "sha": "14bd7dc34d6fc811a28dbe667c882970a679fa5bcae4f9f7b611e50c815c364e",
+  "sha": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
   "anchors": {
    "tinaba-start": {
     "rates": {
@@ -1845,7 +1845,7 @@
   "checked": "2026-12-21"
  },
  "https://www.bancapromos.it/it/retail/privati/conti/contodepositoonline": {
-  "sha": "42af99cd2f5fc0ec87a6accba7ab6251636c45c64f4dc0403e345f4f94e791b6",
+  "sha": "979ef213fd2ac7c613b472f1da30999382302255ccde101d20a9ee065e0fd966",
   "anchors": {
    "promos": {
     "rates": {
@@ -2223,7 +2223,7 @@
   "checked": "2026-12-21"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
+  "sha": "55ada9686643ca634a44415b6fa1f94869eabb2ecf8b04f949bfe1e307a0d5b6",
   "anchors": {
    "bper": {
     "rates": {

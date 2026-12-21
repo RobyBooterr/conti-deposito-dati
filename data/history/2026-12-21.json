@@ -441,7 +441,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "cf-young-ns",
@@ -462,7 +463,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "cf-sv",
@@ -482,7 +484,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "cf-young-sv",
@@ -502,7 +505,8 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "cherry-vinc",
@@ -521,9 +525,8 @@
    "source": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
    "doc_date": "2026-11-20",
    "on_cc": true,
-   "auto_checked": "2026-12-18",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21",
+   "initial": true
   },
   {
    "id": "cherry-recall",
@@ -537,9 +540,8 @@
    "source": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
    "doc_date": "2026-11-19",
    "on_cc": true,
-   "auto_checked": "2026-12-18",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-21"
+   "auto_checked": "2026-12-21",
+   "initial": true
   },
   {
    "id": "tyche",
@@ -666,7 +668,8 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Il 2026-12-21 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 18m, 24m"
   },
   {
    "id": "tinaba-start",
@@ -688,7 +691,8 @@
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
    "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Il 2026-12-21 il controllo automatico non ha ritrovato: 3m, 6m, 12m, 24m, 18m"
   },
   {
    "id": "poste",
@@ -726,7 +730,8 @@
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-21"
+   "auto_checked": "2026-12-21",
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "mbpremier",
@@ -1011,7 +1016,8 @@
    "promo": {
     "12m": 4.5
    },
-   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca)."
+   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca).",
+   "stale": "Fonte non raggiungibile il 2026-12-21"
   },
   {
    "id": "ing",
@@ -1395,9 +1401,9 @@
  },
  "auto_checked_on": "2026-12-21",
  "last_run": {
-  "at": "2026-12-21T07:55",
+  "at": "2026-12-21T09:13",
   "where": "GitHub",
   "changes": 0,
-  "problems": 4
+  "problems": 8
  }
 }
