@@ -418,5 +418,14 @@
    "caauto"
   ],
   "type": "foglio informativo"
+ },
+ {
+  "url": "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf",
+  "bank": "Banca Progetto",
+  "products": [
+   "progetto-key-ns",
+   "progetto-key-sv"
+  ],
+  "type": "foglio informativo"
  }
 ]
