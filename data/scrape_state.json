@@ -3016,5 +3016,41 @@
    }
   },
   "checked": "2026-12-23"
+ },
+ "https://www.widiba.it/banca/pb_nw/pdfDocumentTemplate.action?print=true&struts.token.name=null&sezId=trasparenza&pageId=trasparenza&template=SALVADANAIO_FOGLIO_INFORMATIVO": {
+  "sha": "8c07671bf2d1278024d22a265837c1564cd4ea4c323fc0e49a0d412ca285fcda",
+  "anchors": {
+   "widiba": {
+    "rates": {
+     "3m": {
+      "ctx": "Tasso annuo nominale al lordo della ritenuta fiscale § § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso annuo nominale al lordo della ritenuta fiscale § § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso annuo nominale al lordo della ritenuta fiscale § § §",
+      "k": 0,
+      "j": 2,
+      "s": 2
+     }
+    },
+    "promo": {
+     "6m": {
+      "ctx": "L’iniziativa prevede un tasso promozionale del § annuo lordo sui vincoli a 6 mesi di almeno 5.000,00 €",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-23"
  }
 }
