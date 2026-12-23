@@ -1372,7 +1372,8 @@
     "48m": 3.8,
     "60m": 3.8
    },
-   "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime)."
+   "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "caauto-sv",
@@ -1400,7 +1401,8 @@
    "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026. Svincolabile in ogni momento senza penale (in caso di svincolo tasso 0,50%); interessi trimestrali; minimo 1.000 euro.",
    "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
    "on_cc": true,
-   "initial": false
+   "initial": false,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "webank",
@@ -1490,7 +1492,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T13:05",
+  "at": "2026-12-23T14:08",
   "where": "GitHub",
   "changes": 0,
   "problems": 9

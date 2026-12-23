@@ -2699,5 +2699,173 @@
    }
   },
   "checked": "2026-12-23"
+ },
+ "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf": {
+  "sha": "90ea13210b7ac69dfba6dfd510470884a9a88a70673e602be278026c584f96bd",
+  "anchors": {
+   "caauto": {
+    "rates": {
+     "12m": {
+      "ctx": "anticipata del vincolo (Tasso di Svincolo) - Tassi in vigore per vincoli costituiti fino al 18/01/2027. § § § § § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     },
+     "av": {
+      "ctx": "anticipata del vincolo (Tasso di Svincolo) - Tassi in vigore per vincoli costituiti fino al 18/01/2027. § § § § § §",
+      "k": 1,
+      "j": 1,
+      "s": 1
+     },
+     "6m": {
+      "ctx": "§ § § § § §",
+      "k": 3,
+      "j": 1,
+      "s": 1
+     },
+     "24m": {
+      "ctx": "§ § § § § §",
+      "k": 0,
+      "j": 2,
+      "s": 1
+     },
+     "36m": {
+      "ctx": "§ § § § § §",
+      "k": 0,
+      "j": 3,
+      "s": 1
+     },
+     "48m": {
+      "ctx": "§ § § § § §",
+      "k": 0,
+      "j": 4,
+      "s": 1
+     },
+     "60m": {
+      "ctx": "§ § § § § §",
+      "k": 0,
+      "j": 5,
+      "s": 1
+     }
+    },
+    "promo": {
+     "6m": {
+      "ctx": "anticipata del vincolo (Tasso di Svincolo) - Tassi in vigore per vincoli costituiti fino al 18/01/2027. § § § § § §",
+      "k": 0,
+      "j": 2,
+      "s": 1
+     },
+     "12m": {
+      "ctx": "anticipata del vincolo (Tasso di Svincolo) - Tassi in vigore per vincoli costituiti fino al 18/01/2027. § § § § § §",
+      "k": 2,
+      "j": 1,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§ § § § § §",
+      "k": 2,
+      "j": 2,
+      "s": 1
+     },
+     "36m": {
+      "ctx": "§ § § § § §",
+      "k": 2,
+      "j": 3,
+      "s": 1
+     },
+     "48m": {
+      "ctx": "§ § § § § §",
+      "k": 2,
+      "j": 1,
+      "s": 1
+     },
+     "60m": {
+      "ctx": "§ § § § § §",
+      "k": 2,
+      "j": 4,
+      "s": 1
+     }
+    }
+   },
+   "caauto-sv": {
+    "promo": {
+     "6m": {
+      "ctx": "§ § § § § §",
+      "k": 3,
+      "j": 0,
+      "s": 1
+     },
+     "12m": {
+      "ctx": "anticipata del vincolo (Tasso di Svincolo) - Tassi in vigore per vincoli costituiti fino al 18/01/2027. § § § § § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§ § § § § §",
+      "k": 0,
+      "j": 1,
+      "s": 1
+     },
+     "36m": {
+      "ctx": "§ § § § § §",
+      "k": 3,
+      "j": 2,
+      "s": 1
+     },
+     "48m": {
+      "ctx": "§ § § § § §",
+      "k": 3,
+      "j": 3,
+      "s": 1
+     },
+     "60m": {
+      "ctx": "§ § § § § §",
+      "k": 3,
+      "j": 4,
+      "s": 1
+     }
+    },
+    "rates": {
+     "6m": {
+      "ctx": "§ § § § § §",
+      "k": 1,
+      "j": 0,
+      "s": 1
+     },
+     "12m": {
+      "ctx": "§ § § § § §",
+      "k": 1,
+      "j": 1,
+      "s": 1
+     },
+     "24m": {
+      "ctx": "§ § § § § §",
+      "k": 1,
+      "j": 2,
+      "s": 1
+     },
+     "36m": {
+      "ctx": "§ § § § § §",
+      "k": 1,
+      "j": 3,
+      "s": 1
+     },
+     "48m": {
+      "ctx": "§ § § § § §",
+      "k": 1,
+      "j": 4,
+      "s": 1
+     },
+     "60m": {
+      "ctx": "§ § § § § §",
+      "k": 1,
+      "j": 5,
+      "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-23"
  }
 }

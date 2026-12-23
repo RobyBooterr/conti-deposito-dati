@@ -1349,13 +1349,60 @@
    "id": "caauto",
    "bank": "CA Auto Bank",
    "product": "Conto Deposito Tempo",
-   "rates": {},
-   "kind": "non trovato",
-   "source": "https://www.sostariffe.it/conto-deposito/ca-auto-bank/",
-   "doc_date": null,
-   "notes": "Prodotto presente (vincoli 12-60 mesi) ma tassi correnti non pubblicati in modo leggibile; SOStariffe la indica come non disponibile al 16/12/2026.",
+   "rates": {
+    "av": 0.5,
+    "6m": 3.1,
+    "12m": 3.2,
+    "24m": 3.3,
+    "36m": 3.3,
+    "48m": 3.3,
+    "60m": 3.3
+   },
+   "kind": "ufficiale",
+   "source": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf",
+   "doc_date": "2026-12-16",
+   "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026 (link di Roby, uguale alla pagina conto-deposito). A vista 0,50% = Conto Deposito Libero (FI n. 01/2026 del 15/07/2026, persone fisiche). Non svincolabile; interessi trimestrali; minimo 1.000 euro.",
    "on_cc": true,
-   "initial": false
+   "initial": false,
+   "promo": {
+    "6m": 3.3,
+    "12m": 3.8,
+    "24m": 3.9,
+    "36m": 3.9,
+    "48m": 3.8,
+    "60m": 3.8
+   },
+   "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
+   "auto_checked": "2026-12-23"
+  },
+  {
+   "id": "caauto-sv",
+   "bank": "CA Auto Bank",
+   "product": "Conto Deposito Tempo Svincolabile",
+   "rates": {
+    "6m": 0.6,
+    "12m": 0.6,
+    "24m": 0.6,
+    "36m": 0.6,
+    "48m": 0.6,
+    "60m": 0.6
+   },
+   "promo": {
+    "6m": 3.0,
+    "12m": 3.1,
+    "24m": 3.2,
+    "36m": 3.2,
+    "48m": 3.2,
+    "60m": 3.2
+   },
+   "kind": "ufficiale",
+   "source": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf",
+   "doc_date": "2026-12-16",
+   "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026. Svincolabile in ogni momento senza penale (in caso di svincolo tasso 0,50%); interessi trimestrali; minimo 1.000 euro.",
+   "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "webank",
@@ -1445,7 +1492,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T13:05",
+  "at": "2026-12-23T14:08",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
