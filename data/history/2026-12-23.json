@@ -285,7 +285,7 @@
     "6m": 3.7,
     "12m": 3.7,
     "18m": 3.7,
-    "24m": 3.5,
+    "24m": 3.7,
     "36m": 3.5
    },
    "kind": "ufficiale",
@@ -1073,13 +1073,12 @@
    },
    "kind": "ufficiale",
    "source": "https://www.ing.it/includes/download/foglio_informativo_conto_arancio.pdf",
-   "doc_date": "2025-02-23",
-   "notes": "Vincoli dal foglio informativo del 23/02/2025 (vecchio, da verificare). A vista: promo 4% per 12 mesi con accredito stipendio, apertura entro 20/12/2026 (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
+   "doc_date": "2026-12-23",
+   "notes": "Vincoli 3, 6 e 12 mesi dal foglio informativo Conto Arancio sul sito ING (letto il 23/12/2026; tassi confermati anche da RT il 17/12). A vista: promo 4% per 12 mesi con accredito stipendio (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
    "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
    "on_cc": true,
    "auto_checked": "2026-12-23",
-   "initial": true,
-   "verify": "Tassi dei vincoli confermati a mano da RT il 17/12/2026, da ritrovare nel foglio informativo Conto Arancio sul sito ING (link del 23/12/2026)."
+   "initial": true
   },
   {
    "id": "santander",
@@ -1171,14 +1170,19 @@
   {
    "id": "finint",
    "bank": "Banca Finint",
-   "product": "Deposito Vincolato Finint Online",
-   "rates": {},
-   "kind": "non trovato",
-   "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf",
-   "doc_date": "2026-09-09",
-   "notes": "Foglio informativo è un PDF scansionato (senza testo), il sito del deposito online non risponde e i comparatori riportano solo tassi del 2020.",
+   "product": "Time Deposit Nuova Raccolta (consumatori)",
+   "rates": {
+    "3m": 4.0,
+    "6m": 4.0,
+    "9m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem/1%20-%20Prodotti%20propri/2%20-%20Depositi%20a%20risparmio/Time%20Deposit%20Nuova%20Raccolta%20-%20Consumatori.pdf",
+   "doc_date": "2026-10-14",
+   "notes": "Foglio informativo Time Deposit Nuova Raccolta Consumatori, versione del 14/10/2026: PDF scansionato, letto a occhio il 23/12/2026; l'estrazione automatica non può rileggerlo. Nel foglio il terzo vincolo è intitolato '12 Mesi' ma indica durata 9 mesi: in tabella a 9 mesi. Serve un conto corrente Finint; nessuna chiusura anticipata.",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "offer": "Tassi promozionali per nuovi clienti o nuova raccolta fino al 31/12/2026."
   },
   {
    "id": "ca-new",
@@ -1441,7 +1445,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T12:41",
+  "at": "2026-12-23T12:54",
   "where": "GitHub",
   "changes": 0,
   "problems": 9

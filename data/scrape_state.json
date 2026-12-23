@@ -2653,5 +2653,51 @@
    }
   },
   "checked": "2026-12-23"
+ },
+ "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf": {
+  "sha": "894056052b621998437b5d3496e823299ad52a7281d189a01e6fd12793e1834e",
+  "anchors": {
+   "aidexa-cedola": {
+    "rates": {
+     "3m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "12m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 3,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 4,
+      "j": 0,
+      "s": 2
+     },
+     "36m": {
+      "ctx": "Tasso creditore lordo rapportato su base annua §",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-23"
  }
 }
