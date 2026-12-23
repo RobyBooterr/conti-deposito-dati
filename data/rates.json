@@ -47,7 +47,8 @@
    "doc_date": "2026-10-01",
    "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link di Roby, 23/12/2026). Vincolo senza svincolo anticipato; interessi trimestrali posticipati; da 5.000 euro. A vista = conto Key 0,25%.",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "progetto-key-sv",
@@ -68,7 +69,8 @@
    "doc_date": "2026-10-01",
    "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link di Roby, 23/12/2026). Svincolo anticipato solo per l'intero importo, con tasso dimezzato.",
    "on_cc": true,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "progetto-libero",
@@ -1486,7 +1488,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T14:19",
+  "at": "2026-12-23T14:29",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
