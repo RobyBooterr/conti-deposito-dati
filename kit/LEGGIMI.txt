@@ -79,6 +79,9 @@ Come si usa
    data e ora in backup\. La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire
    la modifica: scegli questa cartella. Il vecchio manuali.js viene svuotato man mano nei file nuovi.
    Quando installi un pacchetto nuovo NON cancellare censire.js, verifiche.js, fonti.js e backup\.
+   Se Edge non riesce a scrivere nella cartella (per esempio per un blocco aziendale), la pagina
+   scarica il file salvato (censire.js, verifiche.js o fonti.js) nella cartella Download: copialo a
+   mano in questa cartella sostituendo quello vecchio, poi ricarica la pagina.
 7. Scheda "Fonti": elenco degli indirizzi da cui l'estrazione legge i tassi (pagine e fogli
    informativi, sempre dalla pagina Trasparenza della banca). Puoi cambiare un indirizzo, toglierlo o
    aggiungerne uno e premere "Salva (con copia di backup)": l'elenco va in fonti.js nella cartella

@@ -266,6 +266,8 @@ async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))
   h=await window.showDirectoryPicker({mode:'readwrite'});
   let okf=false;for(const n of['Confronta_conti.html','index.html'])try{await h.getFileHandle(n);okf=true;break}catch(e){}if(!okf)throw new Error('nella cartella scelta non c\'è Confronta_conti.html')
   try{await idb('readwrite',st=>st.put(h,'dir'))}catch(e){}return h}
+const dlText=(name,txt)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const whyDir=e=>e&&e.name==='AbortError'?'Edge non ha aperto la scelta della cartella o l\'ha chiusa senza cartella (succede anche quando le impostazioni aziendali non permettono alle pagine di scrivere nelle cartelle)':e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'Edge non ha dato il permesso di scrivere nella cartella':(e&&e.message)||String(e);
 const alertMsg=t=>['czmsg','vermsg','srcmsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t});
 async function readJs(dir,name){try{const f=await(await dir.getFileHandle(name)).getFile();return parseJs(await f.text())||{}}catch(e){return{}}}
 async function writeTxt(dir,name,txt){const w=await(await dir.getFileHandle(name,{create:true})).createWritable();await w.write(txt);await w.close()}
@@ -282,7 +284,10 @@ async function saveTab(tab,m){const F=FILES[tab];
     if(Object.keys(LEG).some(k=>tabOf(k)===tab)){Object.keys(LEG).filter(k=>tabOf(k)===tab).forEach(k=>delete LEG[k]);try{await writeTxt(dir,'manuali.js','window.CONTI_MANUALI='+JSON.stringify(LEG,null,1)+';\n')}catch(e){}}
     Object.keys(SH).filter(k=>tabOf(k,m)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk);
     return`Salvato in ${F.name}.js nella cartella condivisa: lo vedono tutti ricaricando la pagina.`+bk}
-  catch(e){return'Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova.'}}
+  catch(e){// ripiego: il file completo va nei Download, da copiare a mano nella cartella di rete
+    const disk=sub(SH,tab);for(const k of ids){if(m[k])disk[k]=m[k];else delete disk[k]}
+    try{dlText(F.name+'.js',jsText(tab,disk));Object.keys(SH).filter(k=>tabOf(k,m)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk)}catch(e2){return'Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}
+    return`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato ${F.name}.js nella cartella Download. Copialo nella cartella di rete accanto a Confronta_conti.html, sostituendo quello vecchio (se vuoi, prima mettine una copia in backup\\), poi ricarica la pagina.`}}
 const ORIG=JSON.parse(JSON.stringify(D.products));
 const sig=o=>JSON.stringify([o.rates||{},o.promo||{}]);
 const confOk=(m,o)=>!!(m&&m.confirmed&&m.confirmed.by&&m.confirmed.of===sig(o));
@@ -652,7 +657,8 @@ $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim()
   try{const dir=await getDir();await writeTxt(dir,'fonti.js',txt);let bk='';
     try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`fonti_${stamp()}.js`,txt);bk=` Copia di backup in backup\\fonti_${stamp()}.js.`}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
     window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella condivisa. Ora copialo nella cartella locale del PC dell\'estrazione.'+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
-  catch(e){$('srcmsg').textContent='Non salvato nella cartella condivisa: '+(e.message||e)+'. Riprova.'}});
+  catch(e){try{dlText('fonti.js',txt);window.CONTI_FONTI=obj;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di rete accanto a Confronta_conti.html (sostituendo quello vecchio) e nella cartella locale del PC con estrazione.exe.`}
+    catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}});
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
 // numeri sulle schede: conti da verificare, da censire, con variazioni
