@@ -53,6 +53,13 @@ def main() -> None:
     sources, src_info = load_overrides(sources)
     if src_info:
         print(f"Fonti modificate a mano: uso {src_info['file']} (salvato da {src_info.get('by') or '?'} il {src_info.get('date') or '?'})")
+    # conti eliminati (rates.json "excluded" e scheda Fonti): le loro fonti non si leggono
+    gone = {x["id"] for x in rates.get("excluded", []) if isinstance(x, dict) and x.get("id")}
+    gone |= {x["id"] for x in (src_info or {}).get("removed", [])}
+    if gone:
+        sources = [{**s, "products": [p for p in s["products"] if p not in gone]} for s in sources]
+        sources = [s for s in sources if s["products"]]
+        print(f"Conti eliminati, non letti: {', '.join(sorted(gone))}")
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     texts = {}
     P = {p["id"]: p for p in rates["products"]}
@@ -74,6 +81,8 @@ def main() -> None:
     covered = set()   # prodotti letti per intero
     done = set()      # (prodotto, campo, colonna) già letti da una fonte precedente: non si sovrascrivono
     for sim in SIMULATORS:
+        if sim.get("products") and set(sim["products"]) <= gone:
+            continue
         try:
             vals = sim["read"](fetch_raw(sim["url"]), fetch_raw)
         except Exception as e:
@@ -83,7 +92,7 @@ def main() -> None:
             problems.append(f"{sim['bank']}: nessun tasso letto dal simulatore, uso il foglio informativo")
         for pid, fields in vals.items():
             p = P.get(pid)
-            if not p:
+            if not p or pid in gone:
                 continue
             ok = all([accept(p, f, c, v, "simulatore") for f, cols in fields.items() for c, v in cols.items()])
             done |= {(pid, f, c) for f, cols in fields.items() for c in cols}
@@ -214,7 +223,8 @@ def load_overrides(sources: list) -> tuple:
         # pagine prima dei fogli informativi, come in sources.json
         lst.sort(key=lambda x: 0 if x["type"] == "pagina" else 1)
         exp = obj.get("expect") if isinstance(obj.get("expect"), dict) else {}
-        return lst, {"file": str(f), "by": obj.get("by"), "date": obj.get("date"), "n": len(lst), "expect": exp}
+        rem = [x for x in obj.get("removed", []) if isinstance(x, dict) and x.get("id")]
+        return lst, {"file": str(f), "by": obj.get("by"), "date": obj.get("date"), "n": len(lst), "expect": exp, "removed": rem}
     return sources, None
 
 

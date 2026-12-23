@@ -35,6 +35,11 @@ def load(rates_path: Path, manual_path: Path) -> dict:
 def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = None) -> None:
     """Scrive data.json (per l'app) e data.js (per la pagina aperta da una cartella, anche senza server)."""
     data = load(data_dir / "rates.json", data_dir / "manual.json")
+    # conti eliminati: "excluded" in rates.json (per tutti) e "removed" in fonti.js (scheda Fonti del pacchetto Windows)
+    gone = {x["id"] for x in data.get("excluded", []) if isinstance(x, dict) and x.get("id")}
+    if sources_info:
+        gone |= {x["id"] for x in sources_info.get("removed", []) if isinstance(x, dict) and x.get("id")}
+    data["products"] = [p for p in data["products"] if p["id"] not in gone]
     if sources is None:  # elenco originale delle fonti, mostrato nella scheda "Fonti"
         for f in (HERE / "sources.json", out.parent / "sources.json"):
             if f.exists():
@@ -50,7 +55,7 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     for f in sorted((data_dir / "history").glob("*.json")):
         h = json.loads(f.read_text(encoding="utf-8"))
         snap = [{**{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x},
-                 **({"dv": 1} if x.get("stale") or x.get("verify") else {})} for x in h["products"]]
+                 **({"dv": 1} if x.get("stale") or x.get("verify") else {})} for x in h["products"] if x["id"] not in gone]
         days.append(f.stem)
         if snap != prev:
             hist[f.stem] = snap

@@ -66,6 +66,9 @@ Come si usa
    informativi, sempre dalla pagina Trasparenza della banca). Puoi cambiare un indirizzo, toglierlo o
    aggiungerne uno e premere "Salva (con copia di backup)": l'elenco va in fonti.js in questa
    cartella, accanto a estrazione.exe, che lo usa già dal giro successivo.
+   I conti senza link compaiono in giallo ("senza link"): incolla l'indirizzo nella riga e salva.
+   Il pulsante "Elimina banca" (con conferma) toglie la banca da tutte le schede e dall'estrazione;
+   si rimette con "Rimetti" in fondo alla scheda. Va sempre confermato con Salva.
    Dal giro successivo estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o
    è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
 8. Scheda "Controllo": carica un Excel con i tassi che hai rilevato a mano in una certa data

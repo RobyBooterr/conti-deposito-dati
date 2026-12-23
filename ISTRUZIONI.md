@@ -14,7 +14,7 @@ Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da veri
    https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx
 2. Se una banca sparisce da Confronta Conti, **non si toglie**: si continua a seguirla
    prendendo i dati dal suo sito. Va aggiunta a `universe.left` in `data/rates.json`.
-3. Una banca nuova va aggiunta a `universe.confrontaconti` e i suoi prodotti a `products`.
+3. Una banca nuova va aggiunta a `universe.confrontaconti` e i suoi prodotti a `products`. Le banche in `excluded` (es. Fideuram Direct e Webank, tolte da Roby il 23/12/2026) non si seguono e non si aggiungono di nuovo, anche se restano su Confronta Conti.
 4. Sono escluse le app e i broker senza un conto deposito vincolato (elenco in `universe.excluded`).
 
 ## Da dove prendere i tassi

@@ -89,7 +89,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 .cz{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
 .srct{width:100%;border-collapse:collapse;font-size:13px}.srct th,.srct td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
 .srct td:nth-child(4){width:42%}.srct input[type=url]{width:100%;min-width:260px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px}.srct select{font:inherit}
-.srct tr.mod td{background:rgba(91,60,196,.07)}.srct code{word-break:break-all}
+.srct tr.mod td{background:rgba(91,60,196,.07)}.srct tr.nolink td{background:rgba(234,179,8,.08)}.srct code{word-break:break-all}
 .cz h3{margin:0 0 4px;font-size:16px}.cz .grid{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .cz .grid label{display:flex;flex-direction:column;font-size:12px;gap:2px}
 .cz input[type=text],.cz input[type=url],.cz input[type=number],#czimp{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
@@ -256,6 +256,10 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
 {
 let D=/*__DATA__*/null;
 try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&((x.last_run&&x.last_run.at)||x.checked_on)>=((D.last_run&&D.last_run.at)||D.checked_on))D=x}}catch(e){}
+// banche eliminate dalla scheda Fonti (fonti.js, pacchetto Windows): spariscono subito da tutte le schede; l'estrazione non le legge più
+const RMV0=window.CONTI_FONTI&&Array.isArray(window.CONTI_FONTI.removed)?window.CONTI_FONTI.removed.filter(x=>x&&x.id):[];
+const ALLP=JSON.parse(JSON.stringify(D.products));
+{const g=new Set(RMV0.map(x=>x.id));if(g.size){D.products=D.products.filter(p=>!g.has(p.id));if(D.history)for(const k in D.history)D.history[k]=D.history[k].filter(p=>!g.has(p.id))}}
 const MK='contiDepositoManuali';
 // Salvataggi: un file .js per scheda. Da censire -> censire.js (window.CONTI_CENSIRE), Da verificare -> verifiche.js (window.CONTI_VERIFICHE).
 // Pacchetto Windows (window.KIT): i file stanno nella cartella condivisa accanto a Confronta_conti.html (li vedono tutti) e a ogni salvataggio
@@ -495,6 +499,7 @@ function renderUni(){const U=D.universe||{},banks=[...new Set(D.products.map(p=>
   $('uni').innerHTML=`<p>${esc(U.rule||'')}</p><h2>Su ConfrontaConti (${on.length})</h2><ul class="cols">${on.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
   <h2>Seguite dal sito della banca (${off.length})</h2><p class="lead">Della tua lista di partenza o uscite da ConfrontaConti.</p><ul class="cols">${off.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
   <h2>Aggiunte rispetto all'elenco iniziale (${banks.filter(b=>D.products.some(p=>p.bank===b&&p.initial===false)).length})</h2><ul class="cols">${banks.filter(b=>D.products.some(p=>p.bank===b&&p.initial===false)).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+  ${(()=>{const X=[...new Set([...(D.excluded||[]).map(x=>x.bank),...RMV0.map(x=>x.bank)])].sort();return X.length?`<h2>Tolte per scelta (${X.length})</h2><p class="lead">Banche che non vanno più seguite, anche se restano su ConfrontaConti.</p><ul class="cols">${X.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''})()}
   <h2>Escluse (${(U.excluded||[]).length})</h2><p class="lead">${esc(U.excluded_note||'')}</p><ul class="cols">${(U.excluded||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
   <p class="lead">Elenco banche controllato il ${esc(dIt(U.checked_on))} su <a href="${esc(U.source)}" target="_blank" rel="noopener">ConfrontaConti</a>.</p>`}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+b.dataset.v)}));
@@ -640,26 +645,44 @@ const FON=window.CONTI_FONTI&&Array.isArray(window.CONTI_FONTI.list)?window.CONT
 let SRC=JSON.parse(JSON.stringify(FON?FON.list:SRC0));
 const pnm=id=>{const o=ORIG.find(x=>x.id===id);return o?(o.product||o.bank):id};
 const srcState=x=>{const bs=SRC0.filter(y=>FK(y)===FK(x));if(bs.some(b=>b.url===x.url))return'';return !bs.length||bs.every(b=>SRC.some(y=>y!==x&&y.url===b.url&&FK(y)===FK(b)))?'nuova':'modificata'};
-function renderSrc(){const ed=!!window.KIT,dis=ed?'':' disabled';
-  const rows=SRC.map((x,i)=>({x,i})).sort((a,b)=>(a.x.bank||'').localeCompare(b.x.bank||'')||(a.x.type>b.x.type?1:-1));
-  $('srct').innerHTML='<tr><th>Banca</th><th>Conti</th><th>Tipo</th><th>Indirizzo</th><th></th></tr>'+rows.map(({x,i})=>{const st=srcState(x);
-    return`<tr${st?' class="mod"':''}><td>${esc(x.bank)}${st?` <span class="tag m">${st}</span>`:''}</td><td>${(x.products||[]).map(p=>esc(pnm(p))).join('<br>')}</td>
+let RM=JSON.parse(JSON.stringify(RMV0));
+const rmSet=()=>new Set(RM.map(x=>x.id));
+function renderSrc(){const ed=!!window.KIT,dis=ed?'':' disabled',G=rmSet();
+  const del=b=>ed?` <button type="button" data-bdel="${esc(b)}" title="Elimina questa banca da tutto il programma">🗑 Elimina banca</button>`:'';
+  const items=SRC.map((x,i)=>({x,i})).filter(({x})=>!(x.products||[]).length||!(x.products||[]).every(p=>G.has(p))).map(({x,i})=>{const st=srcState(x);
+    return{bank:x.bank||'',k:x.type==='pagina'?0:1,h:`<tr${st?' class="mod"':''}><td>${esc(x.bank)}${st?` <span class="tag m">${st}</span>`:''}</td><td>${(x.products||[]).map(p=>esc(pnm(p))).join('<br>')}</td>
     <td><select data-si="${i}" data-f="type"${dis}><option${x.type==='pagina'?' selected':''}>pagina</option><option${x.type!=='pagina'?' selected':''}>foglio informativo</option></select></td>
     <td><input type="url" data-si="${i}" data-f="url" value="${esc(x.url)}"${dis}></td>
-    <td style="white-space:nowrap"><a href="${esc(x.url)}" target="_blank" rel="noopener">apri</a>${ed?` <button type="button" data-sdel="${i}" title="Togli questa fonte">✕</button>`:''}${ed&&st==='modificata'?` <button type="button" data-sres="${i}" title="Rimetti l'indirizzo originale">↺</button>`:''}</td></tr>`}).join('');
-  const gone=SRC0.filter(b=>!SRC.some(x=>FK(x)===FK(b)));
-  $('srcgone').innerHTML=gone.length?'<p><b>Fonti originali tolte:</b> '+gone.map(b=>`${esc(b.bank)} (${esc(b.type)}) <button type="button" data-sback="${esc(FK(b))}">Rimetti</button>`).join(' · ')+'</p>':'';
+    <td style="white-space:nowrap"><a href="${esc(x.url)}" target="_blank" rel="noopener">apri</a>${ed?` <button type="button" data-sdel="${i}" title="Togli solo questa fonte">✕</button>`:''}${ed&&st==='modificata'?` <button type="button" data-sres="${i}" title="Rimetti l'indirizzo originale">↺</button>`:''}${del(x.bank||'')}</td></tr>`}});
+  const linked=new Set(SRC.flatMap(x=>x.products||[]));
+  ALLP.filter(o=>!G.has(o.id)&&!linked.has(o.id)).forEach(o=>items.push({bank:o.bank,k:2,h:`<tr class="nolink"><td>${esc(o.bank)} <span class="tag">senza link</span></td><td>${esc(o.product||'')}</td>
+    <td><select data-nt="${esc(o.id)}"${dis}><option>pagina</option><option selected>foglio informativo</option></select></td>
+    <td><input type="url" data-nid="${esc(o.id)}" placeholder="${ed?'Nessun link: incolla qui l\'indirizzo (https://…)':'Nessun link'}"${dis}></td><td style="white-space:nowrap">${del(o.bank)}</td></tr>`}));
+  items.sort((a,b)=>a.bank.localeCompare(b.bank)||a.k-b.k);
+  $('srct').innerHTML='<tr><th>Banca</th><th>Conti</th><th>Tipo</th><th>Indirizzo</th><th></th></tr>'+items.map(x=>x.h).join('');
+  const gone=SRC0.filter(b=>!SRC.some(x=>FK(x)===FK(b))&&!(b.products||[]).every(p=>G.has(p)));
+  const gb=[...new Map(RM.map(x=>[x.bank,x])).values()];
+  $('srcgone').innerHTML=(gone.length?'<p><b>Fonti originali tolte:</b> '+gone.map(b=>`${esc(b.bank)} (${esc(b.type)}) <button type="button" data-sback="${esc(FK(b))}">Rimetti</button>`).join(' · ')+'</p>':'')+
+    (gb.length?'<p><b>Banche eliminate</b> (non compaiono in nessuna scheda e l\'estrazione non le legge): '+gb.map(x=>`${esc(x.bank)}${x.by?` <small>(${esc(x.by)}, ${esc(dIt0(x.date))})</small>`:''}${ed?` <button type="button" data-bback="${esc(x.bank)}">Rimetti</button>`:''}`).join(' · ')+'</p>':'');
   const I=D.sources_info;
   $('srcinfo').innerHTML=(FON?`Elenco modificato a mano da <b>${esc(FON.by||'?')}</b> il ${esc(dIt0(FON.date))}. `:'')+(I?`L'ultima estrazione ha usato le fonti modificate (${esc(I.by||'?')}, ${esc(dIt0(I.date))}).`:FON&&window.KIT?'<b>L\'ultima estrazione non ha ancora usato queste fonti</b>: rilancia aggiorna.bat (o aspetta il giro automatico).':'');
-  $('srcp').innerHTML=ORIG.slice().sort((a,b)=>a.bank.localeCompare(b.bank)).map(o=>`<option value="${esc(o.id)}">${esc(o.bank)} – ${esc(o.product||'')}</option>`).join('');
+  $('srcp').innerHTML=ALLP.filter(o=>!G.has(o.id)).sort((a,b)=>a.bank.localeCompare(b.bank)).map(o=>`<option value="${esc(o.id)}">${esc(o.bank)} – ${esc(o.product||'')}</option>`).join('');
 }
-if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella (copia in backup\\): dal giro successivo l\'estrazione lo usa al posto di sources.json. Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
+if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte, incollare il link per i conti che non ne hanno, eliminare una banca da tutto il programma (🗑, con conferma) e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella (copia in backup\\): dal giro successivo l\'estrazione lo usa al posto di sources.json. Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
   let dirp='';try{if(location.protocol==='file:'){const pth=decodeURIComponent(location.pathname).replace(/\/[^/]*$/,'');dirp=location.host?'\\\\'+location.host+pth.replace(/\//g,'\\'):pth.replace(/^\/(?=[A-Za-z]:)/,'').replace(/\//g,'\\')}}catch(e){}
   $('srcrete').hidden=false;$('srcrete').innerHTML='fonti.js sta nella stessa cartella di estrazione.exe: al giro successivo l\'estrazione lo usa al posto di sources.json, senza copie a mano.';
   }
 else{$('srcbar').hidden=true;$('srcnew').hidden=true}
-$('srct').addEventListener('change',e=>{const t=e.target,i=+t.dataset.si;if(!t.dataset.f||!SRC[i])return;SRC[i][t.dataset.f]=t.value.trim();setTimeout(renderSrc,0);$('srcmsg').textContent='Modifiche non ancora salvate'});
-$('v-src').addEventListener('click',e=>{const d=e.target.closest('[data-sdel],[data-sres],[data-sback]');if(!d)return;
+$('srct').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.nid){const u=t.value.trim(),id=t.dataset.nid,o=ALLP.find(x=>x.id===id);if(!u)return;if(!/^https?:\/\/\S+$/.test(u)){$('srcmsg').textContent='Scrivi un indirizzo che inizi con https://';return}
+    const ty=(t.closest('tr').querySelector('[data-nt]')||{}).value||'foglio informativo';SRC.push({url:u,bank:o?o.bank:'',products:[id],type:ty});setTimeout(renderSrc,0);$('srcmsg').textContent='Link aggiunto: premi Salva per renderlo definitivo';return}
+  const i=+t.dataset.si;if(!t.dataset.f||!SRC[i])return;SRC[i][t.dataset.f]=t.value.trim();setTimeout(renderSrc,0);$('srcmsg').textContent='Modifiche non ancora salvate'});
+$('v-src').addEventListener('click',e=>{const d=e.target.closest('[data-sdel],[data-sres],[data-sback],[data-bdel],[data-bback]');if(!d)return;
+  if(d.dataset.bdel!=null){const b=d.dataset.bdel,ps=ALLP.filter(o=>o.bank===b&&!rmSet().has(o.id));
+    if(!confirm(`Eliminare ${b} (${ps.length} ${ps.length===1?'conto':'conti'}) da tutto il programma?\n\nDopo il salvataggio non comparirà più in nessuna scheda e l'estrazione non la leggerà. Si può rimettere da "Banche eliminate".`))return;
+    const by=$('srcby').value.trim(),dd=new Date(),z=n=>String(n).padStart(2,'0'),date=`${dd.getFullYear()}-${z(dd.getMonth()+1)}-${z(dd.getDate())}`;
+    ps.forEach(o=>RM.push({id:o.id,bank:o.bank,product:o.product||'',by,date}));renderSrc();$('srcmsg').textContent=`${b} eliminata: premi Salva per renderlo definitivo`;return}
+  if(d.dataset.bback!=null){RM=RM.filter(x=>x.bank!==d.dataset.bback);renderSrc();$('srcmsg').textContent=`${d.dataset.bback} rimessa: premi Salva, poi rilancia aggiorna.bat per rileggere i suoi tassi`;return}
   if(d.dataset.sdel!=null)SRC.splice(+d.dataset.sdel,1);
   else if(d.dataset.sres!=null){const x=SRC[+d.dataset.sres],b=SRC0.find(y=>FK(y)===FK(x));if(b)x.url=b.url}
   else{const b=SRC0.find(y=>FK(y)===d.dataset.sback);if(b)SRC.push(JSON.parse(JSON.stringify(b)))}
@@ -671,14 +694,14 @@ $('srcadd').addEventListener('click',()=>{const u=$('srcu').value.trim(),id=$('s
 $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim();if(!by){$('srcmsg').textContent='Scrivi il tuo nome';return}
   const bad=SRC.filter(x=>!/^https?:\/\/\S+$/.test(x.url||''));if(bad.length){$('srcmsg').textContent='Indirizzo non valido per: '+bad.map(x=>x.bank).join(', ');return}
   try{localStorage.setItem('contiDepositoNome',by)}catch(e){}
-  const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC};
+  const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC,removed:RM.map(x=>({...x,by:x.by||by}))};
   // per i conti con una fonte nuova o cambiata, i tassi che si vedono ora (con le conferme a mano): servono all'estrazione per ritrovarli nella nuova fonte
   const chg=new Set(SRC.filter(x=>srcState(x)).flatMap(x=>x.products||[]));obj.expect=Object.fromEntries([...chg].map(id=>{const p=D.products.find(q=>q.id===id);return p?[id,{rates:p.rates||{},promo:p.promo||{}}]:null}).filter(Boolean));
   const txt=`// fonti.js - fonti dell'estrazione modificate dalla pagina, salvato il ${d.toLocaleString('it-IT')}\nwindow.CONTI_FONTI=${JSON.stringify(obj,null,1)};\n`;
   $('srcmsg').textContent='Salvo…';
   try{const dir=await getDir();await writeTxt(dir,'fonti.js',txt);let bk='';
     try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`fonti_${stamp()}.js`,txt);bk=` Copia di backup in backup\\fonti_${stamp()}.js.`}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
-    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella: l\'estrazione lo usa dal prossimo giro.'+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
+    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella: l\'estrazione lo usa dal prossimo giro.'+(JSON.stringify(RM)!==JSON.stringify(RMV0)?' Ricarica la pagina per vedere le banche eliminate o rimesse in tutte le schede.':'')+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
   catch(e){try{dlText('fonti.js',txt);window.CONTI_FONTI=obj;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di Confronta_conti.html ed estrazione.exe, sostituendo quello vecchio.`}
     catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}});
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
