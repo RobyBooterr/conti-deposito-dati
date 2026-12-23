@@ -935,12 +935,11 @@
     "36m": 2.3
    },
    "kind": "ufficiale",
-   "source": "https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
+   "source": "https://biae.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
    "doc_date": "2026-05-12",
-   "notes": "Foglio informativo ID Deposito Consumatori, decorrenza 12/05/2026. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m).",
+   "notes": "Foglio informativo ID Deposito Consumatori, aggiornamento n. 16 con decorrenza 12/05/2026, dalla trasparenza indicata da Roby (biae.it); il simulatore sulla pagina prodotto mostra 3 mesi 0,15%, uguale al foglio. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m); minimo 10.000 euro.",
    "on_cc": false,
    "initial": true,
-   "verify": "Foglio informativo del 12/05/2026: i comparatori a dicembre riportano tassi diversi (12m 3,10%). Controllare se esiste un foglio più recente.",
    "auto_checked": "2026-12-23"
   },
   {
@@ -1313,18 +1312,17 @@
   {
    "id": "bper",
    "bank": "BPER Banca",
-   "product": "DiPiù (deposito vincolato 185gg)",
+   "product": "Di Più (vincolato 182 giorni con prodotti finanziari)",
    "rates": {
     "6m": 3.6
    },
    "kind": "ufficiale",
-   "source": "https://www.bper.it/privati/investimenti-risparmio/d-piu",
-   "doc_date": "2026-12-17",
-   "notes": "Pagina ufficiale: \"fino al 3,60% annuo lordo per 6 mesi\" per nuova liquidità, offerta fino al 31/12/2026; 185 giorni senza abbinamento (min 10.000 €) o 182 giorni con prodotti finanziari (min 20.000 €). Il foglio informativo è solo in filiale.",
-   "offer": "Fino al 3,60% per 6 mesi su nuova liquidità, fino al 31/12/2026",
+   "source": "http://www.bper.it/nuovatrasparenza/PartePrima/1.06.00%20Servizio%20di%20piu_gestito.pdf",
+   "doc_date": "2026-10-01",
+   "notes": "Foglio informativo \"Di Più\" deposito vincolato in abbinamento a prodotti finanziari, nuova raccolta, aggiornamento al 01/10/2026 (trasparenza BPER indicata da Roby): 3,60% lordo per 182 giorni, minimo 10.000 euro, abbinamento a fondi/Sicav/gestioni/assicurativi per almeno la stessa somma, commissione 15 euro per vincolo. La pagina prodotto cita anche una variante a 185 giorni senza abbinamento, non coperta da questo foglio.",
+   "offer": "Solo nuova liquidità e in abbinamento a prodotti finanziari per almeno pari importo; commissione di 15 euro per vincolo.",
    "on_cc": true,
    "initial": false,
-   "verify": "La pagina BPER indica \"fino al 3,60%\" senza dire se vale anche per la variante senza prodotti abbinati; foglio informativo non pubblicato online.",
    "auto_checked": "2026-12-23"
   },
   {

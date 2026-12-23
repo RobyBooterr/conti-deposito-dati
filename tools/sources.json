@@ -360,7 +360,7 @@
   "type": "foglio informativo"
  },
  {
-  "url": "https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
+  "url": "https://biae.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
   "bank": "Igea Digital Bank",
   "products": [
    "igea"
@@ -377,12 +377,12 @@
   "type": "foglio informativo"
  },
  {
-  "url": "https://www.bper.it/privati/investimenti-risparmio/d-piu",
+  "url": "http://www.bper.it/nuovatrasparenza/PartePrima/1.06.00%20Servizio%20di%20piu_gestito.pdf",
   "bank": "BPER Banca",
   "products": [
    "bper"
   ],
-  "type": "pagina"
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
