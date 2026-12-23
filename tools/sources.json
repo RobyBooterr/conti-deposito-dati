@@ -84,14 +84,6 @@
   "type": "pagina"
  },
  {
-  "url": "https://www.bancaprivataleasing.it/privati/conti-deposito/",
-  "bank": "Banca Più (ex Banca Privata Leasing)",
-  "products": [
-   "bancapiu"
-  ],
-  "type": "pagina"
- },
- {
   "url": "https://www.extrabanca.com/privati-2/risparmio/extraclick/",
   "bank": "Extrabanca",
   "products": [
@@ -399,5 +391,15 @@
    "bper"
   ],
   "type": "pagina"
+ },
+ {
+  "url": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+  "bank": "Banca Più (ex Banca Privata Leasing)",
+  "products": [
+   "bancapiu",
+   "bancapiu-comfort",
+   "bancapiu-sv"
+  ],
+  "type": "foglio informativo"
  }
 ]
