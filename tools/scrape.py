@@ -191,6 +191,36 @@ def main() -> None:
         print(f"Preparato {base / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
 
 
+def fkey(x: dict) -> str:
+    return ",".join(x.get("products", [])) + "|" + x.get("type", "foglio informativo")
+
+
+def merge_sources(base: list, obj: dict, lst: list) -> list:
+    """Unisce sources.json (sempre il più aggiornato, arriva con ogni pacchetto) e le modifiche fatte a mano in fonti.js:
+    le fonti cambiate o aggiunte a mano vincono, quelle tolte a mano restano tolte, tutto il resto viene da sources.json.
+    fonti.js nuovo ha "manual" e "dropped"; in quello vecchio (solo "list") sono modifiche a mano solo gli indirizzi che
+    non sono mai stati in sources.json (fonti_superate.json = indirizzi usati in passato)."""
+    if isinstance(obj.get("manual"), list):
+        manual = [x for x in obj["manual"] if isinstance(x, dict) and str(x.get("url", "")).startswith("http") and x.get("products")]
+        for x in manual:
+            x.setdefault("type", "foglio informativo")
+            x.setdefault("bank", "")
+        dropped = {str(k) for k in obj.get("dropped", [])}
+    else:
+        old = set()
+        f = HERE / "fonti_superate.json"
+        if f.exists():
+            try:
+                old = set(json.loads(f.read_text(encoding="utf-8")))
+            except Exception:
+                pass
+        known = {b["url"] for b in base} | old
+        manual = [x for x in lst if x["url"] not in known]
+        dropped = set()
+    mk = {fkey(x) for x in manual}
+    return [dict(b) for b in base if fkey(b) not in mk and fkey(b) not in dropped] + manual
+
+
 def load_overrides(sources: list) -> tuple:
     """Fonti modificate dalla scheda "Fonti" della pagina: file fonti.js accanto all'eseguibile oppure
     nella cartella di rete scritta nella prima riga di rete.txt. Se il file manca o non è valido si usa sources.json."""
@@ -220,6 +250,7 @@ def load_overrides(sources: list) -> tuple:
         for x in lst:
             x.setdefault("type", "foglio informativo")
             x.setdefault("bank", "")
+        lst = merge_sources(sources, obj, lst)
         # pagine prima dei fogli informativi, come in sources.json
         lst.sort(key=lambda x: 0 if x["type"] == "pagina" else 1)
         exp = obj.get("expect") if isinstance(obj.get("expect"), dict) else {}

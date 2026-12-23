@@ -47,6 +47,10 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
                 break
     if sources:
         data["sources"] = sources
+    for f in (HERE / "fonti_superate.json", out.parent / "fonti_superate.json"):
+        if f.exists():
+            data["sources_superate"] = json.loads(f.read_text(encoding="utf-8"))
+            break
     if sources_info:
         data["sources_info"] = {k: v for k, v in sources_info.items() if k != "expect"}
     # una fotografia al giorno in data/history; nella pagina vanno solo quelle diverse dalla precedente

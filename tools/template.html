@@ -518,7 +518,7 @@ function openFix(id){PF.add(id);renderVer();document.querySelector('.tabs button
 const isFlag=(o,M)=>!(o.stale||o.verify)&&(PF.has(o.id)||(M[o.id]&&M[o.id].flag));
 // fonte del conto cambiata dalla scheda Fonti (fonti.js) e non ancora usata dall'estrazione
 function srcNew(id){const F=window.CONTI_FONTI;if(!F||!Array.isArray(F.list)||!Array.isArray(D.sources))return'';
-  const now=F.list.filter(x=>(x.products||[]).includes(id)),orig=D.sources.filter(x=>(x.products||[]).includes(id)),o=ORIG.find(x=>x.id===id)||{};
+  const now=mergeF(D.sources,F).filter(x=>(x.products||[]).includes(id)),orig=D.sources.filter(x=>(x.products||[]).includes(id)),o=ORIG.find(x=>x.id===id)||{};
   const add=now.filter(x=>!orig.some(y=>y.url===x.url));if(!add.length&&now.length===orig.length)return'';if(add.some(x=>x.url===o.source))return'';
   return`Fonte cambiata da ${esc(F.by||'?')} il ${esc(dIt0(F.date))}: ora ${add.map(x=>`${esc(x.type)} <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\//,'').slice(0,60))}</a>`).join(', ')||'fonti tolte'}. Finché l'estrazione non rilegge i tassi dalla nuova fonte valgono quelli confermati qui sotto; quando li rilegge, la conferma decade e il conto esce da questa scheda.`}
 function renderVer(){const M=loadM(),P=ORIG.filter(o=>o.stale||o.verify||PF.has(o.id)||(M[o.id]&&M[o.id].flag)).sort((a,b)=>(isFlag(b,M)-isFlag(a,M))||a.bank.localeCompare(b.bank));
@@ -642,7 +642,13 @@ try{$('czby').value=$('verby').value=localStorage.getItem('contiDepositoNome')||
 // Scheda Fonti: elenco modificabile (solo pacchetto Windows) salvato in fonti.js nella cartella di rete; l'estrazione lo usa al posto di sources.json
 const SRC0=Array.isArray(D.sources)?D.sources:[],FK=x=>(x.products||[]).join(',')+'|'+x.type;
 const FON=window.CONTI_FONTI&&Array.isArray(window.CONTI_FONTI.list)?window.CONTI_FONTI:null;
-let SRC=JSON.parse(JSON.stringify(FON?FON.list:SRC0));
+// fonti.js contiene solo le modifiche a mano ("manual" e "dropped"): il resto viene sempre da sources.json, che arriva aggiornato con ogni pacchetto.
+// Un fonti.js vecchio (solo "list"): sono modifiche a mano solo gli indirizzi mai stati in sources.json.
+function fk0(x){return(x.products||[]).join(',')+'|'+x.type}
+function mergeF(base,F){if(!F)return JSON.parse(JSON.stringify(base));let man,drop;
+  if(Array.isArray(F.manual)){man=F.manual;drop=new Set(F.dropped||[])}else{const k=new Set([...base.map(b=>b.url),...(D.sources_superate||[])]);man=F.list.filter(x=>!k.has(x.url));drop=new Set()}
+  const mk=new Set(man.map(fk0));return JSON.parse(JSON.stringify(base.filter(b=>!mk.has(fk0(b))&&!drop.has(fk0(b))).concat(man)))}
+let SRC=mergeF(SRC0,FON);
 const pnm=id=>{const o=ORIG.find(x=>x.id===id);return o?(o.product||o.bank):id};
 const srcState=x=>{const bs=SRC0.filter(y=>FK(y)===FK(x));if(bs.some(b=>b.url===x.url))return'';return !bs.length||bs.every(b=>SRC.some(y=>y!==x&&y.url===b.url&&FK(y)===FK(b)))?'nuova':'modificata'};
 let RM=JSON.parse(JSON.stringify(RMV0));
@@ -668,9 +674,9 @@ function renderSrc(){const ed=!!window.KIT,dis=ed?'':' disabled',G=rmSet();
   $('srcinfo').innerHTML=(FON?`Elenco modificato a mano da <b>${esc(FON.by||'?')}</b> il ${esc(dIt0(FON.date))}. `:'')+(I?`L'ultima estrazione ha usato le fonti modificate (${esc(I.by||'?')}, ${esc(dIt0(I.date))}).`:FON&&window.KIT?'<b>L\'ultima estrazione non ha ancora usato queste fonti</b>: rilancia aggiorna.bat (o aspetta il giro automatico).':'');
   $('srcp').innerHTML=ALLP.filter(o=>!G.has(o.id)).sort((a,b)=>a.bank.localeCompare(b.bank)).map(o=>`<option value="${esc(o.id)}">${esc(o.bank)} – ${esc(o.product||'')}</option>`).join('');
 }
-if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte, incollare il link per i conti che non ne hanno, eliminare una banca da tutto il programma (🗑, con conferma) e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella (copia in backup\\): dal giro successivo l\'estrazione lo usa al posto di sources.json. Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
+if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte, incollare il link per i conti che non ne hanno, eliminare una banca da tutto il programma (🗑, con conferma) e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella (copia in backup\\): dal giro successivo l\'estrazione unisce le tue modifiche all\'elenco aggiornato di sources.json (che arriva con ogni pacchetto). Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
   let dirp='';try{if(location.protocol==='file:'){const pth=decodeURIComponent(location.pathname).replace(/\/[^/]*$/,'');dirp=location.host?'\\\\'+location.host+pth.replace(/\//g,'\\'):pth.replace(/^\/(?=[A-Za-z]:)/,'').replace(/\//g,'\\')}}catch(e){}
-  $('srcrete').hidden=false;$('srcrete').innerHTML='fonti.js sta nella stessa cartella di estrazione.exe: al giro successivo l\'estrazione lo usa al posto di sources.json, senza copie a mano.';
+  $('srcrete').hidden=false;$('srcrete').innerHTML='fonti.js sta nella stessa cartella di estrazione.exe: al giro successivo l\'estrazione unisce le modifiche fatte qui all\'elenco aggiornato di sources.json, senza copie a mano: le fonti nuove dei pacchetti successivi non vanno perse.';
   }
 else{$('srcbar').hidden=true;$('srcnew').hidden=true}
 $('srct').addEventListener('change',e=>{const t=e.target;
@@ -694,7 +700,7 @@ $('srcadd').addEventListener('click',()=>{const u=$('srcu').value.trim(),id=$('s
 $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim();if(!by){$('srcmsg').textContent='Scrivi il tuo nome';return}
   const bad=SRC.filter(x=>!/^https?:\/\/\S+$/.test(x.url||''));if(bad.length){$('srcmsg').textContent='Indirizzo non valido per: '+bad.map(x=>x.bank).join(', ');return}
   try{localStorage.setItem('contiDepositoNome',by)}catch(e){}
-  const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC,removed:RM.map(x=>({...x,by:x.by||by}))};
+  const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC,manual:SRC.filter(x=>srcState(x)),dropped:SRC0.filter(b=>!SRC.some(x=>FK(x)===FK(b))).map(FK),removed:RM.map(x=>({...x,by:x.by||by}))};
   // per i conti con una fonte nuova o cambiata, i tassi che si vedono ora (con le conferme a mano): servono all'estrazione per ritrovarli nella nuova fonte
   const chg=new Set(SRC.filter(x=>srcState(x)).flatMap(x=>x.products||[]));obj.expect=Object.fromEntries([...chg].map(id=>{const p=D.products.find(q=>q.id===id);return p?[id,{rates:p.rates||{},promo:p.promo||{}}]:null}).filter(Boolean));
   const txt=`// fonti.js - fonti dell'estrazione modificate dalla pagina, salvato il ${d.toLocaleString('it-IT')}\nwindow.CONTI_FONTI=${JSON.stringify(obj,null,1)};\n`;

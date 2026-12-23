@@ -29,6 +29,7 @@ shutil.copytree(ROOT / "data", OUT / "data", dirs_exist_ok=True)
 for f in ("last_run.md",):
     (OUT / "data" / f).unlink(missing_ok=True)
 shutil.copy(HERE / "sources.json", OUT / "sources.json")
+shutil.copy(HERE / "fonti_superate.json", OUT / "fonti_superate.json")
 sys.path.insert(0, str(HERE))
 from build import build  # noqa: E402
 build(OUT / "data", OUT / "data.json")
