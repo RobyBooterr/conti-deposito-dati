@@ -2867,5 +2867,56 @@
    }
   },
   "checked": "2026-12-23"
+ },
+ "https://biae.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf": {
+  "sha": "4af415bbe4cc387e75de8934eb665e0917274e1a954abc77201f30d42b7b6e0b",
+  "anchors": {
+   "igea": {
+    "rates": {
+     "3m": {
+      "ctx": "Durata vincolo 3 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Durata vincolo 6 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Durata vincolo 12 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Durata vincolo 18 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Durata vincolo 24 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Durata vincolo 36 mesi §",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-23"
+ },
+ "http://www.bper.it/nuovatrasparenza/PartePrima/1.06.00%20Servizio%20di%20piu_gestito.pdf": {
+  "sha": "d91bad8d5a129e42b5d6113c8539d72198c4582de8255b3a4b0fd1baa8c0ab0d",
+  "anchors": {},
+  "checked": "2026-12-23"
  }
 }
