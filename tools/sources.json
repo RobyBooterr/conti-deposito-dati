@@ -124,12 +124,12 @@
   "type": "pagina"
  },
  {
-  "url": "https://www.widiba.it/banca-online/risparmio-e-investimenti/risparmio/linee-di-risparmio",
+  "url": "https://www.widiba.it/banca/pb_nw/pdfDocumentTemplate.action?print=true&struts.token.name=null&sezId=trasparenza&pageId=trasparenza&template=SALVADANAIO_FOGLIO_INFORMATIVO",
   "bank": "Banca Widiba (MPS)",
   "products": [
    "widiba"
   ],
-  "type": "pagina"
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
@@ -229,7 +229,7 @@
   "type": "foglio informativo"
  },
  {
-  "url": "https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_03.12.2026.pdf",
+  "url": "https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_18.12.2026.pdf",
   "bank": "Guber Banca",
   "products": [
    "guber"
