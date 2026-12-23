@@ -1490,9 +1490,25 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T14:12",
+  "at": "2026-12-23T14:19",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
- }
+ },
+ "excluded": [
+  {
+   "id": "webank",
+   "bank": "Webank (Banco BPM)",
+   "by": "Roby",
+   "date": "2026-12-23",
+   "why": "Tolta per scelta di Roby: non va più seguita né aggiunta di nuovo"
+  },
+  {
+   "id": "fideuramdirect",
+   "bank": "Fideuram Direct",
+   "by": "Roby",
+   "date": "2026-12-23",
+   "why": "Tolta per scelta di Roby: non va più seguita né aggiunta di nuovo"
+  }
+ ]
 }
