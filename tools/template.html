@@ -310,6 +310,7 @@ function applyM(){const M=loadM();D.products=JSON.parse(JSON.stringify(ORIG));
   for(const[id,m]of Object.entries(M)){let p=D.products.find(x=>x.id===id);
     if(!p){if(!m.bank)continue;p={id,bank:m.bank,product:m.product||'',rates:{},kind:'manuale',source:m.source||'',doc_date:m.date||'',notes:'',on_cc:false,initial:false,added_by_hand:true};D.products.push(p)}
     const o0=ORIG.find(x=>x.id===id);
+    if(!m.flag&&o0&&m.confirmed&&!(o0.stale||o0.verify)&&!confOk(m,o0)){p.notes=(p.notes?p.notes+' ':'')+'La conferma a mano di '+m.confirmed.by+' del '+dIt0(m.confirmed.date)+' non vale più: i tassi ora vengono letti in automatico dalla fonte.';continue}
     if(m.flag&&o0&&m.confirmed&&!confOk(m,o0)){p.notes=(p.notes?p.notes+' ':'')+'Correzione a mano di '+m.confirmed.by+' decaduta: il dato automatico è cambiato.';continue}
     if(m.flag&&!m.confirmed){p.flagged='Segnalato da '+(m.by||'?')+' il '+dIt0(m.saved||m.date)+(m.note?': '+m.note:'');continue}
     p.manual=[];const r=p.rates||(p.rates={});
@@ -510,10 +511,15 @@ function needs(p){return!isVer(p)&&(p.kind==='non trovato'||p.kind==='manuale'||
 const PF=new Set();// conti aperti con il pulsante ✎ della tabella, non ancora salvati
 function openFix(id){PF.add(id);renderVer();document.querySelector('.tabs button[data-v=ver]').click();const box=document.querySelector(`#verlist .cz[data-id="${CSS.escape(id)}"]`);if(box){box.scrollIntoView({behavior:'smooth',block:'center'});const i=box.querySelector('input[data-c]');if(i)i.focus({preventScroll:true})}}
 const isFlag=(o,M)=>!(o.stale||o.verify)&&(PF.has(o.id)||(M[o.id]&&M[o.id].flag));
+// fonte del conto cambiata dalla scheda Fonti (fonti.js) e non ancora usata dall'estrazione
+function srcNew(id){const F=window.CONTI_FONTI;if(!F||!Array.isArray(F.list)||!Array.isArray(D.sources))return'';
+  const now=F.list.filter(x=>(x.products||[]).includes(id)),orig=D.sources.filter(x=>(x.products||[]).includes(id)),o=ORIG.find(x=>x.id===id)||{};
+  const add=now.filter(x=>!orig.some(y=>y.url===x.url));if(!add.length&&now.length===orig.length)return'';if(add.some(x=>x.url===o.source))return'';
+  return`Fonte cambiata da ${esc(F.by||'?')} il ${esc(dIt0(F.date))}: ora ${add.map(x=>`${esc(x.type)} <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\//,'').slice(0,60))}</a>`).join(', ')||'fonti tolte'}. Finché l'estrazione non rilegge i tassi dalla nuova fonte valgono quelli confermati qui sotto; quando li rilegge, la conferma decade e il conto esce da questa scheda.`}
 function renderVer(){const M=loadM(),P=ORIG.filter(o=>o.stale||o.verify||PF.has(o.id)||(M[o.id]&&M[o.id].flag)).sort((a,b)=>(isFlag(b,M)-isFlag(a,M))||a.bank.localeCompare(b.bank));
   $('verlist').innerHTML=P.length?P.map(o=>{const m=M[o.id]||{},ok=confOk(m,o),cur=c=>m.rates&&m.rates[c]!=null?m.rates[c]:o.rates[c];
     const old=m.confirmed&&!ok?' <span style="color:#c0002e">La conferma di '+esc(m.confirmed.by)+' del '+esc(dIt0(m.confirmed.date))+' è decaduta perché i dati letti sono cambiati: ricontrolla.</span>':'';
-    return`<div class="cz" data-id="${esc(o.id)}"><h3>${esc(o.bank)} · ${esc(o.product)}</h3><small>${isFlag(o,M)?'<span class="tag s">segnalato dalla tabella</span> Dato letto in automatico: correggi i valori sbagliati e premi Salva (oppure scrivi solo una nota per segnalarlo)':'Da verificare: '+esc(o.stale||o.verify)}${o.source?` — <a href="${esc(o.source)}" target="_blank" rel="noopener">fonte</a>`:''}${o.notes?' — '+esc(o.notes):''}</small>
+    return`<div class="cz" data-id="${esc(o.id)}"><h3>${esc(o.bank)} · ${esc(o.product)}</h3><small>${isFlag(o,M)?'<span class="tag s">segnalato dalla tabella</span> Dato letto in automatico: correggi i valori sbagliati e premi Salva (oppure scrivi solo una nota per segnalarlo)':(srcNew(o.id)?'<span class="tag m">fonte cambiata</span> '+srcNew(o.id)+' La nota che segue riguarda la fonte precedente: ':'')+'Da verificare: '+esc(o.stale||o.verify)}${o.source?` — <a href="${esc(o.source)}" target="_blank" rel="noopener">fonte</a>`:''}${o.notes?' — '+esc(o.notes):''}</small>
     ${o.promo&&Object.keys(o.promo).length?`<small><br>Promozioni lette: ${C.filter(c=>o.promo[c]!=null).map(c=>esc(L[c])+' '+fmt(o.promo[c])).join(', ')}${o.offer?' ('+esc(o.offer)+')':''}</small>`:''}
     <div class="grid">${C.map(c=>`<label>${esc(L[c])}<input type="number" step="0.01" min="0" max="10" data-c="${c}" value="${cur(c)!=null?cur(c):''}" ${o.rates[c]!=null?`placeholder="${fmt(o.rates[c])}" title="Letto in automatico: ${fmt(o.rates[c])}"`:''}></label>`).join('')}</div>
     <div class="conf">${isFlag(o,M)?'':`<label><input type="checkbox" data-k="conf" ${ok?'checked':''}> Confermo i tassi</label>`}${ok?`<span class="ok">Confermato da ${esc(m.confirmed.by)} il ${esc(dIt0(m.confirmed.date))}</span>`:''}${old}</div>
@@ -666,6 +672,8 @@ $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim()
   const bad=SRC.filter(x=>!/^https?:\/\/\S+$/.test(x.url||''));if(bad.length){$('srcmsg').textContent='Indirizzo non valido per: '+bad.map(x=>x.bank).join(', ');return}
   try{localStorage.setItem('contiDepositoNome',by)}catch(e){}
   const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC};
+  // per i conti con una fonte nuova o cambiata, i tassi che si vedono ora (con le conferme a mano): servono all'estrazione per ritrovarli nella nuova fonte
+  const chg=new Set(SRC.filter(x=>srcState(x)).flatMap(x=>x.products||[]));obj.expect=Object.fromEntries([...chg].map(id=>{const p=D.products.find(q=>q.id===id);return p?[id,{rates:p.rates||{},promo:p.promo||{}}]:null}).filter(Boolean));
   const txt=`// fonti.js - fonti dell'estrazione modificate dalla pagina, salvato il ${d.toLocaleString('it-IT')}\nwindow.CONTI_FONTI=${JSON.stringify(obj,null,1)};\n`;
   $('srcmsg').textContent='Salvo…';
   try{const dir=await getDir();await writeTxt(dir,'fonti.js',txt);let bk='';

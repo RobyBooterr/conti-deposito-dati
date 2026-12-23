@@ -43,7 +43,7 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     if sources:
         data["sources"] = sources
     if sources_info:
-        data["sources_info"] = sources_info
+        data["sources_info"] = {k: v for k, v in sources_info.items() if k != "expect"}
     # una fotografia al giorno in data/history; nella pagina vanno solo quelle diverse dalla precedente
     # (un giorno senza fotografia propria vale come l'ultima fotografia precedente), più l'elenco di tutti i giorni
     hist, days, prev = {}, [], None

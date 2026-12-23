@@ -117,7 +117,12 @@ def main() -> None:
             continue
         st = state.get(s["url"], {})
         sha = hashlib.sha256(text.encode()).hexdigest()
-        prev = st.get("anchors") or calibrate(text, prods)[0]
+        # fonte nuova scelta dalla scheda Fonti: le ancore si cercano con i tassi che si vedevano nella pagina
+        # al salvataggio (compresi quelli confermati a mano), perché quelli letti dalla vecchia fonte possono essere diversi
+        exp = (src_info or {}).get("expect") or {}
+        calp = [dict(p, rates=exp[p["id"]].get("rates") or {}, promo=exp[p["id"]].get("promo") or {})
+                if p["id"] in exp and p.get("source") != s["url"] and not st.get("anchors") else p for p in prods]
+        prev = st.get("anchors") or calibrate(text, calp)[0]
         if sha != st.get("sha"):
             vals, _ = apply(text, prev)
             for p in prods:
@@ -137,6 +142,10 @@ def main() -> None:
                 if p.get("source") != s["url"] and (s.get("type") == "pagina" or p.get("source") not in {x["url"] for x in sources}):
                     p["fi_source"] = p.get("source")
                     p["source"] = s["url"]
+                    if p.get("verify"):  # il dubbio riguardava la fonte precedente: ora i tassi vengono dalla nuova
+                        p["notes"] = ((p.get("notes") or "") + " Nota sulla fonte precedente: " + p.pop("verify")).strip()
+            elif p["id"] in exp and p.get("source") != s["url"]:
+                problems.append(f"{p['bank']} – {p['product']}: dalla nuova fonte {s['url'][:80]} non si rileggono i tassi, restano quelli di prima")
             p["auto_checked"] = today
             lost = [(f, c) for f, cols in prev.get(p["id"], {}).items() for c in cols
                     if c not in new.get(p["id"], {}).get(f, {})]
@@ -204,7 +213,8 @@ def load_overrides(sources: list) -> tuple:
             x.setdefault("bank", "")
         # pagine prima dei fogli informativi, come in sources.json
         lst.sort(key=lambda x: 0 if x["type"] == "pagina" else 1)
-        return lst, {"file": str(f), "by": obj.get("by"), "date": obj.get("date"), "n": len(lst)}
+        exp = obj.get("expect") if isinstance(obj.get("expect"), dict) else {}
+        return lst, {"file": str(f), "by": obj.get("by"), "date": obj.get("date"), "n": len(lst), "expect": exp}
     return sources, None
 
 
