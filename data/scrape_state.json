@@ -2223,7 +2223,7 @@
   "checked": "2026-12-23"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "ec70af5caabd7d20bf73d3fcb0b2d23bceaf9ea38a8b980553325b2c8e08bc3b",
+  "sha": "7934b77a6c0f6eafb279ccf963b2c3c2defb23581b4e6bf68f21c72a3fa39f19",
   "anchors": {
    "bper": {
     "rates": {
@@ -2498,6 +2498,120 @@
       "k": 0,
       "j": 2,
       "s": 2
+     }
+    }
+   }
+  },
+  "checked": "2026-12-23"
+ },
+ "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf": {
+  "sha": "c73e3ed8bfe0bbc5c1d83c3afdf131b390e587d31b8a69be042f7dc27dc69504",
+  "anchors": {
+   "bancapiu": {
+    "rates": {
+     "av": {
+      "ctx": "Deposito libero § Annuale (al 31/12 di ogni anno)",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "3m": {
+      "ctx": "Deposito Sprint vincolato 3 mesi § A scadenza",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Deposito Flash vincolato 6 mesi § A scadenza",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "Deposito Fast vincolato 12 mesi § A scadenza",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Deposito Plus vincolato 18 mesi § A scadenza",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Deposito Smart vincolato 24 mesi § Annuale (dalla decorrenza)",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Deposito Best vincolato 36 mesi § Annuale (dalla decorrenza)",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   },
+   "bancapiu-comfort": {
+    "rates": {
+     "av": {
+      "ctx": "Deposito libero § Annuale (al 31/12 di ogni anno)",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "12m": {
+      "ctx": "− Dal 7° al 12° mese §",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     },
+     "18m": {
+      "ctx": "− Dal 13° al 18° mese §",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     },
+     "24m": {
+      "ctx": "− Dal 19° al 24° mese §",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     },
+     "36m": {
+      "ctx": "− Dal 31° al 36° mese §",
+      "k": 0,
+      "j": 0,
+      "s": 1
+     }
+    }
+   },
+   "bancapiu-sv": {
+    "rates": {
+     "12m": {
+      "ctx": "Deposito Fast 12 mesi § A scadenza",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "Deposito Plus 18 mesi § A scadenza",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "Deposito Smart 24 mesi § Annuale (dalla decorrenza)",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "36m": {
+      "ctx": "Deposito Best 36 mesi § Annuale (dalla decorrenza)",
+      "k": 0,
+      "j": 0,
+      "s": 3
      }
     }
    }

@@ -587,12 +587,18 @@
    "bank": "Banca Più (ex Banca Privata Leasing)",
    "product": "Conto Deposito vincolato",
    "rates": {
-    "24m": 4.0
+    "av": 0.15,
+    "3m": 3.0,
+    "6m": 3.4,
+    "12m": 3.5,
+    "18m": 3.5,
+    "24m": 4.0,
+    "36m": 3.5
    },
    "kind": "ufficiale",
-   "source": "https://www.bancaprivataleasing.it/privati/conti-deposito/",
-   "doc_date": "2026-12-10",
-   "notes": "La pagina pubblica solo il 24 mesi; il foglio informativo PDF non è raggiungibile in automatico.",
+   "source": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+   "doc_date": "2026-12-21",
+   "notes": "Foglio informativo Conto deposito online del 21/12/2026: vincoli Sprint 3m, Flash 6m, Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; a vista = deposito libero 0,15%.",
    "on_cc": false,
    "auto_checked": "2026-12-23",
    "initial": true
@@ -600,14 +606,41 @@
   {
    "id": "bancapiu-comfort",
    "bank": "Banca Più (ex Banca Privata Leasing)",
-   "product": "Deposito Comfort (svincolabile, preavviso 32gg)",
-   "rates": {},
-   "kind": "non trovato",
-   "source": "https://www.bancapiu.com/conto-deposito/",
-   "doc_date": null,
-   "notes": "La pagina descrive il deposito Comfort ma non ne pubblica i tassi; il foglio informativo non è raggiungibile in automatico.",
+   "product": "Deposito Comfort (non vincolato, tassi crescenti)",
+   "rates": {
+    "av": 0.15,
+    "6m": 1.8,
+    "12m": 2.0,
+    "18m": 2.2,
+    "24m": 2.3,
+    "36m": 2.7,
+    "48m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+   "doc_date": "2026-12-21",
+   "notes": "Foglio informativo del 21/12/2026. Tasso a scalini per semestre (cedola semestrale): mesi 1-6 1,80%, 7-12 2,00%, 13-18 2,20%, 19-24 2,30%, 25-30 2,50%, 31-36 2,70%, 37-42 3,00%, 43-48 3,50%; in tabella il tasso del semestre che finisce a quella durata. Uscita anticipata: 0% sul semestre in corso.",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-23"
+  },
+  {
+   "id": "bancapiu-sv",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Depositi non vincolati (svincolabili)",
+   "rates": {
+    "12m": 2.45,
+    "18m": 2.4,
+    "24m": 2.4,
+    "36m": 2.35
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+   "doc_date": "2026-12-21",
+   "notes": "Foglio informativo del 21/12/2026: depositi a tasso fisso non vincolati Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; in caso di svincolo il tasso diventa 0%.",
+   "on_cc": false,
+   "initial": false,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "extrabanca",
@@ -1404,7 +1437,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T12:14",
+  "at": "2026-12-23T12:38",
   "where": "GitHub",
   "changes": 0,
   "problems": 9

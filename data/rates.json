@@ -621,7 +621,8 @@
    "doc_date": "2026-12-21",
    "notes": "Foglio informativo del 21/12/2026. Tasso a scalini per semestre (cedola semestrale): mesi 1-6 1,80%, 7-12 2,00%, 13-18 2,20%, 19-24 2,30%, 25-30 2,50%, 31-36 2,70%, 37-42 3,00%, 43-48 3,50%; in tabella il tasso del semestre che finisce a quella durata. Uscita anticipata: 0% sul semestre in corso.",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "bancapiu-sv",
@@ -638,7 +639,8 @@
    "doc_date": "2026-12-21",
    "notes": "Foglio informativo del 21/12/2026: depositi a tasso fisso non vincolati Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; in caso di svincolo il tasso diventa 0%.",
    "on_cc": false,
-   "initial": false
+   "initial": false,
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "extrabanca",
@@ -1435,7 +1437,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T12:14",
+  "at": "2026-12-23T12:38",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
