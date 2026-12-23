@@ -2223,7 +2223,7 @@
   "checked": "2026-12-23"
  },
  "https://www.bper.it/privati/investimenti-risparmio/d-piu": {
-  "sha": "6915d8cff9b6464ae5342b81e5aa3b813f0b388d564e1eba3491a770b57bcd3d",
+  "sha": "ec70af5caabd7d20bf73d3fcb0b2d23bceaf9ea38a8b980553325b2c8e08bc3b",
   "anchors": {
    "bper": {
     "rates": {
@@ -2402,6 +2402,102 @@
       "k": 0,
       "j": 0,
       "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-23"
+ },
+ "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf": {
+  "sha": "ee13743897b49e3d49a019dc7043c20e5eeebbbb5dbc98c07eda7d44b6250805",
+  "anchors": {
+   "tinaba-start": {
+    "rates": {
+     "12m": {
+      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "3m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 2,
+      "j": 0,
+      "s": 2
+     }
+    },
+    "promo": {
+     "12m": {
+      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
+      "k": 0,
+      "j": 2,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 0,
+      "j": 1,
+      "s": 2
+     }
+    }
+   },
+   "tinaba-prem": {
+    "rates": {
+     "12m": {
+      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
+      "k": 0,
+      "j": 2,
+      "s": 3
+     },
+     "24m": {
+      "ctx": "§",
+      "k": 1,
+      "j": 0,
+      "s": 2
+     },
+     "3m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 0,
+      "j": 0,
+      "s": 2
+     },
+     "6m": {
+      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
+      "k": 1,
+      "j": 1,
+      "s": 2
+     },
+     "18m": {
+      "ctx": "§",
+      "k": 3,
+      "j": 0,
+      "s": 1
+     }
+    },
+    "promo": {
+     "6m": {
+      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
+      "k": 0,
+      "j": 2,
+      "s": 2
      }
     }
    }

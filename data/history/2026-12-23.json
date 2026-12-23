@@ -654,44 +654,50 @@
    "bank": "Tinaba (Banca Profilo)",
    "product": "Premium",
    "rates": {
-    "3m": 2.6,
-    "6m": 2.7,
-    "12m": 3.2,
-    "18m": 3.15,
-    "24m": 3.2
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 3.5,
+    "18m": 2.55,
+    "24m": 2.55
    },
    "kind": "ufficiale",
-   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "doc_date": "2026-10-01",
-   "notes": "Foglio informativo Deposito Vincolato n. 2, ottobre 2026 (tassi per vincoli entro il 15/10/2026).",
+   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf",
+   "doc_date": "2026-12-09",
+   "notes": "Foglio informativo di dicembre 2026 dalla pagina Trasparenza Tinaba (Promozione tasso fisso + accredito stipendio).",
    "on_cc": true,
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
-   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-23"
+   "offer": "Tassi della promozione validi per i vincoli fatti entro il 12/01/2027 (fino a esaurimento plafond); +0,50% sui vincoli a 6 e 12 mesi con accredito dello stipendio (entro il 12/03/2027).",
+   "auto_checked": "2026-12-23",
+   "promo": {
+    "6m": 3.5,
+    "12m": 4.0
+   }
   },
   {
    "id": "tinaba-start",
    "bank": "Tinaba (Banca Profilo)",
    "product": "Start",
    "rates": {
-    "3m": 2.1,
-    "6m": 2.2,
-    "12m": 2.5,
-    "18m": 2.5,
-    "24m": 2.6
+    "3m": 3.0,
+    "6m": 2.5,
+    "12m": 3.0,
+    "18m": 2.0,
+    "24m": 2.0
    },
    "kind": "ufficiale",
-   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "doc_date": "2026-10-01",
-   "notes": "Foglio informativo Deposito Vincolato n. 2, ottobre 2026 (tassi per vincoli entro il 15/10/2026).",
+   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf",
+   "doc_date": "2026-12-09",
+   "notes": "Foglio informativo di dicembre 2026 dalla pagina Trasparenza Tinaba (Promozione tasso fisso + accredito stipendio).",
    "on_cc": true,
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
-   "offer": "+0,50% su 6 e 12 mesi con accredito dello stipendio (vincoli dal 09/12/2026 al 12/01/2027)",
-   "verify": "Il foglio informativo ufficiale è di ottobre 2026 (vincoli entro il 15/10/2026); i comparatori a dicembre riportano tassi più alti. Controllare nell'app Tinaba.",
-   "auto_checked": "2026-12-23"
+   "offer": "Tassi della promozione validi per i vincoli fatti entro il 12/01/2027 (fino a esaurimento plafond); +0,50% sui vincoli a 6 e 12 mesi con accredito dello stipendio (entro il 12/03/2027).",
+   "auto_checked": "2026-12-23",
+   "promo": {
+    "6m": 3.0,
+    "12m": 3.5
+   }
   },
   {
    "id": "poste",
@@ -1398,7 +1404,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T11:11",
+  "at": "2026-12-23T12:14",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
