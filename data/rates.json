@@ -882,20 +882,23 @@
    "bank": "BCC Financing (ex MedioCredito FVG)",
    "product": "ContoForte",
    "rates": {
-    "3m": 2.0,
-    "6m": 2.0,
-    "12m": 2.0,
-    "18m": 2.0,
-    "24m": 2.0,
-    "av": 0.1
+    "av": 0.1,
+    "3m": 2.2,
+    "6m": 2.5,
+    "12m": 2.75,
+    "18m": 2.75,
+    "24m": 2.75
    },
    "kind": "ufficiale",
-   "source": "https://img.mavriq.com/documenti/CCO/pdf/324/foglio-informativo-contoforte.pdf?v=202606080055",
-   "doc_date": "2025-09-05",
-   "notes": "Unico foglio informativo trovato: aggiornato al 05/09/2025 (vincoli 2,00%, somme libere 0,10%). I comparatori a settembre 2026 riportano 2,20-2,75%.",
+   "source": "https://www.contoforte.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252Fc%252Ff%252FD.4ed930e94b412e27fc74/P/BLOB%3AID%3D15/E/pdf?mode=inline",
+   "doc_date": "2026-10-30",
+   "notes": "Foglio informativo ContoForte del 30/10/2026 (link della banca su contoforte.it): 3 e 6 mesi con interessi anticipati, 12-24 mesi con interessi periodici o a scadenza (svincolo solo per quelli a scadenza, dopo 6 mesi, con penale).",
    "on_cc": true,
    "initial": true,
-   "verify": "Foglio informativo del 05/09/2025, probabilmente superato: il foglio aggiornato non è pubblicato in modo leggibile su contoforte.it. Controllare sul sito."
+   "promo": {
+    "av": 2.1
+   },
+   "offer": "Somme libere al 2,10% dal 30/10/2026 al 12/01/2027 (poi 0,10%)."
   },
   {
    "id": "twist",
@@ -1060,22 +1063,22 @@
    "bank": "ING",
    "product": "Conto Arancio / Deposito Arancio",
    "rates": {
-    "3m": 3.0,
-    "6m": 2.75,
-    "12m": 2.5
+    "3m": 2.0,
+    "6m": 3.0,
+    "12m": 3.5
    },
    "promo": {
     "av": 4.0
    },
    "kind": "ufficiale",
-   "source": "https://secureca.ing.it/PDF/DepositoArancio/FI/FIDA_250223.pdf",
+   "source": "https://www.ing.it/includes/download/foglio_informativo_conto_arancio.pdf",
    "doc_date": "2025-02-23",
    "notes": "Vincoli dal foglio informativo del 23/02/2025 (vecchio, da verificare). A vista: promo 4% per 12 mesi con accredito stipendio, apertura entro 20/12/2026 (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
    "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
    "on_cc": true,
    "auto_checked": "2026-12-23",
    "initial": true,
-   "verify": "Tassi dei vincoli dal foglio informativo del 23/02/2025: la banca non pubblica una tabella più recente"
+   "verify": "Tassi dei vincoli confermati a mano da RT il 17/12/2026, da ritrovare nel foglio informativo Conto Arancio sul sito ING (link del 23/12/2026)."
   },
   {
    "id": "santander",

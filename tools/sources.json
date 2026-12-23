@@ -288,7 +288,7 @@
   "type": "foglio informativo"
  },
  {
-  "url": "https://secureca.ing.it/PDF/DepositoArancio/FI/FIDA_250223.pdf",
+  "url": "https://www.ing.it/includes/download/foglio_informativo_conto_arancio.pdf",
   "bank": "ING",
   "products": [
    "ing"
@@ -399,6 +399,14 @@
    "bancapiu",
    "bancapiu-comfort",
    "bancapiu-sv"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.contoforte.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252Fc%252Ff%252FD.4ed930e94b412e27fc74/P/BLOB%3AID%3D15/E/pdf?mode=inline",
+  "bank": "BCC Financing (ex MedioCredito FVG)",
+  "products": [
+   "contoforte"
   ],
   "type": "foglio informativo"
  }
