@@ -522,9 +522,8 @@
    "source": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
    "doc_date": "2026-11-20",
    "on_cc": true,
-   "auto_checked": "2026-12-21",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-23"
+   "auto_checked": "2026-12-23",
+   "initial": true
   },
   {
    "id": "cherry-recall",
@@ -538,9 +537,8 @@
    "source": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
    "doc_date": "2026-11-19",
    "on_cc": true,
-   "auto_checked": "2026-12-21",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-23"
+   "auto_checked": "2026-12-23",
+   "initial": true
   },
   {
    "id": "tyche",
@@ -704,7 +702,8 @@
    "promo": {
     "6m": 3.5,
     "12m": 4.0
-   }
+   },
+   "stale": "Il 2026-12-23 il controllo automatico non ha ritrovato: 12m, 24m, 3m, 6m, 18m, 6m"
   },
   {
    "id": "tinaba-start",
@@ -729,7 +728,8 @@
    "promo": {
     "6m": 3.0,
     "12m": 3.5
-   }
+   },
+   "stale": "Il 2026-12-23 il controllo automatico non ha ritrovato: 12m, 18m, 3m, 6m, 24m, 12m, 6m"
   },
   {
    "id": "poste",
@@ -767,7 +767,8 @@
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-23"
+   "auto_checked": "2026-12-23",
+   "stale": "Fonte non raggiungibile il 2026-12-23"
   },
   {
    "id": "mbpremier",
@@ -1055,7 +1056,8 @@
    "promo": {
     "12m": 4.5
    },
-   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca)."
+   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca).",
+   "stale": "Fonte non raggiungibile il 2026-12-23"
   },
   {
    "id": "ing",
@@ -1374,7 +1376,8 @@
     "60m": 3.8
    },
    "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
-   "auto_checked": "2026-12-23"
+   "auto_checked": "2026-12-23",
+   "stale": "Fonte non raggiungibile il 2026-12-23"
   },
   {
    "id": "caauto-sv",
@@ -1403,7 +1406,8 @@
    "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-23"
+   "auto_checked": "2026-12-23",
+   "stale": "Fonte non raggiungibile il 2026-12-23"
   },
   {
    "id": "webank",
@@ -1493,10 +1497,10 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T14:34",
+  "at": "2026-12-23T14:51",
   "where": "GitHub",
   "changes": 0,
-  "problems": 9
+  "problems": 13
  },
  "excluded": [
   {
