@@ -401,5 +401,22 @@
    "contoforte"
   ],
   "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf",
+  "bank": "CA Auto Bank",
+  "products": [
+   "caauto",
+   "caauto-sv"
+  ],
+  "type": "foglio informativo"
+ },
+ {
+  "url": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/07/Foglio-informativo-libero_15_07_26.pdf",
+  "bank": "CA Auto Bank",
+  "products": [
+   "caauto"
+  ],
+  "type": "foglio informativo"
  }
 ]
