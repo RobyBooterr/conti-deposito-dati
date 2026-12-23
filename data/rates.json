@@ -898,7 +898,8 @@
    "promo": {
     "av": 2.1
    },
-   "offer": "Somme libere al 2,10% dal 30/10/2026 al 12/01/2027 (poi 0,10%)."
+   "offer": "Somme libere al 2,10% dal 30/10/2026 al 12/01/2027 (poi 0,10%).",
+   "auto_checked": "2026-12-23"
   },
   {
    "id": "twist",
@@ -1440,7 +1441,7 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T12:38",
+  "at": "2026-12-23T12:41",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
