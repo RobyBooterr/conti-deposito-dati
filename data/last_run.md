@@ -1,8 +1,6 @@
 # Controllo automatico del 2026-12-23
 
-## Variazioni (2)
-- FinecoBank – CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg) 33g: 2.0 → 2.25 (pagina)
-- FinecoBank – CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg) 12m: 2.0 → 2.25 (pagina)
+## Variazioni (0)
 
 ## Da verificare (9)
 - illimity: simulatore non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep), uso il foglio informativo
