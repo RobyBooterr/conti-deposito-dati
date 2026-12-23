@@ -109,12 +109,14 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
  .tabs{flex-direction:column;flex-wrap:nowrap;gap:6px;margin-top:0}
  .tabs button{width:100%;min-height:0;border-radius:12px;padding:7px 10px;border-left:5px solid var(--tc);gap:10px}
  .tabs .ti{width:32px;height:32px;border-radius:9px}.tabs .ti svg{width:20px;height:20px}
+ .ctlbox .bar{max-width:100%;min-width:0}.ctlbox .bar>label{max-width:100%;box-sizing:border-box}
+ .ctlbox input[type=date],.ctlbox input[type=file]{max-width:100%;min-width:0;box-sizing:border-box}.ctlbox .bar>label:has(input[type=file]){flex-direction:column;align-items:stretch;gap:3px;font-size:13px;color:var(--soft)}
  .ctlbox{margin-top:14px;padding:12px;background:var(--card);border-radius:12px;border-top:4px solid var(--tc)}
  .ctlbox .ctlh{font:600 13px/1.2 Inter,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
  .ctlbox .bar,.ctlbox .savebar{flex-direction:column;align-items:stretch;gap:8px;margin:0}
  .ctlbox label{min-height:30px;font-size:14px;flex-wrap:nowrap;line-height:1.25}.ctlbox .savebar label{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:13px}
  .ctlbox select,.ctlbox input[type=search],.ctlbox input[type=text],.ctlbox input[type=date]{width:100%!important;font-size:14px;min-height:38px}
- .ctlbox .bar>label:has(select),.ctlbox .bar>label:has(input[type=search]),.ctlbox .bar>label:has(input[type=date]){flex-direction:column;align-items:stretch;gap:3px;font-size:13px;color:var(--soft)}
+ .ctlbox .bar>label:has(select),.ctlbox .bar>label:has(input[type=search]),.ctlbox .bar>label:has(input[type=date]){min-width:0;flex-direction:column;align-items:stretch;gap:3px;font-size:13px;color:var(--soft)}
  .ctlbox button{width:100%;min-height:38px;font-size:14px}.ctlbox span[id$=msg],.ctlbox #copied{font-size:13px;color:var(--soft)}
  .tabs .tt small{display:block}.tabs button[aria-selected=true] .tt small{color:rgba(255,255,255,.85)}
  .tabs button:not([aria-selected=true]):hover{background:color-mix(in srgb,var(--tc) 12%,var(--card))}
@@ -143,6 +145,7 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <button type="button" role="tab" data-v="ver" aria-selected="false" style="--tc:#f46d43"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3.5-3.5"/></svg></span><span class="tt"><b>Da verificare</b><small>Conferme e correzioni a mano</small></span></button>
     <button type="button" role="tab" data-v="cz" aria-selected="false" style="--tc:#d7301f"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tt"><b>Da censire</b><small>Conti senza dati da inserire</small></span></button>
     <button type="button" role="tab" data-v="src" aria-selected="false" style="--tc:#1a9850"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tt"><b>Fonti</b><small>Indirizzi letti dall'estrazione</small></span></button>
+    <button type="button" role="tab" data-v="chk" aria-selected="false" style="--tc:#4d7c0f"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg></span><span class="tt"><b>Controllo</b><small>I tuoi tassi da Excel contro il programma</small></span></button>
   </div>
   <div id="ctl"></div>
   </aside>
@@ -210,6 +213,17 @@ img.logo,span.logo{display:inline-block;width:16px;height:16px;border-radius:4px
     <details class="cz"><summary>Importa da un file di backup (censire.js o verifiche.js)</summary><p class="lead" style="margin:6px 0">Scegli il file di backup salvato da un altro dispositivo, oppure incollane qui il contenuto.</p><input type="file" id="czfile" accept=".js,.json,text/javascript,application/json"><textarea id="czimp"></textarea><button id="czdo" type="button">Importa</button></details>
   </div></section>
 
+  <section class="view" id="v-chk" hidden>
+    <div class="bar">
+      <label>Tassi rilevati il <input type="date" id="kday"></label>
+      <label>File Excel <input type="file" id="kfile" accept=".xlsx"></label>
+      <button id="kmod" type="button">Scarica il modello</button>
+      <button id="kxlsx" type="button" disabled>Esporta le differenze</button><span id="kmsg"></span>
+    </div>
+    <div class="panel"><p style="margin:0">Controllo del programma: carica un Excel con i tassi che hai rilevato a mano in una certa data. La pagina li confronta con quelli che il programma aveva quel giorno (compresi i tuoi inserimenti a mano salvati entro quella data) e ti mostra le differenze. Il file serve solo al controllo: <b>non cambia nessun dato</b>.</p>
+    <p class="lead" style="margin:8px 0 0">Il file va bene se ha una riga di intestazione con "Banca", "Prodotto" e le durate come nella tabella (A vista, 33gg, 3m … 60m; va bene anche "12 mesi"): puoi usare il modello oppure l'Excel esportato dalla Tabella, con i tuoi tassi al posto dei nostri. Scrivi i tassi in percentuale (4,15 oppure 4,15%); le celle vuote non vengono confrontate. Le righe senza tassi non contano; per una riga compilata, le durate vuote che il programma invece ha vengono segnalate. Le righe si abbinano con la colonna "Codice" del modello o, se manca, con banca e prodotto.</p></div>
+    <div id="kout"></div>
+  </section>
   <section class="view" id="v-src" hidden><div class="panel">
     <p>Qui trovi le fonti da cui l'estrazione legge i tassi: le pagine dei prodotti sui siti delle banche e i fogli informativi (presi sempre dalla pagina Trasparenza della banca). Le pagine vengono lette prima dei fogli informativi. <span id="srcwhere">Le fonti si modificano dalla pagina nella cartella di rete (pacchetto Windows); da qui puoi solo consultarle. Per cambiare una fonte del controllo automatico su GitHub segnalala in chat.</span></p>
     <p id="srcinfo"></p>
@@ -661,6 +675,68 @@ $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim()
     catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}});
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
+// Scheda Controllo: confronta un Excel di tassi rilevati a mano con i dati del programma in quella data (solo lettura)
+const nrm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+let KRES=null;
+function kProducts(day){if(day>=NOW)return D.products;return histAt0(day).map(p=>{const c=D.products.find(x=>x.id===p.id)||ORIG.find(x=>x.id===p.id)||{};return{...p,bank:p.bank||c.bank,product:p.product||c.product}})}
+function kNum(cell){let v=cell&&cell.value;if(v&&typeof v==='object'){if('result'in v)v=v.result;else if(v.richText)v=v.richText.map(x=>x.text).join('');else if('text'in v)v=v.text}
+  if(v==null||v==='')return null;if(typeof v==='number'){const pc=/%/.test(cell.numFmt||'');return pc?Math.round(v*1e4)/100:v}
+  const s=String(v).replace('%','').replace(/\s/g,'').replace(',','.');if(!s||s==='-'||s==='—')return null;const x=parseFloat(s);return isNaN(x)?NaN:x}
+const kTxt=c=>{let v=c&&c.value;if(v&&typeof v==='object')v=v.richText?v.richText.map(x=>x.text).join(''):(v.text??v.result??'');return String(v??'').trim()};
+function kCol(h){const n=nrm(h);if(!n)return null;for(const c of C){const l=nrm(L[c]);if(n===l||n===l.replace(' mesi','m')||n===c||n===l.replace('mesi','m').replace(' ',''))return c}
+  if(/^a ?vista$|^libero$/.test(n))return'av';if(/^(33|32) ?(gg|g|giorni)$|preavviso/.test(n))return'33g';const m=n.match(/^(\d+) ?(m|mesi|mese)$/);if(m&&C.includes(m[1]+'m'))return m[1]+'m';return null}
+async function kRead(file){await loadXlsx();const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+  for(const ws of wb.worksheets){let hdr=null;
+    for(let r=1;r<=Math.min(ws.rowCount,15)&&!hdr;r++){const row=ws.getRow(r),map={};let bank=0,prod=0,code=0;
+      row.eachCell((c,i)=>{const n=nrm(kTxt(c));if(n==='banca')bank=i;else if(n==='prodotto'||n==='conto')prod=i;else if(n==='codice'||n==='id')code=i;else{const k=kCol(kTxt(c));if(k&&!Object.values(map).includes(k))map[i]=k}});
+      if(bank&&Object.keys(map).length>=2)hdr={r,bank,prod,code,map}}
+    if(!hdr)continue;const out=[];
+    for(let r=hdr.r+1;r<=ws.rowCount;r++){const row=ws.getRow(r),bank=kTxt(row.getCell(hdr.bank));if(!bank||/^(media|mediana|max|min|massimo|minimo)$/i.test(bank))continue;
+      const rates={},bad=[];for(const[i,c]of Object.entries(hdr.map)){const v=kNum(row.getCell(+i));if(v==null)continue;if(isNaN(v))bad.push(L[c]);else rates[c]=v}
+      if(!Object.keys(rates).length&&!bad.length)continue;
+      out.push({r,bank,product:hdr.prod?kTxt(row.getCell(hdr.prod)):'',code:hdr.code?kTxt(row.getCell(hdr.code)):'',rates,bad})}
+    return{sheet:ws.name,rows:out,cols:Object.values(hdr.map)}}
+  throw new Error('non trovo una riga di intestazione con "Banca" e le durate (A vista, 3 mesi, 12 mesi…)')}
+function kMatch(x,P){if(x.code){const p=P.find(p=>p.id===x.code);if(p)return p}
+  const b=nrm(x.bank),q=nrm(x.product),same=P.filter(p=>nrm(p.bank)===b||nrm(p.bank).startsWith(b+' ')||b.startsWith(nrm(p.bank)+' '));
+  const pool=same.length?same:P.filter(p=>nrm(p.bank).includes(b)||b.includes(nrm(p.bank).split(' (')[0]));
+  return pool.find(p=>nrm(p.product)===q)||(q?pool.find(p=>nrm(p.product).includes(q)||q.includes(nrm(p.product))):null)||(pool.length===1?pool[0]:null)}
+async function kRun(){const f=$('kfile').files[0],day=$('kday').value||NOW;KRES=null;$('kxlsx').disabled=true;if(!f){$('kout').innerHTML='';return}
+  $('kmsg').textContent='Leggo il file…';
+  try{const X=await kRead(f),P=kProducts(day),dif=[],nores=[];let eq=0,tot=0;const used=new Set();
+    for(const x of X.rows){const p=kMatch(x,P);if(!p){nores.push(x);continue}used.add(p.id);
+      for(const[c,v]of Object.entries(x.rates)){tot++;const a=(p.rates||{})[c],pr=(p.promo||{})[c],prog=pr!=null?pr:a;
+        if(prog!=null&&Math.abs(prog-v)<0.005||a!=null&&Math.abs(a-v)<0.005){eq++;continue}
+        dif.push({p,x,c,v,prog,a,pr,why:prog==null?'Il programma non ha questa durata':'Tasso diverso'})}
+      for(const c of X.cols){if(x.rates[c]==null&&!x.bad.includes(L[c])){const pv=((p.promo||{})[c])??((p.rates||{})[c]);if(pv!=null)dif.push({p,x,c,v:null,prog:pv,a:(p.rates||{})[c],pr:(p.promo||{})[c],why:'Nel tuo file la cella è vuota'})}}
+      if(x.bad.length)dif.push({p,x,c:null,why:'Valori non leggibili in: '+x.bad.join(', ')})}
+    const rk=d=>d.v!=null&&d.prog!=null?0:d.v!=null?1:d.c?3:2;dif.sort((a,b)=>rk(a)-rk(b));
+    const flag=p=>[p.dv||p.stale||p.verify?'da verificare':'',p.manual&&p.manual.length?'con inserimenti a mano':''].filter(Boolean).join(', ');
+    KRES={day,file:f.name,dif,nores,eq,tot,n:X.rows.length};$('kxlsx').disabled=false;
+    const sd=day>=NOW?`i dati attuali del programma (${dIt(NOW)})`:`i dati del programma del ${dIt(day)}${snapAt(day)&&snapAt(day)!==day?' (ultima fotografia disponibile: '+dIt(snapAt(day))+')':''}`;
+    const real=dif.filter(d=>d.c&&d.v!=null);
+    $('kout').innerHTML=`<p class="lead" style="margin:12px 0 8px">File <b>${esc(f.name)}</b> (foglio ${esc(X.sheet)}) confrontato con ${sd}: ${X.rows.length} righe con tassi, ${X.rows.length-nores.length} abbinate a un conto; ${tot} tassi confrontati, <b>${eq} uguali</b>, <b>${real.length} diversi</b>${dif.length>real.length?`, ${dif.length-real.length} altre segnalazioni`:''}.</p>`+
+    (dif.length?`<div class="scroll"><table><thead><tr><th class="name">Banca / prodotto</th><th>Durata</th><th>Tuo file</th><th>Programma</th><th>Differenza</th><th class="name">Nota</th></tr></thead><tbody>${dif.map(d=>{const df=d.v!=null&&d.prog!=null?Math.round((d.prog-d.v)*100)/100:null,[bg,fg]=df!=null?dcol(df,1):['',''];
+      return`<tr>${logoCell(d.p.bank,d.p.product)}<td>${d.c?esc(L[d.c]):''}</td><td>${d.v!=null?fmt(d.v)+'%':'—'}</td><td>${d.prog!=null?fmt(d.prog)+'%'+(d.pr!=null?'<sup>p</sup>':''):'—'}</td><td ${df!=null?`style="background:${bg};color:${fg}"`:''}>${df!=null?(df>0?'+':'')+fmt(df):''}</td><td class="name" style="white-space:normal">${esc(d.why)}${d.pr!=null&&d.a!=null?' (programma: promozione '+fmt(d.pr)+'%, a regime '+fmt(d.a)+'%)':''}${flag(d.p)?' · conto '+esc(flag(d.p)):''}</td></tr>`}).join('')}</tbody></table></div><p class="lead">Differenza = programma meno tuo file, in punti percentuali.</p>`:'<p style="padding:12px" class="panel">Nessuna differenza: i tassi del file coincidono con quelli del programma.</p>')+
+    (nores.length?`<h2 style="margin:18px 0 8px">Righe del file non abbinate a un conto (${nores.length})</h2><div class="scroll"><table><thead><tr><th>Riga</th><th class="name">Banca</th><th class="name">Prodotto</th></tr></thead><tbody>${nores.map(x=>`<tr><td>${x.r}</td><td class="name">${esc(x.bank)}</td><td class="name">${esc(x.product)}</td></tr>`).join('')}</tbody></table></div><p class="lead">Usa la colonna "Codice" del modello per abbinarle con sicurezza, o scrivi banca e prodotto come nella tabella.</p>`:'');
+    $('kmsg').textContent=''}
+  catch(e){$('kmsg').textContent='';$('kout').innerHTML=`<p class="panel" style="padding:12px">Non riesco a leggere il file: ${esc(e.message||e)}.</p>`}}
+$('kday').value=NOW;$('kday').max=NOW;
+$('kfile').addEventListener('change',kRun);$('kday').addEventListener('change',kRun);
+if(window.AndroidBridge){$('kfile').disabled=true;$('kmsg').textContent='Il caricamento del file Excel funziona dalla pagina su PC.'}
+$('kmod').addEventListener('click',async()=>{try{await loadXlsx();const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Rilevazione');
+  ws.addRow([`Tassi rilevati a mano il ____ (scrivi i tassi lordi in percentuale; lascia vuote le durate che non hai controllato)`]).font={bold:true};
+  const hr=ws.addRow(['Banca','Prodotto',...C.map(c=>L[c]),'Codice']);hr.font={bold:true};
+  [...D.products].sort((a,b)=>a.bank.localeCompare(b.bank)||a.product.localeCompare(b.product)).forEach(p=>ws.addRow([p.bank,p.product,...C.map(()=>null),p.id]));
+  ws.getColumn(1).width=34;ws.getColumn(2).width=44;ws.getColumn(C.length+3).width=16;ws.views=[{state:'frozen',xSplit:2,ySplit:2}];
+  $('kmsg').textContent=await saveFile(await wb.xlsx.writeBuffer(),'modello_rilevazione_tassi.xlsx')}catch(e){$('kmsg').textContent='Modello non creato: '+(e.message||e)}});
+$('kxlsx').addEventListener('click',async()=>{if(!KRES)return;try{await loadXlsx();const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Differenze');
+  ws.addRow([`Controllo del file ${KRES.file} con i dati del programma del ${dIt(KRES.day)}: ${KRES.tot} tassi confrontati, ${KRES.eq} uguali`]).font={bold:true};
+  ws.addRow(['Banca','Prodotto','Durata','Tuo file','Programma','Differenza (programma - file)','Nota']).font={bold:true};
+  KRES.dif.forEach(d=>ws.addRow([d.p.bank,d.p.product,d.c?L[d.c]:'',d.v,d.prog??null,d.v!=null&&d.prog!=null?Math.round((d.prog-d.v)*100)/100:null,d.why]));
+  KRES.nores.forEach(x=>ws.addRow([x.bank,x.product,'','','','','Riga '+x.r+' non abbinata a un conto']));
+  [34,44,10,10,10,14,50].forEach((w,i)=>ws.getColumn(i+1).width=w);
+  $('kmsg').textContent=await saveFile(await wb.xlsx.writeBuffer(),`controllo_tassi_${KRES.day}.xlsx`)}catch(e){$('kmsg').textContent='Export non riuscito: '+(e.message||e)}});
 // numeri sulle schede: conti da verificare, da censire, con variazioni
 function badges(){[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
   let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni nel periodo':' conti')})}

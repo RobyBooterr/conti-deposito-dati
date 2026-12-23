@@ -90,6 +90,9 @@ Come si usa
    il percorso della cartella di rete in locale\rete.txt e la copia non servirebbe.)
    Dal giro successivo estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o
    è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
+8. Scheda "Controllo": carica un Excel con i tassi che hai rilevato a mano in una certa data
+   (usa "Scarica il modello" o l'Excel esportato dalla Tabella) e la pagina mostra le differenze
+   con i dati del programma di quel giorno. È solo un controllo: non cambia nessun dato.
 
 Per l'IT
 --------
