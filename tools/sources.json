@@ -320,14 +320,6 @@
   "type": "foglio informativo"
  },
  {
-  "url": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf",
-  "bank": "Banca Finint",
-  "products": [
-   "finint"
-  ],
-  "type": "foglio informativo"
- },
- {
   "url": "https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf",
   "bank": "Banca AideXa",
   "products": [
