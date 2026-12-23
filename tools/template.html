@@ -697,17 +697,32 @@ async function kRead(file){await loadXlsx();const wb=new ExcelJS.Workbook();awai
       out.push({r,bank,product:hdr.prod?kTxt(row.getCell(hdr.prod)):'',code:hdr.code?kTxt(row.getCell(hdr.code)):'',rates,bad})}
     return{sheet:ws.name,rows:out,cols:Object.values(hdr.map)}}
   throw new Error('non trovo una riga di intestazione con "Banca" e le durate (A vista, 3 mesi, 12 mesi…)')}
-function kMatch(x,P){if(x.code){const p=P.find(p=>p.id===x.code);if(p)return p}
-  const b=nrm(x.bank),q=nrm(x.product),same=P.filter(p=>nrm(p.bank)===b||nrm(p.bank).startsWith(b+' ')||b.startsWith(nrm(p.bank)+' '));
-  const pool=same.length?same:P.filter(p=>nrm(p.bank).includes(b)||b.includes(nrm(p.bank).split(' (')[0]));
-  return pool.find(p=>nrm(p.product)===q)||(q?pool.find(p=>nrm(p.product).includes(q)||q.includes(nrm(p.product))):null)||(pool.length===1?pool[0]:null)}
+// abbinamento riga del file -> conto: codice, poi nome uguale, poi somiglianza delle parole (con i tassi uguali a fare da spareggio); gli abbinamenti scelti a mano restano salvati
+const KAK='contiDepositoAbbinamenti';let KAB={};try{KAB=JSON.parse(localStorage.getItem(KAK)||'{}')||{}}catch(e){}
+const KSTOP=new Set('banca bank conto deposito di del della dello la il lo e ed spa per con the gruppo bancario'.split(' '));
+const kTok=s=>nrm(s).split(' ').filter(w=>w&&!KSTOP.has(w));
+const kNoEx=s=>String(s||'').replace(/\(\s*ex[^)]*\)/gi,' ');
+const kKey=x=>nrm(x.bank+' '+x.product);
+function kScore(x,p){const full=nrm(kNoEx(x.bank+' '+x.product)),F=kTok(full),cmp=full.replace(/ /g,''),ws=full.split(' ').filter(Boolean),acr=new Set();
+  for(let i=0;i<ws.length;i++)for(let n=2;n<=5&&i+n<=ws.length;n++)acr.add(ws.slice(i,i+n).map(w=>w[0]).join(''));
+  const has=w=>F.includes(w)||(w.length>=4&&cmp.includes(w))||F.some(f=>f.length>=4&&(w.startsWith(f)||f.startsWith(w)&&w.length>=4))||(w.length>=3&&acr.has(w));
+  const exs=(String(p.bank).match(/\(\s*ex([^)]*)\)/i)||[])[1]||'',bt=kTok(kNoEx(p.bank)),et=kTok(exs),pt=kTok(p.product);
+  const KGEN=/^(non|svincolabile|vincolato|vincolate|vincolati|premium|classic|libero|online|cedola|interessi|preavviso|time|deposit|linee|nuova|liquidita|rinnovi|young|plus|extra|start)$/;
+  if(!bt.some(has)&&!et.some(has)&&!pt.some(w=>w.length>=5&&!KGEN.test(w)&&has(w)))return-1;
+  let s=0;for(const w of new Set([...bt,...pt]))s+=has(w)?1:-.1;for(const w of new Set(et))if(has(w))s+=.5;return s}
+function kMatch(x,P){const k=kKey(x);if(k in KAB){return KAB[k]?P.find(p=>p.id===KAB[k])||null:null}
+  if(x.code){const p=P.find(p=>p.id===x.code);if(p)return p}
+  const q=nrm(x.product),b=nrm(x.bank),ex=P.find(p=>nrm(p.bank)===b&&nrm(p.product)===q);if(ex)return ex;
+  const sc=P.map(p=>({p,s:kScore(x,p)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);if(!sc.length)return null;
+  const top=sc.filter(o=>o.s>=sc[0].s-.35),same=p=>Object.entries(x.rates).filter(([c,v])=>{const a=(p.rates||{})[c],pr=(p.promo||{})[c];return a!=null&&Math.abs(a-v)<.005||pr!=null&&Math.abs(pr-v)<.005}).length;
+  top.forEach(o=>o.m=same(o.p));top.sort((a,b)=>b.m-a.m||b.s-a.s);return top[0].p}
 async function kRun(){const f=$('kfile').files[0],day=$('kday').value||NOW;KRES=null;$('kxlsx').disabled=true;if(!f){$('kout').innerHTML='';return}
   $('kmsg').textContent='Leggo il file…';
   try{const X=await kRead(f),P=kProducts(day),dif=[],nores=[];let eq=0,tot=0;const used=new Set();
-    for(const x of X.rows){const p=kMatch(x,P);if(!p){nores.push(x);continue}used.add(p.id);
+    const pairs=[];for(const x of X.rows){const p=kMatch(x,P);pairs.push({x,p});if(!p){nores.push(x);continue}used.add(p.id);
       for(const[c,v]of Object.entries(x.rates)){tot++;const a=(p.rates||{})[c],pr=(p.promo||{})[c],prog=pr!=null?pr:a;
         if(prog!=null&&Math.abs(prog-v)<0.005||a!=null&&Math.abs(a-v)<0.005){eq++;continue}
-        dif.push({p,x,c,v,prog,a,pr,why:prog==null?'Il programma non ha questa durata':'Tasso diverso'})}
+        dif.push({p,x,c,v,prog,a,pr,why:prog==null?(C.some(k=>(p.rates||{})[k]!=null||(p.promo||{})[k]!=null)?'Il programma non ha questa durata':'Il programma non ha dati per questo conto'):'Tasso diverso'})}
       for(const c of X.cols){if(x.rates[c]==null&&!x.bad.includes(L[c])){const pv=((p.promo||{})[c])??((p.rates||{})[c]);if(pv!=null)dif.push({p,x,c,v:null,prog:pv,a:(p.rates||{})[c],pr:(p.promo||{})[c],why:'Nel tuo file la cella è vuota'})}}
       if(x.bad.length)dif.push({p,x,c:null,why:'Valori non leggibili in: '+x.bad.join(', ')})}
     const rk=d=>d.v!=null&&d.prog!=null?0:d.v!=null?1:d.c?3:2;dif.sort((a,b)=>rk(a)-rk(b));
@@ -718,7 +733,8 @@ async function kRun(){const f=$('kfile').files[0],day=$('kday').value||NOW;KRES=
     $('kout').innerHTML=`<p class="lead" style="margin:12px 0 8px">File <b>${esc(f.name)}</b> (foglio ${esc(X.sheet)}) confrontato con ${sd}: ${X.rows.length} righe con tassi, ${X.rows.length-nores.length} abbinate a un conto; ${tot} tassi confrontati, <b>${eq} uguali</b>, <b>${real.length} diversi</b>${dif.length>real.length?`, ${dif.length-real.length} altre segnalazioni`:''}.</p>`+
     (dif.length?`<div class="scroll"><table><thead><tr><th class="name">Banca / prodotto</th><th>Durata</th><th>Tuo file</th><th>Programma</th><th>Differenza</th><th class="name">Nota</th></tr></thead><tbody>${dif.map(d=>{const df=d.v!=null&&d.prog!=null?Math.round((d.prog-d.v)*100)/100:null,[bg,fg]=df!=null?dcol(df,1):['',''];
       return`<tr>${logoCell(d.p.bank,d.p.product)}<td>${d.c?esc(L[d.c]):''}</td><td>${d.v!=null?fmt(d.v)+'%':'—'}</td><td>${d.prog!=null?fmt(d.prog)+'%'+(d.pr!=null?'<sup>p</sup>':''):'—'}</td><td ${df!=null?`style="background:${bg};color:${fg}"`:''}>${df!=null?(df>0?'+':'')+fmt(df):''}</td><td class="name" style="white-space:normal">${esc(d.why)}${d.pr!=null&&d.a!=null?' (programma: promozione '+fmt(d.pr)+'%, a regime '+fmt(d.a)+'%)':''}${flag(d.p)?' · conto '+esc(flag(d.p)):''}</td></tr>`}).join('')}</tbody></table></div><p class="lead">Differenza = programma meno tuo file, in punti percentuali.</p>`:'<p style="padding:12px" class="panel">Nessuna differenza: i tassi del file coincidono con quelli del programma.</p>')+
-    (nores.length?`<h2 style="margin:18px 0 8px">Righe del file non abbinate a un conto (${nores.length})</h2><div class="scroll"><table><thead><tr><th>Riga</th><th class="name">Banca</th><th class="name">Prodotto</th></tr></thead><tbody>${nores.map(x=>`<tr><td>${x.r}</td><td class="name">${esc(x.bank)}</td><td class="name">${esc(x.product)}</td></tr>`).join('')}</tbody></table></div><p class="lead">Usa la colonna "Codice" del modello per abbinarle con sicurezza, o scrivi banca e prodotto come nella tabella.</p>`:'');
+    `<details class="panel" style="margin-top:14px"${nores.length?' open':''}><summary><b>Abbinamenti tra righe del file e conti</b> (${X.rows.length-nores.length} abbinate${nores.length?', <b>'+nores.length+' da abbinare</b>':''}): controllali e correggili se serve, la scelta viene ricordata</summary><div class="scroll"><table><thead><tr><th>Riga</th><th class="name">Nel tuo file</th><th class="name">Conto del programma</th></tr></thead><tbody>${pairs.map(({x,p})=>`<tr><td>${x.r}</td><td class="name" style="white-space:normal">${esc(x.bank)}${x.product?'<small>'+esc(x.product)+'</small>':''}</td><td class="name"><select data-kk="${esc(kKey(x))}" style="max-width:420px">${(kKey(x) in KAB)?'':'<option value="__auto">'+(p?'(automatico) ':'')+'</option>'}<option value=""${!p?' selected':''}>— non abbinare —</option>${[...P].sort((a,b)=>a.bank.localeCompare(b.bank)||a.product.localeCompare(b.product)).map(q=>`<option value="${esc(q.id)}"${p&&p.id===q.id?' selected':''}>${esc(q.bank+' · '+q.product)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></details>`;
+    $('kout').querySelectorAll('select[data-kk]').forEach(s=>s.addEventListener('change',()=>{const k=s.dataset.kk;if(s.value==='__auto')delete KAB[k];else KAB[k]=s.value;try{localStorage.setItem(KAK,JSON.stringify(KAB))}catch(e){}kRun()}));
     $('kmsg').textContent=''}
   catch(e){$('kmsg').textContent='';$('kout').innerHTML=`<p class="panel" style="padding:12px">Non riesco a leggere il file: ${esc(e.message||e)}.</p>`}}
 $('kday').value=NOW;$('kday').max=NOW;
