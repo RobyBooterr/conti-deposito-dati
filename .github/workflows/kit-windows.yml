@@ -24,6 +24,28 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           if (!(Test-Path "$env:RUNNER_TEMP\prova\controllo-settimanale.txt")) { exit 1 }
           Get-Content "$env:RUNNER_TEMP\prova\data\last_run.md" -TotalCount 20
+      - name: Prova aggiorna.bat e pianifica.bat da una cartella di rete (percorso UNC con spazi)
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP\Statistiche HTML\Conti deposito"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          Copy-Item -Recurse ContiDeposito\* $d
+          New-SmbShare -Name "Prova Conti" -Path "$env:RUNNER_TEMP\Statistiche HTML" -FullAccess "Everyone" | Out-Null
+          $u = "\\localhost\Prova Conti\Conti deposito"
+          cmd /c "`"$u\aggiorna.bat`" auto"
+          Write-Host "codice di uscita aggiorna.bat: $LASTEXITCODE"
+          if (!(Test-Path "$d\log.txt")) { Write-Host "log.txt non creato"; exit 1 }
+          Get-Content "$d\log.txt" -Tail 5
+          if (!(Select-String -Path "$d\log.txt" -Pattern "==== Fine" -Quiet)) { exit 1 }
+          Remove-Item "$d\log.txt"
+          cmd /c "`"$u\pianifica.bat`" < nul"
+          $t = Get-ScheduledTask -TaskName "Conti deposito - aggiornamento tassi"
+          Write-Host "Azione: $($t.Actions[0].Execute) $($t.Actions[0].Arguments)"
+          Start-ScheduledTask -TaskName "Conti deposito - aggiornamento tassi"
+          for ($i = 0; $i -lt 60 -and !(Select-String -Path "$d\log.txt" -Pattern "==== Fine" -Quiet -ErrorAction SilentlyContinue); $i++) { Start-Sleep 5 }
+          if (!(Test-Path "$d\log.txt")) { Write-Host "l'attivita' pianificata non ha scritto log.txt"; exit 1 }
+          Get-Content "$d\log.txt" -Tail 5
+          if (!(Select-String -Path "$d\log.txt" -Pattern "==== Fine" -Quiet)) { exit 1 }
       - name: Controlla che i dati a mano non siano nello zip
         shell: pwsh
         run: |
