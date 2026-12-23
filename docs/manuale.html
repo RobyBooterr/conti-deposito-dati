@@ -23,7 +23,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <p style="font-size:13pt">Manuale: parte tecnica, metodologia e guida utente</p>
 <p class="small">Versione del 17/12/2026. Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
 <ol class="toc">
-<li><b>Guida utente</b>: installazione, aggiornamento, copia in rete, uso della pagina</li>
+<li><b>Guida utente</b>: installazione, aggiornamento, uso della pagina</li>
 <li><b>Metodologia</b>: quali banche, quali fonti, come si leggono i numeri</li>
 <li><b>Parte tecnica</b>: architettura, file, estrazione, log, manutenzione</li>
 </ol>
@@ -33,26 +33,20 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <h2>1. Guida utente</h2>
 
 <h3>1.1 Contenuto dello zip</h3>
-<table>
-<tr><th>Cartella</th><th>Dove va</th><th>Contenuto</th></tr>
-<tr><td class="f">locale\</td><td>Sul PC che esegue l'estrazione (deve poter raggiungere i siti delle banche)</td><td>estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json, e la pagina (Confronta_conti.html, data.js, exceljs.min.js)</td></tr>
-<tr><td class="f">server\</td><td>Nella cartella di rete condivisa (es. disco F: visibile da Citrix)</td><td>Confronta_conti.html (la pagina), data.js, exceljs.min.js, icona ContiDeposito.ico</td></tr>
-</table>
-<div class="box">In rete non vanno mai copiati né cancellati <span class="f">censire.js</span>, <span class="f">verifiche.js</span> e la cartella <span class="f">backup</span> (e il vecchio <span class="f">manuali.js</span>): contengono i dati inseriti o confermati a mano dai colleghi e li crea la pagina. Non è nello zip, quindi estrarre una versione nuova non lo sovrascrive.</div>
+<p>Lo zip contiene una sola cartella, <span class="f">ContiDeposito\</span>, con tutto insieme: estrazione (estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\), pagina (Confronta_conti.html, data.js, exceljs.min.js, icona ContiDeposito.ico), LEGGIMI e manuale.</p>
+<div class="box">Non vanno mai cancellati <span class="f">censire.js</span>, <span class="f">verifiche.js</span>, <span class="f">fonti.js</span> e la cartella <span class="f">backup</span> (e il vecchio <span class="f">manuali.js</span>): contengono i dati inseriti o confermati a mano dai colleghi e li crea la pagina. Non sono nello zip, quindi estrarre una versione nuova sopra la cartella non li sovrascrive.</div>
 
 <h3>1.2 Prima installazione</h3>
 <ol>
-<li>Estrai <span class="f">locale\</span> sul PC, ad esempio in <span class="f">Documenti\ContiDeposito\locale</span>.</li>
+<li>Copia la cartella <span class="f">ContiDeposito</span> dove deve stare, per esempio nella cartella di rete. Se avevi le cartelle <span class="f">locale\</span> e <span class="f">server\</span> delle versioni precedenti, estrai il contenuto dello zip nella cartella di rete di prima (quella con censire.js, verifiche.js, fonti.js e backup\) e cancella la cartella locale.</li>
 <li>Doppio clic su <span class="f">aggiorna.bat</span>: il primo giro dura 1-3 minuti. Controlla <span class="f">log.txt</span> e <span class="f">data\esecuzioni.log</span> (deve comparire una riga "OK").</li>
 <li>Doppio clic su <span class="f">pianifica.bat</span>: crea l'attività di Windows che lancia l'aggiornamento ogni giorno alle 7:00. Se a quell'ora il PC è spento, parte appena lo si accende.</li>
-<li>Copia il contenuto di <span class="f">server\</span> nella cartella di rete.</li>
-<li>Crea sul desktop un collegamento a <span class="f">Confronta_conti.html</span> in rete e assegna l'icona (tasto destro &gt; Proprietà &gt; Cambia icona).</li>
+<li>Crea sul desktop un collegamento a <span class="f">Confronta_conti.html</span> e assegna l'icona (tasto destro &gt; Proprietà &gt; Cambia icona).</li>
 </ol>
 
 <h3>1.3 Aggiornamento quotidiano</h3>
 <ol>
-<li>Sul PC l'aggiornamento parte da solo alle 7:00. Con doppio clic su <span class="f">aggiorna.bat</span> parte subito: alla fine mostra l'esito e apre la cartella con <span class="f">data.js</span> già selezionato (se qualcosa va storto apre invece <span class="f">log.txt</span>).</li>
-<li>Copia a mano <span class="f">data.js</span> da <span class="f">locale\</span> alla cartella di rete, sovrascrivendo quello vecchio. <span class="f">Confronta_conti.html</span> ed <span class="f">exceljs.min.js</span> si ricopiano solo quando arriva un nuovo pacchetto. Non toccare <span class="f">censire.js</span>, <span class="f">verifiche.js</span>, <span class="f">fonti.js</span>, <span class="f">manuali.js</span> e <span class="f">backup\</span> in rete.</li>
+<li>L'aggiornamento parte da solo alle 7:00. Con doppio clic su <span class="f">aggiorna.bat</span> parte subito: alla fine mostra l'esito (se qualcosa va storto apre <span class="f">log.txt</span>). Non c'è nulla da copiare: la pagina nella stessa cartella legge subito il nuovo <span class="f">data.js</span>.</li>
 <li>Nella pagina, sotto il titolo, la riga "Dati aggiornati il … alle … (controllo automatico, PC Windows)" conferma che il giro è avvenuto. Se i dati hanno più di un giorno compare un avviso arancione con cosa fare.</li>
 </ol>
 <p>Ogni lunedì l'estrazione crea anche <span class="f">controllo-settimanale.txt</span>: si copia e si incolla in Copilot Chat (o in un'altra chat di IA) per una seconda verifica. L'IA segnala soltanto: i tassi non vengono cambiati in automatico.</p>
@@ -78,8 +72,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <ol>
 <li>Apri la scheda <b>Da censire</b> e scrivi il tuo nome nel campo "Il tuo nome".</li>
 <li>Nei riquadri dei conti inserisci i tassi (es. 3.25), la fonte (link) e una nota, poi premi una volta <b>Salva (con copia di backup)</b>: salva tutti i conti modificati della scheda.</li>
-<li>La prima volta Edge chiede di scegliere la cartella: scegli la <b>cartella di rete</b> (quella con Confronta_conti.html) e consenti la modifica.</li>
-<li>Il dato viene salvato in <span class="f">censire.js</span> (scheda Da censire) o <span class="f">verifiche.js</span> (scheda Da verificare) nella cartella di rete e lo vedono tutti ricaricando la pagina; ogni salvataggio lascia anche una copia con data e ora in <span class="f">backup\</span>. Nell'app e nel browser i dati restano sul dispositivo e la copia di backup è il file .js scaricato, che si può importare altrove con "Importa da un file di backup". In tabella il dato compare con il segno <sup>m</sup>; nella scheda Variazioni c'è il riepilogo di inserimenti e conferme a mano (anche nell'Excel).</li>
+<li>La prima volta Edge chiede di scegliere la cartella: scegli la cartella <b>ContiDeposito</b> (quella con Confronta_conti.html) e consenti la modifica.</li>
+<li>Il dato viene salvato in <span class="f">censire.js</span> (scheda Da censire) o <span class="f">verifiche.js</span> (scheda Da verificare) nella cartella e lo vedono tutti ricaricando la pagina; ogni salvataggio lascia anche una copia con data e ora in <span class="f">backup\</span>. Nell'app e nel browser i dati restano sul dispositivo e la copia di backup è il file .js scaricato, che si può importare altrove con "Importa da un file di backup". In tabella il dato compare con il segno <sup>m</sup>; nella scheda Variazioni c'è il riepilogo di inserimenti e conferme a mano (anche nell'Excel).</li>
 </ol>
 <h3>1.7 Confermare o correggere un conto da verificare</h3>
 <ol>
@@ -92,8 +86,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <h3>1.8 Segnalare o correggere un dato automatico</h3>
 <p>Se un tasso letto in automatico è sbagliato (per esempio il foglio informativo della banca è più aggiornato), nella <b>Tabella tassi</b> premi ✎ accanto al nome del conto. Il conto si apre in cima alla scheda Da verificare: correggi i valori (oppure scrivi solo una nota) e premi "Salva (con copia di backup)". In tabella il conto compare come <b>corretto a mano</b> (o <b>segnalato</b>, se hai scritto solo la nota), con nome e data. La correzione decade da sola quando la lettura automatica cambia, così il dato nuovo viene ricontrollato. In rete la correzione è salvata in <span class="f">verifiche.js</span>.</p>
 <h3>1.9 Modificare le fonti (scheda Fonti)</h3>
-<p>La scheda <b>Fonti</b> elenca gli indirizzi da cui l'estrazione legge i tassi: pagine dei prodotti e fogli informativi, presi sempre dalla pagina Trasparenza della banca. Nella pagina in rete puoi cambiare un indirizzo o il tipo, togliere una fonte (✕) o aggiungerne una e premere "Salva (con copia di backup)": l'elenco va nel file <span class="f">fonti.js</span> della cartella di rete, con copia in <span class="f">backup\</span>. Le righe cambiate sono evidenziate e ↺ rimette l'indirizzo originale.</p>
-<p>Il PC dell'estrazione e la cartella di rete non si vedono: dopo ogni salvataggio copia a mano <span class="f">fonti.js</span> dalla cartella di rete alla cartella locale (accanto a estrazione.exe), come data.js ma nel verso opposto. (Se un giorno il PC vedesse la rete, basterebbe scrivere il percorso della cartella di rete nel file <span class="f">rete.txt</span> in locale.) Da quel momento estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o non è leggibile usa sources.json. La scheda indica se l'ultima estrazione ha usato le fonti modificate. Nell'app e nella versione web la scheda è di sola consultazione: le fonti del controllo automatico su GitHub si cambiano segnalandole in chat.</p>
+<p>La scheda <b>Fonti</b> elenca gli indirizzi da cui l'estrazione legge i tassi: pagine dei prodotti e fogli informativi, presi sempre dalla pagina Trasparenza della banca. Nella pagina in rete puoi cambiare un indirizzo o il tipo, togliere una fonte (✕) o aggiungerne una e premere "Salva (con copia di backup)": l'elenco va nel file <span class="f">fonti.js</span> della cartella, con copia in <span class="f">backup\</span>. Le righe cambiate sono evidenziate e ↺ rimette l'indirizzo originale.</p>
+<p>fonti.js sta nella stessa cartella di estrazione.exe, che dal giro successivo lo usa al posto di sources.json; se fonti.js manca o non è leggibile usa sources.json. La scheda indica se l'ultima estrazione ha usato le fonti modificate. Nell'app e nella versione web la scheda è di sola consultazione: le fonti del controllo automatico su GitHub si cambiano segnalandole in chat.</p>
 <p>Per aggiungere un conto che non c'è usa "Aggiungi un conto che non c'è". "Salva (con copia di backup)" registra i dati e ne lascia una copia di sicurezza.</p>
 
 <h2>2. Metodologia</h2>
@@ -139,12 +133,14 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <h2>3. Parte tecnica</h2>
 
 <h3>3.1 Architettura</h3>
-<pre>PC locale (rete verso le banche)             Cartella di rete (Citrix)
- pianifica.bat -> aggiorna.bat                copia manuale di data.js       
-   estrazione.exe                              Confronta_conti.html, data.js, exceljs  
-     legge sources.json + simulatori                                     
-     aggiorna data\rates.json                 censire.js, verifiche.js (dati a mano) 
-     scrive data.js / data.json, log          Pagina: HTML + JavaScript, nessun server</pre>
+<pre>Cartella ContiDeposito (una sola)
+ pianifica.bat -> aggiorna.bat
+   estrazione.exe
+     legge sources.json (o fonti.js) + simulatori
+     aggiorna data\rates.json
+     scrive data.js / data.json, log
+ Confronta_conti.html + data.js + exceljs.min.js   Pagina: HTML + JavaScript, nessun server
+ censire.js, verifiche.js, fonti.js, backup\       Dati a mano, scritti dalla pagina</pre>
 <p>Esiste anche una copia su GitHub (repository <span class="f">RobyBooterr/conti-deposito-dati</span>) che esegue lo stesso script ogni giorno e alimenta l'app Android. Il pacchetto Windows funziona in modo indipendente.</p>
 
 <h3>3.2 File</h3>
@@ -159,8 +155,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td class="f">data\manual.json</td><td>Facoltativo: correzioni che vincono sul dato automatico per tutti (esempio in manual.example.json).</td></tr>
 <tr><td class="f">data.js / data.json</td><td>Dati pronti per la pagina (data.js) e per l'app (data.json).</td></tr>
 <tr><td class="f">Confronta_conti.html, exceljs.min.js</td><td>Pagina e libreria per l'esportazione Excel, in locale.</td></tr>
-<tr><td class="f">censire.js, verifiche.js</td><td>Solo in rete: inserimenti (Da censire) e conferme/correzioni (Da verificare) condivisi, scritti dalla pagina. Copie in backup\ a ogni salvataggio. manuali.js è la versione precedente.</td></tr>
-<tr><td class="f">fonti.js, rete.txt</td><td>fonti.js (solo in rete): elenco delle fonti modificato dalla scheda Fonti. Va copiato a mano anche in locale, accanto a estrazione.exe, che lo usa al posto di sources.json. rete.txt (facoltativo): percorso della rete, se il PC la vede.</td></tr>
+<tr><td class="f">censire.js, verifiche.js</td><td>Inserimenti (Da censire) e conferme/correzioni (Da verificare) condivisi, scritti dalla pagina. Copie in backup\ a ogni salvataggio. manuali.js è la versione precedente.</td></tr>
+<tr><td class="f">fonti.js, rete.txt</td><td>fonti.js: elenco delle fonti modificato dalla scheda Fonti; estrazione.exe lo usa al posto di sources.json. rete.txt (facoltativo): percorso di un'altra cartella dove cercare fonti.js.</td></tr>
 </table>
 
 <h3>3.3 Come lo script legge i tassi</h3>
@@ -187,7 +183,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <ul>
 <li><b>Nuova banca o fonte</b>: aggiungere il prodotto in data\rates.json e la fonte in sources.json (prima le pagine, poi i fogli informativi).</li>
 <li><b>Fonte che cambia indirizzo</b>: il prodotto compare "da verificare"; aggiornare l'URL in sources.json.</li>
-<li><b>Nuova versione del pacchetto</b>: estrarre locale\ sopra la cartella del PC (data\ viene aggiornata) e server\ in rete, senza toccare censire.js, verifiche.js e backup\.</li>
+<li><b>Nuova versione del pacchetto</b>: estrarre lo zip sopra la cartella ContiDeposito (data\ viene aggiornata), senza cancellare censire.js, verifiche.js, fonti.js e backup\.</li>
 <li>La procedura dettagliata per chi aggiorna i dati è in ISTRUZIONI.md nel repository.</li>
 </ul>
 </body></html>

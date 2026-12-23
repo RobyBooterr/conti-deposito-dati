@@ -301,7 +301,7 @@ async function saveTab(tab,m){const F=FILES[tab];
   catch(e){// ripiego: il file completo va nei Download, da copiare a mano nella cartella di rete
     const disk=sub(SH,tab);for(const k of ids){if(m[k])disk[k]=m[k];else delete disk[k]}
     try{dlText(F.name+'.js',jsText(tab,disk));Object.keys(SH).filter(k=>tabOf(k,m)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk)}catch(e2){return'Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}
-    return`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato ${F.name}.js nella cartella Download. Copialo nella cartella di rete accanto a Confronta_conti.html, sostituendo quello vecchio (se vuoi, prima mettine una copia in backup\\), poi ricarica la pagina.`}}
+    return`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato ${F.name}.js nella cartella Download. Copialo nella cartella di Confronta_conti.html, sostituendo quello vecchio (se vuoi, prima mettine una copia in backup\\), poi ricarica la pagina.`}}
 const ORIG=JSON.parse(JSON.stringify(D.products));
 const sig=o=>JSON.stringify([o.rates||{},o.promo||{}]);
 const confOk=(m,o)=>!!(m&&m.confirmed&&m.confirmed.by&&m.confirmed.of===sig(o));
@@ -650,12 +650,12 @@ function renderSrc(){const ed=!!window.KIT,dis=ed?'':' disabled';
   const gone=SRC0.filter(b=>!SRC.some(x=>FK(x)===FK(b)));
   $('srcgone').innerHTML=gone.length?'<p><b>Fonti originali tolte:</b> '+gone.map(b=>`${esc(b.bank)} (${esc(b.type)}) <button type="button" data-sback="${esc(FK(b))}">Rimetti</button>`).join(' · ')+'</p>':'';
   const I=D.sources_info;
-  $('srcinfo').innerHTML=(FON?`Elenco modificato a mano da <b>${esc(FON.by||'?')}</b> il ${esc(dIt0(FON.date))}. `:'')+(I?`L'ultima estrazione ha usato le fonti modificate (${esc(I.by||'?')}, ${esc(dIt0(I.date))}).`:FON&&window.KIT?'<b>L\'ultima estrazione non ha ancora usato queste fonti</b>: copia fonti.js nella cartella locale del PC (vedi sotto) e rilancia l\'aggiornamento.':'');
+  $('srcinfo').innerHTML=(FON?`Elenco modificato a mano da <b>${esc(FON.by||'?')}</b> il ${esc(dIt0(FON.date))}. `:'')+(I?`L'ultima estrazione ha usato le fonti modificate (${esc(I.by||'?')}, ${esc(dIt0(I.date))}).`:FON&&window.KIT?'<b>L\'ultima estrazione non ha ancora usato queste fonti</b>: rilancia aggiorna.bat (o aspetta il giro automatico).':'');
   $('srcp').innerHTML=ORIG.slice().sort((a,b)=>a.bank.localeCompare(b.bank)).map(o=>`<option value="${esc(o.id)}">${esc(o.bank)} – ${esc(o.product||'')}</option>`).join('');
 }
-if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella condivisa (copia in backup\\) poi copialo nella cartella locale del PC: l\'estrazione lo usa al posto di sources.json. Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
+if(window.KIT){$('srcwhere').innerHTML='Puoi cambiare un indirizzo o il tipo, togliere (✕) o aggiungere una fonte e premere <b>Salva</b>: l\'elenco va nel file <b>fonti.js</b> della cartella (copia in backup\\): dal giro successivo l\'estrazione lo usa al posto di sources.json. Le righe cambiate sono evidenziate; ↺ rimette l\'indirizzo originale.';
   let dirp='';try{if(location.protocol==='file:'){const pth=decodeURIComponent(location.pathname).replace(/\/[^/]*$/,'');dirp=location.host?'\\\\'+location.host+pth.replace(/\//g,'\\'):pth.replace(/^\/(?=[A-Za-z]:)/,'').replace(/\//g,'\\')}}catch(e){}
-  $('srcrete').hidden=false;$('srcrete').innerHTML='<b>Dopo ogni salvataggio:</b> copia il file <b>fonti.js</b> da questa cartella di rete alla cartella locale del PC che fa l\'estrazione (quella con estrazione.exe), come fai con data.js ma nel verso opposto. Al giro successivo l\'estrazione lo usa al posto di sources.json. (Se un giorno il PC vedesse la cartella di rete, basta scrivere il suo percorso'+(dirp?` (<code>${esc(dirp)}</code>)`:'')+' nel file rete.txt in locale e la copia non serve più.)';
+  $('srcrete').hidden=false;$('srcrete').innerHTML='fonti.js sta nella stessa cartella di estrazione.exe: al giro successivo l\'estrazione lo usa al posto di sources.json, senza copie a mano.';
   }
 else{$('srcbar').hidden=true;$('srcnew').hidden=true}
 $('srct').addEventListener('change',e=>{const t=e.target,i=+t.dataset.si;if(!t.dataset.f||!SRC[i])return;SRC[i][t.dataset.f]=t.value.trim();setTimeout(renderSrc,0);$('srcmsg').textContent='Modifiche non ancora salvate'});
@@ -678,8 +678,8 @@ $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim()
   $('srcmsg').textContent='Salvo…';
   try{const dir=await getDir();await writeTxt(dir,'fonti.js',txt);let bk='';
     try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`fonti_${stamp()}.js`,txt);bk=` Copia di backup in backup\\fonti_${stamp()}.js.`}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
-    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella condivisa. Ora copialo nella cartella locale del PC dell\'estrazione.'+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
-  catch(e){try{dlText('fonti.js',txt);window.CONTI_FONTI=obj;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di rete accanto a Confronta_conti.html (sostituendo quello vecchio) e nella cartella locale del PC con estrazione.exe.`}
+    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella: l\'estrazione lo usa dal prossimo giro.'+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
+  catch(e){try{dlText('fonti.js',txt);window.CONTI_FONTI=obj;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di Confronta_conti.html ed estrazione.exe, sostituendo quello vecchio.`}
     catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}});
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
@@ -769,7 +769,7 @@ function badges(){[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]']
 // avviso se i dati sono vecchi (pagina in rete e app; la versione web si aggiorna una volta a settimana)
 {const at=(D.last_run&&D.last_run.at||D.auto_checked_on||'').slice(0,10),days=at?Math.floor((Date.now()-new Date(at+'T12:00'))/864e5):0;
  if(days>=2&&(window.KIT||window.AndroidBridge)){const w=$('oldwarn');w.hidden=false;
-  w.innerHTML=`<b>Dati di ${days} giorni fa</b> (${esc(dIt0(at))}). `+(window.KIT?'Sul PC lancia aggiorna.bat (o controlla che l\'attività pianificata giri) e copia il nuovo data.js in questa cartella di rete.':'Premi "Aggiorna dati" per scaricare quelli nuovi.')}}
+  w.innerHTML=`<b>Dati di ${days} giorni fa</b> (${esc(dIt0(at))}). `+(window.KIT?'Lancia aggiorna.bat (o controlla che l\'attività pianificata giri).':'Premi "Aggiorna dati" per scaricare quelli nuovi.')}}
 // modifiche non salvate: avviso nella barra di salvataggio e prima di chiudere la pagina
 {const DIRTY=new Set(),MSG={ver:'vermsg',cz:'czmsg',src:'srcmsg'};
  const mark=t=>{DIRTY.add(t);const m=$(MSG[t]);if(m){m.textContent='Modifiche non salvate: premi Salva.';m.classList.add('dirty')}};

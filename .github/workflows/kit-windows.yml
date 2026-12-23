@@ -14,25 +14,20 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests pypdf truststore pyinstaller
-      - run: python tools/make_kit.py ContiDeposito/locale
-      - run: pyinstaller --onefile --name estrazione --paths tools --hidden-import truststore --distpath ContiDeposito/locale tools/scrape.py
+      - run: python tools/make_kit.py ContiDeposito
+      - run: pyinstaller --onefile --name estrazione --paths tools --hidden-import truststore --distpath ContiDeposito tools/scrape.py
       - name: Prova l'exe (senza rete verso le banche basta che parta)
         shell: pwsh
         run: |
-          Copy-Item -Recurse ContiDeposito\locale $env:RUNNER_TEMP\prova
+          Copy-Item -Recurse ContiDeposito $env:RUNNER_TEMP\prova
           & "$env:RUNNER_TEMP\prova\estrazione.exe" --settimanale
           if ($LASTEXITCODE -ne 0) { exit 1 }
           if (!(Test-Path "$env:RUNNER_TEMP\prova\controllo-settimanale.txt")) { exit 1 }
           Get-Content "$env:RUNNER_TEMP\prova\data\last_run.md" -TotalCount 20
-      - name: Divide i file tra PC locale e server
+      - name: Controlla che i dati a mano non siano nello zip
         shell: pwsh
         run: |
-          $l = "ContiDeposito\locale"; $sv = New-Item -ItemType Directory -Force "ContiDeposito\server"
-          foreach ($f in "Confronta_conti.html","data.js","exceljs.min.js") { Copy-Item "$l\$f" $sv }
-          Copy-Item "$l\LEGGIMI.txt" ContiDeposito
-          Move-Item "$l\Manuale_Confronto_Conti_Deposito.pdf" ContiDeposito
-          Get-ChildItem "$l\*.ico" | Move-Item -Destination $sv
-          foreach ($f in "manuali.js","censire.js","verifiche.js","fonti.js") { if (Test-Path "$sv\$f") { exit 1 } }
+          foreach ($f in "manuali.js","censire.js","verifiche.js","fonti.js","rete.txt") { if (Test-Path "ContiDeposito\$f") { exit 1 } }
       - run: Compress-Archive -Path ContiDeposito -DestinationPath conti-deposito-windows.zip
         shell: pwsh
       - name: Pubblica la release

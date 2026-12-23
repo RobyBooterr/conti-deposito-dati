@@ -3,45 +3,22 @@ CONTI DEPOSITO - PACCHETTO PER WINDOWS
 
 IN BREVE
 --------
+Tutto sta in una sola cartella, ContiDeposito\: estrazione, pagina e dati a mano insieme.
 Prima volta
-  1. Copia locale\ sul tuo PC e il contenuto di server\ nella cartella di rete.
-  2. Sul PC: doppio clic su aggiorna.bat (1-3 minuti). Alla fine si apre la cartella con data.js
-     già selezionato.
-  3. Sul PC: doppio clic su pianifica.bat (aggiornamento automatico ogni giorno alle 7:00).
+  1. Copia la cartella ContiDeposito dove deve stare (per esempio nella cartella di rete).
+  2. Doppio clic su aggiorna.bat (1-3 minuti): aggiorna data.js, che la pagina legge subito.
+  3. Doppio clic su pianifica.bat (aggiornamento automatico ogni giorno alle 7:00).
 Ogni giorno
-  - Copia locale\data.js nella cartella di rete, sovrascrivendolo. Se lanci aggiorna.bat a mano la
-    cartella si apre da sola. Se i dati in rete hanno più di un giorno, la pagina lo segnala in alto.
-Quando cambi le fonti (scheda Fonti)
-  - Copia fonti.js dalla cartella di rete a locale\ (verso opposto rispetto a data.js).
+  - Niente da copiare: apri Confronta_conti.html. Se i dati hanno più di un giorno, la pagina lo
+    segnala in alto.
 Quando arriva un pacchetto nuovo
-  - In rete: sostituisci Confronta_conti.html, data.js ed exceljs.min.js.
-  - Sul PC: sostituisci estrazione.exe, aggiorna.bat, pianifica.bat, sources.json e data\;
-    poi rilancia pianifica.bat una volta.
-Da non toccare mai in rete
+  - Estrai lo zip sopra la cartella e sovrascrivi i file; poi rilancia pianifica.bat una volta.
+    Lo zip non contiene i dati inseriti a mano, quindi non li sovrascrive.
+Da non cancellare mai
   - censire.js, verifiche.js, fonti.js, manuali.js e la cartella backup\ (i dati inseriti a mano).
-
-Lo zip ha due cartelle:
-
-locale\   va sul TUO PC (dove l'estrazione riesce a raggiungere i siti delle banche).
-          Contiene: estrazione.exe, aggiorna.bat, pianifica.bat, sources.json, data\, data.json,
-          e la pagina (Confronta_conti.html, data.js, exceljs.min.js) per vederla anche in locale.
-server\   va nella cartella di rete (es. F:\..., visibile da Citrix).
-          Contiene: Confronta_conti.html (la pagina), data.js, exceljs.min.js,
-          ContiDeposito.ico (icona per il collegamento:
-          tasto destro sul collegamento > Proprietà > Cambia icona > Sfoglia).
-          In rete NON vanno messi né cancellati censire.js, verifiche.js, fonti.js, la cartella backup e il vecchio
-          manuali.js: li crea la pagina quando un collega salva (non sono nello zip, quindi
-          estrarre lo zip non li sovrascrive).
-
-Flusso giornaliero
-1. Sul PC: aggiorna.bat (o in automatico con pianifica.bat) aggiorna locale\data.js.
-2. Copia a mano da locale\ alla cartella di rete il file data.js (sovrascrivendolo).
-   Confronta_conti.html ed exceljs.min.js vanno ricopiati solo quando arriva un nuovo pacchetto
-   (index.html delle versioni precedenti si può cancellare). Non toccare censire.js, verifiche.js e backup\ in rete.
-3. Apri la pagina in rete e controlla la riga "Ultimo controllo automatico": deve avere
-   la data e l'ora dell'ultimo aggiornamento fatto sul PC.
-
-Dettaglio dei file di locale\
+  - Se avevi le due cartelle locale\ e server\ delle versioni precedenti: tieni la cartella di
+    server\ (quella con censire.js, verifiche.js, fonti.js e backup\) ed estraici dentro lo zip.
+    La cartella locale\ puoi cancellarla.
 
 Cosa contiene
 -------------
@@ -67,7 +44,7 @@ exceljs.min.js     Libreria per l'Esporta Excel, inclusa così la pagina non va 
 
 Come si usa
 -----------
-1. Copia la cartella dove deve stare, per esempio nella cartella del server web interno.
+1. Copia la cartella dove deve stare, per esempio nella cartella di rete.
 2. Fai doppio clic su aggiorna.bat per un primo giro (1-3 minuti). Controlla log.txt e data\last_run.md.
 3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
 4. Apri Confronta_conti.html nel browser.
@@ -84,10 +61,8 @@ Come si usa
    mano in questa cartella sostituendo quello vecchio, poi ricarica la pagina.
 7. Scheda "Fonti": elenco degli indirizzi da cui l'estrazione legge i tassi (pagine e fogli
    informativi, sempre dalla pagina Trasparenza della banca). Puoi cambiare un indirizzo, toglierlo o
-   aggiungerne uno e premere "Salva (con copia di backup)": l'elenco va in fonti.js nella cartella
-   di rete. Dopo ogni salvataggio copia a mano fonti.js dalla rete a locale\ (accanto a
-   estrazione.exe), come data.js ma nel verso opposto. (Se il PC vedesse la rete, basterebbe scrivere
-   il percorso della cartella di rete in locale\rete.txt e la copia non servirebbe.)
+   aggiungerne uno e premere "Salva (con copia di backup)": l'elenco va in fonti.js in questa
+   cartella, accanto a estrazione.exe, che lo usa già dal giro successivo.
    Dal giro successivo estrazione.exe usa fonti.js al posto di sources.json; se fonti.js manca o
    è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
 8. Scheda "Controllo": carica un Excel con i tassi che hai rilevato a mano in una certa data
