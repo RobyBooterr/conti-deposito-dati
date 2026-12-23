@@ -1,9 +1,8 @@
 # Controllo automatico del 2026-12-23
 
-## Variazioni (3)
-- ViviBanca – ViViConto Extra (non svincolabile) 24m: 3.85 → 4.1 (simulatore)
-- ViviBanca – ViViConto Extra (non svincolabile) 36m: 3.0 → 4.0 (simulatore)
-- ViviBanca – ViViConto Extra (non svincolabile) 48m: 3.0 → 4.0 (simulatore)
+## Variazioni (2)
+- FinecoBank – CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg) 33g: 2.0 → 2.25 (pagina)
+- FinecoBank – CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg) 12m: 2.0 → 2.25 (pagina)
 
 ## Da verificare (9)
 - illimity: simulatore non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep), uso il foglio informativo

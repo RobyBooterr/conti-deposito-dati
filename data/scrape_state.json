@@ -1787,7 +1787,7 @@
   "checked": "2026-12-23"
  },
  "https://www.contote.it/": {
-  "sha": "bb3558611ce50b7eeb9b349f6d987cf1f03b42c81fffca6a73bfe2fd8014aea7",
+  "sha": "50784faa289094acc929360ea98d2ef7b1e6fd73a5682bf79c51cf6b8c8792be",
   "anchors": {
    "tyche": {
     "rates": {
@@ -1845,7 +1845,7 @@
   "checked": "2026-12-23"
  },
  "https://www.bancapromos.it/it/retail/privati/conti/contodepositoonline": {
-  "sha": "3a435b54a5847a7d4a42d94043ef6723d949b802ea0b6d8775b563176cdf709f",
+  "sha": "8d053155223c4ac231bb87c54d6db505fef50ec7b1596d1e7de02ba81ed331c0",
   "anchors": {
    "promos": {
     "rates": {
@@ -2107,7 +2107,7 @@
   "checked": "2026-12-23"
  },
  "https://it.finecobank.com/banking/conto-deposito-cashpark/": {
-  "sha": "36802d88216511725b186438f2b1ea437cc7e3bdc1b1de1d685019d8eecae981",
+  "sha": "2ff344f4c1a9a9222e6e8fde6e623bf436dd2737c2c23e9e50f5a76c334baf2c",
   "anchors": {
    "fineco": {
     "rates": {

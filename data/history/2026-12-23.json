@@ -1230,12 +1230,12 @@
    "bank": "FinecoBank",
    "product": "CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg)",
    "rates": {
-    "12m": 2.0,
-    "33g": 2.0
+    "12m": 2.25,
+    "33g": 2.25
    },
    "kind": "ufficiale",
    "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
-   "doc_date": "2026-12-16",
+   "doc_date": "2026-12-23",
    "notes": "Vincolo 12 mesi al 2% su nuova liquidità per correntisti con conto deposito attivo. Svincolo in qualsiasi momento: 2% con disponibilità dopo 32 giorni, 1% con disponibilità il giorno dopo. Iniziativa valida dal 22/09/2026 al 22/12/2026, prorogabile.",
    "on_cc": true,
    "initial": true,
@@ -1398,9 +1398,9 @@
  },
  "auto_checked_on": "2026-12-23",
  "last_run": {
-  "at": "2026-12-23T06:58",
+  "at": "2026-12-23T08:40",
   "where": "GitHub",
-  "changes": 3,
+  "changes": 2,
   "problems": 9
  }
 }
