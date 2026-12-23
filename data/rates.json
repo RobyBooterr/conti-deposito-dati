@@ -1170,14 +1170,19 @@
   {
    "id": "finint",
    "bank": "Banca Finint",
-   "product": "Deposito Vincolato Finint Online",
-   "rates": {},
-   "kind": "non trovato",
-   "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem%2F1+-+Prodotti+propri%2F2+-+Depositi+a+risparmio%2FTime+Deposit+-+Nuova+Raccolta+Consumatori.pdf",
-   "doc_date": "2026-09-09",
-   "notes": "Foglio informativo è un PDF scansionato (senza testo), il sito del deposito online non risponde e i comparatori riportano solo tassi del 2020.",
+   "product": "Time Deposit Nuova Raccolta (consumatori)",
+   "rates": {
+    "3m": 4.0,
+    "6m": 4.0,
+    "9m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem/1%20-%20Prodotti%20propri/2%20-%20Depositi%20a%20risparmio/Time%20Deposit%20Nuova%20Raccolta%20-%20Consumatori.pdf",
+   "doc_date": "2026-10-14",
+   "notes": "Foglio informativo Time Deposit Nuova Raccolta Consumatori, versione del 14/10/2026: PDF scansionato, letto a occhio il 23/12/2026; l'estrazione automatica non può rileggerlo. Nel foglio il terzo vincolo è intitolato '12 Mesi' ma indica durata 9 mesi: in tabella a 9 mesi. Serve un conto corrente Finint; nessuna chiusura anticipata.",
    "on_cc": false,
-   "initial": true
+   "initial": true,
+   "offer": "Tassi promozionali per nuovi clienti o nuova raccolta fino al 31/12/2026."
   },
   {
    "id": "ca-new",
