@@ -12,13 +12,16 @@ Ogni giorno
   - Niente da copiare: apri Confronta_conti.html. Se i dati hanno più di un giorno, la pagina lo
     segnala in alto.
 Quando arriva un pacchetto nuovo
-  - Estrai lo zip sopra la cartella e sovrascrivi i file; poi rilancia pianifica.bat una volta.
+  - Copia il contenuto della cartella ContiDeposito dello zip sopra la tua cartella, sovrascrivendo i
+    file; poi rilancia pianifica.bat una volta.
     Lo zip non contiene i dati inseriti a mano, quindi non li sovrascrive.
 Da non cancellare mai
   - censire.js, verifiche.js, fonti.js, manuali.js e la cartella backup\ (i dati inseriti a mano).
-  - Se avevi le due cartelle locale\ e server\ delle versioni precedenti: tieni la cartella di
-    server\ (quella con censire.js, verifiche.js, fonti.js e backup\) ed estraici dentro lo zip.
-    La cartella locale\ puoi cancellarla.
+  - Se avevi le due cartelle locale\ e server\ delle versioni precedenti: copia il CONTENUTO della
+    cartella ContiDeposito dello zip (non la cartella stessa) nella cartella di rete di prima, quella
+    con censire.js, verifiche.js, fonti.js e backup\, sovrascrivendo i file con lo stesso nome.
+    Se in locale\ c'è un data\manual.json, copialo anche lui. Tieni la vecchia cartella locale\
+    finché non hai verificato che tutto funziona (contiene le estrazioni fatte sul PC).
 
 Cosa contiene
 -------------

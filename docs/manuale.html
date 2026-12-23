@@ -38,7 +38,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 
 <h3>1.2 Prima installazione</h3>
 <ol>
-<li>Copia la cartella <span class="f">ContiDeposito</span> dove deve stare, per esempio nella cartella di rete. Se avevi le cartelle <span class="f">locale\</span> e <span class="f">server\</span> delle versioni precedenti, estrai il contenuto dello zip nella cartella di rete di prima (quella con censire.js, verifiche.js, fonti.js e backup\) e cancella la cartella locale.</li>
+<li>Copia la cartella <span class="f">ContiDeposito</span> dove deve stare, per esempio nella cartella di rete. Se avevi le cartelle <span class="f">locale\</span> e <span class="f">server\</span> delle versioni precedenti, copia il <b>contenuto</b> della cartella ContiDeposito dello zip (non la cartella stessa) nella cartella di rete di prima, quella con censire.js, verifiche.js, fonti.js e backup\, sovrascrivendo i file con lo stesso nome. Se in locale\ c'è <span class="f">data\manual.json</span>, copialo anche lui. Tieni la vecchia cartella locale finché non hai verificato che tutto funziona: contiene le estrazioni fatte sul PC.</li>
 <li>Doppio clic su <span class="f">aggiorna.bat</span>: il primo giro dura 1-3 minuti. Controlla <span class="f">log.txt</span> e <span class="f">data\esecuzioni.log</span> (deve comparire una riga "OK").</li>
 <li>Doppio clic su <span class="f">pianifica.bat</span>: crea l'attività di Windows che lancia l'aggiornamento ogni giorno alle 7:00. Se a quell'ora il PC è spento, parte appena lo si accende.</li>
 <li>Crea sul desktop un collegamento a <span class="f">Confronta_conti.html</span> e assegna l'icona (tasto destro &gt; Proprietà &gt; Cambia icona).</li>
@@ -183,7 +183,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <ul>
 <li><b>Nuova banca o fonte</b>: aggiungere il prodotto in data\rates.json e la fonte in sources.json (prima le pagine, poi i fogli informativi).</li>
 <li><b>Fonte che cambia indirizzo</b>: il prodotto compare "da verificare"; aggiornare l'URL in sources.json.</li>
-<li><b>Nuova versione del pacchetto</b>: estrarre lo zip sopra la cartella ContiDeposito (data\ viene aggiornata), senza cancellare censire.js, verifiche.js, fonti.js e backup\.</li>
+<li><b>Nuova versione del pacchetto</b>: copiare il contenuto della cartella ContiDeposito dello zip sopra la propria cartella (data\ viene aggiornata), senza cancellare censire.js, verifiche.js, fonti.js e backup\.</li>
 <li>La procedura dettagliata per chi aggiorna i dati è in ISTRUZIONI.md nel repository.</li>
 </ul>
 </body></html>
