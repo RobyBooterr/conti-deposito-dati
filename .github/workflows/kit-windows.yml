@@ -38,6 +38,24 @@ jobs:
           Get-Content "$d\log.txt" -Tail 5
           if (!(Select-String -Path "$d\log.txt" -Pattern "==== Fine" -Quiet)) { exit 1 }
           Remove-Item "$d\log.txt"
+          # due avvii sovrapposti dalla cartella di rete: il secondo deve fermarsi senza toccare i dati
+          $p1 = Start-Process cmd -ArgumentList "/c `"`"$u\aggiorna.bat`" auto`"" -PassThru
+          Start-Sleep 8
+          $h1 = (Get-FileHash "$d\data.js").Hash
+          cmd /c "`"$u\aggiorna.bat`" auto"
+          $c2 = $LASTEXITCODE
+          Write-Host "secondo avvio: codice $c2 (atteso 4)"
+          $p1.WaitForExit()
+          Write-Host "primo avvio: codice $($p1.ExitCode)"
+          $n = (Select-String -Path "$d\log.txt" -Pattern "==== Avvio").Count
+          Write-Host "avvii nel log: $n (atteso 1)"
+          Get-Content "$d\log.txt" -Tail 3
+          if ($c2 -ne 4 -or $n -ne 1 -or !(Select-String -Path "$d\log.txt" -Pattern "==== Fine" -Quiet)) { exit 1 }
+          if (Get-ChildItem "$d\prova_*.tmp" -ErrorAction SilentlyContinue) { Write-Host "file di prova rimasto"; exit 1 }
+          cmd /c "`"$u\aggiorna.bat`" auto"
+          Write-Host "terzo avvio dopo la fine del primo: codice $LASTEXITCODE (atteso 0)"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Remove-Item "$d\log.txt"
           cmd /c "`"$u\pianifica.bat`" < nul"
           $t = Get-ScheduledTask -TaskName "Conti deposito - aggiornamento tassi"
           Write-Host "Azione: $($t.Actions[0].Execute) $($t.Actions[0].Arguments)"
