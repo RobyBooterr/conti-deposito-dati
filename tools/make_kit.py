@@ -15,7 +15,7 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 page = (HERE / "template.html").read_text(encoding="utf-8")
 page = page.replace("/*__DATA__*/null", "window.CONTI_DATA", 1)
 page = page.replace("<script>", '<script src="data.js"></script>\n<script>window.KIT=true</script>\n'
-                    '<script src="manuali.js"></script>\n<script src="censire.js"></script>\n<script src="verifiche.js"></script>\n<script src="fonti.js"></script>\n<script>', 1)
+                    '<script src="manuali.js"></script>\n<script src="censire.js"></script>\n<script src="verifiche.js"></script>\n<script src="fonti.js"></script>\n<script src="dashboard.js"></script>\n<script>', 1)
 # censire.js / verifiche.js: dati a mano condivisi scritti dalla pagina (manuali.js = versione precedente); non sono nel pacchetto
 start = page.index("XLSX_SRC=")
 end = page.index(";", start)

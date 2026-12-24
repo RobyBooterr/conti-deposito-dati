@@ -71,6 +71,8 @@ Come si usa
    si rimette con "Rimetti" in fondo alla scheda. Va sempre confermato con Salva.
    Dal giro successivo estrazione.exe aggiunge le tue modifiche (fonti cambiate, aggiunte o tolte a mano) all'elenco aggiornato di sources.json, che arriva con ogni pacchetto; se fonti.js manca o
    è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
+   Le schede Banche considerate, Da verificare, Da censire, Fonti e Controllo stanno nella sezione
+   "Utilities": il numero rosso sull'icona e' la somma dei conti da verificare e da censire.
 8. Scheda "Controllo": carica un Excel con i tassi che hai rilevato a mano in una certa data
    (usa "Scarica il modello" o l'Excel esportato dalla Tabella) e la pagina mostra le differenze
    con i dati del programma di quel giorno. È solo un controllo: non cambia nessun dato.
