@@ -522,9 +522,8 @@
    "source": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
    "doc_date": "2026-11-20",
    "on_cc": true,
-   "auto_checked": "2026-12-23",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-24"
+   "auto_checked": "2026-12-24",
+   "initial": true
   },
   {
    "id": "cherry-recall",
@@ -538,9 +537,8 @@
    "source": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
    "doc_date": "2026-11-19",
    "on_cc": true,
-   "auto_checked": "2026-12-23",
-   "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-24"
+   "auto_checked": "2026-12-24",
+   "initial": true
   },
   {
    "id": "tyche",
@@ -704,7 +702,8 @@
    "promo": {
     "6m": 3.5,
     "12m": 4.0
-   }
+   },
+   "stale": "Il 2026-12-24 il controllo automatico non ha ritrovato: 12m, 24m, 3m, 6m, 18m, 6m"
   },
   {
    "id": "tinaba-start",
@@ -729,7 +728,8 @@
    "promo": {
     "6m": 3.0,
     "12m": 3.5
-   }
+   },
+   "stale": "Il 2026-12-24 il controllo automatico non ha ritrovato: 12m, 18m, 3m, 6m, 24m, 12m, 6m"
   },
   {
    "id": "poste",
@@ -1493,7 +1493,7 @@
  },
  "auto_checked_on": "2026-12-24",
  "last_run": {
-  "at": "2026-12-24T09:26",
+  "at": "2026-12-24T09:34",
   "where": "GitHub",
   "changes": 0,
   "problems": 9
