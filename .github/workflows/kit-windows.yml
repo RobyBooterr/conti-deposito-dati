@@ -65,6 +65,16 @@ jobs:
           if (!(Test-Path "$d\log.txt")) { Write-Host "l'attivita' pianificata non ha scritto log.txt"; exit 1 }
           Get-Content "$d\log.txt" -Tail 5
           if (!(Select-String -Path "$d\log.txt" -Pattern "==== Fine" -Quiet)) { exit 1 }
+      - name: Diagnosi - un secondo ">> log.txt" fallisce mentre un altro processo scrive nel log?
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP\Statistiche HTML\Conti deposito"
+          $u = "\\localhost\Prova Conti\Conti deposito"
+          $p = Start-Process cmd -ArgumentList "/c `"cd /d `"$d`" && ping -n 15 127.0.0.1 >> diag.txt`"" -PassThru
+          Start-Sleep 3
+          cmd /c "pushd `"$u`" && (echo seconda) >> diag.txt && echo APPEND-RIUSCITO || echo APPEND-FALLITO"
+          $p.WaitForExit()
       - name: Controlla che i dati a mano non siano nello zip
         shell: pwsh
         run: |
