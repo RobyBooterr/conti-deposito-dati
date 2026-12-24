@@ -816,7 +816,9 @@ try{if(localStorage.getItem('contiDepositoUtil'))uOpen(true)}catch(e){}
 function uBadge(){const n=document.querySelectorAll('#verlist .cz[data-id]').length+document.querySelectorAll('#czlist .cz[data-id]').length,b=$('ubtn');let e=b.querySelector('.bdg');
   if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.insertBefore(e,b.querySelector('.uarr'))}e.textContent=n;e.title=n+' conti da verificare o da censire'}
 // pulsante per tornare alla dashboard: solo pacchetto Windows, indirizzo in dashboard.js della cartella (non nel pacchetto)
-if(window.KIT&&typeof window.CONTI_DASH==='string'&&window.CONTI_DASH){const a=document.createElement('a');a.className='dboard';a.href=window.CONTI_DASH;a.title='Torna alla dashboard';a.innerHTML='<span>→ Dboard</span>';document.body.append(a)}
+if(window.KIT&&typeof window.CONTI_DASH==='string'&&window.CONTI_DASH){const a=document.createElement('a');a.className='dboard';a.href=window.CONTI_DASH;a.title='Torna alla dashboard';a.innerHTML='<span>→ Dboard</span>';
+  // se questa scheda è stata aperta dalla dashboard (collegamento con rel="opener") si torna a quella chiudendo questa, senza aprirne un'altra
+  a.addEventListener('click',e=>{try{if(window.opener&&!window.opener.closed){e.preventDefault();try{window.opener.focus()}catch(x){}window.close()}}catch(x){}});document.body.append(a)}
 function badges(){uBadge();[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
   let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni nel periodo':' conti')})}
 {const _r=refreshAll;refreshAll=function(){_r();badges()}}
