@@ -1,0 +1,1526 @@
+{
+ "checked_on": "2026-12-23",
+ "columns": [
+  "av",
+  "33g",
+  "3m",
+  "6m",
+  "9m",
+  "12m",
+  "18m",
+  "24m",
+  "36m",
+  "48m",
+  "60m"
+ ],
+ "column_labels": {
+  "av": "A vista",
+  "33g": "33gg",
+  "3m": "3m",
+  "6m": "6m",
+  "9m": "9m",
+  "12m": "12m",
+  "18m": "18m",
+  "24m": "24m",
+  "36m": "36m",
+  "48m": "48m",
+  "60m": "60m"
+ },
+ "reference_id": "rifugio",
+ "products": [
+  {
+   "id": "progetto-key-ns",
+   "bank": "Banca Progetto",
+   "product": "Conto Key non svincolabile",
+   "rates": {
+    "av": 0.25,
+    "6m": 3.75,
+    "12m": 4.0,
+    "18m": 4.0,
+    "24m": 4.0,
+    "36m": 3.75,
+    "48m": 3.75,
+    "60m": 3.75
+   },
+   "kind": "ufficiale",
+   "source": "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf",
+   "doc_date": "2026-10-01",
+   "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link di Roby, 23/12/2026). Vincolo senza svincolo anticipato; interessi trimestrali posticipati; da 5.000 euro. A vista = conto Key 0,25%.",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "progetto-key-sv",
+   "bank": "Banca Progetto",
+   "product": "Conto Key svincolabile",
+   "rates": {
+    "av": 0.25,
+    "6m": 1.5,
+    "12m": 1.6,
+    "18m": 1.75,
+    "24m": 2.0,
+    "36m": 2.15,
+    "48m": 2.25,
+    "60m": 2.35
+   },
+   "kind": "ufficiale",
+   "source": "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf",
+   "doc_date": "2026-10-01",
+   "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link di Roby, 23/12/2026). Svincolo anticipato solo per l'intero importo, con tasso dimezzato.",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "progetto-libero",
+   "bank": "Banca Progetto",
+   "product": "Conto Progetto (preavviso 32gg)",
+   "rates": {
+    "33g": 1.0
+   },
+   "promo": {
+    "33g": 4.0
+   },
+   "kind": "ufficiale",
+   "source": "https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf",
+   "doc_date": "2026-12-01",
+   "notes": "Foglio informativo ed. 12/2026: tasso ordinario 1,00%; promo 4,00% per nuovi clienti (non titolari di Conto Progetto al 30/11/2026) dall'apertura fino al 30/06/2027. Somme disponibili 32 giorni dopo la richiesta.",
+   "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "illimity-prem-ns",
+   "bank": "illimity",
+   "product": "Premium non svincolabile",
+   "rates": {
+    "6m": 2.9,
+    "9m": 3.15,
+    "12m": 4.0,
+    "18m": 3.4,
+    "24m": 3.65,
+    "36m": 3.65,
+    "48m": 3.9,
+    "60m": 3.9
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-21",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "promo": {
+    "av": 2.0
+   },
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato da Roby), non presente nel foglio informativo dell'08/10/2026.",
+   "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
+  },
+  {
+   "id": "illimity-cl-ns",
+   "bank": "illimity",
+   "product": "Classic non svincolabile",
+   "rates": {
+    "6m": 2.6,
+    "12m": 4.0,
+    "18m": 3.1,
+    "24m": 3.35,
+    "36m": 3.35,
+    "48m": 3.6,
+    "60m": 3.6,
+    "9m": 2.85
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-21",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
+  },
+  {
+   "id": "illimity-prem-sv",
+   "bank": "illimity",
+   "product": "Premium svincolabile",
+   "rates": {
+    "6m": 2.3,
+    "9m": 2.55,
+    "12m": 3.4,
+    "18m": 2.8,
+    "24m": 3.05,
+    "36m": 3.05,
+    "48m": 3.3,
+    "60m": 3.3
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-21",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "promo": {
+    "av": 2.0
+   },
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato da Roby), non presente nel foglio informativo dell'08/10/2026.",
+   "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
+  },
+  {
+   "id": "illimity-cl-sv",
+   "bank": "illimity",
+   "product": "Classic svincolabile",
+   "rates": {
+    "6m": 2.0,
+    "12m": 3.4,
+    "18m": 2.5,
+    "24m": 2.75,
+    "36m": 2.75,
+    "48m": 3.0,
+    "60m": 3.0,
+    "9m": 2.25
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito/",
+   "doc_date": "2026-12-21",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
+  },
+  {
+   "id": "ifis-post",
+   "bank": "Banca Ifis",
+   "product": "Rendimax vincolato posticipato",
+   "rates": {
+    "av": 0.25,
+    "6m": 2.75,
+    "9m": 3.0,
+    "12m": 4.0,
+    "18m": 3.25,
+    "24m": 3.5,
+    "36m": 3.5,
+    "48m": 3.75,
+    "60m": 3.75
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
+   "doc_date": "2026-12-21",
+   "notes": "La pagina indica le tabelle come 'in attesa di approvazione'.",
+   "on_cc": false,
+   "auto_checked": "2026-12-21",
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "ifis-ant",
+   "bank": "Banca Ifis",
+   "product": "Rendimax vincolato anticipato",
+   "rates": {
+    "av": 0.25,
+    "6m": 2.65,
+    "9m": 2.9,
+    "12m": 3.85,
+    "18m": 3.1,
+    "24m": 3.3,
+    "36m": 3.25,
+    "48m": 3.4,
+    "60m": 3.4
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
+   "doc_date": "2026-12-21",
+   "notes": "La pagina indica le tabelle come 'in attesa di approvazione'.",
+   "on_cc": false,
+   "auto_checked": "2026-12-21",
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "ifis-sv",
+   "bank": "Banca Ifis",
+   "product": "Rendimax svincolabile posticipato",
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
+   "doc_date": "2026-12-21",
+   "on_cc": false,
+   "auto_checked": "2026-12-21",
+   "initial": true,
+   "rates": {
+    "6m": 2.15,
+    "9m": 2.4,
+    "12m": 3.4,
+    "18m": 2.65,
+    "24m": 2.9,
+    "36m": 2.9,
+    "48m": 3.15,
+    "60m": 3.15
+   },
+   "notes": "Linee svincolabili, interessi posticipati. Dal simulatore sul sito."
+  },
+  {
+   "id": "ifis-like",
+   "bank": "Banca Ifis",
+   "product": "Rendimax Like (preavviso 33gg)",
+   "rates": {
+    "33g": 1.25
+   },
+   "kind": "ufficiale",
+   "source": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/",
+   "doc_date": "2026-12-21",
+   "on_cc": false,
+   "auto_checked": "2026-12-21",
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "aidexa-cedola",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio Cedola (cedola mensile)",
+   "rates": {
+    "3m": 3.5,
+    "6m": 3.7,
+    "12m": 3.7,
+    "18m": 3.7,
+    "24m": 3.7,
+    "36m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "aidexa-pronto",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio ProntoSmart",
+   "rates": {
+    "3m": 3.4,
+    "6m": 3.6,
+    "12m": 3.6,
+    "18m": 3.6,
+    "24m": 3.6,
+    "36m": 3.4
+   },
+   "kind": "ufficiale",
+   "source": "https://www.datocms-assets.com/50842/1772722850-xrv_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo n. 78 dal 03/12/2026. Al rinnovo del vincolo: 0,50% (3m), 0,75% (6m), 1,75% (12-36m).",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "aidexa-flexi",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio Flexi (preavviso 32gg)",
+   "rates": {
+    "33g": 3.55
+   },
+   "kind": "ufficiale",
+   "source": "https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo n. 34 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 1,00%. Svincolo con preavviso di 32 giorni.",
+   "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "aidexa-libero",
+   "bank": "Banca AideXa",
+   "product": "X Risparmio Libero",
+   "rates": {
+    "av": 3.55
+   },
+   "kind": "ufficiale",
+   "source": "https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo n. 29 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 0,50%. Somme libere.",
+   "offer": "3,55% fino al 31/03/2028, poi 0,50%",
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "solution-yes",
+   "bank": "Solution Bank",
+   "product": "Conto Yes",
+   "rates": {
+    "av": 0.1,
+    "6m": 3.0,
+    "12m": 3.75,
+    "18m": 3.75,
+    "24m": 4.0,
+    "36m": 4.0,
+    "48m": 4.0,
+    "60m": 4.0
+   },
+   "kind": "ufficiale",
+   "source": "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf",
+   "doc_date": "2026-12-09",
+   "notes": "Foglio informativo ufficiale, copia ospitata dal gruppo MutuiOnline.",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "ibl-scad",
+   "bank": "IBL Banca",
+   "product": "Vincolato - interessi a scadenza",
+   "rates": {
+    "3m": 2.25,
+    "6m": 3.5,
+    "12m": 3.75,
+    "18m": 3.75,
+    "24m": 3.75
+   },
+   "kind": "ufficiale",
+   "source": "https://www.iblbanca.it/conto_vincolato.html",
+   "doc_date": "2026-12-19",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
+  },
+  {
+   "id": "ibl-ced",
+   "bank": "IBL Banca",
+   "product": "Vincolato - cedola trimestrale",
+   "rates": {
+    "6m": 3.5,
+    "12m": 3.75,
+    "18m": 3.75,
+    "24m": 3.75,
+    "36m": 3.75,
+    "48m": 3.85
+   },
+   "kind": "ufficiale",
+   "source": "https://www.iblbanca.it/conto_vincolato.html",
+   "doc_date": "2026-12-19",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
+  },
+  {
+   "id": "ibl-sv",
+   "bank": "IBL Banca",
+   "product": "Svincolabile - interessi a scadenza",
+   "rates": {
+    "6m": 3.1,
+    "12m": 3.2,
+    "24m": 3.35
+   },
+   "kind": "ufficiale",
+   "source": "https://www.iblbanca.it/conto_vincolato.html",
+   "doc_date": "2026-12-19",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf"
+  },
+  {
+   "id": "cf-ns",
+   "bank": "Banca CF+",
+   "product": "Conto Deposito non svincolabile",
+   "rates": {
+    "av": 0.2,
+    "6m": 2.8,
+    "12m": 3.25,
+    "18m": 3.25,
+    "24m": 3.3,
+    "36m": 3.3,
+    "48m": 3.3,
+    "60m": 3.3
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
+   "doc_date": "2026-09-01",
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-24",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "cf-young-ns",
+   "bank": "Banca CF+",
+   "product": "Young non svincolabile",
+   "rates": {
+    "av": 0.2,
+    "6m": 2.9,
+    "12m": 3.25,
+    "18m": 3.25,
+    "24m": 3.3,
+    "36m": 3.3,
+    "48m": 3.3,
+    "60m": 3.3
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
+   "doc_date": "2026-09-01",
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-24",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "cf-sv",
+   "bank": "Banca CF+",
+   "product": "Conto Deposito svincolabile",
+   "rates": {
+    "av": 0.2,
+    "12m": 3.05,
+    "18m": 3.05,
+    "24m": 3.1,
+    "36m": 3.1,
+    "48m": 3.1,
+    "60m": 3.1
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-27-Conto-Deposito.pdf",
+   "doc_date": "2026-09-01",
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-24",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "cf-young-sv",
+   "bank": "Banca CF+",
+   "product": "Young svincolabile",
+   "rates": {
+    "av": 0.2,
+    "12m": 3.05,
+    "18m": 3.05,
+    "24m": 3.1,
+    "36m": 3.1,
+    "48m": 3.1,
+    "60m": 3.1
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancacfplus.it/wp-content/uploads/2026/09/Foglio-Informativo-n.-6-Conto-Dep.-Young.pdf",
+   "doc_date": "2026-09-01",
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-24",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "cherry-vinc",
+   "bank": "Cherry Bank",
+   "product": "Cherry Vincolato",
+   "rates": {
+    "6m": 4.0,
+    "12m": 4.05,
+    "18m": 4.05,
+    "24m": 4.1,
+    "36m": 4.1,
+    "48m": 4.2,
+    "60m": 4.35
+   },
+   "kind": "ufficiale",
+   "source": "https://www.cherrybank.it/wp-content/uploads/2026/11/M380-FIA-CV-ONLINE024_FoglioInformativo_CherryVincolato_20112026.pdf",
+   "doc_date": "2026-11-20",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "cherry-recall",
+   "bank": "Cherry Bank",
+   "product": "Cherry Box (libero) / Recall (preavviso 32gg)",
+   "rates": {
+    "av": 0.25,
+    "33g": 1.75
+   },
+   "kind": "ufficiale",
+   "source": "https://www.cherrybank.it/privati-e-famiglie/soluzioni-deposito/",
+   "doc_date": "2026-11-19",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "tyche",
+   "bank": "Tyche Bank",
+   "product": "ContoTe",
+   "rates": {
+    "av": 0.75,
+    "6m": 4.0,
+    "12m": 4.0,
+    "18m": 4.0,
+    "24m": 4.0,
+    "36m": 3.75,
+    "48m": 3.9,
+    "60m": 3.95
+   },
+   "kind": "ufficiale",
+   "source": "https://www.contote.it/",
+   "doc_date": "2026-11-17",
+   "notes": "Il foglio informativo ufficiale del 29/09/2026 riporta tassi più bassi (6m 3,20; 12m 3,50; 18m 3,60; 24m 3,65). Sostariffe al 16/12 conferma 12m al 4%. Tassi confermati sul sito contote.it il 16/12/2026.",
+   "on_cc": true,
+   "initial": true,
+   "fi_source": "https://www.facile.it/banche-finanziarie/contote.html",
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "tyche-flex",
+   "bank": "Tyche Bank",
+   "product": "ContoTe Deposito Flessibile (preavviso 32gg)",
+   "rates": {
+    "33g": 1.75
+   },
+   "kind": "ufficiale",
+   "source": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf",
+   "doc_date": "2026-11-17",
+   "notes": "Foglio informativo ed. 17/11/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (1,75% con BCE al 2,50%). Preavviso 32 giorni.",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "bancapiu",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Conto Deposito vincolato",
+   "rates": {
+    "av": 0.15,
+    "3m": 3.0,
+    "6m": 3.4,
+    "12m": 3.5,
+    "18m": 3.5,
+    "24m": 4.0,
+    "36m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+   "doc_date": "2026-12-21",
+   "notes": "Foglio informativo Conto deposito online del 21/12/2026: vincoli Sprint 3m, Flash 6m, Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; a vista = deposito libero 0,15%.",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "bancapiu-comfort",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Deposito Comfort (non vincolato, tassi crescenti)",
+   "rates": {
+    "av": 0.15,
+    "6m": 1.8,
+    "12m": 2.0,
+    "18m": 2.2,
+    "24m": 2.3,
+    "36m": 2.7,
+    "48m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+   "doc_date": "2026-12-21",
+   "notes": "Foglio informativo del 21/12/2026. Tasso a scalini per semestre (cedola semestrale): mesi 1-6 1,80%, 7-12 2,00%, 13-18 2,20%, 19-24 2,30%, 25-30 2,50%, 31-36 2,70%, 37-42 3,00%, 43-48 3,50%; in tabella il tasso del semestre che finisce a quella durata. Uscita anticipata: 0% sul semestre in corso.",
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "bancapiu-sv",
+   "bank": "Banca Più (ex Banca Privata Leasing)",
+   "product": "Depositi non vincolati (svincolabili)",
+   "rates": {
+    "12m": 2.45,
+    "18m": 2.4,
+    "24m": 2.4,
+    "36m": 2.35
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf",
+   "doc_date": "2026-12-21",
+   "notes": "Foglio informativo del 21/12/2026: depositi a tasso fisso non vincolati Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; in caso di svincolo il tasso diventa 0%.",
+   "on_cc": false,
+   "initial": false,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "extrabanca",
+   "bank": "Extrabanca",
+   "product": "Extraclick vincolato",
+   "rates": {
+    "3m": 3.5,
+    "6m": 3.8,
+    "9m": 3.8,
+    "12m": 3.8,
+    "18m": 3.9,
+    "24m": 3.7,
+    "36m": 3.8
+   },
+   "kind": "ufficiale",
+   "source": "https://www.extrabanca.com/privati-2/risparmio/extraclick/",
+   "doc_date": "2026-12-07",
+   "notes": "Esiste anche 4 mesi al 3,70%.",
+   "on_cc": false,
+   "auto_checked": "2026-12-25",
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "guber",
+   "bank": "Guber Banca",
+   "product": "Conto D102 Social",
+   "rates": {
+    "av": 0.1,
+    "12m": 4.0,
+    "18m": 4.1,
+    "24m": 4.1,
+    "36m": 4.1,
+    "48m": 3.8,
+    "60m": 3.8
+   },
+   "kind": "ufficiale",
+   "source": "https://guber.it/wp-content/uploads/2026/12/3_FI_DEP102SOCIAL_18.12.2026.pdf",
+   "doc_date": "2026-12-18",
+   "on_cc": false,
+   "initial": true,
+   "notes": "Foglio informativo Conto D102 Social aggiornato al 18/12/2026 (link di Roby dalla pagina deposito-102-social). Svincolo anticipato non ammesso; interessi semestrali posticipati; da 5.000 a 350.000 euro. Guber cambia il nome del PDF a ogni aggiornamento: il link nuovo è nella pagina del prodotto."
+  },
+  {
+   "id": "tinaba-prem",
+   "bank": "Tinaba (Banca Profilo)",
+   "product": "Premium",
+   "rates": {
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 3.5,
+    "18m": 2.55,
+    "24m": 2.55
+   },
+   "kind": "ufficiale",
+   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf",
+   "doc_date": "2026-12-09",
+   "notes": "Foglio informativo di dicembre 2026 dalla pagina Trasparenza Tinaba (Promozione tasso fisso + accredito stipendio).",
+   "on_cc": true,
+   "initial": true,
+   "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+   "offer": "Tassi della promozione validi per i vincoli fatti entro il 12/01/2027 (fino a esaurimento plafond); +0,50% sui vincoli a 6 e 12 mesi con accredito dello stipendio (entro il 12/03/2027).",
+   "auto_checked": "2026-12-26",
+   "promo": {
+    "6m": 3.5,
+    "12m": 4.0
+   },
+   "stale": "Il 2026-12-26 il controllo automatico non ha ritrovato: 12m, 24m, 3m, 6m, 18m, 6m"
+  },
+  {
+   "id": "tinaba-start",
+   "bank": "Tinaba (Banca Profilo)",
+   "product": "Start",
+   "rates": {
+    "3m": 3.0,
+    "6m": 2.5,
+    "12m": 3.0,
+    "18m": 2.0,
+    "24m": 2.0
+   },
+   "kind": "ufficiale",
+   "source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf",
+   "doc_date": "2026-12-09",
+   "notes": "Foglio informativo di dicembre 2026 dalla pagina Trasparenza Tinaba (Promozione tasso fisso + accredito stipendio).",
+   "on_cc": true,
+   "initial": true,
+   "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
+   "offer": "Tassi della promozione validi per i vincoli fatti entro il 12/01/2027 (fino a esaurimento plafond); +0,50% sui vincoli a 6 e 12 mesi con accredito dello stipendio (entro il 12/03/2027).",
+   "auto_checked": "2026-12-26",
+   "promo": {
+    "6m": 3.0,
+    "12m": 3.5
+   },
+   "stale": "Il 2026-12-26 il controllo automatico non ha ritrovato: 12m, 18m, 3m, 6m, 24m, 12m, 6m"
+  },
+  {
+   "id": "poste",
+   "bank": "Poste Italiane",
+   "product": "Deposito Supersmart Pensione (364gg)",
+   "rates": {
+    "12m": 3.25
+   },
+   "kind": "ufficiale",
+   "source": "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione",
+   "doc_date": "2026-11-13",
+   "notes": "Riservato a chi accredita la pensione INPS sul libretto.",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "rifugio",
+   "bank": "Mediocredito Trentino-Alto Adige",
+   "product": "Conto Rifugio",
+   "rates": {
+    "av": 2.5,
+    "6m": 3.25,
+    "12m": 3.6,
+    "18m": 3.6,
+    "24m": 3.6,
+    "36m": 3.6,
+    "48m": 3.6,
+    "60m": 3.6
+   },
+   "kind": "ufficiale",
+   "source": "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc",
+   "doc_date": "2026-12-21",
+   "notes": "Libero 2,50% fino al 31/03/2027, poi 1,00%.",
+   "offer": "Somme libere al 2,50% fino al 31/03/2027",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-24",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "mbpremier",
+   "bank": "Mediobanca Premier (ex CheBanca!)",
+   "product": "Conto Deposito (interessi anticipati)",
+   "rates": {
+    "av": 0.15,
+    "3m": 1.0,
+    "6m": 2.0,
+    "12m": 2.5
+   },
+   "promo": {
+    "12m": 4.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.mediobancapremier.com/public/conti/conto-deposito",
+   "doc_date": "2026-12-16",
+   "notes": "Promo 12m 4% su vincoli di nuova liquidità ≥ 20.000 € dal 1 al 31/12/2026.",
+   "offer": "12 mesi al 4% su nuova liquidità ≥ 20.000 € (dicembre 2026)",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "megliobanca",
+   "bank": "MeglioBanca",
+   "product": "Conto Deposito cedola unica",
+   "rates": {
+    "av": 1.99,
+    "3m": 3.0,
+    "6m": 3.0,
+    "12m": 2.9,
+    "18m": 2.8,
+    "24m": 2.8,
+    "36m": 2.8,
+    "48m": 2.8,
+    "60m": 2.8
+   },
+   "kind": "ufficiale",
+   "source": "https://www.megliobanca.it/prodotti/conto-deposito/",
+   "doc_date": "2026-12-16",
+   "on_cc": true,
+   "initial": true,
+   "fi_source": "https://www.sostariffe.it/conto-deposito/megliobanca/",
+   "notes": "Vincoli con cedola unica a scadenza, dalla pagina ufficiale (16/12/2026). A vista 1,99% da comparatore (Turbo Cash), da verificare.",
+   "auto_checked": "2026-12-25",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "sistema-ns",
+   "bank": "Banca Sistema",
+   "product": "SI conto! Deposito non svincolabile",
+   "rates": {
+    "av": 0.2,
+    "3m": 3.5,
+    "6m": 3.75,
+    "12m": 4.15,
+    "18m": 4.15,
+    "24m": 4.15,
+    "36m": 4.0,
+    "48m": 4.0,
+    "60m": 4.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
+   "doc_date": "2026-12-18",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "sistema-sv",
+   "bank": "Banca Sistema",
+   "product": "SI conto! Deposito svincolabile",
+   "rates": {
+    "av": 0.2,
+    "12m": 3.95,
+    "18m": 3.95,
+    "24m": 3.95,
+    "36m": 3.8,
+    "48m": 3.8,
+    "60m": 3.8
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
+   "doc_date": "2026-12-18",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "sistema-flex",
+   "bank": "Banca Sistema",
+   "product": "SI conto! Deposito Flessibile (preavviso 32gg)",
+   "rates": {
+    "33g": 1.0
+   },
+   "promo": {
+    "33g": 3.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancasistema.it/uploads/FI_Conto_Deposito_Consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf",
+   "doc_date": "2026-12-18",
+   "notes": "Tasso Deposito Libero 1% di base. Promo 3% fino al 31/12/2026 per chi apre il conto entro quella data; poi 3,50% dal 01/01 al 31/03/2027 e almeno 2,50% dal 01/04 al 30/06/2027 (foglio informativo del 18/12/2026).",
+   "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per chi apre il conto entro quella data, poi 3,50% dal 01/01 al 31/03/2027 e almeno 2,50% dal 01/04 al 30/06/2027.",
+   "on_cc": true,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "contoforte",
+   "bank": "BCC Financing (ex MedioCredito FVG)",
+   "product": "ContoForte",
+   "rates": {
+    "av": 0.1,
+    "3m": 2.2,
+    "6m": 2.5,
+    "12m": 2.75,
+    "18m": 2.75,
+    "24m": 2.75
+   },
+   "kind": "ufficiale",
+   "source": "https://www.contoforte.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252Fc%252Ff%252FD.4ed930e94b412e27fc74/P/BLOB%3AID%3D15/E/pdf?mode=inline",
+   "doc_date": "2026-10-30",
+   "notes": "Foglio informativo ContoForte del 30/10/2026 (link della banca su contoforte.it): 3 e 6 mesi con interessi anticipati, 12-24 mesi con interessi periodici o a scadenza (svincolo solo per quelli a scadenza, dopo 6 mesi, con penale).",
+   "on_cc": true,
+   "initial": true,
+   "promo": {
+    "av": 2.1
+   },
+   "offer": "Somme libere al 2,10% dal 30/10/2026 al 12/01/2027 (poi 0,10%).",
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "twist",
+   "bank": "Banca Valsabbina",
+   "product": "TWIST Time Deposit",
+   "rates": {
+    "3m": 2.5,
+    "6m": 2.75,
+    "12m": 3.0,
+    "18m": 2.9,
+    "24m": 2.9,
+    "36m": 3.6,
+    "48m": 2.9,
+    "60m": 2.9
+   },
+   "kind": "ufficiale",
+   "source": "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf",
+   "doc_date": "2026-11-17",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "igea",
+   "bank": "Igea Digital Bank",
+   "product": "ID Deposito",
+   "rates": {
+    "3m": 0.15,
+    "6m": 2.4,
+    "12m": 2.6,
+    "18m": 2.7,
+    "24m": 2.5,
+    "36m": 2.3
+   },
+   "kind": "ufficiale",
+   "source": "https://biae.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
+   "doc_date": "2026-05-12",
+   "notes": "Foglio informativo ID Deposito Consumatori, aggiornamento n. 16 con decorrenza 12/05/2026, dalla trasparenza indicata da Roby (biae.it); il simulatore sulla pagina prodotto mostra 3 mesi 0,15%, uguale al foglio. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m); minimo 10.000 euro.",
+   "on_cc": false,
+   "initial": true,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "vivi-extra",
+   "bank": "ViviBanca",
+   "product": "ViViConto Extra (non svincolabile)",
+   "rates": {
+    "6m": 4.0,
+    "12m": 4.15,
+    "18m": 4.3,
+    "24m": 4.1,
+    "36m": 4.0,
+    "48m": 4.0,
+    "60m": 3.0
+   },
+   "kind": "ufficiale",
+   "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
+   "doc_date": "2026-12-26",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf"
+  },
+  {
+   "id": "vivi-plus",
+   "bank": "ViviBanca",
+   "product": "ViViConto Plus (svincolabile)",
+   "rates": {
+    "6m": 1.0,
+    "12m": 1.25,
+    "18m": 1.5,
+    "24m": 1.75,
+    "36m": 2.0,
+    "48m": 2.25,
+    "60m": 2.5
+   },
+   "kind": "ufficiale",
+   "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
+   "doc_date": "2026-12-26",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf"
+  },
+  {
+   "id": "mcc-young",
+   "bank": "Mediocredito Centrale (Invitalia)",
+   "product": "MCC ONE Young (under 35)",
+   "rates": {
+    "12m": 2.5,
+    "18m": 2.6,
+    "24m": 2.7
+   },
+   "kind": "ufficiale",
+   "source": "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/",
+   "doc_date": null,
+   "notes": "La pagina non riporta una data di aggiornamento.",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "mcc",
+   "bank": "Mediocredito Centrale (Invitalia)",
+   "product": "MCC ONE",
+   "rates": {
+    "12m": 2.5,
+    "18m": 2.6,
+    "24m": 2.7
+   },
+   "kind": "ufficiale",
+   "source": "https://www.mcc.it/risparmio/conto-deposito-mcc-one/",
+   "doc_date": null,
+   "notes": "La pagina non riporta una data di aggiornamento.",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "promos",
+   "bank": "Banca Promos",
+   "product": "Conto Deposito Online 3",
+   "rates": {
+    "av": 0.0,
+    "6m": 1.5,
+    "12m": 2.5,
+    "18m": 2.7
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf",
+   "doc_date": "2026-08-05",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "cassinate",
+   "bank": "Banca Popolare del Cassinate",
+   "product": "ioinpiù vincolato",
+   "rates": {
+    "av": 0.75,
+    "6m": 4.0,
+    "12m": 2.5,
+    "24m": 2.0,
+    "36m": 2.0
+   },
+   "kind": "ufficiale",
+   "source": "https://bancapopolaredelcassinate.it/scarica-documento/21368/",
+   "doc_date": "2026-09-30",
+   "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato da Roby il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta).",
+   "on_cc": true,
+   "auto_checked": "2026-12-24",
+   "initial": true,
+   "promo": {
+    "12m": 4.5
+   },
+   "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca).",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "ing",
+   "bank": "ING",
+   "product": "Conto Arancio / Deposito Arancio",
+   "rates": {
+    "3m": 2.0,
+    "6m": 3.0,
+    "12m": 3.5
+   },
+   "promo": {
+    "av": 4.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.ing.it/includes/download/foglio_informativo_conto_arancio.pdf",
+   "doc_date": "2026-12-23",
+   "notes": "Vincoli 3, 6 e 12 mesi dal foglio informativo Conto Arancio sul sito ING (letto il 23/12/2026; tassi confermati anche da RT il 17/12). A vista: promo 4% per 12 mesi con accredito stipendio (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
+   "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "santander",
+   "bank": "Santander Consumer Bank",
+   "product": "IOscelgo",
+   "rates": {
+    "av": 1.0,
+    "6m": 2.7,
+    "12m": 2.8,
+    "24m": 2.9,
+    "36m": 3.1
+   },
+   "kind": "ufficiale",
+   "source": "https://www.santanderconsumer.it/conto-deposito-vincolato",
+   "doc_date": "2026-11-03",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "fi_source": "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf"
+  },
+  {
+   "id": "imprebanca",
+   "bank": "Imprebanca",
+   "product": "ibonline conto deposito",
+   "rates": {
+    "av": 0.0,
+    "3m": 2.2,
+    "6m": 2.25,
+    "12m": 2.3,
+    "24m": 2.3,
+    "36m": 2.4,
+    "48m": 2.4,
+    "60m": 2.5,
+    "33g": 2.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.ibonline.it/privati/contodeposito/",
+   "doc_date": "2026-12-25",
+   "notes": "Esiste anche 1 mese al 2,00%.",
+   "on_cc": true,
+   "auto_checked": "2026-12-25",
+   "initial": true,
+   "fi_source": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf",
+   "stale": "Fonte non raggiungibile il 2026-12-26"
+  },
+  {
+   "id": "macerata",
+   "bank": "Banca Macerata",
+   "product": "Conto IO Deposito Premium",
+   "rates": {
+    "av": 0.6,
+    "3m": 1.5,
+    "6m": 1.6,
+    "12m": 2.0,
+    "18m": 2.1,
+    "24m": 2.2,
+    "36m": 3.0,
+    "60m": 3.0
+   },
+   "promo": {
+    "av": 1.25
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancamacerata.it/media/UserFiles/ftp/CONTOIODEPOSITOCONSUMATORIPREMIUM.pdf",
+   "doc_date": "2026-09-10",
+   "notes": "A vista 1,25% per nuovi clienti fino al 31/12/2026.",
+   "offer": "Somme libere all'1,25% per nuovi clienti fino al 31/12/2026",
+   "on_cc": false,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "widiba",
+   "bank": "Banca Widiba (MPS)",
+   "product": "Linee Vincolate",
+   "rates": {
+    "av": 0.5,
+    "3m": 1.0,
+    "6m": 1.5,
+    "12m": 2.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.widiba.it/banca/pb_nw/pdfDocumentTemplate.action?print=true&struts.token.name=null&sezId=trasparenza&pageId=trasparenza&template=SALVADANAIO_FOGLIO_INFORMATIVO",
+   "doc_date": "2026-12-03",
+   "notes": "Foglio informativo Linea Libera e Linee Vincolate del 03/12/2026 dalla trasparenza Widiba (link di Roby). Svincolo anticipato consentito. A vista: il foglio indica 0,000% e 0,500% (pacchetti Classic ed Elite): in tabella 0,50%, solo con Elite.",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true,
+   "promo": {
+    "6m": 4.0
+   },
+   "offer": "Linea 4% a 6 mesi per i nuovi clienti che aprono il Conto Widiba dal 03/12/2026 al 13/01/2027 e aderiscono entro 30 giorni dall'apertura; da 5.000 a 1.000.000 euro per linea; esclusi clienti e dipendenti del Gruppo Montepaschi e chi ha già avuto promozioni Widiba per nuovi clienti."
+  },
+  {
+   "id": "finint",
+   "bank": "Banca Finint",
+   "product": "Time Deposit Nuova Raccolta (consumatori)",
+   "rates": {
+    "3m": 4.0,
+    "6m": 4.0,
+    "9m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancafinint.com/it/trasparenza/readfile.php?f=doc_totem/1%20-%20Prodotti%20propri/2%20-%20Depositi%20a%20risparmio/Time%20Deposit%20Nuova%20Raccolta%20-%20Consumatori.pdf",
+   "doc_date": "2026-10-14",
+   "notes": "Foglio informativo Time Deposit Nuova Raccolta Consumatori, versione del 14/10/2026: PDF scansionato, letto a occhio il 23/12/2026; l'estrazione automatica non può rileggerlo. Nel foglio il terzo vincolo è intitolato '12 Mesi' ma indica durata 9 mesi: in tabella a 9 mesi. Serve un conto corrente Finint; nessuna chiusura anticipata.",
+   "on_cc": false,
+   "initial": true,
+   "offer": "Tassi promozionali per nuovi clienti o nuova raccolta fino al 31/12/2026."
+  },
+  {
+   "id": "ca-new",
+   "bank": "Crédit Agricole Italia",
+   "product": "Conto Deposito - nuova liquidità",
+   "rates": {
+    "6m": 4.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
+   "doc_date": "2026-12-02",
+   "notes": "Promo su liquidità nuova da altre banche, plafond 300 mln €.",
+   "offer": "6 mesi al 4% su nuova liquidità (plafond 300 mln €)",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "ca-rinn",
+   "bank": "Crédit Agricole Italia",
+   "product": "Conto Deposito - rinnovi",
+   "rates": {
+    "6m": 2.0,
+    "9m": 2.25,
+    "12m": 2.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
+   "doc_date": "2026-12-02",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "bbva-dep",
+   "bank": "BBVA Italia",
+   "product": "Deposito Flessibile",
+   "rates": {
+    "6m": 2.8,
+    "12m": 3.1,
+    "24m": 3.4,
+    "36m": 3.6,
+    "48m": 3.7,
+    "60m": 3.8
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bbva.it/persone/prodotti/risparmio-e-investimenti/deposito-flessibile.html",
+   "doc_date": null,
+   "notes": "Pagina senza data.",
+   "on_cc": true,
+   "initial": true
+  },
+  {
+   "id": "bbva-cc",
+   "bank": "BBVA Italia",
+   "product": "Conto corrente remunerato",
+   "rates": {
+    "av": 0.65
+   },
+   "promo": {
+    "av": 4.25
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bbva.it/persone/prodotti/risparmio-e-investimenti/deposito-flessibile.html",
+   "doc_date": null,
+   "notes": "4,25% per i primi 6 mesi (nuovi conti entro 27/01/2027, fino a 200.000 €); poi 0,65% base, fino a 2,25% con condizioni.",
+   "offer": "Conto al 4,25% per 6 mesi per nuovi clienti (entro 27/01/2027)",
+   "on_cc": true,
+   "initial": true
+  },
+  {
+   "id": "findomestic",
+   "bank": "Findomestic",
+   "product": "Conto Deposito (libero)",
+   "rates": {
+    "av": 2.0
+   },
+   "promo": {
+    "av": 3.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.findomestic.it/conti-e-carte/conto-deposito",
+   "doc_date": "2026-10-06",
+   "notes": "Promo 3% su nuove somme fino al 30/12/2026; dal 01/01/2027 tasso 2,50%.",
+   "offer": "3% su nuove somme fino al 30/12/2026",
+   "on_cc": true,
+   "auto_checked": "2026-12-26",
+   "initial": true
+  },
+  {
+   "id": "fineco",
+   "bank": "FinecoBank",
+   "product": "CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg)",
+   "rates": {
+    "12m": 2.25,
+    "33g": 2.25
+   },
+   "kind": "ufficiale",
+   "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
+   "doc_date": "2026-12-23",
+   "notes": "Vincolo 12 mesi al 2% su nuova liquidità per correntisti con conto deposito attivo. Svincolo in qualsiasi momento: 2% con disponibilità dopo 32 giorni, 1% con disponibilità il giorno dopo. Iniziativa valida dal 22/09/2026 al 22/12/2026, prorogabile.",
+   "on_cc": true,
+   "initial": true,
+   "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)",
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "credem",
+   "bank": "Credem",
+   "product": "Conto Deposito Più",
+   "rates": {
+    "6m": 3.0,
+    "12m": 3.0
+   },
+   "promo": {
+    "6m": 4.25,
+    "12m": 3.5
+   },
+   "kind": "ufficiale",
+   "source": "https://www.credem.it/content/credem/it/privati-e-famiglie/investimenti-e-previdenza/investimenti/conto-deposito-piu.html",
+   "doc_date": null,
+   "notes": "6m 3% online per correntisti; 12m 3% con accredito stipendio. Offerte: 6m 4,25% nuovi clienti che investono almeno il 30% in fondi/polizze, 6m 4% con accredito stipendio, 12m 3,50% con PAC. Solo nuova liquidità, min 5.000 €.",
+   "offer": "6 mesi fino al 4,25% e 12 mesi al 3,50% per nuovi clienti con condizioni",
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "bper",
+   "bank": "BPER Banca",
+   "product": "Di Più (vincolato 182 giorni con prodotti finanziari)",
+   "rates": {
+    "6m": 3.6
+   },
+   "kind": "ufficiale",
+   "source": "http://www.bper.it/nuovatrasparenza/PartePrima/1.06.00%20Servizio%20di%20piu_gestito.pdf",
+   "doc_date": "2026-10-01",
+   "notes": "Foglio informativo \"Di Più\" deposito vincolato in abbinamento a prodotti finanziari, nuova raccolta, aggiornamento al 01/10/2026 (trasparenza BPER indicata da Roby): 3,60% lordo per 182 giorni, minimo 10.000 euro, abbinamento a fondi/Sicav/gestioni/assicurativi per almeno la stessa somma, commissione 15 euro per vincolo. La pagina prodotto cita anche una variante a 185 giorni senza abbinamento, non coperta da questo foglio.",
+   "offer": "Solo nuova liquidità e in abbinamento a prodotti finanziari per almeno pari importo; commissione di 15 euro per vincolo.",
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "etica",
+   "bank": "Banca Etica",
+   "product": "Time Deposit",
+   "rates": {
+    "12m": 1.7,
+    "24m": 1.9,
+    "36m": 1.95,
+    "48m": 1.95,
+    "60m": 2.0
+   },
+   "kind": "ufficiale",
+   "source": "https://www.bancaetica.it/prodotti/time-deposit/",
+   "doc_date": "2026-08-12",
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "caauto",
+   "bank": "CA Auto Bank",
+   "product": "Conto Deposito Tempo",
+   "rates": {
+    "av": 0.5,
+    "6m": 3.1,
+    "12m": 3.2,
+    "24m": 3.3,
+    "36m": 3.3,
+    "48m": 3.3,
+    "60m": 3.3
+   },
+   "kind": "ufficiale",
+   "source": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf",
+   "doc_date": "2026-12-16",
+   "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026 (link di Roby, uguale alla pagina conto-deposito). A vista 0,50% = Conto Deposito Libero (FI n. 01/2026 del 15/07/2026, persone fisiche). Non svincolabile; interessi trimestrali; minimo 1.000 euro.",
+   "on_cc": true,
+   "initial": false,
+   "promo": {
+    "6m": 3.3,
+    "12m": 3.8,
+    "24m": 3.9,
+    "36m": 3.9,
+    "48m": 3.8,
+    "60m": 3.8
+   },
+   "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "caauto-sv",
+   "bank": "CA Auto Bank",
+   "product": "Conto Deposito Tempo Svincolabile",
+   "rates": {
+    "6m": 0.6,
+    "12m": 0.6,
+    "24m": 0.6,
+    "36m": 0.6,
+    "48m": 0.6,
+    "60m": 0.6
+   },
+   "promo": {
+    "6m": 3.0,
+    "12m": 3.1,
+    "24m": 3.2,
+    "36m": 3.2,
+    "48m": 3.2,
+    "60m": 3.2
+   },
+   "kind": "ufficiale",
+   "source": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf",
+   "doc_date": "2026-12-16",
+   "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026. Svincolabile in ogni momento senza penale (in caso di svincolo tasso 0,50%); interessi trimestrali; minimo 1.000 euro.",
+   "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
+   "on_cc": true,
+   "initial": false,
+   "auto_checked": "2026-12-26"
+  },
+  {
+   "id": "webank",
+   "bank": "Webank (Banco BPM)",
+   "product": "Depositi vincolati in conto",
+   "rates": {},
+   "kind": "non trovato",
+   "source": "https://www.webank.it/wscmn/wbx/upload/box/foglio_informativo.pdf",
+   "doc_date": null,
+   "notes": "L'unico foglio trovato è del 2016: tassi attuali da verificare.",
+   "on_cc": true,
+   "initial": false
+  },
+  {
+   "id": "fideuramdirect",
+   "bank": "Fideuram Direct",
+   "product": "Deposito vincolato",
+   "rates": {},
+   "kind": "non trovato",
+   "source": "https://bankinggeek.com/it/conto-deposito-fideuram/",
+   "doc_date": null,
+   "notes": "Trovato solo Fideuram Cash Deposit (4 mesi 3,25%, promo scaduta il 30/09/2026) riservato ai clienti Fideuram.",
+   "on_cc": true,
+   "initial": false
+  }
+ ],
+ "universe": {
+  "source": "https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx",
+  "checked_on": "2026-12-21",
+  "confrontaconti": [
+   "Banca Aidexa",
+   "Banca Etica",
+   "Banca Progetto",
+   "Banca Sistema",
+   "Banca Widiba",
+   "BBVA",
+   "BCC Financing",
+   "BPER Banca",
+   "buddy Unicredit",
+   "CA Auto Bank",
+   "Cherry Bank",
+   "Credem",
+   "eToro",
+   "Fideuram Direct",
+   "Findomestic Banca",
+   "FinecoBank",
+   "Finom",
+   "Gruppo Bancario Crédit Agricole Italia",
+   "Hype",
+   "IBL Banca",
+   "ibonline (imprebanca)",
+   "ING",
+   "ioinBanca",
+   "Isybank",
+   "Klarna",
+   "Mediocredito Centrale",
+   "Mediocredito Trentino-Alto Adige",
+   "MeglioBanca",
+   "Revolut",
+   "Scalable Capital",
+   "Solution Bank",
+   "Tinaba con Banca Profilo",
+   "Tot",
+   "Trade Republic",
+   "Twist (Banca Valsabbina)",
+   "Tyche Bank",
+   "ViViBanca",
+   "Vivid Money",
+   "Webank"
+  ],
+  "excluded": [
+   "buddy Unicredit",
+   "eToro",
+   "Finom",
+   "Hype",
+   "Isybank",
+   "Klarna",
+   "Revolut",
+   "Scalable Capital",
+   "Tot",
+   "Trade Republic",
+   "Vivid Money"
+  ],
+  "excluded_note": "Presenti su ConfrontaConti ma senza un conto deposito vincolato tra i prodotti confrontati (conti correnti, carte, broker, conti business): esclusi finché non ne offrono uno.",
+  "rule": "Si considerano tutte le banche presenti su ConfrontaConti con un conto deposito. Una banca che esce da ConfrontaConti resta in tabella con i dati presi dal suo sito.",
+  "left": []
+ },
+ "auto_checked_on": "2026-12-26",
+ "last_run": {
+  "at": "2026-12-26T07:14",
+  "where": "GitHub",
+  "changes": 0,
+  "problems": 18
+ },
+ "excluded": [
+  {
+   "id": "webank",
+   "bank": "Webank (Banco BPM)",
+   "by": "Roby",
+   "date": "2026-12-23",
+   "why": "Tolta per scelta di Roby: non va più seguita né aggiunta di nuovo"
+  },
+  {
+   "id": "fideuramdirect",
+   "bank": "Fideuram Direct",
+   "by": "Roby",
+   "date": "2026-12-23",
+   "why": "Tolta per scelta di Roby: non va più seguita né aggiunta di nuovo"
+  }
+ ]
+}
