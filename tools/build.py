@@ -65,6 +65,18 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
             hist[f.stem] = snap
             prev = snap
     data["history"] = hist
+    # app Android: per i conti "da verificare" le ancore delle loro fonti, così il telefono prova a rileggerli da sé
+    st_f = data_dir / "scrape_state.json"
+    state = json.loads(st_f.read_text(encoding="utf-8")) if st_f.exists() else {}
+    stale = {p["id"] for p in data["products"] if p.get("stale")}
+    ph = []
+    for s in (sources or []):
+        ids = [i for i in s.get("products", []) if i in stale]
+        anc = (state.get(s["url"]) or {}).get("anchors") or {}
+        anc = {i: anc[i] for i in ids if anc.get(i)}
+        if anc:
+            ph.append({"url": s["url"], "bank": s.get("bank", ""), "type": s.get("type", ""), "anchors": anc})
+    data["phone_anchors"] = ph
     data["history_days"] = days
     logos = data_dir / "logos.json"
     if logos.exists():

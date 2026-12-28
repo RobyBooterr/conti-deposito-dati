@@ -521,8 +521,40 @@ document.querySelectorAll('.tabs button[data-v]').forEach(b=>b.addEventListener(
  const wk=new Date(new Date(NOW+'T12:00')-7*864e5).toISOString().slice(0,10);$('cfrom').value=[...days].reverse().find(d=>d<=wk)||firstSnap();$('cto').value='now';
  ['cfrom','cto'].forEach(i=>$(i).addEventListener('change',renderChg))}
 renderChg();renderOff();renderUni();
+// App Android: i conti "da verificare" perché GitHub non raggiunge il sito della banca li rilegge il telefono, con le stesse ancore
+// dell'estrazione (tools/anchors.py e fetchtext.py, rifatti qui uguali). Solo pagine web: i PDF restano "da verificare".
+const PH={PCT:/(?<![\d,.])(\d{1,2}(?:[,.]\d{1,3})?)\s*%/g,LAB:{av:/vista|libero|giacenz|liber[ao]|svincolabil/,'33g':/\b(33|30|31|32|35)\s*(gg|giorni)|\b1\s*mese/,'3m':/\b(3|tre)\s*mesi|\b(90|91|92)\s*(gg|giorni)/,'6m':/\b(6|sei)\s*mesi|\b(180|181|182|183)\s*(gg|giorni)/,'9m':/\b(9|nove)\s*mesi|\b(270|273)\s*(gg|giorni)/,'12m':/\b(12|dodici)\s*mesi|\b(1|un)\s*anno|\b(360|365|366)\s*(gg|giorni)/,'18m':/\b(18|diciotto)\s*mesi/,'24m':/\b(24|ventiquattro)\s*mesi|\b(2|due)\s*anni/,'36m':/\b(36|trentasei)\s*mesi|\b(3|tre)\s*anni/,'48m':/\b(48)\s*mesi|\b(4|quattro)\s*anni/,'60m':/\b(60|sessanta)\s*mesi|\b(5|cinque)\s*anni/}};
+function phUnescape(s){const x=document.createElement('textarea');x.innerHTML=s;return x.value}
+function phText(h){h=h.replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<(br|\/p|\/tr|\/li|\/h\d|\/div)[^>]*>/gi,'\n').replace(/<[^>]+>/g,' ');return phUnescape(h).replace(/[ \t]+/g,' ')}
+function phLines(text){const out=[];for(let ln of text.split(/\r\n|\r|\n|\v|\f|\x1c|\x1d|\x1e|\x85|\u2028|\u2029/)){ln=ln.replace(/\s+/g,' ').trim().replace(/(\d),\s(\d)/g,'$1,$2').replace(/(\d,\d)\s(\d)\s?%/g,'$1$2%');
+  if(/^(\d{1,2},\d{2,3}\s?){2,}$/.test(ln))ln=ln.split(/\s+/).filter(Boolean).map(x=>x+'%').join(' ');if(ln)out.push(ln)}return out}
+function phIndex(lines){const seen={},out=[];lines.forEach((ln,i)=>{const vals=[...ln.matchAll(PH.PCT)].map(m=>parseFloat(m[1].replace(',','.')));if(!vals.length)return;const c=ln.replace(PH.PCT,'§'),k=seen[c]||0;seen[c]=k+1;out.push([i,c,k,vals])});return out}
+function phScore(lines,i,col){const lab=PH.LAB[col];return lab.test(lines[i].toLowerCase())?3:lab.test(lines.slice(Math.max(0,i-2),i+3).join(' ').toLowerCase())?2:lab.test(lines.slice(Math.max(0,i-12),i).join(' ').toLowerCase())?1:0}
+function phApply(text,anchors){const lines=phLines(text),by=new Map(phIndex(lines).map(([i,c,k,v])=>[c+'\u0000'+k,[i,v]])),out={},lost=[];
+  for(const[pid,fields]of Object.entries(anchors))for(const[field,cols]of Object.entries(fields))for(const[col,a]of Object.entries(cols)){const h=by.get(a.ctx+'\u0000'+a.k);
+    if(!h||a.j>=h[1].length||phScore(lines,h[0],col)<(a.s||1)){lost.push(pid+'.'+field+'.'+col);continue}((out[pid]=out[pid]||{})[field]=out[pid][field]||{})[col]=h[1][a.j]}
+  return{out,lost}}
+function phFetch(url){return new Promise(res=>{const id='f'+Math.random().toString(36).slice(2);window.__phCb=window.__phCb||{};window.__phCb[id]=res;AndroidBridge.fetchUrl(id,url)})}
+window.onFetched=(id,ok,b64)=>{const r=(window.__phCb||{})[id];if(!r)return;delete window.__phCb[id];if(!ok)return r({err:b64});
+  const u=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));r({pdf:u[0]===0x25&&u[1]===0x50&&u[2]===0x44&&u[3]===0x46,text:new TextDecoder('utf-8').decode(u)})};
+async function phoneCheck(){if(!window.AndroidBridge||!AndroidBridge.fetchUrl)return'';let X=null;try{X=JSON.parse(AndroidBridge.getData()||'null')}catch(e){}X=X||JSON.parse(JSON.stringify(X));if(!Array.isArray(X.phone_anchors)||!X.phone_anchors.length)return'';
+  const today=new Date().toISOString().slice(0,10),okP=[],noP=new Set();
+  for(const s of X.phone_anchors){const ids=Object.keys(s.anchors).filter(id=>{const p=X.products.find(q=>q.id===id);return p&&p.stale});if(!ids.length)continue;
+    const r=await phFetch(s.url);if(r.err||r.pdf){ids.forEach(i=>noP.add(i));continue}
+    const{out,lost}=phApply(phText(r.text),s.anchors),miss=new Set(lost.map(x=>x.split('.')[0]));
+    for(const id of ids){const p=X.products.find(q=>q.id===id),v=out[id];if(miss.has(id)||!v){noP.add(id);continue}
+      let bad=false;for(const[f,cols]of Object.entries(v))for(const[c,x]of Object.entries(cols)){const o=(p[f]||{})[c];if(!(x>=0&&x<=10)||(o!=null&&Math.abs(x-o)>1.5))bad=true}
+      if(bad){noP.add(id);continue}for(const[f,cols]of Object.entries(v))p[f]=Object.assign({},p[f]||{},cols);
+      p.phone_read=today;p.stale_was=p.stale;delete p.stale;okP.push(id)}}
+  okP.forEach(i=>noP.delete(i));
+  if(okP.length){try{AndroidBridge.saveData(JSON.stringify(X))}catch(e){}}
+  const nm=id=>{const p=X.products.find(q=>q.id===id);return p?p.bank:id};
+  return(okP.length?' Riletti dal telefono: '+[...new Set(okP.map(nm))].join(', ')+'.':'')+(noP.size?' Ancora da verificare (il sito non risponde o è un PDF): '+[...new Set([...noP].map(nm))].join(', ')+'.':'')}
 if(window.AndroidBridge){const b=$('upd');b.hidden=false;b.addEventListener('click',()=>{$('copied').textContent='Scarico gli ultimi dati…';AndroidBridge.refresh()})}
-window.onRefreshDone=m=>{$('copied').textContent=m};
+window.onRefreshDone=async m=>{$('copied').textContent=m;if(!(window.AndroidBridge&&AndroidBridge.fetchUrl&&(D.phone_anchors||[]).length))return;
+  $('copied').textContent=m+' Rileggo dal telefono le banche da verificare…';let r='';try{r=await phoneCheck()}catch(e){r=' Lettura dal telefono non riuscita: '+(e.message||e)}
+  if(/Riletti/.test(r)){try{sessionStorage.setItem('phoneMsg',m+r)}catch(e){}location.reload();return}$('copied').textContent=m+r};
+try{const pm=sessionStorage.getItem('phoneMsg');if(pm){sessionStorage.removeItem('phoneMsg');setTimeout(()=>{$('copied').textContent=pm},300)}}catch(e){}
 const isVer=p=>{const o=ORIG.find(x=>x.id===p.id);return!!(o&&(o.stale||o.verify))};
 function needs(p){return!isVer(p)&&(p.kind==='non trovato'||p.kind==='manuale'||p.added_by_hand||!Object.keys(ORIG.find(x=>x.id===p.id)?.rates||{}).length)}
 const PF=new Set();// conti aperti con il pulsante ✎ della tabella, non ancora salvati
