@@ -72,6 +72,12 @@ Una durata che non ha colonna va aggiunta come colonna nuova (rates.json `column
 2. Per ogni banca apri la fonte (`source`). Se c'è un foglio informativo più recente, aggiorna
    `source`, `doc_date`, `rates` e `promo`. Se la fonte è nuova, aggiorna anche `tools/sources.json`
    (url, banca, id dei prodotti che contiene).
+   Per ogni conto controllato a mano sul sito (soprattutto quelli che GitHub non riesce a leggere: BBVA, Guber,
+   Cherry, Finint…) metti `"verified_on": "AAAA-MM-GG"`: lo script lo considera verificato per 8 giorni, poi
+   torna "da verificare" (un conto non riletto in automatico da più di 3 giorni va sempre da verificare).
+   Se il conto ha `da_controllare` (documento cambiato o valore rifiutato) e i tassi sono giusti, togli il campo.
+   Per una promozione, la data di fine va scritta nella nota `offer` ("fino al GG/MM/AAAA", "entro il …") o nel
+   campo `promo_fino`: passata la data lo script la toglie dalla tabella (`promo_scaduta`).
 3. Controlla l'elenco di Confronta Conti, alla ricerca di banche nuove o uscite.
 4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute. Regola di Roby (18/12/2026): se trovi una
    promozione, anche solo sulla pagina prodotto della banca, usala in tabella mettendo il tasso in `promo`

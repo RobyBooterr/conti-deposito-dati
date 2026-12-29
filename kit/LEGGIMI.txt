@@ -10,8 +10,8 @@ Prima volta
   3. Doppio clic su pianifica.bat (aggiornamento automatico ogni giorno alle 8:45;
      se l'avevi già creata con un altro orario, rilanciandolo la sostituisci).
 Ogni giorno
-  - Niente da copiare: apri Confronta_conti.html. Se i dati hanno più di un giorno, la pagina lo
-    segnala in alto.
+  - Niente da copiare: apri Confronta_conti.html. Se l'ultimo aggiornamento è di due o più giorni
+    fa, la pagina lo segnala in alto.
 Quando arriva un pacchetto nuovo
   - Copia il contenuto della cartella ContiDeposito dello zip sopra la tua cartella, sovrascrivendo i
     file; poi rilancia pianifica.bat una volta.
@@ -32,8 +32,9 @@ Cosa contiene
 estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simulatori, pagine
                    prodotto, fogli informativi) e aggiorna i dati. Nessuna AI, nessun servizio
                    esterno oltre ai siti delle banche, nessuna installazione.
-aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt. A mano mostra l'esito e apre la
-                   cartella con data.js selezionato (con "auto", usato dall'attività pianificata, no).
+aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt. A mano mostra l'esito e aspetta
+                   un tasto (se qualcosa non va apre log.txt); con "auto", usato dall'attività
+                   pianificata, si chiude da solo.
 pianifica.bat      Crea un'attività pianificata di Windows che lancia aggiorna.bat ogni giorno alle 8:45.
 Confronta_conti.html La pagina con tabella colorata, Variazioni, Offerte speciali, Banche considerate
                    ed Esporta Excel. Si apre con un browser: da questa cartella, da una cartella di rete
@@ -60,6 +61,9 @@ Come si usa
    data e ora in backup\. La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire
    la modifica: scegli questa cartella. Il vecchio manuali.js viene svuotato man mano nei file nuovi.
    Quando installi un pacchetto nuovo NON cancellare censire.js, verifiche.js, fonti.js e backup\.
+   Se più persone salvano, la pagina rilegge il file e ci aggiunge solo le proprie modifiche (per lo
+   stesso conto vale l'ultimo salvataggio). Se il file c'è ma in quel momento non si legge, la pagina
+   non salva e chiede di riprovare: non cancella mai i dati dei colleghi.
    Se Edge non riesce a scrivere nella cartella (per esempio per un blocco aziendale), la pagina
    scarica il file salvato (censire.js, verifiche.js o fonti.js) nella cartella Download: copialo a
    mano in questa cartella sostituendo quello vecchio, poi ricarica la pagina.
@@ -73,14 +77,16 @@ Come si usa
    Dal giro successivo estrazione.exe aggiunge le tue modifiche (fonti cambiate, aggiunte o tolte a mano) all'elenco aggiornato di sources.json, che arriva con ogni pacchetto; se fonti.js manca o
    è rovinato usa sources.json. La scheda dice se l'ultima estrazione ha usato le fonti modificate.
    Le schede Banche considerate, Da verificare, Da censire, Fonti e Controllo stanno nella sezione
-   "Utilities": il numero rosso sull'icona e' la somma dei conti da verificare e da censire.
+   "Utilities": il numero rosso sull'icona e' la somma dei conti da verificare, da censire e da
+   completare.
 8. Scheda "Controllo": carica un Excel con i tassi che hai rilevato a mano in una certa data
    (usa "Scarica il modello" o l'Excel esportato dalla Tabella) e la pagina mostra le differenze
    con i dati del programma di quel giorno. È solo un controllo: non cambia nessun dato.
 
 Per l'IT
 --------
-- Rete: estrazione.exe fa solo richieste HTTPS in uscita verso i siti delle banche elencati in
+- Rete: estrazione.exe fa solo richieste web in uscita (HTTPS; un paio di fogli informativi sono
+  ancora su http) verso i siti delle banche elencati in
   sources.json e in estrazione (simulatori) e verso l'elenco banche di ConfrontaConti. Usa il proxy di sistema di Windows o le variabili
   HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).
 - Nessun dato in uscita: non invia nulla, scarica solo pagine pubbliche.
@@ -88,9 +94,24 @@ Per l'IT
   da pianifica.bat ("Conti deposito - aggiornamento tassi", ogni giorno alle 8:45).
 - La pagina Confronta_conti.html è statica (HTML + JavaScript), non ha bisogno di un server applicativo.
   Il browser carica solo i caratteri Google Fonts da internet; se bloccati usa i caratteri di sistema.
+- Versione: il numero del pacchetto è nell'intestazione della pagina e in Utilities > Info.
+- File dati: si scrivono su un file temporaneo e poi si sostituiscono, così uno spegnimento a metà non
+  li rovina; se rates.json fosse comunque rovinato l'estrazione riparte dall'ultima fotografia buona.
 - Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
 
 Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.
+
+Controlli sui dati
+------------------
+- Un tasso fuori da 0-10% o che cambia di più di 1,5 punti in una volta non viene accettato.
+- Un conto non riletto in automatico da più di 3 giorni (o mai) va in "Da verificare", qualunque sia
+  il motivo (sito che blocca i programmi, fonte tolta, simulatore fermo).
+- Se un documento cambia e un tasso non si ritrova più dove stava, o un valore viene rifiutato, il
+  conto resta in "Da verificare" anche nei giorni dopo, finché qualcuno non lo conferma.
+- Promozioni: la data di fine si ricava dalla nota dell'offerta ("fino al...", "entro il...").
+  Quando è passata la promozione esce dalla tabella, dalle medie e dall'Excel e il conto va in "Da
+  verificare" finché la nota non viene aggiornata.
+- Esporta Excel e Copia CSV seguono i filtri della tabella; il CSV ha una colonna "Da verificare".
 
 Banche nuove e conti aggiunti a mano (senza IA)
 -----------------------------------------------
@@ -98,6 +119,10 @@ Banche nuove e conti aggiunti a mano (senza IA)
   Conto Rifugio, AideXa Cedola, Banca Progetto (Conto Progetto) e Banca Sistema l'estrazione impara da
   sola dove stanno i tassi nel codice del simulatore, partendo da quelli già noti, e li rilegge ogni
   giorno. Se la pagina non risponde o cambia valgono la pagina prodotto e il foglio informativo.
+- Codice delle pagine: lo stesso metodo vale per tutte le pagine dei conti, comprese quelle aggiunte
+  a mano. Ogni giorno l'estrazione impara dove stanno nel codice della pagina i tassi appena letti
+  (servono almeno due durate); se un giorno il testo non li ridà, li rilegge dal codice. Non vale
+  per i PDF.
 - Durate nuove: se una banca aggiunge una durata e la scrive come quelle già lette per lo stesso
   conto (stessa riga, cambia solo il numero dei mesi, es. "Vincolo 66 mesi 3,50%"), o se compare nel
   simulatore della banca, l'estrazione crea da sola la colonna e inserisce il tasso. Il conto resta in

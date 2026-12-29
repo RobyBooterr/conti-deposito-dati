@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prova del pacchetto Windows (usata da kit-windows.yml).
 prepara DIR: un conto aggiunto a mano con un link (censire.js) e una copia finta dell'elenco ConfrontaConti
-             con una banca in più, come se Roby l'avesse salvata dal browser.
+             con una banca in più, come se un utente l'avesse salvata dal browser.
 verifica DIR: l'estrazione deve aver riletto il conto a mano e messo la banca nuova in Da completare."""
 import json, sys
 from pathlib import Path

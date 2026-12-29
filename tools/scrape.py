@@ -7,7 +7,11 @@ Regole di prudenza:
 - un tasso che cambia di più di MAX_JUMP punti, o fuori 0-10%, non viene accettato;
 - se un dato non si riesce a rileggere il prodotto resta col valore dell'ultima verifica
   e viene marcato "da verificare" (campo stale), così l'app lo segnala;
-- dopo ogni giro le ancore vengono ricalcolate sul documento nuovo.
+- dopo ogni giro le ancore vengono ricalcolate sul documento nuovo;
+- un conto non riletto da più di OLD_AUTO giorni (o mai riletto) va "da verificare", qualunque sia il motivo;
+- se in un documento cambiato non si ritrova la posizione di un tasso, o un valore viene rifiutato, il conto resta
+  "da verificare" (campo da_controllare) finché qualcuno non lo conferma, anche se nei giri successivi tutto torna;
+- una promozione con la data di fine passata esce dalla tabella e dalle medie (campo promo_scaduta).
 Scrive data/last_run.md e, a ogni giro, la fotografia del giorno in data/history/ (serve al confronto tra date).
 """
 import datetime as dt
@@ -40,6 +44,8 @@ else:
 DATA = HERE.parent / "data" if not getattr(sys, "frozen", False) else HERE / "data"
 STATE = DATA / "scrape_state.json"
 MAX_JUMP = 1.5
+OLD_AUTO = 3     # giorni: un conto non riletto in automatico da più di tanto va in Da verificare
+OLD_HAND = 8     # giorni: lo stesso per un conto verificato a mano (controllo settimanale, campo verified_on)
 # dati che restano solo sul PC (conti aggiunti a mano già riletti, banche nuove di ConfrontaConti): fuori da data\,
 # così un pacchetto nuovo, che sostituisce data\, non li cancella
 LOCAL = HERE / "stato_pc.json" if getattr(sys, "frozen", False) else HERE.parent / "stato_locale.json"
@@ -53,7 +59,7 @@ def main() -> None:
         except (AttributeError, ValueError):
             pass
     today = dt.date.today().isoformat()
-    rates = json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
+    rates = load_rates()
     sources = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
     base_sources = sources
     sources, src_info = load_overrides(sources)
@@ -66,9 +72,23 @@ def main() -> None:
         sources = [{**s, "products": [p for p in s["products"] if p not in gone]} for s in sources]
         sources = [s for s in sources if s["products"]]
         print(f"Conti eliminati, non letti: {', '.join(sorted(gone))}")
-    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    state = {}
+    if STATE.exists():
+        try:
+            state = json.loads(STATE.read_text(encoding="utf-8"))
+        except ValueError:  # file rovinato (es. PC spento mentre scriveva): si ricalibra tutto da capo
+            print(f"ATTENZIONE: {STATE.name} rovinato, riparto dalle posizioni ricalcolate oggi")
     texts = {}
     P = {p["id"]: p for p in rates["products"]}
+    # gli avvisi calcolati a fine giro (durate nuove, avvisi da controllare, promozioni scadute, conti vecchi) si ricalcolano
+    # ogni volta: si riparte dall'avviso "di base" del giro precedente
+    for p in rates["products"]:
+        if "stale_base" in p:
+            b = p.pop("stale_base")
+            if b:
+                p["stale"] = b
+            else:
+                p.pop("stale", None)
     changes, problems = [], []
     local = {}
     try:
@@ -99,6 +119,10 @@ def main() -> None:
                     p["rates"] = p.get("rates") or r0
                     p["kind"] = "ufficiale"
 
+    def flag(p, key, msg):
+        """Avviso che resta finché qualcuno non conferma il conto (verifiche.js) dopo la data dell'avviso."""
+        p.setdefault("da_controllare", {}).setdefault(key, {"dal": today, "msg": msg})
+
     def accept(p, field, col, new, where):
         """Applica un tasso letto. -> "uguale", "cambiato" o "" (rifiutato perché anomalo)."""
         old = (p.get(field) or {}).get(col)
@@ -106,6 +130,8 @@ def main() -> None:
             return "uguale"
         if not (0 <= new <= 10) or (old is not None and abs(new - old) > MAX_JUMP):
             problems.append(f"{p['bank']} – {p['product']} {col}: letto {new} (prima {old}) da {where}, non accettato")
+            flag(p, f"rifiutato:{field}:{col}:{new}",
+                 f"il {dit(today)} la fonte riporta {fmt(new)}% a {lab(col)} (prima {fmt(old)}%): valore non accettato perché anomalo")
             return ""
         p.setdefault(field, {})[col] = new
         changes.append(f"{p['bank']} – {p['product']} {col}: {old} → {new} ({where})")
@@ -166,6 +192,8 @@ def main() -> None:
         for p in prods:
             for field, cols in vals.get(p["id"], {}).items():
                 done |= {(p["id"], field, c) for c in cols}
+            if vals.get(p["id"]):
+                p["auto_checked"] = today
         for pid, field, col, v in newd:
             p = P[pid]
             if col not in (p.get(field) or {}) and accept(p, field, col, v, "simulatore") == "cambiato":
@@ -205,7 +233,16 @@ def main() -> None:
                 if p["id"] in exp and p.get("source") != s["url"] and not st.get("anchors") else p for p in prods]
         prev = st.get("anchors") or calibrate(text, calp)[0]
         if sha != st.get("sha"):
-            vals, _ = apply(text, prev)
+            vals, gone_pos = apply(text, prev)
+            moved = {}
+            for k in gone_pos:  # documento cambiato e il tasso non è più dove stava: anche se lo si ritrova altrove, va guardato
+                pid, field, col = k.split(".")
+                if pid in P and (pid, field, col) not in done and pid not in covered:
+                    moved.setdefault(pid, []).append(lab(col) + (" in promozione" if field == "promo" else ""))
+            for pid, cols in moved.items():
+                flag(P[pid], f"posizione:{today}",
+                     f"il {dit(today)} il documento è cambiato e non si ritrova dove stava il tasso {', '.join(cols)}: "
+                     f"controlla che il valore in tabella sia ancora quello giusto, poi conferma")
             for p in prods:
                 for field in ("rates", "promo"):
                     for col, new in vals.get(p["id"], {}).get(field, {}).items():
@@ -251,6 +288,55 @@ def main() -> None:
                 print(f"Durata nuova: colonna {col} aggiunta alla tabella")
             changes.append(f"{p['bank']} – {p['product']} {col}: durata nuova, {v}% (riga \"{line[:90]}\")")
 
+    # 3) simulatori generici su TUTTE le pagine dei conti (anche quelle aggiunte a mano): ogni giorno il programma impara
+    #    dove stanno nel codice della pagina i tassi appena letti (servono almeno due durate note); se un giorno il testo
+    #    non li ridà, li rilegge dal codice con quei modelli. Non serve per i fogli informativi PDF.
+    for s in sources:
+        if s.get("type") != "pagina" and re.search(r"pdf", s["url"], re.I):
+            continue
+        prods = [P[i] for i in s["products"] if i in P and i not in gone and P[i].get("kind") == "ufficiale"]
+        if not prods:
+            continue
+        key = "simx:" + s["url"]
+        st = state.get(key, {})
+        try:
+            raw = fetch_raw(s["url"])
+        except Exception:
+            continue
+        # durate che oggi nessuna fonte ha riletto
+        want = {(p["id"], f, c) for p in prods for f in ("rates", "promo") for c in (p.get(f) or {}) if (p["id"], f, c) not in done}
+        if want and st.get("anchors"):
+            vals, _ = simgen.apply(raw, st["anchors"])
+            got = set()
+            for p in prods:
+                for field, cols in vals.get(p["id"], {}).items():
+                    for col, v in cols.items():
+                        if (p["id"], field, col) in want:
+                            r = accept(p, field, col, v, "codice della pagina")
+                            if r:
+                                got.add((p["id"], field, col))
+                                done.add((p["id"], field, col))
+                                if r == "cambiato":
+                                    p["doc_date"] = today
+            for p in prods:
+                mine = {(f, c) for i, f, c in got if i == p["id"]}
+                if not mine:
+                    continue
+                p["auto_checked"] = today
+                left = {(f, c) for i, f, c in want if i == p["id"]} - mine
+                if str(p.get("stale") or "").startswith(f"Il {today} il controllo automatico non ha ritrovato") and not left:
+                    p.pop("stale", None)  # il testo non li ridava, il codice della pagina sì
+                print(f"{p['bank']} – {p['product']}: {len(mine)} tassi riletti dal codice della pagina")
+        # modelli di oggi, partendo dai tassi appena confermati; si tengono quelli vecchi che oggi non si ritrovano
+        new = simgen.calibrate(raw, prods)
+        for pid, fs in (st.get("anchors") or {}).items():
+            for f, cs in fs.items():
+                for c, a in cs.items():
+                    new.setdefault(pid, {}).setdefault(f, {}).setdefault(c, a)
+        state[key] = {"anchors": new, "checked": today}
+
+    for p in rates["products"]:
+        p["stale_base"] = p.get("stale")
     # durate nuove: restano "da verificare" finché qualcuno non le conferma nella scheda Da verificare
     # (verifiche.js) o, nei dati di GitHub, finché il controllo del lunedì non toglie "nuove_durate"
     for p in rates["products"]:
@@ -272,7 +358,37 @@ def main() -> None:
         dd = "/".join(reversed(min(nd.values()).split("-")))
         msg = ("Durata nuova letta in automatico (" + ", ".join(f"{c[:-1]} mesi {str(val.get(c)).replace('.', ',')}%" for c in nd)
                + ", dal " + dd + "): controlla sul sito della banca e conferma")
-        p["stale"] = (p["stale"] + ". " + msg) if p.get("stale") and msg not in p["stale"] else msg
+        add_stale(p, msg)
+    for p in rates["products"]:
+        if p["id"] in gone:
+            continue
+        conf = str(((M.get(p["id"]) or {}).get("confirmed") or {}).get("date") or "")[:10]
+        # avvisi che restano finché qualcuno non conferma il conto dopo la loro data
+        dc = {k: v for k, v in (p.get("da_controllare") or {}).items() if not (conf and conf >= v["dal"])}
+        if dc:
+            p["da_controllare"] = dc
+            add_stale(p, "Da controllare: " + "; ".join(v["msg"] for v in dc.values()))
+        else:
+            p.pop("da_controllare", None)
+        # promozioni: data di fine dalla nota (o dal campo promo_fino); passata -> fuori da tabella e medie
+        end = p.get("promo_fino") or promo_end(p.get("offer") or "")
+        if p.get("promo") and end and end < today:
+            p["promo_scaduta"] = end
+            add_stale(p, f"Promozione scaduta il {dit(end)} ({p.get('offer') or ''}): tolta dalla tabella e dalle medie. "
+                         "Se è stata prorogata va aggiornata la nota con la nuova data")
+        else:
+            p.pop("promo_scaduta", None)
+            if end and end < today and p.get("offer"):
+                add_stale(p, f"L'offerta nella nota è scaduta il {dit(end)} ({p['offer']}): controlla se vale ancora")
+        # conti non riletti da troppi giorni, qualunque sia il motivo (sito che blocca, simulatore fermo, fonte tolta)
+        if p.get("kind") == "ufficiale":
+            last = max(str(p.get("auto_checked") or ""), "")
+            hand_ok = str(p.get("verified_on") or "")
+            age = lambda d: (dt.date.fromisoformat(today) - dt.date.fromisoformat(d)).days if d else 10 ** 6
+            if age(last) > OLD_AUTO and age(hand_ok) > OLD_HAND:
+                when = f"non riletti in automatico dal {dit(last)}" if last else "mai riletti in automatico"
+                extra_v = f" (ultima verifica a mano il {dit(hand_ok)})" if hand_ok else ""
+                add_stale(p, f"Tassi {when}{extra_v}: da ricontrollare sul sito della banca")
     # conti aggiunti a mano: quello che si è riletto resta sul PC anche quando arriva un pacchetto nuovo
     local["manuali"] = {i: {k: P[i].get(k) for k in ("rates", "promo", "doc_date", "stale", "auto_checked", "source")}
                         for i in hand if i in P}
@@ -281,7 +397,7 @@ def main() -> None:
     if getattr(sys, "frozen", False) or "--confrontaconti" in sys.argv:
         check_cc(rates, local, M, gone, today, problems)
     try:
-        LOCAL.write_text(json.dumps(local, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_safe(LOCAL, json.dumps(local, ensure_ascii=False, indent=1))
     except OSError as e:
         problems.append(f"Non riesco a scrivere {LOCAL.name}: {e}")
     rates["auto_checked_on"] = today
@@ -292,16 +408,16 @@ def main() -> None:
         rates["checked_on"] = today
     # fotografia di ogni giorno (l'ultimo giro della giornata sovrascrive): le Variazioni confrontano due date qualsiasi
     (DATA / "history").mkdir(exist_ok=True)
-    (DATA / "history" / f"{today}.json").write_text(json.dumps(rates, ensure_ascii=False, indent=1), encoding="utf-8")
-    (DATA / "rates.json").write_text(json.dumps(rates, ensure_ascii=False, indent=1), encoding="utf-8")
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_safe(DATA / "history" / f"{today}.json", json.dumps(rates, ensure_ascii=False, indent=1))
+    write_safe(DATA / "rates.json", json.dumps(rates, ensure_ascii=False, indent=1))
+    write_safe(STATE, json.dumps(state, ensure_ascii=False, indent=1))
     rep = [f"# Controllo automatico del {today}", "", f"## Variazioni ({len(changes)})", *[f"- {c}" for c in changes],
            "", f"## Da verificare ({len(problems)})", *[f"- {c}" for c in problems]]
     (DATA / "last_run.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("\n".join(rep))
     build(DATA, OUT, sources=base_sources, sources_info=src_info)
     log_run(f"OK - {len(changes)} variazioni, {len(problems)} da verificare, {len(texts)} fonti lette")
-    # il programma del PC non prepara più testi per chat di IA (Roby 29/12: deve essere del tutto indipendente).
+    # il programma del PC non prepara più testi per chat di IA (dal 29/12 deve essere del tutto indipendente).
     # Solo dal repository, a richiesta: python tools/scrape.py --settimanale
     if getattr(sys, "frozen", False):
         for f in (HERE / "controllo-settimanale.txt", DATA / "controllo-settimanale.txt"):
@@ -309,6 +425,67 @@ def main() -> None:
     elif "--settimanale" in sys.argv:
         n = write_prompt(DATA, rates, texts, sources, changes, problems, today)
         print(f"Preparato {DATA / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
+
+
+def write_safe(f: Path, txt: str) -> None:
+    """Scrive su un file temporaneo e poi lo sostituisce: un'interruzione a metà non lascia un file rovinato."""
+    tmp = f.with_name(f.name + ".tmp")
+    tmp.write_text(txt, encoding="utf-8")
+    os.replace(tmp, f)
+
+
+def load_rates() -> dict:
+    """rates.json; se è rovinato riparte dall'ultima fotografia leggibile in data/history."""
+    try:
+        return json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
+    except ValueError:
+        for f in sorted((DATA / "history").glob("*.json"), reverse=True):
+            try:
+                r = json.loads(f.read_text(encoding="utf-8"))
+                print(f"ATTENZIONE: rates.json rovinato, riparto dalla fotografia del {f.stem}")
+                return r
+            except ValueError:
+                continue
+        raise
+
+
+MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+
+
+def dit(d: str) -> str:
+    return "/".join(reversed(str(d)[:10].split("-"))) if d else "?"
+
+
+def fmt(v) -> str:
+    return "?" if v is None else f"{v:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def lab(col: str) -> str:
+    return {"av": "a vista", "33g": "33 giorni"}.get(col, col[:-1] + " mesi" if col.endswith("m") else col)
+
+
+def add_stale(p: dict, msg: str) -> None:
+    if not p.get("stale"):
+        p["stale"] = msg
+    elif msg not in p["stale"]:
+        p["stale"] = p["stale"].rstrip(". ") + ". " + msg
+
+
+def promo_end(offer: str) -> str:
+    """Data di fine di una promozione scritta nella nota: la prima data che non segue "dal" ("fino al 31/12/2026",
+    "entro il 12/01/2027", "dal 01/12/2026 al 30/06/2027" -> 30/06/2027); "(dicembre 2026)" -> fine mese. "" se non c'è."""
+    for m in re.finditer(r"(\d{1,2})/(\d{1,2})/(\d{4})", offer):
+        if re.search(r"\bdal(?:l')?\s*$", offer[max(0, m.start() - 6):m.start()], re.I):
+            continue
+        try:
+            return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+        except ValueError:
+            continue
+    m = re.search(r"\b(" + "|".join(MESI) + r")\s+(\d{4})\b", offer, re.I)
+    if m:
+        y, mo = int(m.group(2)), MESI.index(m.group(1).lower()) + 1
+        return (dt.date(y + mo // 12, mo % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
+    return ""
 
 
 def fkey(x: dict) -> str:
@@ -402,6 +579,8 @@ def add_hand(rates: dict, P: dict, M: dict, local: dict, gone: set, sources: lis
                  "doc_date": c.get("doc_date") or m.get("date") or today, "on_cc": False, "initial": False}
             if c.get("stale"):
                 p["stale"] = c["stale"]
+            if c.get("auto_checked"):
+                p["auto_checked"] = c["auto_checked"]
             if c.get("source") and c["source"] != url:  # link cambiato: si riparte dai tassi inseriti a mano
                 p["rates"], p["promo"] = dict(r0 or p["rates"]), {}
             rates["products"].append(p)

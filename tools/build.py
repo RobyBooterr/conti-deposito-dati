@@ -34,6 +34,15 @@ def load(rates_path: Path, manual_path: Path) -> dict:
     return data
 
 
+def version(where: Path) -> str:
+    """Versione del pacchetto: file VERSIONE accanto a data.json/estrazione.exe (lo scrive make_kit.py)."""
+    for d in (where, HERE):
+        f = d / "VERSIONE"
+        if f.exists():
+            return f.read_text(encoding="utf-8").strip()
+    return ""
+
+
 def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = None) -> None:
     """Scrive data.json (per l'app) e data.js (per la pagina aperta da una cartella, anche senza server)."""
     data = load(data_dir / "rates.json", data_dir / "manual.json")
@@ -42,6 +51,11 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     if sources_info:
         gone |= {x["id"] for x in sources_info.get("removed", []) if isinstance(x, dict) and x.get("id")}
     data["products"] = [p for p in data["products"] if p["id"] not in gone]
+    # promozione scaduta (scrape.py, campo promo_scaduta): fuori da tabella, medie ed Excel; resta visibile solo nella nota
+    for p in data["products"]:
+        p.pop("stale_base", None)
+        if p.get("promo_scaduta") and p.get("promo"):
+            p["promo_old"] = p.pop("promo")
     if sources is None:  # elenco originale delle fonti, mostrato nella scheda "Fonti"
         for f in (HERE / "sources.json", out.parent / "sources.json"):
             if f.exists():
@@ -59,8 +73,12 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     # (un giorno senza fotografia propria vale come l'ultima fotografia precedente), più l'elenco di tutti i giorni
     hist, days, prev = {}, [], None
     for f in sorted((data_dir / "history").glob("*.json")):
-        h = json.loads(f.read_text(encoding="utf-8"))
-        snap = [{**{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x},
+        try:
+            h = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:  # fotografia rovinata: si salta
+            print(f"ATTENZIONE: fotografia {f.name} illeggibile, saltata")
+            continue
+        snap = [{**{k: x[k] for k in ("id", "bank", "product", "rates", "promo", "offer") if k in x and not (k == "promo" and x.get("promo_scaduta"))},
                  **({"dv": 1} if x.get("stale") or x.get("verify") else {})} for x in h["products"] if x["id"] not in gone]
         days.append(f.stem)
         if snap != prev:
@@ -85,9 +103,12 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     logos = data_dir / "logos.json"
     if logos.exists():
         data["logos"] = json.loads(logos.read_text(encoding="utf-8"))
+    data["version"] = version(out.parent)
     txt = json.dumps(data, ensure_ascii=False)
-    out.write_text(txt, encoding="utf-8")
-    out.with_name("data.js").write_text("window.CONTI_DATA=" + txt.replace("</", "<\\/") + ";\n", encoding="utf-8")
+    for f, t in ((out, txt), (out.with_name("data.js"), "window.CONTI_DATA=" + txt.replace("</", "<\\/") + ";\n")):
+        tmp = f.with_name(f.name + ".tmp")  # file temporaneo e poi sostituzione: mai un data.js a metà
+        tmp.write_text(t, encoding="utf-8")
+        tmp.replace(f)
     print(f"Scritto {out} con {len(data['products'])} prodotti")
 
 

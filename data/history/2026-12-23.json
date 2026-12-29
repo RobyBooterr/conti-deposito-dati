@@ -59,7 +59,7 @@
    "kind": "ufficiale",
    "source": "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf",
    "doc_date": "2026-10-01",
-   "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link di Roby, 23/12/2026). Vincolo senza svincolo anticipato; interessi trimestrali posticipati; da 5.000 euro. A vista = conto Key 0,25%.",
+   "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link indicato a mano, 23/12/2026). Vincolo senza svincolo anticipato; interessi trimestrali posticipati; da 5.000 euro. A vista = conto Key 0,25%.",
    "on_cc": true,
    "initial": true,
    "auto_checked": "2026-12-23"
@@ -81,7 +81,7 @@
    "kind": "ufficiale",
    "source": "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf",
    "doc_date": "2026-10-01",
-   "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link di Roby, 23/12/2026). Svincolo anticipato solo per l'intero importo, con tasso dimezzato.",
+   "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link indicato a mano, 23/12/2026). Svincolo anticipato solo per l'intero importo, con tasso dimezzato.",
    "on_cc": true,
    "initial": true,
    "auto_checked": "2026-12-23"
@@ -128,7 +128,7 @@
    "promo": {
     "av": 2.0
    },
-   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato da Roby), non presente nel foglio informativo dell'08/10/2026.",
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato a mano), non presente nel foglio informativo dell'08/10/2026.",
    "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
@@ -177,7 +177,7 @@
    "promo": {
     "av": 2.0
    },
-   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato da Roby), non presente nel foglio informativo dell'08/10/2026.",
+   "notes": "A vista: 2,00% promozionale sul conto corrente illimity Premium per nuove aperture o passaggi a Premium, fino al 01/02/2027 (poi 0,50%), FI conto Classic e Premium 07/08/2026. 9 mesi: dal simulatore sul sito illimity.bancaifis.it (16/12/2026, segnalato a mano), non presente nel foglio informativo dell'08/10/2026.",
    "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf"
   },
@@ -691,7 +691,7 @@
    "doc_date": "2026-12-18",
    "on_cc": false,
    "initial": true,
-   "notes": "Foglio informativo Conto D102 Social aggiornato al 18/12/2026 (link di Roby dalla pagina deposito-102-social). Svincolo anticipato non ammesso; interessi semestrali posticipati; da 5.000 a 350.000 euro. Guber cambia il nome del PDF a ogni aggiornamento: il link nuovo è nella pagina del prodotto."
+   "notes": "Foglio informativo Conto D102 Social aggiornato al 18/12/2026 (link indicato a mano dalla pagina deposito-102-social). Svincolo anticipato non ammesso; interessi semestrali posticipati; da 5.000 a 350.000 euro. Guber cambia il nome del PDF a ogni aggiornamento: il link nuovo è nella pagina del prodotto."
   },
   {
    "id": "tinaba-prem",
@@ -951,7 +951,7 @@
    "kind": "ufficiale",
    "source": "https://biae.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
    "doc_date": "2026-05-12",
-   "notes": "Foglio informativo ID Deposito Consumatori, aggiornamento n. 16 con decorrenza 12/05/2026, dalla trasparenza indicata da Roby (biae.it); il simulatore sulla pagina prodotto mostra 3 mesi 0,15%, uguale al foglio. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m); minimo 10.000 euro.",
+   "notes": "Foglio informativo ID Deposito Consumatori, aggiornamento n. 16 con decorrenza 12/05/2026, dalla trasparenza indicata a mano (biae.it); il simulatore sulla pagina prodotto mostra 3 mesi 0,15%, uguale al foglio. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m); minimo 10.000 euro.",
    "on_cc": false,
    "initial": true,
    "auto_checked": "2026-12-23"
@@ -1063,7 +1063,7 @@
    "kind": "ufficiale",
    "source": "https://bancapopolaredelcassinate.it/scarica-documento/21368/",
    "doc_date": "2026-09-30",
-   "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato da Roby il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta).",
+   "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato a mano il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta).",
    "on_cc": true,
    "auto_checked": "2026-12-23",
    "initial": true,
@@ -1176,7 +1176,7 @@
    "kind": "ufficiale",
    "source": "https://www.widiba.it/banca/pb_nw/pdfDocumentTemplate.action?print=true&struts.token.name=null&sezId=trasparenza&pageId=trasparenza&template=SALVADANAIO_FOGLIO_INFORMATIVO",
    "doc_date": "2026-12-03",
-   "notes": "Foglio informativo Linea Libera e Linee Vincolate del 03/12/2026 dalla trasparenza Widiba (link di Roby). Svincolo anticipato consentito. A vista: il foglio indica 0,000% e 0,500% (pacchetti Classic ed Elite): in tabella 0,50%, solo con Elite.",
+   "notes": "Foglio informativo Linea Libera e Linee Vincolate del 03/12/2026 dalla trasparenza Widiba (link indicato a mano). Svincolo anticipato consentito. A vista: il foglio indica 0,000% e 0,500% (pacchetti Classic ed Elite): in tabella 0,50%, solo con Elite.",
    "on_cc": true,
    "auto_checked": "2026-12-23",
    "initial": true,
@@ -1338,7 +1338,7 @@
    "kind": "ufficiale",
    "source": "http://www.bper.it/nuovatrasparenza/PartePrima/1.06.00%20Servizio%20di%20piu_gestito.pdf",
    "doc_date": "2026-10-01",
-   "notes": "Foglio informativo \"Di Più\" deposito vincolato in abbinamento a prodotti finanziari, nuova raccolta, aggiornamento al 01/10/2026 (trasparenza BPER indicata da Roby): 3,60% lordo per 182 giorni, minimo 10.000 euro, abbinamento a fondi/Sicav/gestioni/assicurativi per almeno la stessa somma, commissione 15 euro per vincolo. La pagina prodotto cita anche una variante a 185 giorni senza abbinamento, non coperta da questo foglio.",
+   "notes": "Foglio informativo \"Di Più\" deposito vincolato in abbinamento a prodotti finanziari, nuova raccolta, aggiornamento al 01/10/2026 (trasparenza BPER indicata a mano): 3,60% lordo per 182 giorni, minimo 10.000 euro, abbinamento a fondi/Sicav/gestioni/assicurativi per almeno la stessa somma, commissione 15 euro per vincolo. La pagina prodotto cita anche una variante a 185 giorni senza abbinamento, non coperta da questo foglio.",
    "offer": "Solo nuova liquidità e in abbinamento a prodotti finanziari per almeno pari importo; commissione di 15 euro per vincolo.",
    "on_cc": true,
    "initial": false,
@@ -1378,7 +1378,7 @@
    "kind": "ufficiale",
    "source": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/12/Foglio-informativo-unificato_Prod_16_12_26.pdf",
    "doc_date": "2026-12-16",
-   "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026 (link di Roby, uguale alla pagina conto-deposito). A vista 0,50% = Conto Deposito Libero (FI n. 01/2026 del 15/07/2026, persone fisiche). Non svincolabile; interessi trimestrali; minimo 1.000 euro.",
+   "notes": "Foglio informativo TEMPO e TEMPO SVINCOLABILE n. 12/2026 del 16/12/2026 (link indicato a mano, uguale alla pagina conto-deposito). A vista 0,50% = Conto Deposito Libero (FI n. 01/2026 del 15/07/2026, persone fisiche). Non svincolabile; interessi trimestrali; minimo 1.000 euro.",
    "on_cc": true,
    "initial": false,
    "promo": {
@@ -1520,16 +1520,16 @@
   {
    "id": "webank",
    "bank": "Webank (Banco BPM)",
-   "by": "Roby",
+   "by": "a mano",
    "date": "2026-12-23",
-   "why": "Tolta per scelta di Roby: non va più seguita né aggiunta di nuovo"
+   "why": "Tolta per scelta interna: non va più seguita né aggiunta di nuovo"
   },
   {
    "id": "fideuramdirect",
    "bank": "Fideuram Direct",
-   "by": "Roby",
+   "by": "a mano",
    "date": "2026-12-23",
-   "why": "Tolta per scelta di Roby: non va più seguita né aggiunta di nuovo"
+   "why": "Tolta per scelta interna: non va più seguita né aggiunta di nuovo"
   }
  ]
 }

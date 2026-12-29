@@ -26,7 +26,21 @@ def fetch_text(url: str, tries: int = 3) -> str:
     return text_of(r.content, r.content[:5] == b"%PDF-")
 
 
+_CACHE = {}  # un indirizzo si scarica una sola volta per giro (testo e codice della stessa pagina)
+
+
 def _get(url: str, tries: int):
+    if url not in _CACHE:
+        try:
+            _CACHE[url] = _download(url, tries)
+        except Exception as e:  # anche l'errore: una pagina che non risponde non si riprova nello stesso giro
+            _CACHE[url] = e
+    if isinstance(_CACHE[url], Exception):
+        raise _CACHE[url]
+    return _CACHE[url]
+
+
+def _download(url: str, tries: int):
     for n in range(tries):  # i siti delle banche a volte non rispondono al primo colpo
         try:
             r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "it-IT,it"}, timeout=45)

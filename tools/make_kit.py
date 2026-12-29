@@ -30,6 +30,9 @@ for f in ("last_run.md", "controllo-settimanale.txt"):
     (OUT / "data" / f).unlink(missing_ok=True)
 shutil.copy(HERE / "sources.json", OUT / "sources.json")
 shutil.copy(HERE / "fonti_superate.json", OUT / "fonti_superate.json")
+# numero di versione mostrato nella pagina (Info e piè di pagina): data del pacchetto + commit
+import datetime as dt, os  # noqa: E401,E402
+(OUT / "VERSIONE").write_text(dt.date.today().strftime("%Y.%m.%d") + "-" + (os.environ.get("GITHUB_SHA") or "locale")[:7] + "\n", encoding="utf-8")
 sys.path.insert(0, str(HERE))
 from build import build  # noqa: E402
 build(OUT / "data", OUT / "data.json")

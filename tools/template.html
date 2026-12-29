@@ -251,7 +251,8 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <li><b>Statistiche</b>: il riferimento contro un campione di banche (posizione, distanza dalla mediana e dal migliore, andamento nel tempo).</li>
 <li><b>Offerte speciali</b>: promozioni in corso con condizioni e scadenze.</li>
 <li><b>Utilities</b>: Banche considerate (perché una banca c'è o no), Da verificare (dati letti da confermare o correggere), Da censire (conti senza dati, inserimento a mano), Da completare (banche nuove di ConfrontaConti e conti a mano senza link), Fonti (indirizzi letti dall'estrazione), Controllo (confronto con un tuo Excel) e questa pagina. Il numero rosso su Utilities somma i conti da verificare, da censire e da completare.</li>
-<li><b>Esporta Excel</b> e <b>Copia CSV</b> salvano la tabella come la vedi, con i filtri dei Comandi.</li>
+<li><b>Esporta Excel</b> e <b>Copia CSV</b> salvano la tabella come la vedi, con i filtri dei Comandi; con le promozioni incluse il valore promozionale ha l'asterisco (*). Nel CSV una colonna dice se il conto è da verificare. Titolo e nome del file portano la data dell'ultimo controllo.</li>
+<li>Le colonne si ordinano con un clic sull'intestazione, oppure da tastiera (Tab fino alla colonna, poi Invio).</li>
 </ul>
 
 <h3>2. Aggiornamento</h3>
@@ -263,25 +264,29 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <li>Apri Confronta_conti.html con Edge o Chrome. Ogni giorno non c'è niente da copiare: basta aprire la pagina.</li>
 </ol>
 <ul>
-<li><b>Sul PC (pacchetto Windows)</b>: doppio clic su <b>aggiorna.bat</b> lancia estrazione.exe (1-8 minuti) e scrive l'esito in log.txt; poi basta ricaricare la pagina. <b>pianifica.bat</b> crea un'attività di Windows che lo fa ogni giorno alle 8:45. Se più PC lo lanciano insieme, il secondo si ferma da solo (file aggiorna.lock) senza toccare i dati.</li>
+<li><b>Sul PC (pacchetto Windows)</b>: doppio clic su <b>aggiorna.bat</b> lancia estrazione.exe (1-3 minuti) e scrive l'esito in log.txt; poi basta ricaricare la pagina. <b>pianifica.bat</b> crea un'attività di Windows che lo fa ogni giorno alle 8:45. Se più PC lo lanciano insieme, il secondo si ferma da solo (file aggiorna.lock) senza toccare i dati.</li>
 <li><b>Ogni giorno su GitHub</b> lo stesso programma gira alle 6:17 (ora italiana) e prepara i dati <span class="apponly">per l'app del telefono e </span>per la versione web.</li>
 <li class="apponly"><b>App Android</b>: il pulsante "Aggiorna dati" scarica i dati di GitHub e prova a rileggere dal telefono le banche che GitHub non raggiunge (solo pagine, non PDF).</li>
 <li><b>Pacchetto nuovo</b>: si copia il contenuto della cartella ContiDeposito dello zip sopra quella esistente. Lo zip non contiene i dati a mano, quindi non li sovrascrive. Non vanno mai cancellati censire.js, verifiche.js, fonti.js, manuali.js, stato_pc.json e la cartella backup\.</li>
 <li>Dopo un pacchetto nuovo rilancia pianifica.bat una volta.</li>
 <li>Se avevi le due cartelle locale\ e server\ delle versioni precedenti: copia il <b>contenuto</b> della cartella ContiDeposito dello zip (non la cartella stessa) nella cartella di rete di prima, quella con censire.js, verifiche.js, fonti.js e backup\, sovrascrivendo i file con lo stesso nome. Se in locale\ c'è un data\manual.json copia anche quello, e tieni la vecchia cartella locale\ finché non hai verificato che tutto funziona.</li>
-<li>aggiorna.bat lanciato a mano mostra l'esito e apre la cartella con data.js selezionato; lanciato dall'attività pianificata no.</li>
-<li>Se i dati hanno più di un giorno, in alto compare un avviso arancione.</li>
+<li>aggiorna.bat lanciato a mano mostra l'esito e aspetta un tasto prima di chiudersi; se qualcosa non va apre log.txt. Lanciato dall'attività pianificata si chiude da solo.</li>
+<li>Se l'ultimo aggiornamento è di due o più giorni fa, in alto compare un avviso arancione.</li>
+<li>Il numero di versione del pacchetto è in fondo all'intestazione (accanto alla data dei dati) e in cima a questa scheda: serve quando si chiede assistenza.</li>
 </ul>
 
 <h3>3. Come vengono letti i tassi</h3>
 <ol>
 <li><b>Da dove, in ordine</b>: prima i simulatori sui siti delle banche (con regole scritte apposta per illimity, Banca Ifis Rendimax, ibonline e ViviBanca; imparati da soli per Conto Rifugio, AideXa, Banca Progetto e Banca Sistema), poi le pagine prodotto, poi i fogli informativi (quasi sempre PDF, presi dalla pagina Trasparenza della banca). Se una fonte dà tutti i tassi di un conto, le successive non si usano per quel conto. Il foglio informativo vale sempre più di un comparatore.</li>
+<li><b>Codice delle pagine</b>: lo stesso metodo dei simulatori generici (sotto) vale per tutte le pagine dei conti, comprese quelle aggiunte a mano: ogni giorno il programma impara dove stanno nel codice della pagina i tassi appena letti (servono almeno due durate) e, se un giorno il testo non li ridà (per esempio perché la banca li mostra solo dopo il caricamento), li rilegge dal codice. Non vale per i PDF.</li>
 <li><b>Simulatori senza regole apposta</b>: per Conto Rifugio, AideXa (X Risparmio Cedola), Banca Progetto (Conto Progetto) e Banca Sistema il programma impara da solo dove stanno i tassi nel codice del simulatore: cerca i tassi che già conosce (dal foglio informativo) con accanto il numero dei mesi, ricava il modello del pezzo di codice (per esempio <i>data-months="12" data-tax="3.60"</i>) e lo usa ogni giorno. Un modello vale solo se ridà esattamente i tassi noti per almeno due durate; lo stesso modello con un altro numero di mesi è una durata nuova. Se la pagina non risponde o cambia, valgono le altre fonti. Non funziona con i simulatori che chiedono i tassi al sito solo dopo una scelta dell'utente (ContoForte, ING, Twist, Conto Key): lì valgono pagina e foglio informativo.</li>
 <li><b>Come scarica</b>: si presenta come un normale browser e riprova fino a 3 volte se il sito non risponde. Trasforma pagina o PDF in righe di testo. I PDF scansionati (immagini) non si leggono.</li>
 <li><b>Le ancore</b>: per ogni tasso già verificato memorizza dove sta, per esempio "il 12 mesi di questo conto è la 2ª percentuale della riga <i>Vincolo 12 mesi § §</i>". Al giro dopo cerca la stessa riga e legge il numero in quella posizione, anche se è cambiato, e controlla che accanto ci sia ancora la durata (es. "12 mesi" o "365 giorni"). Dopo ogni lettura le ancore si ricalcolano.</li>
 <li><b>I controlli</b>: un tasso fuori da 0-10% o che cambia di più di 1,5 punti in una volta non viene accettato. Se il sito non risponde o un tasso non si ritrova, resta l'ultimo valore noto e il conto va in <b>Da verificare</b>. Nessun numero viene inventato.</li>
+<li><b>Conti non riletti</b>: un conto che non viene riletto in automatico da più di 3 giorni, o che non lo è mai stato, va in <b>Da verificare</b> qualunque sia il motivo (sito che blocca i programmi, fonte tolta, simulatore fermo), con la data dell'ultima lettura. Così un tasso vecchio non compare mai come buono.</li>
+<li><b>Avvisi che restano</b>: se un documento cambia e un tasso non si ritrova più nel punto in cui stava, o se un valore letto viene rifiutato perché anomalo, il conto resta in Da verificare anche nei giorni successivi, finché qualcuno non controlla e conferma nella scheda Da verificare. Serve per i casi in cui la banca cambia insieme testo e tassi e il vecchio tasso resta scritto altrove nella pagina.</li>
 <li><b>Durate nuove</b>: se una banca aggiunge una durata e la scrive come quelle già lette per lo stesso conto (stessa riga, cambia solo il numero dei mesi, per esempio <i>Vincolo 66 mesi 3,50%</i> accanto a <i>Vincolo 60 mesi 3,40%</i>), o se compare nel simulatore della banca, l'estrazione aggiunge da sola la colonna e il tasso. Da lì il tasso si rilegge ogni giorno come gli altri, e il conto resta in <b>Da verificare</b> finché qualcuno non conferma il dato. Una durata scritta in un altro modo (per esempio in una tabella con le durate nell'intestazione) non viene notata: si segnala dalla tabella.</li>
-<li><b>Promozioni</b>: vanno nella colonna come promozione (<sup>p</sup>) con le condizioni in "Offerta speciale"; con "Includi promozioni" spento si vede il tasso a regime.</li>
+<li><b>Promozioni</b>: vanno nella colonna come promozione (<sup>p</sup>) con le condizioni in "Offerta speciale"; con "Includi promozioni" spento si vede il tasso a regime. La data di fine si ricava dalla nota dell'offerta ("fino al…", "entro il…"): quando è passata la promozione esce dalla tabella, dalle medie e dall'Excel, la nota dice "Promozione scaduta il…" e il conto va in Da verificare finché la nota non viene aggiornata (per esempio se la banca proroga l'offerta). Se la nota cita un'offerta scaduta senza un tasso promozionale a parte, il conto va comunque in Da verificare.</li>
 </ol>
 
 <h3>4. Conti a mano e banche nuove</h3>
@@ -295,6 +300,8 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <h3>5. Salvataggi a mano e Controllo</h3>
 <ul>
 <li>Nelle schede <b>Da censire</b>, <b>Da verificare</b> e <b>Fonti</b> il pulsante "Salva (con copia di backup)" salva tutta la scheda in censire.js, verifiche.js o fonti.js nella cartella, e tutti li vedono ricaricando la pagina; ogni volta resta anche una copia con data e ora in backup\. La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire la modifica: scegli la cartella ContiDeposito. Il vecchio manuali.js viene svuotato man mano nei file nuovi.</li>
+<li><b>Più persone insieme</b>: al salvataggio la pagina rilegge il file dalla cartella e ci aggiunge solo le proprie modifiche, così non si cancellano quelle salvate nel frattempo dai colleghi (per lo stesso conto vale l'ultimo salvataggio). Se il file c'è ma in quel momento non si legge (per esempio perché un collega lo sta salvando, o è rovinato) la pagina non salva e chiede di riprovare: niente viene cancellato. Una copia buona c'è sempre in backup\.</li>
+<li>Il link inserito a mano in Da censire deve iniziare con https:// (o http://).</li>
 <li>Se Edge non riesce a scrivere nella cartella (per esempio per un blocco aziendale), la pagina scarica il file salvato nella cartella Download: copialo a mano nella cartella ContiDeposito sostituendo quello vecchio, poi ricarica la pagina.</li>
 <li>Nella scheda Fonti i conti senza link compaiono in giallo ("senza link"): incolla l'indirizzo nella riga e salva. "Elimina banca" chiede conferma e va sempre confermato con Salva. La scheda dice se l'ultima estrazione ha usato le fonti modificate; se fonti.js manca o è rovinato si usa sources.json.</li>
 <li><b>Controllo</b>: carica un Excel con i tassi rilevati a mano in una certa data (usa "Scarica il modello" o l'Excel esportato dalla Tabella) e la pagina mostra le differenze con i dati del programma di quel giorno. È solo un controllo: non cambia nessun dato.</li>
@@ -304,11 +311,11 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <h3>6. Il file estrazione.exe</h3>
 <p>È il programma di estrazione (in Python) impacchettato con PyInstaller insieme a tutto quello che gli serve, così sul PC non va installato niente (circa 12,7 MB). Non contiene IA, non invia dati a nessuno, scarica solo dai siti delle banche in elenco (e da ConfrontaConti per l'elenco delle banche) e scrive solo nella sua cartella.</p>
 <table class="itab"><tr><th>Parte</th><th>Cosa fa</th></tr>
-<tr><td><b>scrape</b> (programma principale)</td><td>Coordina il giro: legge tassi e fonti, unisce le modifiche di fonti.js, aggiunge i conti a mano con link, legge simulatori, pagine e fogli informativi, applica i controlli, segna i conti da verificare, cerca le banche nuove di ConfrontaConti, salva la fotografia del giorno e scrive il resoconto (data\last_run.md, data\esecuzioni.log).</td></tr>
-<tr><td><b>fetchtext</b></td><td>Scarica una pagina o un PDF (con 3 tentativi) e ne ricava le righe di testo; per i PDF usa pypdf.</td></tr>
+<tr><td><b>scrape</b> (programma principale)</td><td>Coordina il giro: legge tassi e fonti, unisce le modifiche di fonti.js, aggiunge i conti a mano con link, legge simulatori, pagine e fogli informativi (e, se serve, il codice delle pagine), applica i controlli, segna i conti da verificare (anche quelli non riletti da più di 3 giorni e le promozioni scadute), cerca le banche nuove di ConfrontaConti, salva la fotografia del giorno e scrive il resoconto (data\last_run.md, data\esecuzioni.log).</td></tr>
+<tr><td><b>fetchtext</b></td><td>Scarica una pagina o un PDF (con 3 tentativi, una sola volta per giro anche se serve a più letture) e ne ricava le righe di testo; per i PDF usa pypdf.</td></tr>
 <tr><td><b>anchors</b></td><td>Le ancore: impara dove stanno i tassi già verificati (calibrazione) e li rilegge nei giri successivi, controllando l'etichetta della durata.</td></tr>
 <tr><td><b>simulators</b></td><td>Quattro regole scritte apposta per i simulatori di illimity, Banca Ifis Rendimax, ibonline e ViviBanca, dove i tassi stanno nel codice della pagina già abbinati alla durata, e l'elenco dei simulatori generici.</td></tr>
-<tr><td><b>simgen</b></td><td>Simulatori generici: impara da solo, partendo dai tassi già noti, dove stanno i tassi nel codice della pagina di un simulatore e li rilegge ogni giorno (vedi punto 3).</td></tr>
+<tr><td><b>simgen</b></td><td>Simulatori generici e codice delle pagine: impara da solo, partendo dai tassi già noti, dove stanno i tassi nel codice di una pagina e li rilegge (vedi punto 3).</td></tr>
 <tr><td><b>build</b></td><td>Prepara data.js (letto da questa pagina) <span class="apponly">e data.json (letto dall'app)</span>: toglie le banche eliminate e aggiunge lo storico per le Variazioni<span class="apponly"> e le ancore per la lettura dal telefono</span>.</td></tr>
 <tr><td><b>weekly</b></td><td>Testo di controllo per una chat di IA: sul PC non viene mai eseguito; resta nel programma solo per l'uso su GitHub a richiesta.</td></tr>
 <tr><td>Componenti standard</td><td>Python 3.12; requests (collegamenti ai siti); pypdf (lettura PDF); truststore (usa i certificati di sicurezza di Windows, utile sulla rete della banca); librerie di sistema, che occupano quasi tutto lo spazio.</td></tr>
@@ -332,14 +339,15 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <ul>
 <li>Se una banca rifà la pagina o cambia l'indirizzo del PDF, i suoi conti vanno in Da verificare e la fonte va sistemata nella scheda Fonti.</li>
 <li>Una durata nuova viene notata solo se scritta come quelle già lette per lo stesso conto (o nel simulatore): vedi "Durate nuove" al punto 3. Le altre vanno segnalate.</li>
-<li>Alcuni siti bloccano i programmi (oggi per esempio Cherry Bank e BBVA): restano con l'ultimo tasso noto, da verificare a mano.</li>
+<li>Alcuni siti bloccano i programmi (per esempio Cherry Bank; dipende anche dalla rete da cui si collega): dopo 3 giorni senza lettura i loro conti vanno in Da verificare e si controllano a mano.</li>
+<li>Se il PC si spegne mentre l'estrazione scrive, i file dati non restano a metà (si scrive su un file temporaneo e poi lo si sostituisce); se un file fosse comunque rovinato l'estrazione riparte dall'ultima fotografia buona.</li>
 <li>I tassi sono lordi: prima della ritenuta del 26% e dell'imposta di bollo. Prima di vincolare verifica sempre sul sito della banca.</li>
 <li>Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.</li>
 </ul>
 
 <h3>9. Per l'IT</h3>
 <ul>
-<li><b>Rete</b>: estrazione.exe fa solo richieste HTTPS in uscita verso i siti delle banche elencati in sources.json e nell'estrazione (simulatori) e verso l'elenco banche di ConfrontaConti. Usa il proxy di sistema di Windows o le variabili HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).</li>
+<li><b>Rete</b>: estrazione.exe fa solo richieste web in uscita (HTTPS; un paio di fogli informativi sono ancora su http) verso i siti delle banche elencati in sources.json e nell'estrazione (simulatori) e verso l'elenco banche di ConfrontaConti. Usa il proxy di sistema di Windows o le variabili HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).</li>
 <li><b>Nessun dato in uscita</b>: non invia nulla, scarica solo pagine pubbliche. Nessuna IA, nessun servizio esterno, nessuna installazione.</li>
 <li><b>Scrive solo dentro la cartella</b> ContiDeposito. L'unica cosa fuori è l'attività pianificata di Windows creata da pianifica.bat ("Conti deposito - aggiornamento tassi", ogni giorno alle 8:45, con recupero dei giri persi se il PC era spento).</li>
 <li>La pagina Confronta_conti.html è statica (HTML + JavaScript) e non ha bisogno di un server applicativo: si apre dalla cartella, da una cartella di rete o dal server web interno. Il browser carica solo i caratteri Google Fonts da internet; se bloccati usa i caratteri di sistema.</li>
@@ -421,7 +429,12 @@ async function getDir(){let h=null;try{h=await idb('readonly',st=>st.get('dir'))
 const dlText=(name,txt)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 const whyDir=e=>e&&e.name==='AbortError'?'Edge non ha aperto la scelta della cartella o l\'ha chiusa senza cartella (succede anche quando le impostazioni aziendali non permettono alle pagine di scrivere nelle cartelle)':e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'Edge non ha dato il permesso di scrivere nella cartella':(e&&e.message)||String(e);
 const alertMsg=t=>['czmsg','vermsg','srcmsg'].forEach(i=>{const e=document.getElementById(i);if(e)e.textContent=t});
-async function readJs(dir,name){try{const f=await(await dir.getFileHandle(name)).getFile();return parseJs(await f.text())||{}}catch(e){return{}}}
+// Legge un file della cartella: se non c'è -> {}; se c'è ma non si legge (vuoto, troncato, in scrittura da un collega) si ferma,
+// così un salvataggio non tratta come vuoto un file pieno di dati degli altri
+async function readJs(dir,name){let f;try{f=await(await dir.getFileHandle(name)).getFile()}catch(e){if(e&&e.name==='NotFoundError')return{};throw e}
+  let x=null;try{x=parseJs(await f.text())}catch(e){}
+  if(!x||typeof x!=='object'){const er=new Error(`il file ${name} c'è ma in questo momento non si legge (forse lo sta salvando un collega, o è rovinato). Non ho cambiato niente: riprova tra un minuto; se l'errore resta, rimetti l'ultima copia buona da backup\\`);er.unreadable=true;throw er}
+  return x}
 async function writeTxt(dir,name,txt){const w=await(await dir.getFileHandle(name,{create:true})).createWritable();await w.write(txt);await w.close()}
 // Salva la scheda tab: m è l'insieme completo dopo le modifiche. Restituisce il messaggio per l'utente.
 async function saveTab(tab,m){const F=FILES[tab];
@@ -436,7 +449,8 @@ async function saveTab(tab,m){const F=FILES[tab];
     if(Object.keys(LEG).some(k=>tabOf(k)===tab)){Object.keys(LEG).filter(k=>tabOf(k)===tab).forEach(k=>delete LEG[k]);try{await writeTxt(dir,'manuali.js','window.CONTI_MANUALI='+JSON.stringify(LEG,null,1)+';\n')}catch(e){}}
     Object.keys(SH).filter(k=>tabOf(k,m)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk);
     return`Salvato in ${F.name}.js nella cartella condivisa: lo vedono tutti ricaricando la pagina.`+bk}
-  catch(e){// ripiego: il file completo va nei Download, da copiare a mano nella cartella di rete
+  catch(e){if(e&&e.unreadable)return'Non salvato: '+e.message+'. Le tue modifiche restano nella pagina finché non la ricarichi.';
+    // ripiego: il file completo va nei Download, da copiare a mano nella cartella di rete
     const disk=sub(SH,tab);for(const k of ids){if(m[k])disk[k]=m[k];else delete disk[k]}
     try{dlText(F.name+'.js',jsText(tab,disk));Object.keys(SH).filter(k=>tabOf(k,m)===tab).forEach(k=>delete SH[k]);Object.assign(SH,disk)}catch(e2){return'Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}
     return`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato ${F.name}.js nella cartella Download. Copialo nella cartella di Confronta_conti.html, sostituendo quello vecchio (se vuoi, prima mettine una copia in backup\\), poi ricarica la pagina.`}}
@@ -470,7 +484,7 @@ const stops=[[215,48,31],[254,224,139],[26,152,80]];
 function color(t){const s=t<.5?0:1,u=t<.5?t*2:(t-.5)*2,a=stops[s],b=stops[s+1];const c=a.map((x,i)=>Math.round(x+(b[i]-x)*u));const lum=(.299*c[0]+.587*c[1]+.114*c[2])/255;return[`rgb(${c})`,lum<.55?'#fff':'#111']}
 // testo della colonna Offerta speciale: termini dell'offerta e, per le durate in promozione, il tasso a regime
 function regime(p){const cs=C.filter(c=>p.promo&&p.promo[c]!=null);return cs.length?'A regime: '+cs.map(c=>`${L[c]} ${(p.rates||{})[c]!=null?fmt(p.rates[c])+'%':'non indicato'}`).join(', ')+'.':''}
-function offTxt(p){const r=regime(p),o=(p.offer||'').trim();return o&&r?o.replace(/[.\s]*$/,'.')+' '+r:o||r}
+function offTxt(p){const r=regime(p),o=(p.promo_scaduta?'Promozione scaduta il '+dIt0(p.promo_scaduta)+', esclusa dalla tabella: ':'')+(p.offer||'').trim();return o&&r?o.replace(/[.\s]*$/,'.')+' '+r:o||r}
 function val(p,c,promo){if(promo&&p.promo&&p.promo[c]!=null)return[p.promo[c],true];const v=p.rates[c];return[v==null?null:v,false]}
 function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
 // i conti senza nessun tasso (né letto né inserito a mano) restano solo nella scheda Da censire
@@ -478,12 +492,12 @@ const hasData=p=>C.some(c=>(p.rates||{})[c]!=null||(p.promo||{})[c]!=null);
 // fino a 2 banche scelte nei Comandi: si vedono tutti i loro conti più, sempre, la riga di riferimento
 const BK=()=>[$('bk1').value,$('bk2').value].filter(Boolean);
 function rows(){const promo=$('promo').checked,sec=$('sec').checked;
-  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase(),bk=BK();return D.products.filter(p=>bk.length&&p.id===refId&&hasData(p)||hasData(p)&&(!bk.length||bk.includes(p.bank))&&(sec||p.kind!=='secondaria')&&(!oo||offTxt(p))&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
+  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase(),bk=BK();return D.products.filter(p=>p.id===refId&&hasData(p)||hasData(p)&&(!bk.length||bk.includes(p.bank))&&(sec||p.kind!=='secondaria')&&(!oo||offTxt(p))&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
 function render(){
   const R=rows();
   R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
   const stats={};C.forEach(c=>{const xs=R.map(r=>r.v[c][0]).filter(x=>x!=null);stats[c]={xs,min:Math.min(...xs),max:Math.max(...xs)}});
-  const head=`<thead><tr><th class="name" scope="col">Banca / prodotto</th>${C.map(c=>`<th scope="col" data-c="${c}" class="${c===sortCol?'on':''}" aria-sort="${c===sortCol?'descending':'none'}">${esc(L[c])}</th>`).join('')}<th scope="col" class="name">Offerta speciale</th><th scope="col" class="name">Fonte</th></tr></thead>`;
+  const head=`<thead><tr><th class="name" scope="col">Banca / prodotto</th>${C.map(c=>`<th scope="col" tabindex="0" data-c="${c}" class="${c===sortCol?'on':''}" aria-sort="${c===sortCol?'descending':'none'}">${esc(L[c])}</th>`).join('')}<th scope="col" class="name">Offerta speciale</th><th scope="col" class="name">Fonte</th></tr></thead>`;
   const body=R.map(({p,v})=>{
     const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
     const st=p.confirmed?`<span class="tag ok" title="${esc(p.confirmed)}">${p.corrected?'corretto':'confermato'} a mano</span> `:p.flagged?`<span class="tag s" title="${esc(p.flagged)}">segnalato</span> `:(p.stale||p.verify)?`<span class="tag n" title="${esc(p.stale||p.verify)}">da verificare</span> `:'';
@@ -495,7 +509,7 @@ function render(){
   if(!$('q').value.trim())headline(R,stats);
 }
 function headline(R,stats){
-  const lr=D.last_run;$('lastrun').textContent=lr?`Dati aggiornati il ${dIt(lr.at.slice(0,10))} alle ${lr.at.slice(11,16)} (controllo automatico, ${lr.where})`:`Dati aggiornati il ${dIt(D.auto_checked_on||D.checked_on)}`;
+  const lr=D.last_run;$('lastrun').textContent=lr?`Dati aggiornati il ${dIt(lr.at.slice(0,10))} alle ${lr.at.slice(11,16)} (controllo automatico, ${lr.where})`:`Dati aggiornati il ${dIt(D.auto_checked_on||D.checked_on)}`;if(D.version)$('lastrun').textContent+=` · versione ${D.version}`;
   const k=t=>D.products.filter(p=>p.kind===t).length;
   $('rel').innerHTML=[`${k('ufficiale')} prodotti letti da siti o fogli informativi ufficiali.`,`${k('secondaria')} da comparatori (SOStariffe, Facile.it, FinanzaDigitale) dove il sito della banca non era leggibile in automatico.`,`${k('non trovato')} senza dati: ${D.products.filter(p=>p.kind==='non trovato').map(p=>p.bank).join(', ')||'nessuno'}.`,'Alcuni fogli hanno date vecchie o offerte forse scadute: lo dice la nota di ogni riga. Verifica sempre sul sito della banca prima di vincolare.'].map(x=>`<li>${esc(x)}</li>`).join('');
 }
@@ -504,6 +518,8 @@ function fillBk(){const bs=[...new Set(D.products.filter(hasData).map(p=>p.bank)
 function fillRef(){fillBk();$('ref').innerHTML=D.products.filter(p=>Object.keys(p.rates).length).map(p=>`<option value="${esc(p.id)}"${p.id===refId?' selected':''}>${esc(p.bank+' — '+p.product)}</option>`).join('')}
 const tip=$('tip');
 $('t').addEventListener('click',e=>{const fx=e.target.closest('button.fix');if(fx){openFix(fx.dataset.fix);return}const th=e.target.closest('th[data-c]');if(th){sortCol=th.dataset.c;render()}});
+// ordinamento anche da tastiera: Tab fino all'intestazione della colonna, poi Invio o barra spaziatrice
+$('t').addEventListener('keydown',e=>{const th=e.target.closest&&e.target.closest('th[data-c]');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sortCol=th.dataset.c;render();const n=$('t').querySelector(`th[data-c="${sortCol}"]`);if(n)n.focus()}});
 $('t').addEventListener('mousemove',e=>{const td=e.target.closest('td.c[data-id]');if(!td){tip.style.display='none';return}
   const p=D.products.find(x=>x.id===td.dataset.id),c=td.dataset.c,promo=p.promo&&p.promo[c]!=null;
   tip.innerHTML=`<b>${esc(p.bank)}</b> · ${esc(p.product)}<br>${esc(L[c])}: ${fmt(p.rates[c])}${p.rates[c]!=null?'%':'—'}${promo?` · promo ${fmt(p.promo[c])}%`:''}<br>Fonte ${esc(p.kind)}, ${esc(dIt(p.doc_date))}${p.notes?'<br>'+esc(p.notes):''}`;
@@ -513,7 +529,8 @@ $('t').addEventListener('mouseleave',()=>tip.style.display='none');
 ['bk1','bk2'].forEach(id=>$(id).addEventListener('change',()=>{try{localStorage.setItem('contiDepositoBanche',JSON.stringify({bk1:$('bk1').value,bk2:$('bk2').value}))}catch(e){}render()}));$('q').addEventListener('input',render);
 $('ref').addEventListener('change',e=>{refId=e.target.value;render()});
 $('copy').addEventListener('click',async()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;
-  const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...D.products.filter(hasData).map(p=>[p.bank,p.product,...C.map(c=>fmt(p.rates[c])),p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
+  // come la tabella: stessi filtri dei Comandi; con le promozioni il valore promozionale ha l'asterisco; colonna per i conti da verificare
+  const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Da verificare','Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...rows().map(({p,v})=>[p.bank,p.product,...C.map(c=>v[c][0]==null?'':fmt(v[c][0])+(v[c][1]?'*':'')),(p.stale||p.verify)&&!p.confirmed?'Sì: '+(p.stale||p.verify):'',p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
   try{await navigator.clipboard.writeText(lines.join('\n'));$('copied').textContent='CSV copiato negli appunti'}catch{$('copied').textContent='Copia non permessa da questo browser'}});
 async function loadXlsx(){if(window.ExcelJS)return;await new Promise((ok,ko)=>{const s=document.createElement('script');s.src=XLSX_SRC;s.onload=ok;s.onerror=()=>ko(new Error('libreria Excel non caricata'));document.head.appendChild(s)})}
 const argb=css=>{const m=css.match(/\d+/g).map(Number);return'FF'+m.map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()};
@@ -521,7 +538,7 @@ async function buildXlsx(){
   await loadXlsx();
   const wb=new ExcelJS.Workbook();wb.creator='Confronta Conti';
   const ws=wb.addWorksheet('Tassi',{views:[{state:'frozen',xSplit:2,ySplit:2}]});
-  ws.addRow([`Tassi lordi annui conti deposito, controllati il ${dIt(D.checked_on)}`+($('promo').checked?' (promozioni incluse, segnate con *)':'')]).font={bold:true,size:13};
+  ws.addRow([`Tassi lordi annui conti deposito, controllati il ${dIt(NOW)}`+($('promo').checked?' (promozioni incluse, segnate con *)':'')]).font={bold:true,size:13};
   const hr=ws.addRow(['Banca','Prodotto',...C.map(c=>L[c]),'Tipo fonte','Data documento','Fonte','Note','Offerta speciale','Elenco iniziale']);
   hr.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}};c.alignment={horizontal:'center'}});
   const R=rows();R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
@@ -546,7 +563,7 @@ async function buildXlsx(){
     ml.forEach(x=>w2.addRow([x.bank,x.product,x.tipo,x.det,x.by,dIt0(x.day),x.note,x.valid?'valida':'conferma decaduta']))}
   w2.columns.forEach((c,i)=>c.width=[30,38,26,30,16,14,30,16][i]);
   if($('stref').options.length){const S=stCalc(),w3=wb.addWorksheet('Statistiche');
-    w3.addRow([`${S.ref.bank} - ${S.ref.product} confrontato con il campione (${$('stset').selectedOptions[0].text}${S.best?', un valore per banca':''}${S.promo?', promozioni incluse':''}), dati del ${dIt(D.checked_on)}`]).font={bold:true,size:13};
+    w3.addRow([`${S.ref.bank} - ${S.ref.product} confrontato con il campione (${$('stset').selectedOptions[0].text}${S.best?', un valore per banca':''}${S.promo?', promozioni incluse':''}), dati del ${dIt(NOW)}`]).font={bold:true,size:13};
     const h3=w3.addRow(['Durata',S.ref.product,'Media','Mediana','25° perc.','75° perc.','Min','Max','Diff. mediana','Diff. media','Posizione','Conti nel campione','Batte il %','Migliore']);h3.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF06222E'}}});
     const r2=v=>v==null?null:Math.round(v*100)/100;
     S.rows.forEach(x=>{const r=w3.addRow([x.label,r2(x.ref),r2(x.mean),r2(x.med),r2(x.q1),r2(x.q3),r2(x.min),r2(x.max),r2(x.dmed),r2(x.dmean),x.pos,x.n,x.below,x.best]);for(let i=2;i<=10;i++)r.getCell(i).numFmt=i>=9?'+0.00;-0.00':'0.00';
@@ -561,7 +578,7 @@ async function saveFile(buf,name){
   if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=name;a.click();return'File Excel scaricato'}
   return'Il download non è disponibile in questa vista: apri la pagina su claude.ai da computer'}
 async function exportX(msg){msg.textContent='Preparo il file…';
-  try{msg.textContent=await saveFile(await buildXlsx(),`conti_deposito_${D.checked_on}.xlsx`)}
+  try{msg.textContent=await saveFile(await buildXlsx(),`conti_deposito_${NOW}.xlsx`)}
   catch(e){msg.textContent=e&&e.code==='declined'?'Download annullato':'Esportazione non riuscita: '+(e&&e.message||e)}}
 $('xlsx').addEventListener('click',()=>exportX($('copied')));
 $('xlsx2').addEventListener('click',()=>exportX($('cinfo')));
@@ -715,7 +732,7 @@ $('versave').addEventListener('click',async()=>{const M=loadM(),by=$('verby').va
   if(need&&!by){$('vermsg').textContent='Scrivi il tuo nome prima di salvare';$('verby').focus();return}
   if(!n){$('vermsg').textContent='Nessuna modifica da salvare';return}
   for(const[k,v]of Object.entries(upd)){if(v)M[k]=v;else delete M[k];PF.delete(k)}try{if(by)localStorage.setItem('contiDepositoNome',by)}catch(e){}
-  $('vermsg').textContent='Salvo…';const r=await saveTab('ver',M);refreshAll();$('vermsg').textContent=`${n} conti aggiornati. `+r});
+  $('vermsg').textContent='Salvo…';const r=await saveTab('ver',M);if(/^Non salvato/.test(r)){$('vermsg').textContent=r;return}refreshAll();$('vermsg').textContent=`${n} ${n===1?'conto aggiornato':'conti aggiornati'}. `+r});
 function renderCz(){const M=loadM(),P=D.products.filter(needs).sort((a,b)=>a.bank.localeCompare(b.bank));
   $('czlist').innerHTML=P.length?P.map(p=>{const m=M[p.id]||{},o=ORIG.find(x=>x.id===p.id)||{rates:{}};
     const why=p.added_by_hand?(p.source?'aggiunto a mano: dal prossimo giro l\'estrazione rilegge i tassi dal link':'aggiunto a mano: inserisci il link (pagina o foglio informativo della banca) e almeno un tasso, e l\'estrazione lo rileggerà ogni giorno'):(p.stale||p.verify)?'da verificare: '+(p.stale||p.verify):!Object.keys(o.rates).length?'nessun dato trovato':'';
@@ -774,7 +791,7 @@ function renderSt(){if(!$('stref').options.length){$('stref').innerHTML=$('ref')
   const snapsAll=[...Object.keys(D.history||{}).sort().filter(d=>d<NOW).map(d=>[d,histAt(d).filter(p=>!p.skip)]),[NOW,nowAcc().filter(p=>!p.skip)]];
   const trend=snapsAll.map(([d,P])=>{const rp=P.find(p=>p.id===ref.id),rv=rp?sv(rp,col,S.promo):null,xs=stSample(P,S.set,S.promo,S.best,ref)[col].map(x=>x.v),m=xs.length?median(xs):null;return{d,rv,m,n:xs.length,dd:rv!=null&&m!=null?rv-m:null}});
   const tr=`<div class="scroll"><table><thead><tr><th class="name">Data</th><th>${esc(ref.product)}</th><th>Mediana</th><th>Differenza</th><th>Conti</th></tr></thead><tbody>${trend.map(x=>`<tr><td class="name">${dIt(x.d)}</td><td>${x.rv!=null?fmt(x.rv):'—'}</td><td>${x.m!=null?fmt(x.m):'—'}</td><td class="${x.dd>0?'up':x.dd<0?'down':''}">${sgn(x.dd)}</td><td>${x.n}</td></tr>`).join('')}</tbody></table></div>`;
-  $('st').innerHTML=`<p class="lead" style="margin:0 0 10px">${esc(ref.bank)} · ${esc(ref.product)} confrontato con ${esc(setName)}${S.set==='pick'&&stPick?' ('+stPick.length+')':''}: ${S.best?'per ogni banca il suo tasso migliore':'tutti i prodotti'}, ${S.promo?'promozioni incluse':'senza promozioni'}, esclusi i conti da verificare non confermati e gli altri prodotti della stessa banca. Calcoli fatti dalla pagina sui dati del ${dIt(D.checked_on)}. La "Media 3-60m" di un conto è la media dei tassi che offre da 3 a 60 mesi (A vista, 33gg, 1 mese e 72 mesi esclusi), calcolata solo per i conti che offrono almeno ${AVGMIN} di queste durate.</p>
+  $('st').innerHTML=`<p class="lead" style="margin:0 0 10px">${esc(ref.bank)} · ${esc(ref.product)} confrontato con ${esc(setName)}${S.set==='pick'&&stPick?' ('+stPick.length+')':''}: ${S.best?'per ogni banca il suo tasso migliore':'tutti i prodotti'}, ${S.promo?'promozioni incluse':'senza promozioni'}, esclusi i conti da verificare non confermati e gli altri prodotti della stessa banca. Calcoli fatti dalla pagina sui dati del ${dIt(NOW)}. La "Media 3-60m" di un conto è la media dei tassi che offre da 3 a 60 mesi (A vista, 33gg, 1 mese e 72 mesi esclusi), calcolata solo per i conti che offrono almeno ${AVGMIN} di queste durate.</p>
   <div class="figs">${figs.map(([b,t],i)=>`<div class="fig${i===0?' ref':''}"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>
   <div class="panel">${stChart(S.rows,ref)}</div>
   <h2 style="margin:18px 0 8px">Per durata</h2>${tbl}
@@ -799,9 +816,11 @@ $('czsave').addEventListener('click',async()=>{const M=loadM(),by=$('czby').valu
     if(!Object.keys(rates).length&&!f.source&&!f.note&&!old.bank){if(M[id]){delete M[id];n++}return}
     const m=Object.assign({},old,{rates},f);m.saved=today;if(!m.date)m.date=today;if(by)m.by=by;M[id]=m;n++});
   if(bad){$('czmsg').textContent='Ci sono valori non validi (tra 0 e 10): correggili e premi di nuovo Salva';return}
+  const badU=[...$('czlist').querySelectorAll('input[data-k="source"]')].filter(i=>i.value.trim()&&!/^https?:\/\/\S+$/i.test(i.value.trim()));
+  if(badU.length){$('czmsg').textContent='Il link deve iniziare con https:// (o http://): correggilo e premi di nuovo Salva';badU[0].focus();return}
   if(!n){$('czmsg').textContent='Nessuna modifica da salvare';return}
   try{if(by)localStorage.setItem('contiDepositoNome',by)}catch(e){}
-  $('czmsg').textContent='Salvo…';const r=await saveTab('cz',M);refreshAll();$('czmsg').textContent=`${n} conti aggiornati. `+r});
+  $('czmsg').textContent='Salvo…';const r=await saveTab('cz',M);if(/^Non salvato/.test(r)){$('czmsg').textContent=r;return}refreshAll();$('czmsg').textContent=`${n} ${n===1?'conto aggiornato':'conti aggiornati'}. `+r});
 $('czadd').addEventListener('click',()=>{const b=$('cznb').value.trim(),pr=$('cznp').value.trim();if(!b){$('czmsg').textContent='Scrivi almeno il nome della banca';return}
   const M=loadM(),id='man-'+(b+'-'+pr).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');M[id]=Object.assign(M[id]||{},{bank:b,product:pr});$('cznb').value=$('cznp').value='';saveTab('cz',M).then(r=>{refreshAll();$('czmsg').textContent='Aggiunto: inserisci i tassi qui sotto e premi Salva. '+r})});
 $('czfile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('czimp').value=await f.text()});
@@ -824,6 +843,19 @@ let SRC=mergeF(SRC0,FON);
 const pnm=id=>{const o=ORIG.find(x=>x.id===id);return o?(o.product||o.bank):id};
 const srcState=x=>{const bs=SRC0.filter(y=>FK(y)===FK(x));if(bs.some(b=>b.url===x.url))return'';return !bs.length||bs.every(b=>SRC.some(y=>y!==x&&y.url===b.url&&FK(y)===FK(b)))?'nuova':'modificata'};
 let RM=JSON.parse(JSON.stringify(RMV0));
+// fonti.js come era all'apertura della pagina: le modifiche di chi salva sono la differenza da questo
+let F0=clone(window.CONTI_FONTI||{});
+function fParts(F){F=F||{};if(Array.isArray(F.manual))return{man:F.manual,drop:F.dropped||[],rm:F.removed||[]};
+  if(!Array.isArray(F.list))return{man:[],drop:[],rm:F.removed||[]};const k=new Set([...SRC0.map(b=>b.url),...(D.sources_superate||[])]);return{man:F.list.filter(x=>!k.has(x.url)),drop:[],rm:F.removed||[]}}
+function mergeFonti(before,mine,disk){const B=fParts(before),M=fParts(mine),K=fParts(disk),key=x=>fk0(x)+'|'+x.url;
+  const bm=new Set(B.man.map(key)),mm=new Set(M.man.map(key));
+  let man=K.man.filter(x=>!(bm.has(key(x))&&!mm.has(key(x))));                       // tolte da me
+  const add=M.man.filter(x=>!bm.has(key(x)));const ak=new Set(add.map(fk0));            // aggiunte o cambiate da me
+  man=man.filter(x=>!ak.has(fk0(x))).concat(add);
+  const bd=new Set(B.drop),md=new Set(M.drop);let drop=new Set(K.drop);B.drop.forEach(k=>{if(!md.has(k))drop.delete(k)});M.drop.forEach(k=>{if(!bd.has(k))drop.add(k)});
+  const br=new Set(B.rm.map(x=>x.id)),mr=new Set(M.rm.map(x=>x.id));let rm=K.rm.filter(x=>!(br.has(x.id)&&!mr.has(x.id)));
+  const rk=new Set(rm.map(x=>x.id));M.rm.forEach(x=>{if(!br.has(x.id)&&!rk.has(x.id))rm.push(x)});
+  const out={...mine,manual:man,dropped:[...drop],removed:rm,expect:{...(disk.expect||{}),...(mine.expect||{})}};out.list=mergeF(SRC0,out);return out}
 const rmSet=()=>new Set(RM.map(x=>x.id));
 function renderSrc(){const ed=!!window.KIT,dis=ed?'':' disabled',G=rmSet();
   const del=b=>ed?` <button type="button" data-bdel="${esc(b)}" title="Elimina questa banca da tutto il programma">🗑 Elimina banca</button>`:'';
@@ -877,10 +909,16 @@ async function saveFonti(){const by=$('srcby').value.trim();if(!by){$('srcmsg').
   const chg=new Set(SRC.filter(x=>srcState(x)).flatMap(x=>x.products||[]));obj.expect=Object.fromEntries([...chg].map(id=>{const p=D.products.find(q=>q.id===id);return p?[id,{rates:p.rates||{},promo:p.promo||{}}]:null}).filter(Boolean));
   const txt=`// fonti.js - fonti dell'estrazione modificate dalla pagina, salvato il ${d.toLocaleString('it-IT')}\nwindow.CONTI_FONTI=${JSON.stringify(obj,null,1)};\n`;
   $('srcmsg').textContent='Salvo…';
-  try{const dir=await getDir();await writeTxt(dir,'fonti.js',txt);let bk='';
+  let dir=null,merged=obj,also='';
+  try{dir=await getDir();const disk=await readJs(dir,'fonti.js');
+    // un collega può aver salvato dopo l'apertura di questa pagina: si applicano solo le MIE modifiche sopra il file di oggi
+    if(disk&&Object.keys(disk).length&&JSON.stringify(disk)!==JSON.stringify(F0)){merged=mergeFonti(F0,obj,disk);also=` Unite anche le modifiche salvate nel frattempo da ${disk.by||'un collega'}.`}}
+  catch(e){if(e&&e.unreadable){$('srcmsg').textContent='Non salvato: '+e.message+'. Le tue modifiche restano nella pagina finché non la ricarichi.';return}}
+  const txt2=merged===obj?txt:`// fonti.js - fonti dell'estrazione modificate dalla pagina, salvato il ${d.toLocaleString('it-IT')}\nwindow.CONTI_FONTI=${JSON.stringify(merged,null,1)};\n`;
+  try{if(!dir)dir=await getDir();await writeTxt(dir,'fonti.js',txt2);let bk='';const txt=txt2,obj=merged;F0=clone(merged);
     try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`fonti_${stamp()}.js`,txt);bk=` Copia di backup in backup\\fonti_${stamp()}.js.`}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
-    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella: l\'estrazione lo usa dal prossimo giro.'+(JSON.stringify(RM)!==JSON.stringify(RMV0)?' Ricarica la pagina per vedere le banche eliminate o rimesse in tutte le schede.':'')+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
-  catch(e){try{dlText('fonti.js',txt);window.CONTI_FONTI=obj;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di Confronta_conti.html ed estrazione.exe, sostituendo quello vecchio.`}
+    window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella: l\'estrazione lo usa dal prossimo giro.'+(JSON.stringify(RM)!==JSON.stringify(RMV0)?' Ricarica la pagina per vedere le banche eliminate o rimesse in tutte le schede.':'')+also+bk;if(also){SRC=mergeF(SRC0,obj);RM=clone(obj.removed||[]);renderSrc()}$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
+  catch(e){try{dlText('fonti.js',txt2);window.CONTI_FONTI=merged;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di Confronta_conti.html ed estrazione.exe, sostituendo quello vecchio.`}
     catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}}
 $('srcsave').addEventListener('click',saveFonti);
 
@@ -909,7 +947,7 @@ renderDc();
 // scheda Info: numeri dai dati
 {const P=D.products||[],set=id=>{const e=document.getElementById(id);return e};
  set('inp').textContent=P.length;set('inb').textContent=new Set(P.map(p=>p.bank)).size;set('ins').textContent=(D.sources||[]).length||'—';
- set('inl').textContent=(D.last_run&&D.last_run.at?D.last_run.at.replace('T',' alle ').split(' alle ').map((x,i)=>i?x:dIt0(x)).join(' alle '):dIt0(D.auto_checked_on||D.checked_on))+(D.last_run&&D.last_run.where?' ('+D.last_run.where+')':'');
+ set('inl').textContent=(D.last_run&&D.last_run.at?D.last_run.at.replace('T',' alle ').split(' alle ').map((x,i)=>i?x:dIt0(x)).join(' alle '):dIt0(D.auto_checked_on||D.checked_on))+(D.last_run&&D.last_run.where?' ('+D.last_run.where+')':'')+(D.version?'; versione del pacchetto '+D.version:'');
  set('inc').textContent=(D.columns||[]).map(c=>(D.column_labels||{})[c]||c).join(', ')}
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
@@ -1013,7 +1051,7 @@ function badges(){uBadge();[['ver','#verlist .cz[data-id]:not([data-ok])'],['cz'
 {const _r=refreshAll;refreshAll=function(){_r();badges()}}
 ['cfrom','cto'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(badges,0))});
 // avviso se i dati sono vecchi (pagina in rete e app; la versione web si aggiorna una volta a settimana)
-{const at=(D.last_run&&D.last_run.at||D.auto_checked_on||'').slice(0,10),days=at?Math.floor((Date.now()-new Date(at+'T12:00'))/864e5):0;
+{const at=(D.last_run&&D.last_run.at||D.auto_checked_on||'').slice(0,10),days=at?Math.round((new Date(new Date().toDateString())-new Date(at+'T00:00'))/864e5):0;
  if(days>=2&&(window.KIT||window.AndroidBridge)){const w=$('oldwarn');w.hidden=false;
   w.innerHTML=`<b>Dati di ${days} giorni fa</b> (${esc(dIt0(at))}). `+(window.KIT?'Lancia aggiorna.bat (o controlla che l\'attività pianificata giri).':'Premi "Aggiorna dati" per scaricare quelli nuovi.')}}
 // modifiche non salvate: avviso nella barra di salvataggio e prima di chiudere la pagina
