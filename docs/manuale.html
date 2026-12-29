@@ -1451,8 +1451,8 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 108</span>     {&quot;bank&quot;: &quot;Banca Progetto&quot;, &quot;url&quot;: &quot;https://www.bancaprogetto.it/it/privati/risparmio/conto-progetto&quot;, &quot;products&quot;: [&quot;progetto-libero&quot;]},
 <span class="ln"> 109</span>     {&quot;bank&quot;: &quot;Banca Sistema&quot;, &quot;url&quot;: &quot;https://www.bancasistema.it/conto-deposito&quot;, &quot;products&quot;: [&quot;sistema-ns&quot;, &quot;sistema-sv&quot;, &quot;sistema-flex&quot;]},
 <span class="ln"> 110</span> ]</pre>
-<h3 class="ap">A.5 simgen.py <span class="small">(182 righe)</span></h3><p>Simulatori generici: impara da solo dove stanno i tassi nel codice della pagina di un simulatore, partendo dai tassi già noti, senza regole scritte per ogni banca.</p>
-<div class="apbox"><b>Principio e riconoscimento dei numeri</b> <span class="small">(righe 1-44)</span><br><b>Cosa fa:</b> Spiega il metodo e definisce come si riconoscono nel codice un tasso (3.6, 3,60, 0.036), un numero di mesi e la fine di un elemento (per non abbinare il tasso di una durata ai mesi di quella vicina).<br><b>Dati in ingresso:</b> Nessuno.<br><b>Risultato:</b> Regole di riconoscimento.</div><pre class="code"><span class="ln">   1</span> &quot;&quot;&quot;Simulatori &quot;generici&quot;, senza IA e senza regole scritte per ogni banca.
+<h3 class="ap">A.5 simgen.py <span class="small">(193 righe)</span></h3><p>Simulatori generici: impara da solo dove stanno i tassi nel codice della pagina di un simulatore, partendo dai tassi già noti, senza regole scritte per ogni banca.</p>
+<div class="apbox"><b>Principio e riconoscimento dei numeri</b> <span class="small">(righe 1-45)</span><br><b>Cosa fa:</b> Spiega il metodo e definisce come si riconoscono nel codice un tasso (3.6, 3,60, 0.036), un numero di mesi e la fine di un elemento (per non abbinare il tasso di una durata ai mesi di quella vicina).<br><b>Dati in ingresso:</b> Nessuno.<br><b>Risultato:</b> Regole di riconoscimento.</div><pre class="code"><span class="ln">   1</span> &quot;&quot;&quot;Simulatori &quot;generici&quot;, senza IA e senza regole scritte per ogni banca.
 <span class="ln">   2</span> 
 <span class="ln">   3</span> Molti simulatori hanno i tassi già scritti nel codice della pagina, accanto alla durata, per esempio
 <span class="ln">   4</span>     &lt;div data-months=&quot;12&quot; data-tax=&quot;3.60&quot;&gt;          (Conto Rifugio)
@@ -1470,170 +1470,181 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln">  16</span> Prudenza: un modello vale solo se ridà esattamente i tassi noti; se un giorno trova valori diversi tra loro
 <span class="ln">  17</span> per la stessa durata, quella durata non si legge (resta il foglio informativo).
 <span class="ln">  18</span> &quot;&quot;&quot;
-<span class="ln">  19</span> import re
-<span class="ln">  20</span> 
-<span class="ln">  21</span> from anchors import col_months
-<span class="ln">  22</span> 
-<span class="ln">  23</span> VAL = re.compile(r&quot;(?&lt;![\w.,])(\d{1,2}(?:[.,]\d{1,4})?)(?![\w]|[.,]\d)&quot;)
-<span class="ln">  24</span> INT = re.compile(r&quot;(?&lt;![\w.,])(\d{1,3})(?![\w]|[.,]\d)&quot;)
-<span class="ln">  25</span> NUMRE = r&quot;(\d{1,2}(?:[.,]\d{1,4})?)&quot;
-<span class="ln">  26</span> KEY = re.compile(r&quot;([A-Za-z_]*(?:[Rr]ate|[Ii]nterest|[Tt]ass[oi])[A-Za-z_]*)(\\?[\&quot;&#x27;])?\s*[:=]\s*(\\?[\&quot;&#x27;])?$&quot;)
-<span class="ln">  27</span> WIN = 250
-<span class="ln">  28</span> # fine di un elemento e inizio del successivo: durata e tasso devono stare nello stesso elemento
-<span class="ln">  29</span> SEP = re.compile(r&quot;\}\s*,?\s*\\?\{|&lt;/(?:div|tr|li|button|option|td)&gt;\s*&lt;|\]\s*,\s*\[&quot;)
-<span class="ln">  30</span> 
+<span class="ln">  19</span> import functools
+<span class="ln">  20</span> import re
+<span class="ln">  21</span> 
+<span class="ln">  22</span> from anchors import col_months
+<span class="ln">  23</span> 
+<span class="ln">  24</span> VAL = re.compile(r&quot;(?&lt;![\w.,])(\d{1,2}(?:[.,]\d{1,4})?)(?![\w]|[.,]\d)&quot;)
+<span class="ln">  25</span> INT = re.compile(r&quot;(?&lt;![\w.,])(\d{1,3})(?![\w]|[.,]\d)&quot;)
+<span class="ln">  26</span> NUMRE = r&quot;(\d{1,2}(?:[.,]\d{1,4})?)&quot;
+<span class="ln">  27</span> KEY = re.compile(r&quot;([A-Za-z_]*(?:[Rr]ate|[Ii]nterest|[Tt]ass[oi])[A-Za-z_]*)(\\?[\&quot;&#x27;])?\s*[:=]\s*(\\?[\&quot;&#x27;])?$&quot;)
+<span class="ln">  28</span> WIN = 250
+<span class="ln">  29</span> # fine di un elemento e inizio del successivo: durata e tasso devono stare nello stesso elemento
+<span class="ln">  30</span> SEP = re.compile(r&quot;\}\s*,?\s*\\?\{|&lt;/(?:div|tr|li|button|option|td)&gt;\s*&lt;|\]\s*,\s*\[&quot;)
 <span class="ln">  31</span> 
-<span class="ln">  32</span> def _num(s):
-<span class="ln">  33</span>     return float(s.replace(&quot;,&quot;, &quot;.&quot;))
-<span class="ln">  34</span> 
+<span class="ln">  32</span> 
+<span class="ln">  33</span> def _num(s):
+<span class="ln">  34</span>     return float(s.replace(&quot;,&quot;, &quot;.&quot;))
 <span class="ln">  35</span> 
-<span class="ln">  36</span> def _same(tok, v):
-<span class="ln">  37</span>     x = _num(tok)
-<span class="ln">  38</span>     if abs(x - v) &lt; 1e-9:
-<span class="ln">  39</span>         return 1
-<span class="ln">  40</span>     if &quot;.&quot; in tok and x &lt; 0.2 and abs(x * 100 - v) &lt; 1e-6:  # 0.036 = 3,6%
-<span class="ln">  41</span>         return 100
-<span class="ln">  42</span>     return 0
-<span class="ln">  43</span> 
-<span class="ln">  44</span> </pre>
-<div class="apbox"><b>Modello del pezzo di codice</b> <span class="small">(righe 45-90)</span><br><b>Cosa fa:</b> Trasforma il pezzo di codice tra la durata e il tasso in un modello: il tasso diventa il valore da leggere, il numero dei mesi diventa {D}, gli altri decimali e i codici casuali diventano generici.<br><b>Dati in ingresso:</b> Codice della pagina e posizione di tasso e mesi.<br><b>Risultato:</b> Il modello (espressione regolare).</div><pre class="code"><span class="ln">  45</span> def _pattern(s, a, b, vs, ve, m):
-<span class="ln">  46</span>     &quot;&quot;&quot;Espressione regolare del pezzo di codice s[a:b]: il tasso (vs:ve) diventa il valore da leggere,
-<span class="ln">  47</span>     il numero dei mesi diventa {D}, gli altri numeri decimali e i codici casuali lunghi diventano generici.&quot;&quot;&quot;
-<span class="ln">  48</span>     out, i = [], a
-<span class="ln">  49</span>     toks = []
-<span class="ln">  50</span>     for x in INT.finditer(s, a, b):
-<span class="ln">  51</span>         if int(x.group(1)) == m and not (x.start() &lt; ve and x.end() &gt; vs):
-<span class="ln">  52</span>             toks.append((x.start(), x.end(), &quot;{D}&quot;))
-<span class="ln">  53</span>     toks.append((vs, ve, &quot;{V}&quot;))
-<span class="ln">  54</span>     for x in re.finditer(r&quot;\d+[.,]\d+&quot;, s[a:b]):
-<span class="ln">  55</span>         st, en = a + x.start(), a + x.end()
-<span class="ln">  56</span>         if not any(st &lt; t[1] and en &gt; t[0] for t in toks):
-<span class="ln">  57</span>             toks.append((st, en, r&quot;\d+(?:[.,]\d+)?&quot;))
-<span class="ln">  58</span>     for x in re.finditer(r&quot;[A-Za-z0-9_-]{16,}&quot;, s[a:b]):
-<span class="ln">  59</span>         st, en = a + x.start(), a + x.end()
-<span class="ln">  60</span>         w = x.group(0)
-<span class="ln">  61</span>         if re.search(r&quot;\d&quot;, w) and re.search(r&quot;[A-Za-z]&quot;, w) and not any(st &lt; t[1] and en &gt; t[0] for t in toks):
-<span class="ln">  62</span>             toks.append((st, en, r&quot;[A-Za-z0-9_-]+&quot;))
-<span class="ln">  63</span>     toks.sort()
-<span class="ln">  64</span>     for st, en, rep in toks:
-<span class="ln">  65</span>         out.append(re.sub(r&quot;\\\s+|\s+&quot;, r&quot;\\s*&quot;, re.escape(s[i:st])))
-<span class="ln">  66</span>         out.append(rep)
-<span class="ln">  67</span>         i = en
-<span class="ln">  68</span>     out.append(re.sub(r&quot;\\\s+|\s+&quot;, r&quot;\\s*&quot;, re.escape(s[i:b])))
-<span class="ln">  69</span>     return &quot;&quot;.join(out)
-<span class="ln">  70</span> 
-<span class="ln">  71</span> 
-<span class="ln">  72</span> def _compile(tpl, m=None):
-<span class="ln">  73</span>     first = True
-<span class="ln">  74</span> 
-<span class="ln">  75</span>     def d(_):
-<span class="ln">  76</span>         nonlocal first
-<span class="ln">  77</span>         if m is not None:
-<span class="ln">  78</span>             return rf&quot;(?&lt;!\d){m}(?!\d)&quot;
-<span class="ln">  79</span>         if first:
-<span class="ln">  80</span>             first = False
-<span class="ln">  81</span>             return r&quot;(?&lt;!\d)(?P&lt;d&gt;\d{1,3})(?!\d)&quot;
-<span class="ln">  82</span>         return r&quot;(?&lt;!\d)(?P=d)(?!\d)&quot;
-<span class="ln">  83</span>     return re.compile(re.sub(r&quot;\{D\}&quot;, d, tpl).replace(&quot;{V}&quot;, &quot;(?P&lt;v&gt;&quot; + NUMRE[1:-1] + &quot;)&quot;))
-<span class="ln">  84</span> 
-<span class="ln">  85</span> 
-<span class="ln">  86</span> def _read(text, tpl, m, scale):
-<span class="ln">  87</span>     vals = {round(_num(x.group(&quot;v&quot;)) * scale, 4) for x in _compile(tpl, m).finditer(text)}
-<span class="ln">  88</span>     return vals.pop() if len(vals) == 1 else None
+<span class="ln">  36</span> 
+<span class="ln">  37</span> def _same(tok, v):
+<span class="ln">  38</span>     x = _num(tok)
+<span class="ln">  39</span>     if abs(x - v) &lt; 1e-9:
+<span class="ln">  40</span>         return 1
+<span class="ln">  41</span>     if &quot;.&quot; in tok and x &lt; 0.2 and abs(x * 100 - v) &lt; 1e-6:  # 0.036 = 3,6%
+<span class="ln">  42</span>         return 100
+<span class="ln">  43</span>     return 0
+<span class="ln">  44</span> 
+<span class="ln">  45</span> </pre>
+<div class="apbox"><b>Modello del pezzo di codice</b> <span class="small">(righe 46-98)</span><br><b>Cosa fa:</b> Trasforma il pezzo di codice tra la durata e il tasso in un modello: il tasso diventa il valore da leggere, il numero dei mesi diventa {D}, gli altri decimali e i codici casuali diventano generici.<br><b>Dati in ingresso:</b> Codice della pagina e posizione di tasso e mesi.<br><b>Risultato:</b> Il modello (espressione regolare).</div><pre class="code"><span class="ln">  46</span> def _pattern(s, a, b, vs, ve, m):
+<span class="ln">  47</span>     &quot;&quot;&quot;Espressione regolare del pezzo di codice s[a:b]: il tasso (vs:ve) diventa il valore da leggere,
+<span class="ln">  48</span>     il numero dei mesi diventa {D}, gli altri numeri decimali e i codici casuali lunghi diventano generici.&quot;&quot;&quot;
+<span class="ln">  49</span>     out, i = [], a
+<span class="ln">  50</span>     toks = []
+<span class="ln">  51</span>     for x in INT.finditer(s, a, b):
+<span class="ln">  52</span>         if int(x.group(1)) == m and not (x.start() &lt; ve and x.end() &gt; vs):
+<span class="ln">  53</span>             toks.append((x.start(), x.end(), &quot;{D}&quot;))
+<span class="ln">  54</span>     toks.append((vs, ve, &quot;{V}&quot;))
+<span class="ln">  55</span>     for x in re.finditer(r&quot;\d+[.,]\d+&quot;, s[a:b]):
+<span class="ln">  56</span>         st, en = a + x.start(), a + x.end()
+<span class="ln">  57</span>         if not any(st &lt; t[1] and en &gt; t[0] for t in toks):
+<span class="ln">  58</span>             toks.append((st, en, r&quot;\d+(?:[.,]\d+)?&quot;))
+<span class="ln">  59</span>     for x in re.finditer(r&quot;[A-Za-z0-9_-]{16,}&quot;, s[a:b]):
+<span class="ln">  60</span>         st, en = a + x.start(), a + x.end()
+<span class="ln">  61</span>         w = x.group(0)
+<span class="ln">  62</span>         if re.search(r&quot;\d&quot;, w) and re.search(r&quot;[A-Za-z]&quot;, w) and not any(st &lt; t[1] and en &gt; t[0] for t in toks):
+<span class="ln">  63</span>             toks.append((st, en, r&quot;[A-Za-z0-9_-]+&quot;))
+<span class="ln">  64</span>     toks.sort()
+<span class="ln">  65</span>     for st, en, rep in toks:
+<span class="ln">  66</span>         out.append(re.sub(r&quot;\\\s+|\s+&quot;, r&quot;\\s*&quot;, re.escape(s[i:st])))
+<span class="ln">  67</span>         out.append(rep)
+<span class="ln">  68</span>         i = en
+<span class="ln">  69</span>     out.append(re.sub(r&quot;\\\s+|\s+&quot;, r&quot;\\s*&quot;, re.escape(s[i:b])))
+<span class="ln">  70</span>     # più spazi di fila diventano un solo \s* (tanti \s* consecutivi fanno esplodere i tempi della ricerca)
+<span class="ln">  71</span>     return re.sub(r&quot;(?:\\s\*)+&quot;, lambda _: r&quot;\s*&quot;, &quot;&quot;.join(out))
+<span class="ln">  72</span> 
+<span class="ln">  73</span> 
+<span class="ln">  74</span> @functools.lru_cache(maxsize=4096)
+<span class="ln">  75</span> def _compile(tpl, m=None):
+<span class="ln">  76</span>     tpl = re.sub(r&quot;(?:\\s\*)+&quot;, lambda _: r&quot;\s*&quot;, tpl)  # anche per i modelli salvati prima di questa correzione
+<span class="ln">  77</span>     first = True
+<span class="ln">  78</span> 
+<span class="ln">  79</span>     def d(_):
+<span class="ln">  80</span>         nonlocal first
+<span class="ln">  81</span>         if m is not None:
+<span class="ln">  82</span>             return rf&quot;(?&lt;!\d){m}(?!\d)&quot;
+<span class="ln">  83</span>         if first:
+<span class="ln">  84</span>             first = False
+<span class="ln">  85</span>             return r&quot;(?&lt;!\d)(?P&lt;d&gt;\d{1,3})(?!\d)&quot;
+<span class="ln">  86</span>         return r&quot;(?&lt;!\d)(?P=d)(?!\d)&quot;
+<span class="ln">  87</span>     return re.compile(re.sub(r&quot;\{D\}&quot;, d, tpl).replace(&quot;{V}&quot;, &quot;(?P&lt;v&gt;&quot; + NUMRE[1:-1] + &quot;)&quot;))
+<span class="ln">  88</span> 
 <span class="ln">  89</span> 
-<span class="ln">  90</span> </pre>
-<div class="apbox"><b>Ricerca dei candidati</b> <span class="small">(righe 91-122)</span><br><b>Cosa fa:</b> Per un tasso noto cerca nel codice tutti i numeri uguali con accanto, nello stesso elemento, il numero di mesi della durata.<br><b>Dati in ingresso:</b> Codice della pagina, durata e tasso.<br><b>Risultato:</b> Modelli candidati.</div><pre class="code"><span class="ln">  91</span> def _month_cands(text, m, v):
-<span class="ln">  92</span>     out = []
-<span class="ln">  93</span>     for x in VAL.finditer(text):
-<span class="ln">  94</span>         sc = _same(x.group(1), v)
-<span class="ln">  95</span>         if not sc:
-<span class="ln">  96</span>             continue
-<span class="ln">  97</span>         vs, ve = x.start(1), x.end(1)
-<span class="ln">  98</span>         best = None
-<span class="ln">  99</span>         for y in INT.finditer(text, max(0, vs - WIN), min(len(text), ve + WIN)):
-<span class="ln"> 100</span>             if y.start() &lt; ve and y.end() &gt; vs:
-<span class="ln"> 101</span>                 continue
-<span class="ln"> 102</span>             n = int(y.group(1))
-<span class="ln"> 103</span>             if not 1 &lt;= n &lt;= 120:
-<span class="ln"> 104</span>                 continue
-<span class="ln"> 105</span>             dist = vs - y.end() if y.end() &lt;= vs else y.start() - ve
-<span class="ln"> 106</span>             between = text[y.end():vs] if y.end() &lt;= vs else text[ve:y.start()]
-<span class="ln"> 107</span>             if SEP.search(between):
-<span class="ln"> 108</span>                 continue
-<span class="ln"> 109</span>             if best is None or dist &lt; best[0]:
-<span class="ln"> 110</span>                 best = (dist, y.start(), y.end(), n)
-<span class="ln"> 111</span>         if not best or best[3] != m:
-<span class="ln"> 112</span>             continue
-<span class="ln"> 113</span>         a, b = min(best[1], vs) - 25, max(best[2], ve)
-<span class="ln"> 114</span>         a = max(0, a)
-<span class="ln"> 115</span>         while a &lt; min(vs, best[1]) and re.match(r&quot;[\w-]&quot;, text[a]):
-<span class="ln"> 116</span>             a += 1
-<span class="ln"> 117</span>         tpl = _pattern(text, a, min(len(text), b), vs, ve, m)
-<span class="ln"> 118</span>         if &quot;{D}&quot; in tpl:
-<span class="ln"> 119</span>             out.append((tpl, sc))
-<span class="ln"> 120</span>     return out
-<span class="ln"> 121</span> 
-<span class="ln"> 122</span> </pre>
-<div class="apbox"><b>Calibrazione: imparare i modelli</b> <span class="small">(righe 123-163)</span><br><b>Cosa fa:</b> Tiene solo i modelli che ridanno esattamente i tassi noti per almeno due durate dello stesso conto; per A vista e 33gg usa il nome del campo nel codice se è unico.<br><b>Dati in ingresso:</b> Codice della pagina e tassi attuali.<br><b>Risultato:</b> Modelli per conto e durata.</div><pre class="code"><span class="ln"> 123</span> def calibrate(text, products):
-<span class="ln"> 124</span>     &quot;&quot;&quot;products: [{id, rates, promo}] -&gt; {id: {campo: {colonna: {&quot;t&quot;: modello, &quot;s&quot;: scala}}}}&quot;&quot;&quot;
-<span class="ln"> 125</span>     anchors = {}
-<span class="ln"> 126</span>     for p in products:
-<span class="ln"> 127</span>         for field in (&quot;rates&quot;, &quot;promo&quot;):
-<span class="ln"> 128</span>             vals = {c: v for c, v in (p.get(field) or {}).items() if v is not None}
-<span class="ln"> 129</span>             groups = {}
-<span class="ln"> 130</span>             for c, v in vals.items():
-<span class="ln"> 131</span>                 m = col_months(c)
-<span class="ln"> 132</span>                 if m is None:
-<span class="ln"> 133</span>                     continue
-<span class="ln"> 134</span>                 for tpl, sc in set(_month_cands(text, m, v)):
-<span class="ln"> 135</span>                     if _read(text, tpl, m, sc) == round(v, 4):
-<span class="ln"> 136</span>                         groups.setdefault((tpl, sc), set()).add(c)
-<span class="ln"> 137</span>             ok = {}
-<span class="ln"> 138</span>             # ogni modello deve valere per almeno due durate; prima i modelli che ne spiegano di più
-<span class="ln"> 139</span>             for (tpl, sc), cols in sorted(groups.items(), key=lambda g: -len(g[1])):
-<span class="ln"> 140</span>                 cols = cols - set(ok)
-<span class="ln"> 141</span>                 if len(cols) &gt;= 2:
-<span class="ln"> 142</span>                     ok.update({c: {&quot;t&quot;: tpl, &quot;s&quot;: sc} for c in cols})
-<span class="ln"> 143</span>             # conti con un solo tasso senza mesi (A vista, 33gg): nome del campo nel codice
-<span class="ln"> 144</span>             for c, v in vals.items():
-<span class="ln"> 145</span>                 if col_months(c) is not None:
-<span class="ln"> 146</span>                     continue
-<span class="ln"> 147</span>                 keys = set()
-<span class="ln"> 148</span>                 for x in VAL.finditer(text):
-<span class="ln"> 149</span>                     if _same(x.group(1), v) != 1:
-<span class="ln"> 150</span>                         continue
-<span class="ln"> 151</span>                     k = KEY.search(text[max(0, x.start(1) - 60):x.start(1)])
-<span class="ln"> 152</span>                     if k:
-<span class="ln"> 153</span>                         keys.add(k.group(0))
-<span class="ln"> 154</span>                 if len(keys) == 1:
-<span class="ln"> 155</span>                     pre = keys.pop()
-<span class="ln"> 156</span>                     tpl = r&quot;(?&lt;![A-Za-z_])&quot; + re.escape(pre) + &quot;{V}&quot;
-<span class="ln"> 157</span>                     if _read(text, tpl, None, 1) == round(v, 4):
-<span class="ln"> 158</span>                         ok[c] = {&quot;t&quot;: tpl, &quot;s&quot;: 1}
-<span class="ln"> 159</span>             if ok:
-<span class="ln"> 160</span>                 anchors.setdefault(p[&quot;id&quot;], {})[field] = ok
-<span class="ln"> 161</span>     return anchors
-<span class="ln"> 162</span> 
-<span class="ln"> 163</span> </pre>
-<div class="apbox"><b>Rilettura e durate nuove</b> <span class="small">(righe 164-182)</span><br><b>Cosa fa:</b> Rilegge ogni giorno i tassi con i modelli (solo se tutti i punti trovati danno lo stesso valore) e trova lo stesso modello con altri numeri di mesi: sono le durate nuove.<br><b>Dati in ingresso:</b> Codice della pagina e modelli.<br><b>Risultato:</b> Tassi letti e durate nuove.</div><pre class="code"><span class="ln"> 164</span> def apply(text, anchors):
-<span class="ln"> 165</span>     &quot;&quot;&quot;-&gt; ({id: {campo: {colonna: valore}}}, [durate nuove: (id, campo, colonna, valore)])&quot;&quot;&quot;
-<span class="ln"> 166</span>     out, new = {}, []
-<span class="ln"> 167</span>     for pid, fields in anchors.items():
-<span class="ln"> 168</span>         for field, cols in fields.items():
-<span class="ln"> 169</span>             for c, a in cols.items():
-<span class="ln"> 170</span>                 v = _read(text, a[&quot;t&quot;], col_months(c), a[&quot;s&quot;])
-<span class="ln"> 171</span>                 if v is not None:
-<span class="ln"> 172</span>                     out.setdefault(pid, {}).setdefault(field, {})[c] = v
-<span class="ln"> 173</span>             known = {col_months(c) for c in cols}
-<span class="ln"> 174</span>             for tpl, sc in {(a[&quot;t&quot;], a[&quot;s&quot;]) for c, a in cols.items() if &quot;{D}&quot; in a[&quot;t&quot;]}:
-<span class="ln"> 175</span>                 seen = {}
-<span class="ln"> 176</span>                 for x in _compile(tpl).finditer(text):
-<span class="ln"> 177</span>                     n = int(x.group(&quot;d&quot;))
-<span class="ln"> 178</span>                     seen.setdefault(n, set()).add(round(_num(x.group(&quot;v&quot;)) * sc, 4))
-<span class="ln"> 179</span>                 for n, vs in sorted(seen.items()):
-<span class="ln"> 180</span>                     if 1 &lt;= n &lt;= 120 and n not in known and len(vs) == 1 and (pid, field, f&quot;{n}m&quot;) not in {x[:3] for x in new}:
-<span class="ln"> 181</span>                         new.append((pid, field, f&quot;{n}m&quot;, vs.pop()))
-<span class="ln"> 182</span>     return out, new</pre>
+<span class="ln">  90</span> def _read(text, tpl, m, scale):
+<span class="ln">  91</span>     vals = {round(_num(x.group(&quot;v&quot;)) * scale, 4) for x in _compile(tpl, m).finditer(text)}
+<span class="ln">  92</span>     return vals.pop() if len(vals) == 1 else None
+<span class="ln">  93</span> 
+<span class="ln">  94</span> 
+<span class="ln">  95</span> MAX_HITS = 120   # un valore che compare più di tante volte nel codice (es. &quot;3&quot; o &quot;2.0&quot;) è troppo ambiguo: si salta
+<span class="ln">  96</span> MAX_CANDS = 40   # e per ogni valore si provano al massimo tanti modelli (tempi di calcolo contenuti anche su pagine grandi)
+<span class="ln">  97</span> 
+<span class="ln">  98</span> </pre>
+<div class="apbox"><b>Ricerca dei candidati</b> <span class="small">(righe 99-133)</span><br><b>Cosa fa:</b> Per un tasso noto cerca nel codice tutti i numeri uguali con accanto, nello stesso elemento, il numero di mesi della durata.<br><b>Dati in ingresso:</b> Codice della pagina, durata e tasso.<br><b>Risultato:</b> Modelli candidati.</div><pre class="code"><span class="ln">  99</span> def _month_cands(text, m, v):
+<span class="ln"> 100</span>     out = []
+<span class="ln"> 101</span>     hits = [x for x in VAL.finditer(text) if _same(x.group(1), v)]
+<span class="ln"> 102</span>     if len(hits) &gt; MAX_HITS:
+<span class="ln"> 103</span>         return out
+<span class="ln"> 104</span>     for x in hits:
+<span class="ln"> 105</span>         if len(out) &gt;= MAX_CANDS:
+<span class="ln"> 106</span>             break
+<span class="ln"> 107</span>         sc = _same(x.group(1), v)
+<span class="ln"> 108</span>         vs, ve = x.start(1), x.end(1)
+<span class="ln"> 109</span>         best = None
+<span class="ln"> 110</span>         for y in INT.finditer(text, max(0, vs - WIN), min(len(text), ve + WIN)):
+<span class="ln"> 111</span>             if y.start() &lt; ve and y.end() &gt; vs:
+<span class="ln"> 112</span>                 continue
+<span class="ln"> 113</span>             n = int(y.group(1))
+<span class="ln"> 114</span>             if not 1 &lt;= n &lt;= 120:
+<span class="ln"> 115</span>                 continue
+<span class="ln"> 116</span>             dist = vs - y.end() if y.end() &lt;= vs else y.start() - ve
+<span class="ln"> 117</span>             between = text[y.end():vs] if y.end() &lt;= vs else text[ve:y.start()]
+<span class="ln"> 118</span>             if SEP.search(between):
+<span class="ln"> 119</span>                 continue
+<span class="ln"> 120</span>             if best is None or dist &lt; best[0]:
+<span class="ln"> 121</span>                 best = (dist, y.start(), y.end(), n)
+<span class="ln"> 122</span>         if not best or best[3] != m:
+<span class="ln"> 123</span>             continue
+<span class="ln"> 124</span>         a, b = min(best[1], vs) - 25, max(best[2], ve)
+<span class="ln"> 125</span>         a = max(0, a)
+<span class="ln"> 126</span>         while a &lt; min(vs, best[1]) and re.match(r&quot;[\w-]&quot;, text[a]):
+<span class="ln"> 127</span>             a += 1
+<span class="ln"> 128</span>         tpl = _pattern(text, a, min(len(text), b), vs, ve, m)
+<span class="ln"> 129</span>         if &quot;{D}&quot; in tpl:
+<span class="ln"> 130</span>             out.append((tpl, sc))
+<span class="ln"> 131</span>     return out
+<span class="ln"> 132</span> 
+<span class="ln"> 133</span> </pre>
+<div class="apbox"><b>Calibrazione: imparare i modelli</b> <span class="small">(righe 134-174)</span><br><b>Cosa fa:</b> Tiene solo i modelli che ridanno esattamente i tassi noti per almeno due durate dello stesso conto; per A vista e 33gg usa il nome del campo nel codice se è unico.<br><b>Dati in ingresso:</b> Codice della pagina e tassi attuali.<br><b>Risultato:</b> Modelli per conto e durata.</div><pre class="code"><span class="ln"> 134</span> def calibrate(text, products):
+<span class="ln"> 135</span>     &quot;&quot;&quot;products: [{id, rates, promo}] -&gt; {id: {campo: {colonna: {&quot;t&quot;: modello, &quot;s&quot;: scala}}}}&quot;&quot;&quot;
+<span class="ln"> 136</span>     anchors = {}
+<span class="ln"> 137</span>     for p in products:
+<span class="ln"> 138</span>         for field in (&quot;rates&quot;, &quot;promo&quot;):
+<span class="ln"> 139</span>             vals = {c: v for c, v in (p.get(field) or {}).items() if v is not None}
+<span class="ln"> 140</span>             groups = {}
+<span class="ln"> 141</span>             for c, v in vals.items():
+<span class="ln"> 142</span>                 m = col_months(c)
+<span class="ln"> 143</span>                 if m is None:
+<span class="ln"> 144</span>                     continue
+<span class="ln"> 145</span>                 for tpl, sc in set(_month_cands(text, m, v)):
+<span class="ln"> 146</span>                     if _read(text, tpl, m, sc) == round(v, 4):
+<span class="ln"> 147</span>                         groups.setdefault((tpl, sc), set()).add(c)
+<span class="ln"> 148</span>             ok = {}
+<span class="ln"> 149</span>             # ogni modello deve valere per almeno due durate; prima i modelli che ne spiegano di più
+<span class="ln"> 150</span>             for (tpl, sc), cols in sorted(groups.items(), key=lambda g: -len(g[1])):
+<span class="ln"> 151</span>                 cols = cols - set(ok)
+<span class="ln"> 152</span>                 if len(cols) &gt;= 2:
+<span class="ln"> 153</span>                     ok.update({c: {&quot;t&quot;: tpl, &quot;s&quot;: sc} for c in cols})
+<span class="ln"> 154</span>             # conti con un solo tasso senza mesi (A vista, 33gg): nome del campo nel codice
+<span class="ln"> 155</span>             for c, v in vals.items():
+<span class="ln"> 156</span>                 if col_months(c) is not None:
+<span class="ln"> 157</span>                     continue
+<span class="ln"> 158</span>                 keys = set()
+<span class="ln"> 159</span>                 for x in VAL.finditer(text):
+<span class="ln"> 160</span>                     if _same(x.group(1), v) != 1:
+<span class="ln"> 161</span>                         continue
+<span class="ln"> 162</span>                     k = KEY.search(text[max(0, x.start(1) - 60):x.start(1)])
+<span class="ln"> 163</span>                     if k:
+<span class="ln"> 164</span>                         keys.add(k.group(0))
+<span class="ln"> 165</span>                 if len(keys) == 1:
+<span class="ln"> 166</span>                     pre = keys.pop()
+<span class="ln"> 167</span>                     tpl = r&quot;(?&lt;![A-Za-z_])&quot; + re.escape(pre) + &quot;{V}&quot;
+<span class="ln"> 168</span>                     if _read(text, tpl, None, 1) == round(v, 4):
+<span class="ln"> 169</span>                         ok[c] = {&quot;t&quot;: tpl, &quot;s&quot;: 1}
+<span class="ln"> 170</span>             if ok:
+<span class="ln"> 171</span>                 anchors.setdefault(p[&quot;id&quot;], {})[field] = ok
+<span class="ln"> 172</span>     return anchors
+<span class="ln"> 173</span> 
+<span class="ln"> 174</span> </pre>
+<div class="apbox"><b>Rilettura e durate nuove</b> <span class="small">(righe 175-193)</span><br><b>Cosa fa:</b> Rilegge ogni giorno i tassi con i modelli (solo se tutti i punti trovati danno lo stesso valore) e trova lo stesso modello con altri numeri di mesi: sono le durate nuove.<br><b>Dati in ingresso:</b> Codice della pagina e modelli.<br><b>Risultato:</b> Tassi letti e durate nuove.</div><pre class="code"><span class="ln"> 175</span> def apply(text, anchors):
+<span class="ln"> 176</span>     &quot;&quot;&quot;-&gt; ({id: {campo: {colonna: valore}}}, [durate nuove: (id, campo, colonna, valore)])&quot;&quot;&quot;
+<span class="ln"> 177</span>     out, new = {}, []
+<span class="ln"> 178</span>     for pid, fields in anchors.items():
+<span class="ln"> 179</span>         for field, cols in fields.items():
+<span class="ln"> 180</span>             for c, a in cols.items():
+<span class="ln"> 181</span>                 v = _read(text, a[&quot;t&quot;], col_months(c), a[&quot;s&quot;])
+<span class="ln"> 182</span>                 if v is not None:
+<span class="ln"> 183</span>                     out.setdefault(pid, {}).setdefault(field, {})[c] = v
+<span class="ln"> 184</span>             known = {col_months(c) for c in cols}
+<span class="ln"> 185</span>             for tpl, sc in {(a[&quot;t&quot;], a[&quot;s&quot;]) for c, a in cols.items() if &quot;{D}&quot; in a[&quot;t&quot;]}:
+<span class="ln"> 186</span>                 seen = {}
+<span class="ln"> 187</span>                 for x in _compile(tpl).finditer(text):
+<span class="ln"> 188</span>                     n = int(x.group(&quot;d&quot;))
+<span class="ln"> 189</span>                     seen.setdefault(n, set()).add(round(_num(x.group(&quot;v&quot;)) * sc, 4))
+<span class="ln"> 190</span>                 for n, vs in sorted(seen.items()):
+<span class="ln"> 191</span>                     if 1 &lt;= n &lt;= 120 and n not in known and len(vs) == 1 and (pid, field, f&quot;{n}m&quot;) not in {x[:3] for x in new}:
+<span class="ln"> 192</span>                         new.append((pid, field, f&quot;{n}m&quot;, vs.pop()))
+<span class="ln"> 193</span>     return out, new</pre>
 <h3 class="ap">A.6 build.py <span class="small">(124 righe)</span></h3><p>Prepara i dati letti dalla pagina.</p>
 <div class="apbox"><b>Unione e pulizia dei dati</b> <span class="small">(righe 1-124)</span><br><b>Cosa fa:</b> Applica le correzioni facoltative di data\manual.json, toglie i conti eliminati, aggiunge l&#x27;elenco delle fonti e le fotografie dei giorni per le Variazioni (solo quelle diverse dalla precedente).<br><b>Dati in ingresso:</b> data\rates.json, data\manual.json, data\history\, sources.json, fonti_superate.json, scrape_state.json, data\logos.json.<br><b>Risultato:</b> data.json e data.js (letto da Confronta_conti.html).</div><pre class="code"><span class="ln">   1</span> #!/usr/bin/env python3
 <span class="ln">   2</span> &quot;&quot;&quot;Genera data.json (letto dal pulsante Aggiorna dell&#x27;app) dai dati raccolti.

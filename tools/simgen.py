@@ -16,6 +16,7 @@ con quel valore.
 Prudenza: un modello vale solo se ridà esattamente i tassi noti; se un giorno trova valori diversi tra loro
 per la stessa durata, quella durata non si legge (resta il foglio informativo).
 """
+import functools
 import re
 
 from anchors import col_months
@@ -66,10 +67,13 @@ def _pattern(s, a, b, vs, ve, m):
         out.append(rep)
         i = en
     out.append(re.sub(r"\\\s+|\s+", r"\\s*", re.escape(s[i:b])))
-    return "".join(out)
+    # più spazi di fila diventano un solo \s* (tanti \s* consecutivi fanno esplodere i tempi della ricerca)
+    return re.sub(r"(?:\\s\*)+", lambda _: r"\s*", "".join(out))
 
 
+@functools.lru_cache(maxsize=4096)
 def _compile(tpl, m=None):
+    tpl = re.sub(r"(?:\\s\*)+", lambda _: r"\s*", tpl)  # anche per i modelli salvati prima di questa correzione
     first = True
 
     def d(_):
@@ -88,12 +92,19 @@ def _read(text, tpl, m, scale):
     return vals.pop() if len(vals) == 1 else None
 
 
+MAX_HITS = 120   # un valore che compare più di tante volte nel codice (es. "3" o "2.0") è troppo ambiguo: si salta
+MAX_CANDS = 40   # e per ogni valore si provano al massimo tanti modelli (tempi di calcolo contenuti anche su pagine grandi)
+
+
 def _month_cands(text, m, v):
     out = []
-    for x in VAL.finditer(text):
+    hits = [x for x in VAL.finditer(text) if _same(x.group(1), v)]
+    if len(hits) > MAX_HITS:
+        return out
+    for x in hits:
+        if len(out) >= MAX_CANDS:
+            break
         sc = _same(x.group(1), v)
-        if not sc:
-            continue
         vs, ve = x.start(1), x.end(1)
         best = None
         for y in INT.finditer(text, max(0, vs - WIN), min(len(text), ve + WIN)):
