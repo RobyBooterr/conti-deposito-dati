@@ -97,8 +97,9 @@ Banche nuove e conti aggiunti a mano (senza IA)
 - Banche nuove: a ogni giro l'estrazione confronta l'elenco delle banche di ConfrontaConti con quelle
   in tabella; le nuove compaiono nella scheda "Da completare" (Utilities), con i pulsanti "Aggiungi un
   suo conto" e "Non ha un conto deposito: ignora".
-- ConfrontaConti blocca spesso i programmi automatici (pagina anti-robot, che non va aggirata). In quel
-  caso l'estrazione usa una copia della pagina salvata dal browser: apri
+- Dal PC della banca l'elenco di ConfrontaConti si legge direttamente dal sito. Se un giorno il sito
+  bloccasse il programma (pagina anti-robot, che non va aggirata), l'estrazione usa una copia della
+  pagina salvata dal browser: apri
   https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx in Edge, premi
-  Ctrl+S e salvala in questa cartella (il nome non conta). Basta rifarlo ogni tanto, per esempio una
-  volta al mese: la scheda "Da completare" dice quando è stato letto l'elenco l'ultima volta.
+  Ctrl+S e salvala in questa cartella (il nome non conta). La scheda "Da completare" dice quando e
+  come è stato letto l'elenco l'ultima volta.
