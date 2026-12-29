@@ -155,6 +155,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
     <button type="button" role="tab" data-v="uni" aria-selected="false" style="--tc:#2b7bb9"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></span><span class="tt"><b>Banche considerate</b><small>Universo delle banche</small></span></button>
     <button type="button" role="tab" data-v="ver" aria-selected="false" style="--tc:#f46d43"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M8.5 11l2 2 3.5-3.5"/></svg></span><span class="tt"><b>Da verificare</b><small>Conferme e correzioni a mano</small></span></button>
     <button type="button" role="tab" data-v="cz" aria-selected="false" style="--tc:#d7301f"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><span class="tt"><b>Da censire</b><small>Conti senza dati da inserire</small></span></button>
+    <button type="button" role="tab" data-v="dc" aria-selected="false" style="--tc:#b8860b"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tt"><b>Da completare</b><small>Banche nuove da ConfrontaConti</small></span></button>
     <button type="button" role="tab" data-v="src" aria-selected="false" style="--tc:#1a9850"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tt"><b>Fonti</b><small>Indirizzi letti dall'estrazione</small></span></button>
     <button type="button" role="tab" data-v="chk" aria-selected="false" style="--tc:#4d7c0f"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg></span><span class="tt"><b>Controllo</b><small>I tuoi tassi da Excel contro il programma</small></span></button>
     </div>
@@ -223,6 +224,13 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
     <div id="czlist"></div>
     <div class="cz"><h3>Aggiungi un conto che non c'è</h3><div class="grid"><label class="wide">Banca<input type="text" id="cznb"></label><label class="wide">Prodotto<input type="text" id="cznp"></label></div><button id="czadd" type="button">Aggiungi all'elenco</button></div>
     <details class="cz"><summary>Importa da un file di backup (censire.js o verifiche.js)</summary><p class="lead" style="margin:6px 0">Scegli il file di backup salvato da un altro dispositivo, oppure incollane qui il contenuto.</p><input type="file" id="czfile" accept=".js,.json,text/javascript,application/json"><textarea id="czimp"></textarea><button id="czdo" type="button">Importa</button></details>
+  </div></section>
+
+  <section class="view" id="v-dc" hidden><div class="panel">
+    <p>Qui compaiono le <b>banche nuove</b> che il programma del PC trova nell'elenco di ConfrontaConti e che non sono ancora in tabella, e i <b>conti aggiunti a mano senza link</b>. Per ogni banca nuova: <b>Aggiungi un suo conto</b> (si apre Da censire: inserisci il prodotto, almeno un tasso e il link della pagina o del foglio informativo della banca; dal giro successivo l'estrazione rilegge i tassi da sola ogni giorno), oppure <b>Ignora</b> se non ha un conto deposito (si può rimettere dalla scheda Fonti, "Banche eliminate").</p>
+    <p class="lead" id="dcinfo"></p>
+    <div class="savebar"><span id="dcmsg"></span></div>
+    <div id="dclist"></div>
   </div></section>
 
   <section class="view" id="v-chk" hidden>
@@ -590,7 +598,7 @@ $('versave').addEventListener('click',async()=>{const M=loadM(),by=$('verby').va
   $('vermsg').textContent='Salvo…';const r=await saveTab('ver',M);refreshAll();$('vermsg').textContent=`${n} conti aggiornati. `+r});
 function renderCz(){const M=loadM(),P=D.products.filter(needs).sort((a,b)=>a.bank.localeCompare(b.bank));
   $('czlist').innerHTML=P.length?P.map(p=>{const m=M[p.id]||{},o=ORIG.find(x=>x.id===p.id)||{rates:{}};
-    const why=p.added_by_hand?'aggiunto a mano':(p.stale||p.verify)?'da verificare: '+(p.stale||p.verify):!Object.keys(o.rates).length?'nessun dato trovato':'';
+    const why=p.added_by_hand?(p.source?'aggiunto a mano: dal prossimo giro l\'estrazione rilegge i tassi dal link':'aggiunto a mano: inserisci il link (pagina o foglio informativo della banca) e almeno un tasso, e l\'estrazione lo rileggerà ogni giorno'):(p.stale||p.verify)?'da verificare: '+(p.stale||p.verify):!Object.keys(o.rates).length?'nessun dato trovato':'';
     return`<div class="cz" data-id="${esc(p.id)}"><h3>${esc(p.bank)} · ${esc(p.product)}</h3><small>${esc(why)}${p.notes?' — '+esc(p.notes):''}</small>
     <div class="grid">${C.map(c=>`<label>${esc(L[c])}<input type="number" step="0.01" min="0" max="10" data-c="${c}" value="${o.rates[c]!=null&&!(o.stale||o.verify)?'':(m.rates&&m.rates[c]!=null?m.rates[c]:'')}" ${o.rates[c]!=null?`placeholder="${fmt(o.rates[c])}"`:''} ${o.rates[c]!=null&&!(o.stale||o.verify)?'disabled title="Dato già letto dalla banca"':''}></label>`).join('')}</div>
     <div class="grid"><label class="wide">Fonte (link)<input type="url" data-k="source" value="${esc(m.source||'')}"></label><label>Data<input type="date" data-k="date" value="${esc(m.date||'')}"></label><label class="wide">Nota<input type="text" data-k="note" value="${esc(m.note||'')}"></label></div>
@@ -660,7 +668,7 @@ $('st').addEventListener('mousemove',e=>{const h=e.target.closest('.sthit');if(!
   tip.style.display='block';const X=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),Y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+16;tip.style.left=X+'px';tip.style.top=Y+'px'});
 $('st').addEventListener('mouseleave',()=>tip.style.display='none');
 $('xlsx3').addEventListener('click',()=>exportX($('stmsg')));
-function refreshAll(){applyM();fillRef();render();renderOff();renderCz();renderVer();renderChg();renderSt()}
+function refreshAll(){applyM();fillRef();render();renderOff();renderCz();renderVer();renderChg();renderSt();if(typeof renderDc==='function')renderDc()}
 $('czlist').addEventListener('click',async e=>{const b=e.target.closest('button[data-a=del]');if(!b)return;const id=b.closest('.cz').dataset.id,M=loadM();
   delete M[id];$('czmsg').textContent='Salvo…';$('czmsg').textContent='Dati cancellati. '+await saveTab('cz',M);refreshAll()});
 $('czsave').addEventListener('click',async()=>{const M=loadM(),by=$('czby').value.trim(),today=new Date().toISOString().slice(0,10);let n=0,bad=0;
@@ -741,7 +749,7 @@ $('srcadd').addEventListener('click',()=>{const u=$('srcu').value.trim(),id=$('s
   if(!/^https?:\/\/\S+$/.test(u)){$('srcmsg').textContent='Scrivi un indirizzo che inizi con https://';return}
   const ty=$('srcty').value,ex=SRC.find(x=>x.url===u&&x.type===ty);if(ex){if(!ex.products.includes(id))ex.products.push(id)}else SRC.push({url:u,bank:o?o.bank:'',products:[id],type:ty});
   $('srcu').value='';renderSrc();$('srcmsg').textContent='Aggiunta: premi Salva per renderla definitiva'});
-$('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim();if(!by){$('srcmsg').textContent='Scrivi il tuo nome';return}
+async function saveFonti(){const by=$('srcby').value.trim();if(!by){$('srcmsg').textContent='Scrivi il tuo nome';return}
   const bad=SRC.filter(x=>!/^https?:\/\/\S+$/.test(x.url||''));if(bad.length){$('srcmsg').textContent='Indirizzo non valido per: '+bad.map(x=>x.bank).join(', ');return}
   try{localStorage.setItem('contiDepositoNome',by)}catch(e){}
   const d=new Date(),z=n=>String(n).padStart(2,'0'),obj={by,date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,list:SRC,manual:SRC.filter(x=>srcState(x)),dropped:SRC0.filter(b=>!SRC.some(x=>FK(x)===FK(b))).map(FK),removed:RM.map(x=>({...x,by:x.by||by}))};
@@ -753,7 +761,30 @@ $('srcsave').addEventListener('click',async()=>{const by=$('srcby').value.trim()
     try{const b=await dir.getDirectoryHandle('backup',{create:true});await writeTxt(b,`fonti_${stamp()}.js`,txt);bk=` Copia di backup in backup\\fonti_${stamp()}.js.`}catch(e){bk=' Copia di backup non riuscita: '+(e.message||e)}
     window.CONTI_FONTI=obj;$('srcmsg').textContent='Salvato in fonti.js nella cartella: l\'estrazione lo usa dal prossimo giro.'+(JSON.stringify(RM)!==JSON.stringify(RMV0)?' Ricarica la pagina per vedere le banche eliminate o rimesse in tutte le schede.':'')+bk;$('srcinfo').innerHTML=`Elenco modificato a mano da <b>${esc(by)}</b> il ${esc(dIt0(obj.date))}.`}
   catch(e){try{dlText('fonti.js',txt);window.CONTI_FONTI=obj;$('srcmsg').textContent=`Non ho potuto scrivere nella cartella condivisa: ${whyDir(e)}. Le modifiche non sono perse: ho scaricato fonti.js nella cartella Download. Copialo nella cartella di Confronta_conti.html ed estrazione.exe, sostituendo quello vecchio.`}
-    catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}});
+    catch(e2){$('srcmsg').textContent='Non salvato: '+whyDir(e)+'. Anche il download non è riuscito: '+(e2.message||e2)+'. Non ricaricare la pagina e riprova.'}}}
+$('srcsave').addEventListener('click',saveFonti);
+
+// Scheda Da completare: banche nuove trovate dall'estrazione del PC su ConfrontaConti (data.json "da_completare") e conti a mano senza link
+const nbk=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)|\b(banca|banco|bank|spa|gruppo|bancario|italia|con)\b/g,' ').replace(/[^a-z0-9]+/g,'');
+const CCU='https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx';
+function dcNew(){const G=rmSet(),bs=new Set(D.products.map(p=>nbk(p.bank)).filter(b=>b.length>=3));
+  return(D.da_completare||[]).filter(x=>{if(G.has(x.id))return false;const n=nbk(x.name);return!n||![...bs].some(b=>b===n||(n.length>=4&&b.includes(n))||(b.length>=4&&n.includes(b)))})}
+function renderDc(){const ed=!!window.KIT,N=dcNew(),NL=D.products.filter(p=>p.added_by_hand&&!p.source),K=D.cc_check;
+  const how=`Per aggiornarlo a mano: apri <a href="${CCU}" target="_blank" rel="noopener">l'elenco delle banche di ConfrontaConti</a>, premi <b>Ctrl+S</b> e salva la pagina nella cartella del programma (accanto a estrazione.exe, il nome non conta), poi rilancia aggiorna.bat: l'estrazione usa la copia salvata più recente.`;
+  $('dcinfo').innerHTML=!K?'La ricerca delle banche nuove la fa il programma del PC (pacchetto Windows): qui non ci sono dati.':
+    K.ok?`Elenco di ConfrontaConti letto il ${esc(dIt0(K.on))} ${esc(K.how||'')}: ${K.n} banche.${K.left&&K.left.length?' Non sono più nell\'elenco (restano seguite dal loro sito): '+esc(K.left.join(', '))+'.':''}${/copia/.test(K.how||'')?' '+how:''}`:
+    `<b>L'ultimo giro (${esc(dIt0(K.on))}) non ha potuto leggere l'elenco di ConfrontaConti</b>: il sito blocca i programmi automatici${K.last_ok?' (ultima lettura riuscita il '+esc(dIt0(K.last_ok))+')':''}. ${how}`;
+  $('dclist').innerHTML=(N.length?N.map(x=>`<div class="cz" data-dc="${esc(x.id)}"><h3>${esc(x.name)}</h3><small>Nuova su ConfrontaConti dal ${esc(dIt0(x.first_seen))} — <a href="${esc(x.url)}" target="_blank" rel="noopener">scheda su ConfrontaConti</a></small>
+    <div class="conf"><button type="button" data-dcadd="${esc(x.name)}">Aggiungi un suo conto</button>${ed?` <button type="button" data-dcno="${esc(x.id)}">Non ha un conto deposito: ignora</button>`:''}</div></div>`).join(''):'<p>Nessuna banca nuova da completare.</p>')+
+    (NL.length?'<h3 style="margin-top:16px">Conti aggiunti a mano senza link</h3>'+NL.map(p=>`<div class="cz" data-dc="${esc(p.id)}"><b>${esc(p.bank)}</b> · ${esc(p.product||'')} <small>Senza link l'estrazione non può aggiornarlo: inseriscilo in Da censire.</small> <button type="button" data-dcfix="${esc(p.id)}">Inserisci il link</button></div>`).join(''):'')}
+$('dclist').addEventListener('click',async e=>{const b=e.target.closest('[data-dcadd],[data-dcno],[data-dcfix]');if(!b)return;
+  if(b.dataset.dcadd!=null){document.querySelector('.tabs button[data-v=cz]').click();$('cznb').value=b.dataset.dcadd;$('cznp').focus();$('czmsg').textContent='Scrivi il nome del prodotto e premi "Aggiungi all\'elenco"; poi inserisci almeno un tasso e il link e premi Salva.';return}
+  if(b.dataset.dcfix!=null){document.querySelector('.tabs button[data-v=cz]').click();const box=document.querySelector(`#czlist .cz[data-id="${CSS.escape(b.dataset.dcfix)}"]`);if(box){box.scrollIntoView({behavior:'smooth',block:'center'});const i=box.querySelector('input[data-k=source]');if(i)i.focus({preventScroll:true})}return}
+  const x=(D.da_completare||[]).find(y=>y.id===b.dataset.dcno);if(!x)return;
+  let by=$('srcby').value.trim()||$('czby').value.trim();if(!by)by=(prompt('Il tuo nome (resta scritto in fonti.js)')||'').trim();if(!by){$('dcmsg').textContent='Serve il tuo nome per salvare';return}
+  $('srcby').value=by;const dd=new Date(),z=n=>String(n).padStart(2,'0');RM.push({id:x.id,bank:x.name,product:'(banca nuova di ConfrontaConti, ignorata)',by,date:`${dd.getFullYear()}-${z(dd.getMonth()+1)}-${z(dd.getDate())}`});
+  renderSrc();$('dcmsg').textContent='Salvo…';await saveFonti();$('dcmsg').textContent=x.name+' ignorata. '+$('srcmsg').textContent;renderDc();badges()});
+renderDc();
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
 // Scheda Controllo: confronta un Excel di tassi rilevati a mano con i dati del programma in quella data (solo lettura)
@@ -845,13 +876,13 @@ $('kxlsx').addEventListener('click',async()=>{if(!KRES)return;try{await loadXlsx
 function uOpen(o){$('ugrp').hidden=!o;$('ubtn').setAttribute('aria-expanded',o);try{localStorage.setItem('contiDepositoUtil',o?'1':'')}catch(e){}}
 $('ubtn').addEventListener('click',()=>uOpen($('ugrp').hidden));
 try{if(localStorage.getItem('contiDepositoUtil'))uOpen(true)}catch(e){}
-function uBadge(){const n=document.querySelectorAll('#verlist .cz[data-id]').length+document.querySelectorAll('#czlist .cz[data-id]').length,b=$('ubtn');let e=b.querySelector('.bdg');
-  if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.insertBefore(e,b.querySelector('.uarr'))}e.textContent=n;e.title=n+' conti da verificare o da censire'}
+function uBadge(){const n=document.querySelectorAll('#verlist .cz[data-id]').length+document.querySelectorAll('#czlist .cz[data-id]').length+document.querySelectorAll('#dclist .cz[data-dc]').length,b=$('ubtn');let e=b.querySelector('.bdg');
+  if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.insertBefore(e,b.querySelector('.uarr'))}e.textContent=n;e.title=n+' conti da verificare, da censire o da completare'}
 // pulsante per tornare alla dashboard: solo pacchetto Windows, indirizzo in dashboard.js della cartella (non nel pacchetto)
 if(window.KIT&&typeof window.CONTI_DASH==='string'&&window.CONTI_DASH){const a=document.createElement('a');a.className='dboard';a.href=window.CONTI_DASH;a.title='Torna alla dashboard';a.innerHTML='<span>→ Dboard</span>';
   // se questa scheda è stata aperta dalla dashboard (collegamento con rel="opener") si torna a quella chiudendo questa, senza aprirne un'altra
   a.addEventListener('click',e=>{try{if(window.opener&&!window.opener.closed){e.preventDefault();try{window.opener.focus()}catch(x){}window.close()}}catch(x){}});document.body.append(a)}
-function badges(){uBadge();[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
+function badges(){uBadge();[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['dc','#dclist .cz[data-dc]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
   let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni nel periodo':' conti')})}
 {const _r=refreshAll;refreshAll=function(){_r();badges()}}
 ['cfrom','cto'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(badges,0))});

@@ -21,7 +21,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <div class="cover">
 <h1>Confronto tassi conti deposito</h1>
 <p style="font-size:13pt">Manuale: parte tecnica, metodologia e guida utente</p>
-<p class="small">Versione del 23/12/2026. Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+<p class="small">Versione del 29/12/2026. Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
 <ol class="toc">
 <li><b>Guida utente</b>: installazione, aggiornamento, uso della pagina</li>
 <li><b>Metodologia</b>: quali banche, quali fonti, come si leggono i numeri</li>
@@ -49,7 +49,7 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <li>L'aggiornamento parte da solo alle 7:00. Con doppio clic su <span class="f">aggiorna.bat</span> parte subito: alla fine mostra l'esito (se qualcosa va storto apre <span class="f">log.txt</span>). Non c'è nulla da copiare: la pagina nella stessa cartella legge subito il nuovo <span class="f">data.js</span>.</li>
 <li>Nella pagina, sotto il titolo, la riga "Dati aggiornati il … alle … (controllo automatico, PC Windows)" conferma che il giro è avvenuto. Se i dati hanno più di un giorno compare un avviso arancione con cosa fare.</li>
 </ol>
-<p>Ogni lunedì l'estrazione crea anche <span class="f">controllo-settimanale.txt</span>: si copia e si incolla in Copilot Chat (o in un'altra chat di IA) per una seconda verifica. L'IA segnala soltanto: i tassi non vengono cambiati in automatico.</p>
+<p>Il programma non usa nessuna intelligenza artificiale: legge ogni giorno i siti delle banche con regole fisse e scrive cosa ha trovato.</p>
 
 <h3>1.4 Come è fatta la pagina</h3>
 <p>Su un monitor largo (da 1200 pixel in su, per esempio un 24") la pagina occupa tutto lo schermo: a sinistra ci sono le schede, ognuna con colore, icona e descrizione, e sotto il riquadro "Comandi" con i filtri e i pulsanti della scheda aperta. Schede e comandi restano fissi mentre si scorre. Sul telefono e nell'app schede e comandi stanno in alto. Il numero accanto a Variazioni, Da verificare e Da censire dice quanti conti ci sono. La pagina riapre l'ultima scheda usata e, se ci sono modifiche non salvate, lo segnala vicino a Salva e chiede conferma prima di chiudere.</p>
@@ -62,7 +62,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td>Offerte speciali</td><td>Elenco delle promozioni in corso con le condizioni.</td></tr>
 <tr><td>Banche considerate</td><td>Quali banche sono incluse e perché, quali sono state aggiunte rispetto all'elenco iniziale.</td></tr>
 <tr><td>Da verificare</td><td>Conti il cui dato letto in automatico non è confermato: si confermano o si correggono a mano (nome e data).</td></tr>
-<tr><td>Da censire</td><td>Conti senza dati, con i campi per inserire i tassi a mano.</td></tr>
+<tr><td>Da censire</td><td>Conti senza dati, con i campi per inserire i tassi a mano e il link: con il link l'estrazione li rilegge da sola ogni giorno.</td></tr>
+<tr><td>Da completare</td><td>Banche nuove trovate dall'estrazione nell'elenco di ConfrontaConti e conti aggiunti a mano senza link (vedi 1.6).</td></tr>
 <tr><td>Fonti</td><td>Indirizzi da cui l'estrazione legge i tassi; modificabili dalla pagina in rete (vedi 1.9).</td></tr>
 <tr><td>Controllo</td><td>Carichi un Excel con i tassi rilevati a mano in una data e la pagina mostra le differenze con i dati che il programma aveva quel giorno. "Scarica il modello" dà l'elenco dei conti con la colonna Codice; "Esporta le differenze" salva il risultato. Non cambia nessun dato.</td></tr>
 </table>
@@ -76,6 +77,13 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <li>Il dato viene salvato in <span class="f">censire.js</span> (scheda Da censire) o <span class="f">verifiche.js</span> (scheda Da verificare) nella cartella e lo vedono tutti ricaricando la pagina; ogni salvataggio lascia anche una copia con data e ora in <span class="f">backup\</span>. Nell'app e nel browser i dati restano sul dispositivo e la copia di backup è il file .js scaricato, che si può importare altrove con "Importa da un file di backup". In tabella il dato compare con il segno <sup>m</sup>; nella scheda Variazioni c'è il riepilogo di inserimenti e conferme a mano (anche nell'Excel).</li>
 </ol>
 <div class="box"><b>Se Edge non riesce a salvare nella cartella</b> (per esempio per un blocco aziendale, a volte senza nemmeno mostrare la finestra di scelta): le modifiche non vanno perse. La pagina lo segnala e scarica il file completo (<span class="f">censire.js</span>, <span class="f">verifiche.js</span> o, dalla scheda Fonti, <span class="f">fonti.js</span>) nella cartella <b>Download</b>. Copialo a mano nella cartella ContiDeposito, accanto a Confronta_conti.html, sostituendo quello vecchio (se vuoi, prima metti una copia del vecchio in <span class="f">backup\</span>), poi ricarica la pagina.</div>
+
+<h3>Conti aggiunti a mano e banche nuove</h3>
+<ul>
+<li>Un conto aggiunto in <b>Da censire</b> con almeno un tasso e il <b>link</b> della pagina o del foglio informativo della banca viene riletto ogni giorno dall'estrazione, come gli altri: i tassi inseriti a mano servono solo a trovare il punto giusto nella pagina. Se il link non risponde, il conto va in Da verificare con l'ultimo tasso noto. Quello che l'estrazione rilegge resta nel file <span class="f">stato_pc.json</span> della cartella, che un pacchetto nuovo non sovrascrive.</li>
+<li>A ogni giro l'estrazione confronta l'elenco delle banche di ConfrontaConti con quelle in tabella: le nuove compaiono in <b>Da completare</b>, con i pulsanti "Aggiungi un suo conto" (apre Da censire con il nome della banca) e "Non ha un conto deposito: ignora" (la banca va tra le "Banche eliminate" della scheda Fonti, da dove si può rimettere).</li>
+<li>ConfrontaConti blocca spesso i programmi automatici con una pagina anti-robot, che non va aggirata. In quel caso l'estrazione usa una copia della pagina salvata dal browser: apri l'<a href="https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx">elenco delle banche di ConfrontaConti</a>, premi Ctrl+S e salvala nella cartella del programma (il nome non conta). Basta rifarlo ogni tanto, per esempio una volta al mese: Da completare mostra quando l'elenco è stato letto l'ultima volta.</li>
+</ul>
 
 <h3>1.7 Confermare o correggere un conto da verificare</h3>
 <ol>
@@ -170,7 +178,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <tr><td class="f">log.txt</td><td>Ogni esecuzione tra "Avvio" e "Fine": data, ora, utente, PC, output dello script, codice di uscita (0 = riuscito).</td></tr>
 <tr><td class="f">data\esecuzioni.log</td><td>Una riga per giro: "OK – n variazioni, n da verificare, n fonti lette" oppure "ERRORE – motivo".</td></tr>
 <tr><td class="f">data\last_run.md</td><td>Elenco delle variazioni e dei problemi dell'ultimo giro.</td></tr>
-<tr><td class="f">controllo-settimanale.txt</td><td>Testo per la verifica settimanale con una chat di IA.</td></tr>
+<tr><td class="f">stato_pc.json</td><td>Creato dall'estrazione, non è nello zip: ultimi tassi riletti dei conti aggiunti a mano e banche nuove di ConfrontaConti. Non va cancellato.</td></tr>
+<tr><td class="f">Copia salvata di ConfrontaConti (.html)</td><td>Facoltativa: la pagina dell'elenco banche salvata con Ctrl+S, usata quando il sito blocca il programma.</td></tr>
 </table>
 
 <h3>3.5 Note per l'IT</h3>

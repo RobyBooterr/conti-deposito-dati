@@ -26,7 +26,7 @@ r.raise_for_status()
 (OUT / "exceljs.min.js").write_bytes(r.content)
 
 shutil.copytree(ROOT / "data", OUT / "data", dirs_exist_ok=True)
-for f in ("last_run.md",):
+for f in ("last_run.md", "controllo-settimanale.txt"):
     (OUT / "data" / f).unlink(missing_ok=True)
 shutil.copy(HERE / "sources.json", OUT / "sources.json")
 shutil.copy(HERE / "fonti_superate.json", OUT / "fonti_superate.json")

@@ -16,7 +16,8 @@ Quando arriva un pacchetto nuovo
     file; poi rilancia pianifica.bat una volta.
     Lo zip non contiene i dati inseriti a mano, quindi non li sovrascrive.
 Da non cancellare mai
-  - censire.js, verifiche.js, fonti.js, manuali.js e la cartella backup\ (i dati inseriti a mano).
+  - censire.js, verifiche.js, fonti.js, manuali.js, stato_pc.json e la cartella backup\ (i dati
+    inseriti a mano e quelli che l'estrazione ricava da loro).
   - Se avevi le due cartelle locale\ e server\ delle versioni precedenti: copia il CONTENUTO della
     cartella ContiDeposito dello zip (non la cartella stessa) nella cartella di rete di prima, quella
     con censire.js, verifiche.js, fonti.js e backup\, sovrascrivendo i file con lo stesso nome.
@@ -38,10 +39,8 @@ data.js, data.json I dati letti dalla pagina (data.js) e dall'app per telefono (
 data\              Dati di lavoro: rates.json (tassi correnti), history\ (fotografie per le Variazioni),
                    scrape_state.json (memoria dello script), last_run.md (esito dell'ultimo giro),
                    manual.json (facoltativo: correzioni a mano, vincono sui dati letti).
-controllo-settimanale.txt  Creato ogni lunedì (o lanciando "estrazione.exe --settimanale"): testo
-                   pronto da incollare in una chat di IA (Copilot Chat, Gemini, Claude, anche gratuite)
-                   per una seconda verifica. Se è diviso in parti, incollale una alla volta.
-                   L'IA segnala soltanto: i tassi li cambi tu, se serve, dalla scheda "Da censire".
+stato_pc.json      Creato dall'estrazione (non è nello zip): ultimi tassi riletti dei conti aggiunti a
+                   mano e banche nuove trovate su ConfrontaConti. Non cancellarlo.
 sources.json       Elenco delle fonti (url dei siti e dei fogli informativi).
 exceljs.min.js     Libreria per l'Esporta Excel, inclusa così la pagina non va su internet.
 
@@ -51,8 +50,7 @@ Come si usa
 2. Fai doppio clic su aggiorna.bat per un primo giro (1-3 minuti). Controlla log.txt e data\last_run.md.
 3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
 4. Apri Confronta_conti.html nel browser.
-5. Ogni lunedì apri controllo-settimanale.txt, copia tutto e incollalo in Copilot Chat:
-   ricontrolla sul sito della banca solo le righe che ti segnala.
+5. Il programma non usa nessuna IA: legge da solo i siti delle banche, ogni giorno.
 6. Schede "Da censire" (conti senza dati) e "Da verificare" (conti da confermare o correggere):
    il pulsante "Salva (con copia di backup)" salva tutta la scheda nel file censire.js o verifiche.js
    di questa cartella, e li vedono tutti ricaricando la pagina; ogni volta mette anche una copia con
@@ -89,3 +87,18 @@ Per l'IT
 - Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
 
 Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.
+
+Banche nuove e conti aggiunti a mano (senza IA)
+-----------------------------------------------
+- Conti aggiunti a mano: in "Da censire" inserisci almeno un tasso e il link della pagina o del
+  foglio informativo della banca, poi Salva. Dal giro successivo l'estrazione rilegge quei tassi ogni
+  giorno come per gli altri conti (se il link non risponde, il conto va in "Da verificare" con
+  l'ultimo tasso noto). Senza link il conto resta come l'hai inserito e compare in "Da completare".
+- Banche nuove: a ogni giro l'estrazione confronta l'elenco delle banche di ConfrontaConti con quelle
+  in tabella; le nuove compaiono nella scheda "Da completare" (Utilities), con i pulsanti "Aggiungi un
+  suo conto" e "Non ha un conto deposito: ignora".
+- ConfrontaConti blocca spesso i programmi automatici (pagina anti-robot, che non va aggirata). In quel
+  caso l'estrazione usa una copia della pagina salvata dal browser: apri
+  https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx in Edge, premi
+  Ctrl+S e salvala in questa cartella (il nome non conta). Basta rifarlo ogni tanto, per esempio una
+  volta al mese: la scheda "Da completare" dice quando è stato letto l'elenco l'ultima volta.

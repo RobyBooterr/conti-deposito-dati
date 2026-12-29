@@ -20,9 +20,11 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item -Recurse ContiDeposito $env:RUNNER_TEMP\prova
-          & "$env:RUNNER_TEMP\prova\estrazione.exe" --settimanale
+          python tools/prova_kit.py prepara "$env:RUNNER_TEMP\prova"
+          & "$env:RUNNER_TEMP\prova\estrazione.exe"
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          if (!(Test-Path "$env:RUNNER_TEMP\prova\controllo-settimanale.txt")) { exit 1 }
+          python tools/prova_kit.py verifica "$env:RUNNER_TEMP\prova"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
           Get-Content "$env:RUNNER_TEMP\prova\data\last_run.md" -TotalCount 20
       - name: Prova aggiorna.bat e pianifica.bat da una cartella di rete (percorso UNC con spazi)
         shell: pwsh
@@ -68,7 +70,7 @@ jobs:
       - name: Controlla che i dati a mano non siano nello zip
         shell: pwsh
         run: |
-          foreach ($f in "manuali.js","censire.js","verifiche.js","fonti.js","rete.txt","dashboard.js") { if (Test-Path "ContiDeposito\$f") { exit 1 } }
+          foreach ($f in "manuali.js","censire.js","verifiche.js","fonti.js","rete.txt","dashboard.js","stato_pc.json","controllo-settimanale.txt","data\controllo-settimanale.txt") { if (Test-Path "ContiDeposito\$f") { exit 1 } }
       - run: Compress-Archive -Path ContiDeposito -DestinationPath conti-deposito-windows.zip
         shell: pwsh
       - name: Pubblica la release

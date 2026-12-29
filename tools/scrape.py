@@ -14,6 +14,7 @@ import datetime as dt
 import hashlib
 import os
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -38,6 +39,10 @@ else:
 DATA = HERE.parent / "data" if not getattr(sys, "frozen", False) else HERE / "data"
 STATE = DATA / "scrape_state.json"
 MAX_JUMP = 1.5
+# dati che restano solo sul PC (conti aggiunti a mano già riletti, banche nuove di ConfrontaConti): fuori da data\,
+# così un pacchetto nuovo, che sostituisce data\, non li cancella
+LOCAL = HERE / "stato_pc.json" if getattr(sys, "frozen", False) else HERE.parent / "stato_locale.json"
+CC_URL = "https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx"
 
 
 def main() -> None:
@@ -64,6 +69,34 @@ def main() -> None:
     texts = {}
     P = {p["id"]: p for p in rates["products"]}
     changes, problems = [], []
+    local = {}
+    try:
+        local = json.loads(LOCAL.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    # conti aggiunti o completati a mano (scheda Da censire) con un link: si rileggono ogni giorno come gli altri
+    M = load_manual()
+    hand, extra = add_hand(rates, P, M, local, gone, sources, today, problems)
+    if extra:
+        # stesso indirizzo di una fonte già in elenco: un'unica lettura (le ancore si salvano per indirizzo)
+        sources = [dict(s) for s in sources]
+        for e in extra:
+            same = next((s for s in sources if s["url"] == e["url"]), None)
+            if same:
+                same["products"] = same["products"] + e["products"]
+            else:
+                sources.append(e)
+        base_sources = base_sources + extra
+        print(f"Conti aggiunti a mano con un link, riletti in automatico: {len(hand)}")
+    # un conto senza dati automatici a cui è stata data una fonte (scheda Fonti): si legge partendo dai tassi inseriti a mano
+    for s in sources:
+        for i in s["products"]:
+            p = P.get(i)
+            if p and p.get("kind") != "ufficiale" and i not in gone:
+                r0 = {k: v for k, v in ((M.get(i) or {}).get("rates") or {}).items() if v is not None}
+                if p.get("rates") or r0:
+                    p["rates"] = p.get("rates") or r0
+                    p["kind"] = "ufficiale"
 
     def accept(p, field, col, new, where):
         """Applica un tasso letto. -> "uguale", "cambiato" o "" (rifiutato perché anomalo)."""
@@ -167,6 +200,17 @@ def main() -> None:
                 p.pop("stale", None)
         state[s["url"]] = {"sha": sha, "anchors": new, "checked": today}
 
+    # conti aggiunti a mano: quello che si è riletto resta sul PC anche quando arriva un pacchetto nuovo
+    local["manuali"] = {i: {k: P[i].get(k) for k in ("rates", "promo", "doc_date", "stale", "auto_checked", "source")}
+                        for i in hand if i in P}
+    rates["products"] = [p for p in rates["products"] if not (p.get("from_censire") and p["id"] not in hand and p["id"].startswith("man-"))]
+    # banche nuove su ConfrontaConti: solo sul PC (da GitHub il sito risponde 403) o con --confrontaconti
+    if getattr(sys, "frozen", False) or "--confrontaconti" in sys.argv:
+        check_cc(rates, local, M, gone, today, problems)
+    try:
+        LOCAL.write_text(json.dumps(local, ensure_ascii=False, indent=1), encoding="utf-8")
+    except OSError as e:
+        problems.append(f"Non riesco a scrivere {LOCAL.name}: {e}")
     rates["auto_checked_on"] = today
     where = "PC Windows" if getattr(sys, "frozen", False) else ("GitHub" if os.environ.get("GITHUB_ACTIONS") else "manuale")
     rates["last_run"] = {"at": dt.datetime.now().strftime("%Y-%m-%dT%H:%M"), "where": where,
@@ -184,11 +228,14 @@ def main() -> None:
     print("\n".join(rep))
     build(DATA, OUT, sources=base_sources, sources_info=src_info)
     log_run(f"OK - {len(changes)} variazioni, {len(problems)} da verificare, {len(texts)} fonti lette")
-    # il lunedì (o con --settimanale) prepara il testo per il controllo con una chat di IA
-    if dt.date.today().weekday() == 0 or "--settimanale" in sys.argv:
-        base = HERE if getattr(sys, "frozen", False) else DATA
-        n = write_prompt(base, rates, texts, sources, changes, problems, today)
-        print(f"Preparato {base / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
+    # il programma del PC non prepara più testi per chat di IA (Roby 29/12: deve essere del tutto indipendente).
+    # Solo dal repository, a richiesta: python tools/scrape.py --settimanale
+    if getattr(sys, "frozen", False):
+        for f in (HERE / "controllo-settimanale.txt", DATA / "controllo-settimanale.txt"):
+            f.unlink(missing_ok=True)
+    elif "--settimanale" in sys.argv:
+        n = write_prompt(DATA, rates, texts, sources, changes, problems, today)
+        print(f"Preparato {DATA / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
 
 
 def fkey(x: dict) -> str:
@@ -219,6 +266,172 @@ def merge_sources(base: list, obj: dict, lst: list) -> list:
         dropped = set()
     mk = {fkey(x) for x in manual}
     return [dict(b) for b in base if fkey(b) not in mk and fkey(b) not in dropped] + manual
+
+
+def places() -> list:
+    """Cartelle dove cercare i file scritti dalla pagina: quella di rete in rete.txt (se c'è), poi quella dell'eseguibile."""
+    out = [HERE]
+    cfg = HERE / "rete.txt"
+    if cfg.exists():
+        for line in cfg.read_text(encoding="utf-8-sig").splitlines():
+            if line.strip() and not line.strip().startswith("#"):
+                out.insert(0, Path(line.strip().strip('"')))
+                break
+    return out
+
+
+def read_js(f: Path) -> dict:
+    t = f.read_text(encoding="utf-8-sig").strip()
+    if not t.startswith("{"):
+        t = t[t.index("=") + 1:]
+    x = json.loads(t.strip().rstrip(";"))
+    return x.get("dati", x) if isinstance(x, dict) else {}
+
+
+def load_manual() -> dict:
+    """Dati inseriti a mano dalla pagina (manuali.js vecchio, censire.js, verifiche.js), come li vede la pagina."""
+    M = {}
+    for name in ("manuali.js", "censire.js", "verifiche.js"):
+        for d in places():
+            f = d / name
+            if not f.exists():
+                continue
+            try:
+                M.update({k: v for k, v in read_js(f).items() if isinstance(v, dict)})
+            except Exception as e:
+                print(f"ATTENZIONE: {f} non è leggibile ({e})")
+            break
+    return M
+
+
+def doc_type(url: str) -> str:
+    return "foglio informativo" if re.search(r"pdf", url, re.I) else "pagina"
+
+
+def add_hand(rates: dict, P: dict, M: dict, local: dict, gone: set, sources: list, today: str, problems: list) -> tuple:
+    """Conti della scheda Da censire con un link: entrano nell'estrazione. Un conto nuovo (id man-...) parte dai tassi
+    riletti l'ultima volta su questo PC (stato_pc.json) o, la prima volta, da quelli inseriti a mano: servono a trovare
+    dove stanno i tassi nella pagina. Restituisce (id letti, fonti da aggiungere)."""
+    cache = local.get("manuali") or {}
+    hand, extra = [], []
+    for pid, m in M.items():
+        url = str(m.get("source") or "").strip()
+        if pid in gone or not re.match(r"https?://\S+$", url):
+            continue
+        r0 = {k: v for k, v in (m.get("rates") or {}).items() if isinstance(v, (int, float))}
+        p = P.get(pid)
+        c = cache.get(pid) or {}
+        if p is None:
+            if not m.get("bank"):
+                continue
+            p = {"id": pid, "bank": m["bank"], "product": m.get("product") or "", "rates": dict(c.get("rates") or r0),
+                 "promo": dict(c.get("promo") or {}), "kind": "ufficiale", "source": url,
+                 "doc_date": c.get("doc_date") or m.get("date") or today, "on_cc": False, "initial": False}
+            if c.get("stale"):
+                p["stale"] = c["stale"]
+            if c.get("source") and c["source"] != url:  # link cambiato: si riparte dai tassi inseriti a mano
+                p["rates"], p["promo"] = dict(r0 or p["rates"]), {}
+            rates["products"].append(p)
+            P[pid] = p
+        elif p.get("kind") == "ufficiale" and not p.get("from_censire"):
+            continue  # conto già letto in automatico: le correzioni a mano si fanno in Da verificare
+        else:
+            p["rates"] = p.get("rates") or r0
+            p["kind"] = "ufficiale"
+        p["from_censire"] = True
+        p["source"] = url
+        p["notes"] = "Conto completato a mano (" + (m.get("by") or "?") + "): i tassi si rileggono ogni giorno dal link inserito."
+        if not p["rates"]:
+            problems.append(f"{p['bank']} – {p['product']}: per rileggerlo dal link serve almeno un tasso inserito a mano in Da censire")
+            continue
+        hand.append(pid)
+        if not any(s["url"] == url and pid in s["products"] for s in sources):
+            extra.append({"url": url, "bank": p["bank"], "products": [pid], "type": doc_type(url), "hand": True})
+    return hand, extra
+
+
+def cc_links(html_text: str) -> dict:
+    """Banche nell'elenco di ConfrontaConti: {slug: nome} dai link /banche-conti/<slug>.aspx."""
+    out = {}
+    for slug, name in re.findall(r"""href=["'](?:https?://www\.confrontaconti\.it)?/?banche-conti/([a-z0-9-]+)\.aspx["'][^>]*>(.*?)</a>""",
+                                 html_text, re.I | re.S):
+        slug = slug.lower()
+        name = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", name)).strip()
+        name = name.replace("&amp;", "&").replace("&#39;", "'")
+        if slug.startswith("banche-confrontate") or (slug in out and out[slug]):
+            continue
+        out[slug] = name
+    return out
+
+
+def norm_bank(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = re.sub(r"\(.*?\)|\b(banca|banco|bank|spa|s\.p\.a\.|gruppo|bancario|italia|con)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def check_cc(rates: dict, local: dict, M: dict, gone: set, today: str, problems: list) -> None:
+    """Elenco delle banche di ConfrontaConti: quelle mai viste finiscono in "Da completare" nella pagina.
+    Prima prova il sito; ConfrontaConti però blocca spesso i programmi (pagina di controllo anti-robot, che non si
+    aggira): allora usa una copia della pagina salvata dal browser (Ctrl+S) nella cartella del programma."""
+    page, how = None, ""
+    try:
+        t = fetch_raw(CC_URL, tries=1)
+        if len(cc_links(t)) >= 10:
+            page, how = t, "dal sito"
+    except Exception as e:
+        print(f"ConfrontaConti: il sito non risponde al programma ({str(e)[:80]})")
+    if page is None:
+        best = None
+        for d in places():
+            for f in list(d.glob("*.htm")) + list(d.glob("*.html")):
+                if f.name.lower() in ("confronta_conti.html", "index.html") or f.stat().st_size > 8_000_000:
+                    continue
+                try:
+                    t = f.read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue
+                if len(cc_links(t)) >= 10 and (best is None or f.stat().st_mtime > best[0]):
+                    best = (f.stat().st_mtime, t, f.name)
+        if best:
+            page = best[1]
+            how = f"dalla copia salvata {best[2]} del {dt.date.fromtimestamp(best[0]):%d/%m/%Y}"
+            local["cc_copy_date"] = dt.date.fromtimestamp(best[0]).isoformat()
+    prev = rates.get("cc_check") or local.get("cc_check") or {}
+    if page is None:
+        rates["da_completare"] = [x for x in local.get("da_completare", []) if x["id"] not in gone]
+        rates["cc_check"] = {"on": today, "ok": False, "last_ok": prev.get("last_ok"), "how": prev.get("how", "")}
+        local["cc_check"] = rates["cc_check"]
+        problems.append("ConfrontaConti: elenco delle banche non letto (il sito blocca i programmi e nella cartella non c'è "
+                        "una copia della pagina salvata dal browser)")
+        return
+    links = cc_links(page)
+    uni = rates.setdefault("universe", {})
+    known = uni.get("cc_slugs") or {}
+    banks = [p["bank"] for p in rates["products"]] + [m.get("bank", "") for m in M.values() if isinstance(m, dict)]
+    banks += [x.get("bank", "") for x in rates.get("excluded", []) if isinstance(x, dict)]
+    banks += uni.get("excluded", []) + uni.get("confrontaconti", [])
+    nb = {norm_bank(b) for b in banks if b and len(norm_bank(b)) >= 3}
+    seen = local.setdefault("cc_first_seen", {})
+    new = []
+    for slug, name in links.items():
+        if slug in known or "cc:" + slug in gone:
+            continue
+        n = norm_bank(name or slug.replace("-", " "))
+        if n and any(n == b or (len(n) >= 4 and n in b) or (len(b) >= 4 and b in n) for b in nb):
+            continue  # già in tabella (anche se aggiunta a mano con un nome un po' diverso)
+        new.append({"id": "cc:" + slug, "slug": slug, "name": name or slug, "first_seen": seen.setdefault(slug, today),
+                    "url": f"https://www.confrontaconti.it/banche-conti/{slug}.aspx"})
+    left = [known[s] for s in known if s not in links]
+    rates["da_completare"] = new
+    rates["cc_check"] = {"on": today, "ok": True, "last_ok": today, "how": how, "n": len(links), "left": left}
+    local["da_completare"], local["cc_check"] = new, rates["cc_check"]
+    if new:
+        problems.append("ConfrontaConti: banche nuove da completare: " + ", ".join(x["name"] for x in new))
+    if left:
+        problems.append("ConfrontaConti: non sono più nell'elenco (restano seguite dal loro sito): " + ", ".join(left))
 
 
 def load_overrides(sources: list) -> tuple:

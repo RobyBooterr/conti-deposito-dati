@@ -86,8 +86,8 @@ sempre (per esempio su una banca che lo script legge male) usa `data/manual.json
 
 ## Controllo settimanale con una chat di IA (gratuita)
 
-Ogni lunedì `estrazione.exe` (pacchetto Windows) crea `controllo-settimanale.txt`; dal repository si ottiene con
-`python tools/scrape.py --settimanale` (file `data/controllo-settimanale.txt`). Il testo contiene istruzioni,
+Dal 29/12/2026 `estrazione.exe` (pacchetto Windows) NON crea più questo testo: il programma del PC è del tutto
+indipendente dall'IA. Dal repository si ottiene ancora, a richiesta, con `python tools/scrape.py --settimanale` (file `data/controllo-settimanale.txt`). Il testo contiene istruzioni,
 tassi registrati ed estratti delle fonti: va incollato in una chat (Copilot, Gemini, Claude). L'IA segnala
 soltanto; i valori si correggono dopo averli visti sul sito della banca.
 
