@@ -373,6 +373,9 @@ def main() -> None:
         msg = ("Durata nuova letta in automatico (" + ", ".join(f"{c[:-1]} mesi {str(val.get(c)).replace('.', ',')}%" for c in nd)
                + ", dal " + dd + "): controlla sul sito della banca e conferma")
         add_stale(p, msg)
+    # tassi che hanno un'ancora in qualche fonte (per la prima registrazione delle date di lettura)
+    anchored = {(pid, f, c) for st in state.values() if isinstance(st, dict)
+                for pid, fs in (st.get("anchors") or {}).items() for f, cs in fs.items() for c in cs}
     for p in rates["products"]:
         if p["id"] in gone:
             continue
@@ -399,10 +402,30 @@ def main() -> None:
             last = max(str(p.get("auto_checked") or ""), "")
             hand_ok = str(p.get("verified_on") or "")
             age = lambda d: (dt.date.fromisoformat(today) - dt.date.fromisoformat(d)).days if d else 10 ** 6
-            if age(last) > OLD_AUTO and age(hand_ok) > OLD_HAND:
+            whole = age(last) > OLD_AUTO and age(hand_ok) > OLD_HAND
+            if whole:
                 when = f"non riletti in automatico dal {dit(last)}" if last else "mai riletti in automatico"
                 extra_v = f" (ultima verifica a mano il {dit(hand_ok)})" if hand_ok else ""
                 add_stale(p, f"Tassi {when}{extra_v}: da ricontrollare sul sito della banca")
+            # lo stesso per ogni singolo tasso: un conto riletto oggi può avere tassi che nessuna fonte ridà
+            # (durata non più nella pagina, promozione presa dalla nota, tasso mai ancorato)
+            letti = {k: v for k, v in (p.get("letti") or {}).items()
+                     if (p.get(k.split(":")[0]) or {}).get(k.split(":")[1]) is not None}
+            for f in ("rates", "promo"):
+                for c in (p.get(f) or {}):
+                    k = f"{f}:{c}"
+                    if (p["id"], f, c) in done:
+                        letti[k] = today
+                    elif k not in letti and (p["id"], f, c) in anchored and last:
+                        letti[k] = last  # prima volta: un tasso con un'ancora era letto all'ultimo controllo del conto
+            p["letti"] = letti
+            old_cells = {f"{f}:{c}": letti.get(f"{f}:{c}", "") for f in ("rates", "promo") for c in (p.get(f) or {})
+                         if age(letti.get(f"{f}:{c}", "")) > OLD_AUTO and age(hand_ok) > OLD_HAND
+                         and not (f == "promo" and p.get("promo_scaduta"))}
+            if old_cells and not whole:
+                p["celle_vecchie"] = old_cells
+            else:
+                p.pop("celle_vecchie", None)
     # conti aggiunti a mano: quello che si è riletto resta sul PC anche quando arriva un pacchetto nuovo
     local["manuali"] = {i: {k: P[i].get(k) for k in ("rates", "promo", "doc_date", "stale", "auto_checked", "source")}
                         for i in hand if i in P}

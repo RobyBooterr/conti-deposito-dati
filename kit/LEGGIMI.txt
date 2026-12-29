@@ -108,6 +108,9 @@ Controlli sui dati
   il motivo (sito che blocca i programmi, fonte tolta, simulatore fermo).
 - Se un documento cambia e un tasso non si ritrova più dove stava, o un valore viene rifiutato, il
   conto resta in "Da verificare" anche nei giorni dopo, finché qualcuno non lo conferma.
+- Ogni singolo tasso ha la data dell'ultima lettura: se un conto è riletto ma uno dei suoi tassi no da
+  più di 3 giorni, la cella ha il segno "!" (elenco in cima a "Da verificare", "!" anche in CSV ed
+  Excel). Una fonte che risponde senza nessun tasso del conto non vale come lettura.
 - Promozioni: la data di fine si ricava dalla nota dell'offerta ("fino al...", "entro il...").
   Quando è passata la promozione esce dalla tabella, dalle medie e dall'Excel e il conto va in "Da
   verificare" finché la nota non viene aggiornata.

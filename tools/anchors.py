@@ -8,8 +8,8 @@ import re
 
 PCT = re.compile(r"(?<![\d,.])(\d{1,2}(?:[,.]\d{1,3})?)\s*%")
 LABELS = {
-    "av": r"vista|libero|giacenz|liber[ao]|svincolabil",
-    "33g": r"\b(33|30|31|32|35)\s*(gg|giorni)",
+    "av": r"vista|libero|giacenz|liber[ao]|svincolabil|non vincolat",
+    "33g": r"\b(33|30|31|32|35)\s*(gg|giorni)|preavviso",
     "1m": r"\b0?(1|un)\s*mese\b",
     "3m": r"\b0?(3|tre)\s*mesi|\b(90|91|92)\s*(gg|giorni)",
     "4m": r"\b0?(4|quattro)\s*mesi|\b(120|121|122|123)\s*(gg|giorni)",
@@ -56,6 +56,7 @@ def lines_of(text):
     out = []
     for ln in text.splitlines():
         ln = re.sub(r"\s+", " ", ln).strip()
+        ln = re.sub(r"(\d)\s+,\s*(\d)", r"\1,\2", ln)      # "4 , 0 0 %" -> "4,0 0 %" (PDF con spazi)
         ln = re.sub(r"(\d),\s(\d)", r"\1,\2", ln)          # "2, 25%" -> "2,25%"
         ln = re.sub(r"(\d,\d)\s(\d)\s?%", r"\1\2%", ln)    # "2,2 0%" -> "2,20%"
         if re.fullmatch(r"(\d{1,2},\d{2,3}\s?){2,}", ln):     # riga di tabella senza "%"
