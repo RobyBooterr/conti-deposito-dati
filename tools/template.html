@@ -605,7 +605,8 @@ document.querySelectorAll('.tabs button[data-v]').forEach(b=>b.addEventListener(
 {const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
  $('cfrom').innerHTML=days.map(d=>opt(d,dIt(d))).join('')||opt(firstSnap(),dIt(firstSnap()));
  $('cto').innerHTML=days.slice(1).map(d=>opt(d,dIt(d))).join('')+opt('now',dIt(NOW)+' (ultimi dati)');
- const wk=new Date(new Date(NOW+'T12:00')-7*864e5).toISOString().slice(0,10);$('cfrom').value=[...days].reverse().find(d=>d<=wk)||firstSnap();$('cto').value='now';
+ // di norma: confronto tra gli ultimi due aggiornamenti (l'ultimo giorno con dati prima di oggi e gli ultimi dati); il numero sulla scheda è lo stesso
+ $('cfrom').value=days.length?days[days.length-1]:firstSnap();$('cto').value='now';
  ['cfrom','cto'].forEach(i=>$(i).addEventListener('change',renderChg))}
 renderChg();renderOff();renderUni();
 // App Android: i conti "da verificare" perché GitHub non raggiunge il sito della banca li rilegge il telefono, con le stesse ancore
@@ -968,7 +969,7 @@ if(window.KIT&&typeof window.CONTI_DASH==='string'&&window.CONTI_DASH){const a=d
   // se questa scheda è stata aperta dalla dashboard (collegamento con rel="opener") si torna a quella chiudendo questa, senza aprirne un'altra
   a.addEventListener('click',e=>{try{if(window.opener&&!window.opener.closed){e.preventDefault();try{window.opener.focus()}catch(x){}window.close()}}catch(x){}});document.body.append(a)}
 function badges(){uBadge();[['ver','#verlist .cz[data-id]'],['cz','#czlist .cz[data-id]'],['dc','#dclist .cz[data-dc]'],['chg','#chg tbody tr']].forEach(([v,sel])=>{const b=document.querySelector(`.tabs button[data-v="${v}"]`);if(!b)return;
-  let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni nel periodo':' conti')})}
+  let e=b.querySelector('.bdg');const n=document.querySelectorAll(sel).length;if(!n&&v!=='chg'){if(e)e.remove();return}if(!e){e=document.createElement('span');e.className='bdg';b.append(e)}e.textContent=n;e.title=n+(v==='chg'?' conti con variazioni tra '+dIt($('cfrom').value)+' e '+($('cto').value==='now'?'gli ultimi dati':dIt($('cto').value)):' conti')})}
 {const _r=refreshAll;refreshAll=function(){_r();badges()}}
 ['cfrom','cto'].forEach(i=>{const e=$(i);if(e)e.addEventListener('change',()=>setTimeout(badges,0))});
 // avviso se i dati sono vecchi (pagina in rete e app; la versione web si aggiorna una volta a settimana)
