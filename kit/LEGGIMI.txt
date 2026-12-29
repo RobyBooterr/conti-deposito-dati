@@ -94,6 +94,10 @@ Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è co
 
 Banche nuove e conti aggiunti a mano (senza IA)
 -----------------------------------------------
+- Simulatori: oltre alle regole scritte apposta (illimity, Banca Ifis, ibonline, ViviBanca), per
+  Conto Rifugio, AideXa Cedola, Banca Progetto (Conto Progetto) e Banca Sistema l'estrazione impara da
+  sola dove stanno i tassi nel codice del simulatore, partendo da quelli già noti, e li rilegge ogni
+  giorno. Se la pagina non risponde o cambia valgono la pagina prodotto e il foglio informativo.
 - Durate nuove: se una banca aggiunge una durata e la scrive come quelle già lette per lo stesso
   conto (stessa riga, cambia solo il numero dei mesi, es. "Vincolo 66 mesi 3,50%"), o se compare nel
   simulatore della banca, l'estrazione crea da sola la colonna e inserisce il tasso. Il conto resta in

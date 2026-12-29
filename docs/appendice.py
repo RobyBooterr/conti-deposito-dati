@@ -27,6 +27,9 @@ FILES = [
  ('    # 1) simulatori sui siti delle banche', "Lettura dai simulatori",
   "Prima fonte, quando c'è: i simulatori sui siti di illimity, Banca Ifis, ibonline e ViviBanca (vedi simulators.py). Un conto letto per intero dal simulatore non viene riletto dalle fonti successive.",
   "HTML delle pagine dei simulatori.", "Tassi aggiornati; conto segnato \"da verificare\" se il simulatore dà un valore anomalo."),
+ ('    # 1 bis) simulatori generici', "Simulatori generici (senza regole apposta)",
+  "Per le pagine elencate in GENERIC (simulators.py) scarica il codice della pagina, rilegge i tassi con i modelli imparati (simgen.py), registra le durate nuove e ricalcola i modelli. Se la pagina non risponde non segnala nulla: valgono le altre fonti.",
+  "Codice delle pagine dei simulatori, modelli salvati (scrape_state.json, voci \"sim:\").", "Tassi aggiornati, durate nuove, modelli aggiornati."),
  ('    # 2) pagine dei prodotti sul sito', "Lettura da pagine prodotto e fogli informativi con le ancore",
   "Per ogni fonte scarica il testo, rilegge i tassi con le ancore del giro precedente (solo se il documento è cambiato), poi ricalcola le ancore sul documento di oggi. Se un tasso non si ritrova, il conto resta con l'ultimo valore e va in Da verificare. Alla fine cerca le durate nuove (righe gemelle, vedi anchors.py) e crea la colonna.",
   "Testo di pagine e PDF (fetchtext.py), ancore salvate (scrape_state.json).", "Tassi aggiornati, ancore nuove, conti da verificare, colonne nuove."),
@@ -85,7 +88,24 @@ FILES = [
   "illimity (attributi dei pulsanti), Banca Ifis Rendimax, ibonline (pulsanti con mesi e tasso) e ViviBanca (array dei tassi nei file calc_*.js). Se la pagina cambia struttura il lettore non trova nulla e si usa il foglio informativo.",
   "HTML della pagina del simulatore.", "Tassi per conto e durata."),
  ('# url della pagina -> lettore', "Elenco dei simulatori",
-  "Associa a ogni pagina il suo lettore.", "Nessuno.", "Elenco usato da scrape.py."),
+  "Associa a ogni pagina il suo lettore (SIMULATORS) ed elenca i simulatori generici (GENERIC), letti con simgen.py senza regole apposta.", "Nessuno.", "Elenchi usati da scrape.py."),
+]),
+("simgen.py", "Simulatori generici: impara da solo dove stanno i tassi nel codice della pagina di un simulatore, partendo dai tassi già noti, senza regole scritte per ogni banca.", [
+ ('"""Simulatori "generici"', "Principio e riconoscimento dei numeri",
+  "Spiega il metodo e definisce come si riconoscono nel codice un tasso (3.6, 3,60, 0.036), un numero di mesi e la fine di un elemento (per non abbinare il tasso di una durata ai mesi di quella vicina).",
+  "Nessuno.", "Regole di riconoscimento."),
+ ('def _pattern(', "Modello del pezzo di codice",
+  "Trasforma il pezzo di codice tra la durata e il tasso in un modello: il tasso diventa il valore da leggere, il numero dei mesi diventa {D}, gli altri decimali e i codici casuali diventano generici.",
+  "Codice della pagina e posizione di tasso e mesi.", "Il modello (espressione regolare)."),
+ ('def _month_cands(', "Ricerca dei candidati",
+  "Per un tasso noto cerca nel codice tutti i numeri uguali con accanto, nello stesso elemento, il numero di mesi della durata.",
+  "Codice della pagina, durata e tasso.", "Modelli candidati."),
+ ('def calibrate(', "Calibrazione: imparare i modelli",
+  "Tiene solo i modelli che ridanno esattamente i tassi noti per almeno due durate dello stesso conto; per A vista e 33gg usa il nome del campo nel codice se è unico.",
+  "Codice della pagina e tassi attuali.", "Modelli per conto e durata."),
+ ('def apply(', "Rilettura e durate nuove",
+  "Rilegge ogni giorno i tassi con i modelli (solo se tutti i punti trovati danno lo stesso valore) e trova lo stesso modello con altri numeri di mesi: sono le durate nuove.",
+  "Codice della pagina e modelli.", "Tassi letti e durate nuove."),
 ]),
 ("build.py", "Prepara i dati letti dalla pagina.", [
  ('"""Genera data.json', "Unione e pulizia dei dati",
@@ -169,7 +189,7 @@ def short(line):
 
 def main():
     out = ['<h2 id="appendice">Appendice: il codice del programma</h2>',
-           "<p>Qui c'è il codice completo dei sei script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
+           "<p>Qui c'è il codice completo dei sette script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
            "Ogni script è diviso in sezioni; prima di ogni sezione un riquadro dice cosa fa, con quali dati lavora e cosa produce. "
            "I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra \"\"\" sono commenti già presenti nel codice. "
            "Il codice è lo stesso pubblicato su GitHub (RobyBooterr/conti-deposito-dati, cartella tools/).</p>"]

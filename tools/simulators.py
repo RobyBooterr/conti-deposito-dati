@@ -97,3 +97,14 @@ SIMULATORS = [
     {"bank": "ViviBanca", "url": "https://vivibanca.it/viviconto/conto-deposito-viviconto", "read": vivibanca},
     {"bank": "Banca Ifis", "url": "https://www.illimity.bancaifis.it/conto-deposito-rendimax/", "read": ifis_rendimax},
 ]
+
+
+# simulatori "generici" (tools/simgen.py): nessuna regola scritta apposta, il programma impara da solo dove stanno
+# i tassi nel codice della pagina partendo da quelli già noti. Se la pagina non risponde o non si trovano i tassi
+# non succede nulla: restano le altre fonti.
+GENERIC = [
+    {"bank": "Mediocredito Trentino-Alto Adige", "url": "https://www.contorifugio.it/", "products": ["rifugio"]},
+    {"bank": "Banca AideXa", "url": "https://www.aidexa.it/conto-deposito-cedola", "products": ["aidexa-cedola"]},
+    {"bank": "Banca Progetto", "url": "https://www.bancaprogetto.it/it/privati/risparmio/conto-progetto", "products": ["progetto-libero"]},
+    {"bank": "Banca Sistema", "url": "https://www.bancasistema.it/conto-deposito", "products": ["sistema-ns", "sistema-sv", "sistema-flex"]},
+]

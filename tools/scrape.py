@@ -28,7 +28,8 @@ except ImportError:
     pass
 from anchors import apply, calibrate, new_durations, sort_cols  # noqa: E402
 from fetchtext import fetch_raw, fetch_text  # noqa: E402
-from simulators import SIMULATORS  # noqa: E402
+from simulators import GENERIC, SIMULATORS  # noqa: E402
+import simgen  # noqa: E402
 from weekly import write_prompt  # noqa: E402
 
 if getattr(sys, "frozen", False):  # versione .exe per Windows: tutto accanto all'eseguibile
@@ -140,6 +141,44 @@ def main() -> None:
             else:
                 p["stale"] = f"Il {today} il simulatore ha dato un valore anomalo: dato da ricontrollare"
             covered.add(pid)
+
+    # 1 bis) simulatori generici: il programma impara da solo dove stanno i tassi nel codice della pagina
+    #        (tools/simgen.py). Una durata letta qui non viene riletta dalle fonti successive.
+    for g in GENERIC:
+        prods = [P[i] for i in g["products"] if i in P and i not in gone and i not in covered]
+        if not prods:
+            continue
+        try:
+            raw = fetch_raw(g["url"])
+        except Exception:
+            continue  # pagina bloccata o irraggiungibile: valgono le altre fonti, senza segnalazioni
+        key = "sim:" + g["url"]
+        st = state.get(key, {})
+        sha = hashlib.sha256(raw.encode()).hexdigest()
+        prev = st.get("anchors") or simgen.calibrate(raw, prods)
+        vals, newd = simgen.apply(raw, prev)
+        if sha != st.get("sha"):
+            for p in prods:
+                for field, cols in vals.get(p["id"], {}).items():
+                    for col, v in cols.items():
+                        if accept(p, field, col, v, "simulatore") == "cambiato":
+                            p["doc_date"] = today
+        for p in prods:
+            for field, cols in vals.get(p["id"], {}).items():
+                done |= {(p["id"], field, c) for c in cols}
+        for pid, field, col, v in newd:
+            p = P[pid]
+            if col not in (p.get(field) or {}) and accept(p, field, col, v, "simulatore") == "cambiato":
+                p.setdefault("nuove_durate", {})[col] = today
+        new = simgen.calibrate(raw, prods)
+        for pid, fs in prev.items():  # tiene i modelli che oggi non si ritrovano: la pagina può tornare com'era
+            for f, cs in fs.items():
+                for c, a in cs.items():
+                    new.setdefault(pid, {}).setdefault(f, {}).setdefault(c, a)
+        n = sum(len(cs) for fs in vals.values() for cs in fs.values())
+        if n:
+            print(f"Simulatore {g['bank']}: {n} tassi letti dal codice della pagina")
+        state[key] = {"sha": sha, "anchors": new, "checked": today}
 
     # 2) pagine dei prodotti sul sito, poi fogli informativi (sources.json è già in quest'ordine):
     #    un prodotto letto per intero da una fonte non viene riletto dalle successive
