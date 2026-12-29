@@ -168,6 +168,8 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
   <section class="view" id="v-tab">
   <div class="bar">
     <label>Cerca <input type="search" id="q" placeholder="banca o prodotto" autocomplete="off"></label>
+    <label>Banca <select id="bk1"><option value="">tutte</option></select></label>
+    <label>e banca <select id="bk2"><option value="">—</option></select></label>
     <label><input type="checkbox" id="onlyoff"> Solo con offerte speciali</label>
     <label><input type="checkbox" id="showver"> Mostra i conti da verificare</label>
     <label><input type="checkbox" id="promo" checked> Includi promozioni</label>
@@ -440,8 +442,10 @@ function val(p,c,promo){if(promo&&p.promo&&p.promo[c]!=null)return[p.promo[c],tr
 function median(a){const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null}
 // i conti senza nessun tasso (né letto né inserito a mano) restano solo nella scheda Da censire
 const hasData=p=>C.some(c=>(p.rates||{})[c]!=null||(p.promo||{})[c]!=null);
+// fino a 2 banche scelte nei Comandi: si vedono tutti i loro conti più, sempre, la riga di riferimento
+const BK=()=>[$('bk1').value,$('bk2').value].filter(Boolean);
 function rows(){const promo=$('promo').checked,sec=$('sec').checked;
-  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase();return D.products.filter(p=>hasData(p)&&(sec||p.kind!=='secondaria')&&(!oo||offTxt(p))&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
+  const oo=$('onlyoff').checked,sv=$('showver').checked,q=$('q').value.trim().toLowerCase(),bk=BK();return D.products.filter(p=>bk.length&&p.id===refId&&hasData(p)||hasData(p)&&(!bk.length||bk.includes(p.bank))&&(sec||p.kind!=='secondaria')&&(!oo||offTxt(p))&&(sv||q||!(p.stale||p.verify)||(p.manual&&p.manual.length))&&(!q||(p.bank+' '+p.product).toLowerCase().includes(q))).map(p=>({p,v:Object.fromEntries(C.map(c=>[c,val(p,c,promo)]))}))}
 function render(){
   const R=rows();
   R.sort((a,b)=>(b.v[sortCol][0]??-1)-(a.v[sortCol][0]??-1)||a.p.bank.localeCompare(b.p.bank));
@@ -462,7 +466,9 @@ function headline(R,stats){
   const k=t=>D.products.filter(p=>p.kind===t).length;
   $('rel').innerHTML=[`${k('ufficiale')} prodotti letti da siti o fogli informativi ufficiali.`,`${k('secondaria')} da comparatori (SOStariffe, Facile.it, FinanzaDigitale) dove il sito della banca non era leggibile in automatico.`,`${k('non trovato')} senza dati: ${D.products.filter(p=>p.kind==='non trovato').map(p=>p.bank).join(', ')||'nessuno'}.`,'Alcuni fogli hanno date vecchie o offerte forse scadute: lo dice la nota di ogni riga. Verifica sempre sul sito della banca prima di vincolare.'].map(x=>`<li>${esc(x)}</li>`).join('');
 }
-function fillRef(){$('ref').innerHTML=D.products.filter(p=>Object.keys(p.rates).length).map(p=>`<option value="${esc(p.id)}"${p.id===refId?' selected':''}>${esc(p.bank+' — '+p.product)}</option>`).join('')}
+function fillBk(){const bs=[...new Set(D.products.filter(hasData).map(p=>p.bank))].sort((a,b)=>a.localeCompare(b,'it'));let sv={};try{sv=JSON.parse(localStorage.getItem('contiDepositoBanche')||'{}')}catch(e){}
+  [['bk1','tutte'],['bk2','—']].forEach(([id,t])=>{const cur=$(id).value||sv[id]||'';$(id).innerHTML=`<option value="">${t}</option>`+bs.map(b=>`<option${b===cur?' selected':''}>${esc(b)}</option>`).join('')})}
+function fillRef(){fillBk();$('ref').innerHTML=D.products.filter(p=>Object.keys(p.rates).length).map(p=>`<option value="${esc(p.id)}"${p.id===refId?' selected':''}>${esc(p.bank+' — '+p.product)}</option>`).join('')}
 const tip=$('tip');
 $('t').addEventListener('click',e=>{const fx=e.target.closest('button.fix');if(fx){openFix(fx.dataset.fix);return}const th=e.target.closest('th[data-c]');if(th){sortCol=th.dataset.c;render()}});
 $('t').addEventListener('mousemove',e=>{const td=e.target.closest('td.c[data-id]');if(!td){tip.style.display='none';return}
@@ -470,7 +476,8 @@ $('t').addEventListener('mousemove',e=>{const td=e.target.closest('td.c[data-id]
   tip.innerHTML=`<b>${esc(p.bank)}</b> · ${esc(p.product)}<br>${esc(L[c])}: ${fmt(p.rates[c])}${p.rates[c]!=null?'%':'—'}${promo?` · promo ${fmt(p.promo[c])}%`:''}<br>Fonte ${esc(p.kind)}, ${esc(dIt(p.doc_date))}${p.notes?'<br>'+esc(p.notes):''}`;
   tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY+16+tip.offsetHeight>innerHeight?e.clientY-tip.offsetHeight-10:e.clientY+16;tip.style.left=x+'px';tip.style.top=y+'px'});
 $('t').addEventListener('mouseleave',()=>tip.style.display='none');
-['promo','sec','onlyoff','showver'].forEach(id=>$(id).addEventListener('change',render));$('q').addEventListener('input',render);
+['promo','sec','onlyoff','showver'].forEach(id=>$(id).addEventListener('change',render));
+['bk1','bk2'].forEach(id=>$(id).addEventListener('change',()=>{try{localStorage.setItem('contiDepositoBanche',JSON.stringify({bk1:$('bk1').value,bk2:$('bk2').value}))}catch(e){}render()}));$('q').addEventListener('input',render);
 $('ref').addEventListener('change',e=>{refId=e.target.value;render()});
 $('copy').addEventListener('click',async()=>{const q=s=>`"${String(s??'').replace(/"/g,'""')}"`;
   const lines=[['Banca','Prodotto',...C.map(c=>L[c]),'Fonte','Tipo fonte','Data documento','Note'].map(q).join(';'),...D.products.filter(hasData).map(p=>[p.bank,p.product,...C.map(c=>fmt(p.rates[c])),p.source,p.kind,p.doc_date,p.notes].map(q).join(';'))];
