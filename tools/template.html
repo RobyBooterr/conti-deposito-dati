@@ -255,11 +255,21 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 </ul>
 
 <h3>2. Aggiornamento</h3>
+<p><b>Prima volta</b> (pacchetto Windows):</p>
+<ol>
+<li>Copia la cartella ContiDeposito dove deve stare, per esempio nella cartella di rete.</li>
+<li>Doppio clic su <b>aggiorna.bat</b> per un primo giro (1-3 minuti); controlla log.txt e data\last_run.md.</li>
+<li>Doppio clic su <b>pianifica.bat</b> per l'aggiornamento automatico ogni giorno alle 8:45. Se l'attività c'era già con un altro orario, rilanciandolo la sostituisci (non se ne crea una seconda). Per toglierla: <span class="f">schtasks /Delete /TN "Conti deposito - aggiornamento tassi" /F</span>.</li>
+<li>Apri Confronta_conti.html con Edge o Chrome. Ogni giorno non c'è niente da copiare: basta aprire la pagina.</li>
+</ol>
 <ul>
 <li><b>Sul PC (pacchetto Windows)</b>: doppio clic su <b>aggiorna.bat</b> lancia estrazione.exe (1-8 minuti) e scrive l'esito in log.txt; poi basta ricaricare la pagina. <b>pianifica.bat</b> crea un'attività di Windows che lo fa ogni giorno alle 8:45. Se più PC lo lanciano insieme, il secondo si ferma da solo (file aggiorna.lock) senza toccare i dati.</li>
 <li><b>Ogni giorno su GitHub</b> lo stesso programma gira alle 6:17 (ora italiana) e prepara i dati <span class="apponly">per l'app del telefono e </span>per la versione web.</li>
 <li class="apponly"><b>App Android</b>: il pulsante "Aggiorna dati" scarica i dati di GitHub e prova a rileggere dal telefono le banche che GitHub non raggiunge (solo pagine, non PDF).</li>
 <li><b>Pacchetto nuovo</b>: si copia il contenuto della cartella ContiDeposito dello zip sopra quella esistente. Lo zip non contiene i dati a mano, quindi non li sovrascrive. Non vanno mai cancellati censire.js, verifiche.js, fonti.js, manuali.js, stato_pc.json e la cartella backup\.</li>
+<li>Dopo un pacchetto nuovo rilancia pianifica.bat una volta.</li>
+<li>Se avevi le due cartelle locale\ e server\ delle versioni precedenti: copia il <b>contenuto</b> della cartella ContiDeposito dello zip (non la cartella stessa) nella cartella di rete di prima, quella con censire.js, verifiche.js, fonti.js e backup\, sovrascrivendo i file con lo stesso nome. Se in locale\ c'è un data\manual.json copia anche quello, e tieni la vecchia cartella locale\ finché non hai verificato che tutto funziona.</li>
+<li>aggiorna.bat lanciato a mano mostra l'esito e apre la cartella con data.js selezionato; lanciato dall'attività pianificata no.</li>
 <li>Se i dati hanno più di un giorno, in alto compare un avviso arancione.</li>
 </ul>
 
@@ -280,7 +290,16 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <li>Le <b>Fonti</b> si cambiano dalla scheda Fonti (file fonti.js): le modifiche a mano si uniscono all'elenco aggiornato che arriva con ogni pacchetto. "Elimina banca" toglie una banca da tutto il programma; si rimette da "Banche eliminate".</li>
 </ul>
 
-<h3>5. Il file estrazione.exe</h3>
+<h3>5. Salvataggi a mano e Controllo</h3>
+<ul>
+<li>Nelle schede <b>Da censire</b>, <b>Da verificare</b> e <b>Fonti</b> il pulsante "Salva (con copia di backup)" salva tutta la scheda in censire.js, verifiche.js o fonti.js nella cartella, e tutti li vedono ricaricando la pagina; ogni volta resta anche una copia con data e ora in backup\. La prima volta Edge/Chrome chiede di scegliere la cartella e di consentire la modifica: scegli la cartella ContiDeposito. Il vecchio manuali.js viene svuotato man mano nei file nuovi.</li>
+<li>Se Edge non riesce a scrivere nella cartella (per esempio per un blocco aziendale), la pagina scarica il file salvato nella cartella Download: copialo a mano nella cartella ContiDeposito sostituendo quello vecchio, poi ricarica la pagina.</li>
+<li>Nella scheda Fonti i conti senza link compaiono in giallo ("senza link"): incolla l'indirizzo nella riga e salva. "Elimina banca" chiede conferma e va sempre confermato con Salva. La scheda dice se l'ultima estrazione ha usato le fonti modificate; se fonti.js manca o è rovinato si usa sources.json.</li>
+<li><b>Controllo</b>: carica un Excel con i tassi rilevati a mano in una certa data (usa "Scarica il modello" o l'Excel esportato dalla Tabella) e la pagina mostra le differenze con i dati del programma di quel giorno. È solo un controllo: non cambia nessun dato.</li>
+<li>Copia salvata di ConfrontaConti (solo se il sito bloccasse il programma): apri <span class="f">https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx</span> in Edge, premi Ctrl+S e salvala nella cartella ContiDeposito (il nome non conta).</li>
+</ul>
+
+<h3>6. Il file estrazione.exe</h3>
 <p>È il programma di estrazione (in Python) impacchettato con PyInstaller insieme a tutto quello che gli serve, così sul PC non va installato niente (circa 12,7 MB). Non contiene IA, non invia dati a nessuno, scarica solo dai siti delle banche in elenco (e da ConfrontaConti per l'elenco delle banche) e scrive solo nella sua cartella.</p>
 <table class="itab"><tr><th>Parte</th><th>Cosa fa</th></tr>
 <tr><td><b>scrape</b> (programma principale)</td><td>Coordina il giro: legge tassi e fonti, unisce le modifiche di fonti.js, aggiunge i conti a mano con link, legge simulatori, pagine e fogli informativi, applica i controlli, segna i conti da verificare, cerca le banche nuove di ConfrontaConti, salva la fotografia del giorno e scrive il resoconto (data\last_run.md, data\esecuzioni.log).</td></tr>
@@ -292,12 +311,12 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <tr><td>Componenti standard</td><td>Python 3.12; requests (collegamenti ai siti); pypdf (lettura PDF); truststore (usa i certificati di sicurezza di Windows, utile sulla rete della banca); librerie di sistema, che occupano quasi tutto lo spazio.</td></tr>
 </table>
 
-<h3>6. File nella cartella</h3>
+<h3>7. File nella cartella</h3>
 <table class="itab"><tr><th>File</th><th>A cosa serve</th></tr>
 <tr><td>Confronta_conti.html</td><td>Questa pagina.</td></tr>
 <tr><td>aggiorna.bat, pianifica.bat</td><td>Aggiornamento a mano e attività pianificata.</td></tr>
 <tr><td>data.js, data.json</td><td>Dati letti dalla pagina<span class="apponly"> e dall'app</span>.</td></tr>
-<tr><td>data\</td><td>rates.json (tassi correnti), history\ (fotografie per le Variazioni), scrape_state.json (ancore), last_run.md e esecuzioni.log (esiti).</td></tr>
+<tr><td>data\</td><td>rates.json (tassi correnti), history\ (fotografie per le Variazioni), scrape_state.json (ancore), last_run.md e esecuzioni.log (esiti), manual.json (facoltativo: correzioni a mano che vincono sui dati letti).</td></tr>
 <tr><td>sources.json, fonti_superate.json</td><td>Elenco delle fonti del pacchetto e indirizzi usati in passato.</td></tr>
 <tr><td>censire.js, verifiche.js, fonti.js, backup\</td><td>Dati a mano e fonti modificate, scritti dalla pagina (non sono nello zip).</td></tr>
 <tr><td>stato_pc.json</td><td>Scritto dall'estrazione: conti a mano riletti e banche nuove (non è nello zip).</td></tr>
@@ -306,12 +325,22 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <tr><td>Manuale_Confronto_Conti_Deposito.pdf, LEGGIMI.txt</td><td>Istruzioni complete.</td></tr>
 </table>
 
-<h3>7. Limiti</h3>
+<h3>8. Limiti</h3>
 <ul>
 <li>Se una banca rifà la pagina o cambia l'indirizzo del PDF, i suoi conti vanno in Da verificare e la fonte va sistemata nella scheda Fonti.</li>
 <li>Una durata nuova offerta da una banca non sempre viene notata da sola: le colonne si aggiungono con un pacchetto nuovo.</li>
 <li>Alcuni siti bloccano i programmi (oggi per esempio Cherry Bank e BBVA): restano con l'ultimo tasso noto, da verificare a mano.</li>
 <li>I tassi sono lordi: prima della ritenuta del 26% e dell'imposta di bollo. Prima di vincolare verifica sempre sul sito della banca.</li>
+<li>Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.</li>
+</ul>
+
+<h3>9. Per l'IT</h3>
+<ul>
+<li><b>Rete</b>: estrazione.exe fa solo richieste HTTPS in uscita verso i siti delle banche elencati in sources.json e nell'estrazione (simulatori) e verso l'elenco banche di ConfrontaConti. Usa il proxy di sistema di Windows o le variabili HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).</li>
+<li><b>Nessun dato in uscita</b>: non invia nulla, scarica solo pagine pubbliche. Nessuna IA, nessun servizio esterno, nessuna installazione.</li>
+<li><b>Scrive solo dentro la cartella</b> ContiDeposito. L'unica cosa fuori è l'attività pianificata di Windows creata da pianifica.bat ("Conti deposito - aggiornamento tassi", ogni giorno alle 8:45, con recupero dei giri persi se il PC era spento).</li>
+<li>La pagina Confronta_conti.html è statica (HTML + JavaScript) e non ha bisogno di un server applicativo: si apre dalla cartella, da una cartella di rete o dal server web interno. Il browser carica solo i caratteri Google Fonts da internet; se bloccati usa i caratteri di sistema.</li>
+<li>Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).</li>
 </ul>
   </div></section>
 

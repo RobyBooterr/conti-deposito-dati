@@ -25,6 +25,8 @@ Da non cancellare mai
     Se in locale\ c'è un data\manual.json, copialo anche lui. Tieni la vecchia cartella locale\
     finché non hai verificato che tutto funziona (contiene le estrazioni fatte sul PC).
 
+Le stesse istruzioni sono anche nella pagina: Utilities > Info.
+
 Cosa contiene
 -------------
 estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simulatori, pagine
@@ -79,10 +81,11 @@ Come si usa
 Per l'IT
 --------
 - Rete: estrazione.exe fa solo richieste HTTPS in uscita verso i siti delle banche elencati in
-  sources.json e in estrazione (simulatori). Usa il proxy di sistema di Windows o le variabili
+  sources.json e in estrazione (simulatori) e verso l'elenco banche di ConfrontaConti. Usa il proxy di sistema di Windows o le variabili
   HTTPS_PROXY/HTTP_PROXY, e i certificati di Windows (va bene anche con ispezione SSL).
 - Nessun dato in uscita: non invia nulla, scarica solo pagine pubbliche.
-- Scrive solo dentro questa cartella.
+- Scrive solo dentro questa cartella. L'unica cosa fuori è l'attività pianificata di Windows creata
+  da pianifica.bat ("Conti deposito - aggiornamento tassi", ogni giorno alle 8:45).
 - La pagina Confronta_conti.html è statica (HTML + JavaScript), non ha bisogno di un server applicativo.
   Il browser carica solo i caratteri Google Fonts da internet; se bloccati usa i caratteri di sistema.
 - Codice sorgente: https://github.com/RobyBooterr/conti-deposito-dati (cartella tools/).
