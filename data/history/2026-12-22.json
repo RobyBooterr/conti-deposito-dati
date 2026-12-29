@@ -3,28 +3,42 @@
  "columns": [
   "av",
   "33g",
+  "1m",
   "3m",
+  "4m",
   "6m",
   "9m",
   "12m",
   "18m",
   "24m",
+  "30m",
   "36m",
+  "42m",
   "48m",
-  "60m"
+  "50m",
+  "54m",
+  "60m",
+  "72m"
  ],
  "column_labels": {
   "av": "A vista",
   "33g": "33gg",
+  "1m": "1m",
   "3m": "3m",
+  "4m": "4m",
   "6m": "6m",
   "9m": "9m",
   "12m": "12m",
   "18m": "18m",
   "24m": "24m",
+  "30m": "30m",
   "36m": "36m",
+  "42m": "42m",
   "48m": "48m",
-  "60m": "60m"
+  "50m": "50m",
+  "54m": "54m",
+  "60m": "60m",
+  "72m": "72m"
  },
  "reference_id": "rifugio",
  "products": [
@@ -1070,7 +1084,7 @@
     "36m": 2.4,
     "48m": 2.4,
     "60m": 2.5,
-    "33g": 2.0
+    "1m": 2.0
    },
    "kind": "ufficiale",
    "source": "https://www.ibonline.it/privati/contodeposito/",

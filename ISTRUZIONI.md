@@ -62,8 +62,9 @@ serve trovare quel servizio e scrivere un lettore in `simulators.py`.
 }
 ```
 
-Colonne ammesse: `av` (a vista), `33g`, `3m`, `6m`, `9m`, `12m`, `18m`, `24m`, `36m`, `48m`, `60m`.
-Una durata diversa va messa nella colonna più vicina, spiegandolo nelle `notes`.
+Colonne ammesse: `av` (a vista), `33g`, `1m`, `3m`, `4m`, `6m`, `9m`, `12m`, `18m`, `24m`, `30m`, `36m`, `42m`, `48m`, `50m`, `54m`, `60m`, `72m`
+(dal 29/12/2026, richiesta di Roby: tutte le durate offerte dalle banche seguite, per esempio Conto Rifugio 50 e 72 mesi).
+Una durata che non ha colonna va aggiunta come colonna nuova (rates.json `columns`, anchors.LABELS, simulators.MONTHS, weekly.COLS e la copia LAB nel template), non messa nella più vicina; 185 o 364 giorni restano 6m e 12m.
 
 ## Procedura
 
@@ -94,6 +95,7 @@ soltanto; i valori si correggono dopo averli visti sul sito della banca.
 ## Convenzioni delle colonne
 
 - "A vista": somme libere, disponibili subito.
+- "1m": vincolo di 1 mese, diverso dal 33gg (che è il preavviso).
 - "33gg": conti con preavviso di 32-33 giorni per riavere le somme (Ifis Like, Cherry Recall, AideXa Flexi,
   Conto Progetto, Fineco CashPark Svincolabile). Decisione di Roby del 16/12/2026.
 - Non usare l'Excel personale di Roby per riempire i buchi: i conti senza dati vanno nella scheda "Da censire".

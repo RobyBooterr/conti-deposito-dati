@@ -9,16 +9,23 @@ import re
 PCT = re.compile(r"(?<![\d,.])(\d{1,2}(?:[,.]\d{1,3})?)\s*%")
 LABELS = {
     "av": r"vista|libero|giacenz|liber[ao]|svincolabil",
-    "33g": r"\b(33|30|31|32|35)\s*(gg|giorni)|\b1\s*mese",
-    "3m": r"\b(3|tre)\s*mesi|\b(90|91|92)\s*(gg|giorni)",
-    "6m": r"\b(6|sei)\s*mesi|\b(180|181|182|183)\s*(gg|giorni)",
-    "9m": r"\b(9|nove)\s*mesi|\b(270|273)\s*(gg|giorni)",
+    "33g": r"\b(33|30|31|32|35)\s*(gg|giorni)",
+    "1m": r"\b0?(1|un)\s*mese\b",
+    "3m": r"\b0?(3|tre)\s*mesi|\b(90|91|92)\s*(gg|giorni)",
+    "4m": r"\b0?(4|quattro)\s*mesi|\b(120|121|122|123)\s*(gg|giorni)",
+    "6m": r"\b0?(6|sei)\s*mesi|\b(180|181|182|183)\s*(gg|giorni)",
+    "9m": r"\b0?(9|nove)\s*mesi|\b(270|273)\s*(gg|giorni)",
     "12m": r"\b(12|dodici)\s*mesi|\b(1|un)\s*anno|\b(360|365|366)\s*(gg|giorni)",
     "18m": r"\b(18|diciotto)\s*mesi",
     "24m": r"\b(24|ventiquattro)\s*mesi|\b(2|due)\s*anni",
+    "30m": r"\b(30|trenta)\s*mesi",
     "36m": r"\b(36|trentasei)\s*mesi|\b(3|tre)\s*anni",
+    "42m": r"\b(42)\s*mesi",
     "48m": r"\b(48)\s*mesi|\b(4|quattro)\s*anni",
+    "50m": r"\b(50|cinquanta)\s*mesi",
+    "54m": r"\b(54)\s*mesi",
     "60m": r"\b(60|sessanta)\s*mesi|\b(5|cinque)\s*anni",
+    "72m": r"\b(72)\s*mesi|\b(6|sei)\s*anni",
 }
 
 

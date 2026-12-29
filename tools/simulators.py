@@ -7,7 +7,7 @@ Se la pagina cambia struttura il lettore non trova nulla e si ripiega sul foglio
 import re
 
 # durata in mesi -> colonna della tabella
-MONTHS = {1: "33g", 3: "3m", 6: "6m", 9: "9m", 12: "12m", 18: "18m", 24: "24m", 36: "36m", 48: "48m", 60: "60m"}
+MONTHS = {m: f"{m}m" for m in (1, 3, 4, 6, 9, 12, 18, 24, 30, 36, 42, 48, 50, 54, 60, 72)}  # 1 mese non è il 33gg (preavviso)
 
 
 def _attrs(tag):

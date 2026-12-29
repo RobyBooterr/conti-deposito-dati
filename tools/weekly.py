@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-COLS = ["av", "33g", "3m", "6m", "9m", "12m", "18m", "24m", "36m", "48m", "60m"]
+COLS = ["av", "33g", "1m", "3m", "4m", "6m", "9m", "12m", "18m", "24m", "30m", "36m", "42m", "48m", "50m", "54m", "60m", "72m"]
 LABEL = {"av": "a vista", "33g": "33 giorni/preavviso"}
 PART = 14000  # caratteri per parte: entra nelle chat gratuite
 
