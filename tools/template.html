@@ -450,7 +450,7 @@ function render(){
   const body=R.map(({p,v})=>{
     const tag=p.kind==='secondaria'?'<span class="tag s">secondaria</span>':p.kind==='non trovato'?'<span class="tag n">non trovato</span>':p.kind==='manuale'?'<span class="tag m">manuale</span>':'';
     const st=p.confirmed?`<span class="tag ok" title="${esc(p.confirmed)}">${p.corrected?'corretto':'confermato'} a mano</span> `:p.flagged?`<span class="tag s" title="${esc(p.flagged)}">segnalato</span> `:(p.stale||p.verify)?`<span class="tag n" title="${esc(p.stale||p.verify)}">da verificare</span> `:'';
-    const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):.5;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}${p.manual&&p.manual.includes(c)?'<sup>m</sup>':''}</td>`}).join('');
+    const cells=C.map(c=>{const[x,isP]=v[c];if(x==null)return`<td class="c e"></td>`;const st=stats[c],t=st.max>st.min?(x-st.min)/(st.max-st.min):1;const[bg,fg]=color(t);return`<td class="c" data-id="${esc(p.id)}" data-c="${c}" style="background:${bg};color:${fg}">${fmt(x)}${isP?'<sup>p</sup>':''}${p.manual&&p.manual.includes(c)?'<sup>m</sup>':''}</td>`}).join('');
     return`<tr class="${p.id===refId?'ref':''}"><td class="name" title="${esc(p.bank+' · '+p.product)}"><button type="button" class="fix" data-fix="${esc(p.id)}" title="Segnala o correggi questo conto" aria-label="Segnala o correggi ${esc(p.bank+' '+p.product)}">✎</button>${D.logos&&D.logos[p.bank]?`<img class="logo" src="${D.logos[p.bank]}" alt="" width="16" height="16">`:'<span class="logo"></span>'}${esc(p.bank)}${p.initial===false?'<span class="tag a" title="Banca non presente nell\'elenco iniziale">aggiunta</span>':''}<small>${esc(p.product)}</small></td>${cells}<td class="offc" title="${esc(offTxt(p))}"><div>${esc(offTxt(p))}</div></td><td class="src">${st}${tag} <a href="${esc(p.source)}" target="_blank" rel="noopener">${p.kind==='ufficiale'?'sito banca':'fonte'}</a><br><span title="${p.auto_checked?'ultimo controllo automatico '+esc(dIt(p.auto_checked)):''}">${esc(dIt(p.doc_date))}</span></td></tr>`}).join('');
   const f=(n,fn)=>`<tr><td class="name">${n}</td>${C.map(c=>{const xs=stats[c].xs;return`<td>${xs.length?fmt(fn(xs)):''}</td>`}).join('')}<td></td><td></td></tr>`;
   const foot=`<tfoot>${f('Media',xs=>xs.reduce((a,b)=>a+b,0)/xs.length)}${f('Mediana',median)}${f('Max',xs=>Math.max(...xs))}${f('Min',xs=>Math.min(...xs))}</tfoot>`;
@@ -489,7 +489,7 @@ async function buildXlsx(){
   R.forEach(({p,v})=>{
     const r=ws.addRow([p.bank,p.product,...C.map(c=>v[c][0]),p.kind,p.doc_date?dIt(p.doc_date):'',p.source?{text:p.source,hyperlink:p.source}:'',p.notes||'',offTxt(p),p.initial===false?'No':'Sì']);
     C.forEach((c,i)=>{const[x,isP]=v[c];const cell=r.getCell(3+i);cell.alignment={horizontal:'center'};if(x==null)return;cell.numFmt='0.00'+(isP?'"*"':'');
-      const t=st[c].max>st[c].min?(x-st[c].min)/(st[c].max-st[c].min):.5;const[bg,fg]=color(t);
+      const t=st[c].max>st[c].min?(x-st[c].min)/(st[c].max-st[c].min):1;const[bg,fg]=color(t);
       cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:argb(bg)}};cell.font={color:{argb:fg==='#fff'?'FFFFFFFF':'FF111111'}}});
     if(p.id===refId)r.eachCell({includeEmpty:true},c=>{c.font={...(c.font||{}),bold:true};c.border={top:{style:'medium',color:{argb:'FFFF2E7E'}},bottom:{style:'medium',color:{argb:'FFFF2E7E'}}}});
   });
