@@ -7,7 +7,8 @@ Tutto sta in una sola cartella, ContiDeposito\: estrazione, pagina e dati a mano
 Prima volta
   1. Copia la cartella ContiDeposito dove deve stare (per esempio nella cartella di rete).
   2. Doppio clic su aggiorna.bat (1-3 minuti): aggiorna data.js, che la pagina legge subito.
-  3. Doppio clic su pianifica.bat (aggiornamento automatico ogni giorno alle 7:00).
+  3. Doppio clic su pianifica.bat (aggiornamento automatico ogni giorno alle 8:45;
+     se l'avevi già creata con un altro orario, rilanciandolo la sostituisci).
 Ogni giorno
   - Niente da copiare: apri Confronta_conti.html. Se i dati hanno più di un giorno, la pagina lo
     segnala in alto.
@@ -31,11 +32,11 @@ estrazione.exe     Legge i tassi dei conti deposito dai siti delle banche (simul
                    esterno oltre ai siti delle banche, nessuna installazione.
 aggiorna.bat       Lancia estrazione.exe e scrive l'esito in log.txt. A mano mostra l'esito e apre la
                    cartella con data.js selezionato (con "auto", usato dall'attività pianificata, no).
-pianifica.bat      Crea un'attività pianificata di Windows che lancia aggiorna.bat ogni giorno alle 7:00.
+pianifica.bat      Crea un'attività pianificata di Windows che lancia aggiorna.bat ogni giorno alle 8:45.
 Confronta_conti.html La pagina con tabella colorata, Variazioni, Offerte speciali, Banche considerate
                    ed Esporta Excel. Si apre con un browser: da questa cartella, da una cartella di rete
                    o dal server web interno.
-data.js, data.json I dati letti dalla pagina (data.js) e dall'app per telefono (data.json).
+data.js, data.json I dati letti dalla pagina.
 data\              Dati di lavoro: rates.json (tassi correnti), history\ (fotografie per le Variazioni),
                    scrape_state.json (memoria dello script), last_run.md (esito dell'ultimo giro),
                    manual.json (facoltativo: correzioni a mano, vincono sui dati letti).

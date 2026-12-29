@@ -58,6 +58,7 @@ tfoot td.name{text-transform:none}
 .tabs{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
 .tabs button{border-radius:99px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .view[hidden]{display:none}
+html.kit .apponly{display:none}
 .info h2{margin:0 0 8px}.info h3{margin:18px 0 6px}.info li{margin:4px 0}.info .itab{border-collapse:collapse;width:100%;font-size:14px}.info .itab th,.info .itab td{text-align:left;white-space:normal;border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
 
 .off{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:1px;cursor:help}
@@ -255,9 +256,9 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 
 <h3>2. Aggiornamento</h3>
 <ul>
-<li><b>Sul PC (pacchetto Windows)</b>: doppio clic su <b>aggiorna.bat</b> lancia estrazione.exe (1-8 minuti) e scrive l'esito in log.txt; poi basta ricaricare la pagina. <b>pianifica.bat</b> crea un'attività di Windows che lo fa ogni giorno alle 7:00. Se più PC lo lanciano insieme, il secondo si ferma da solo (file aggiorna.lock) senza toccare i dati.</li>
-<li><b>Ogni giorno su GitHub</b> lo stesso programma gira alle 6:17 (ora italiana) e prepara i dati per l'app del telefono e per la versione web.</li>
-<li><b>App Android</b>: il pulsante "Aggiorna dati" scarica i dati di GitHub e prova a rileggere dal telefono le banche che GitHub non raggiunge (solo pagine, non PDF).</li>
+<li><b>Sul PC (pacchetto Windows)</b>: doppio clic su <b>aggiorna.bat</b> lancia estrazione.exe (1-8 minuti) e scrive l'esito in log.txt; poi basta ricaricare la pagina. <b>pianifica.bat</b> crea un'attività di Windows che lo fa ogni giorno alle 8:45. Se più PC lo lanciano insieme, il secondo si ferma da solo (file aggiorna.lock) senza toccare i dati.</li>
+<li><b>Ogni giorno su GitHub</b> lo stesso programma gira alle 6:17 (ora italiana) e prepara i dati <span class="apponly">per l'app del telefono e </span>per la versione web.</li>
+<li class="apponly"><b>App Android</b>: il pulsante "Aggiorna dati" scarica i dati di GitHub e prova a rileggere dal telefono le banche che GitHub non raggiunge (solo pagine, non PDF).</li>
 <li><b>Pacchetto nuovo</b>: si copia il contenuto della cartella ContiDeposito dello zip sopra quella esistente. Lo zip non contiene i dati a mano, quindi non li sovrascrive. Non vanno mai cancellati censire.js, verifiche.js, fonti.js, manuali.js, stato_pc.json e la cartella backup\.</li>
 <li>Se i dati hanno più di un giorno, in alto compare un avviso arancione.</li>
 </ul>
@@ -286,7 +287,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <tr><td><b>fetchtext</b></td><td>Scarica una pagina o un PDF (con 3 tentativi) e ne ricava le righe di testo; per i PDF usa pypdf.</td></tr>
 <tr><td><b>anchors</b></td><td>Le ancore: impara dove stanno i tassi già verificati (calibrazione) e li rilegge nei giri successivi, controllando l'etichetta della durata.</td></tr>
 <tr><td><b>simulators</b></td><td>Quattro regole scritte apposta per i simulatori di illimity, Banca Ifis Rendimax, ibonline e ViviBanca, dove i tassi stanno nel codice della pagina già abbinati alla durata.</td></tr>
-<tr><td><b>build</b></td><td>Prepara data.js (letto da questa pagina) e data.json (letto dall'app): toglie le banche eliminate, aggiunge lo storico per le Variazioni e le ancore per la lettura dal telefono.</td></tr>
+<tr><td><b>build</b></td><td>Prepara data.js (letto da questa pagina) <span class="apponly">e data.json (letto dall'app)</span>: toglie le banche eliminate e aggiunge lo storico per le Variazioni<span class="apponly"> e le ancore per la lettura dal telefono</span>.</td></tr>
 <tr><td><b>weekly</b></td><td>Testo di controllo per una chat di IA: sul PC non viene mai eseguito; resta nel programma solo per l'uso su GitHub a richiesta.</td></tr>
 <tr><td>Componenti standard</td><td>Python 3.12; requests (collegamenti ai siti); pypdf (lettura PDF); truststore (usa i certificati di sicurezza di Windows, utile sulla rete della banca); librerie di sistema, che occupano quasi tutto lo spazio.</td></tr>
 </table>
@@ -295,7 +296,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <table class="itab"><tr><th>File</th><th>A cosa serve</th></tr>
 <tr><td>Confronta_conti.html</td><td>Questa pagina.</td></tr>
 <tr><td>aggiorna.bat, pianifica.bat</td><td>Aggiornamento a mano e attività pianificata.</td></tr>
-<tr><td>data.js, data.json</td><td>Dati letti dalla pagina e dall'app.</td></tr>
+<tr><td>data.js, data.json</td><td>Dati letti dalla pagina<span class="apponly"> e dall'app</span>.</td></tr>
 <tr><td>data\</td><td>rates.json (tassi correnti), history\ (fotografie per le Variazioni), scrape_state.json (ancore), last_run.md e esecuzioni.log (esiti).</td></tr>
 <tr><td>sources.json, fonti_superate.json</td><td>Elenco delle fonti del pacchetto e indirizzi usati in passato.</td></tr>
 <tr><td>censire.js, verifiche.js, fonti.js, backup\</td><td>Dati a mano e fonti modificate, scritti dalla pagina (non sono nello zip).</td></tr>
@@ -353,7 +354,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
   <p class="disc">Dati indicativi, raccolti dai siti delle banche e, dove non disponibili, da comparatori: verifica sempre le condizioni sul sito della banca prima di aprire un conto. Non è consulenza finanziaria.</p>
 </div>
 <div id="tip" role="tooltip"></div>
-<script>
+<script>if(window.KIT)document.documentElement.classList.add('kit');
 {
 let D=/*__DATA__*/null;
 try{if(window.AndroidBridge){const x=JSON.parse(AndroidBridge.getData()||'null');if(x&&((x.last_run&&x.last_run.at)||x.checked_on)>=((D.last_run&&D.last_run.at)||D.checked_on))D=x}}catch(e){}
