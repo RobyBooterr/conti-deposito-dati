@@ -211,6 +211,7 @@ def main() -> None:
     # 2) pagine dei prodotti sul sito, poi fogli informativi (sources.json è già in quest'ordine):
     #    un prodotto letto per intero da una fonte non viene riletto dalle successive
 
+    empty, read_ok = set(), set()
     for s in sources:
         prods = [P[i] for i in s["products"] if i in P and P[i].get("kind") == "ufficiale" and i not in covered]
         if not prods:
@@ -252,6 +253,7 @@ def main() -> None:
                             p["doc_date"] = today
         # ricalcola le ancore sul documento di oggi; un dato che non si ritrova più è "da verificare"
         new, missing = calibrate(text, prods)
+        found = {pid for pid, fs in new.items() if any(fs.values())}  # conti di cui oggi si è ritrovato almeno un tasso
         incomplete = {m.split(".")[0] for m in missing}
         done |= {(pid, f, c) for pid, fs in new.items() for f, cs in fs.items() for c in cs}
         for p in prods:
@@ -264,6 +266,12 @@ def main() -> None:
                         p["notes"] = ((p.get("notes") or "") + " Nota sulla fonte precedente: " + p.pop("verify")).strip()
             elif p["id"] in exp and p.get("source") != s["url"]:
                 problems.append(f"{p['bank']} – {p['product']}: dalla nuova fonte {s['url'][:80]} non si rileggono i tassi, restano quelli di prima")
+            if p["id"] not in found:
+                # la fonte risponde ma non contiene nessun tasso del conto (pagina anti-robot, "attiva JavaScript",
+                # documento sbagliato): non vale come lettura (si segnala dopo, se nessun'altra fonte lo ha letto)
+                empty.add(p["id"])
+                continue
+            read_ok.add(p["id"])
             p["auto_checked"] = today
             lost = [(f, c) for f, cols in prev.get(p["id"], {}).items() for c in cols
                     if c not in new.get(p["id"], {}).get(f, {})]
@@ -287,6 +295,11 @@ def main() -> None:
                 rates.setdefault("column_labels", {})[col] = col
                 print(f"Durata nuova: colonna {col} aggiunta alla tabella")
             changes.append(f"{p['bank']} – {p['product']} {col}: durata nuova, {v}% (riga \"{line[:90]}\")")
+
+    for pid in empty - read_ok - covered:
+        p = P[pid]
+        p["stale"] = f"Il {dit(today)} la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
+        problems.append(f"{p['bank']} – {p['product']}: nella fonte non si trova nessun tasso del conto")
 
     # 3) simulatori generici su TUTTE le pagine dei conti (anche quelle aggiunte a mano): ogni giorno il programma impara
     #    dove stanno nel codice della pagina i tassi appena letti (servono almeno due durate note); se un giorno il testo
@@ -324,7 +337,8 @@ def main() -> None:
                     continue
                 p["auto_checked"] = today
                 left = {(f, c) for i, f, c in want if i == p["id"]} - mine
-                if str(p.get("stale") or "").startswith(f"Il {today} il controllo automatico non ha ritrovato") and not left:
+                if str(p.get("stale") or "").startswith((f"Il {today} il controllo automatico non ha ritrovato",
+                                                          f"Il {dit(today)} la fonte risponde ma non contiene")) and not left:
                     p.pop("stale", None)  # il testo non li ridava, il codice della pagina sì
                 print(f"{p['bank']} – {p['product']}: {len(mine)} tassi riletti dal codice della pagina")
         # modelli di oggi, partendo dai tassi appena confermati; si tengono quelli vecchi che oggi non si ritrovano
@@ -350,8 +364,8 @@ def main() -> None:
         nd = p.get("nuove_durate")
         if not nd:
             continue
-        conf = ((M.get(p["id"]) or {}).get("confirmed") or {})
-        if conf.get("date") and str(conf["date"])[:10] >= max(nd.values()):
+        cd = conf_date(p, M)
+        if cd and cd >= max(nd.values()):
             p.pop("nuove_durate")
             continue
         val = {**(p.get("rates") or {}), **(p.get("promo") or {})}
@@ -362,7 +376,7 @@ def main() -> None:
     for p in rates["products"]:
         if p["id"] in gone:
             continue
-        conf = str(((M.get(p["id"]) or {}).get("confirmed") or {}).get("date") or "")[:10]
+        conf = conf_date(p, M)
         # avvisi che restano finché qualcuno non conferma il conto dopo la loro data
         dc = {k: v for k, v in (p.get("da_controllare") or {}).items() if not (conf and conf >= v["dal"])}
         if dc:
@@ -425,6 +439,22 @@ def main() -> None:
     elif "--settimanale" in sys.argv:
         n = write_prompt(DATA, rates, texts, sources, changes, problems, today)
         print(f"Preparato {DATA / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
+
+
+def conf_date(p: dict, M: dict) -> str:
+    """Data della conferma a mano del conto (verifiche.js) che chiude i suoi avvisi, o "".
+    Una conferma con tassi corretti a mano diversi da quelli dei dati NON chiude gli avvisi: il conto resta
+    "da verificare" e la pagina continua a mostrare la correzione (etichetta "corretto a mano") finché la fonte
+    non riporta gli stessi valori o qualcuno non conferma di nuovo senza modifiche."""
+    m = M.get(p["id"]) or {}
+    c = m.get("confirmed") or {}
+    if not c.get("date"):
+        return ""
+    cur = {**(p.get("rates") or {})}
+    for k, v in (m.get("rates") or {}).items():
+        if isinstance(v, (int, float)) and (cur.get(k) is None or abs(cur[k] - v) > 1e-9):
+            return ""
+    return str(c["date"])[:10]
 
 
 def write_safe(f: Path, txt: str) -> None:
