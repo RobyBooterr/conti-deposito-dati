@@ -58,6 +58,8 @@ tfoot td.name{text-transform:none}
 .tabs{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
 .tabs button{border-radius:99px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .view[hidden]{display:none}
+.info h2{margin:0 0 8px}.info h3{margin:18px 0 6px}.info li{margin:4px 0}.info .itab{border-collapse:collapse;width:100%;font-size:14px}.info .itab th,.info .itab td{text-align:left;white-space:normal;border-bottom:1px solid var(--line);padding:5px 8px;vertical-align:top}
+
 .off{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:99px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:1px;cursor:help}
 td.offer{font-size:13px;text-align:left;white-space:normal;min-width:200px}
 .up{color:#1a7f45;font-weight:600}.down{color:#c0002e;font-weight:600}
@@ -158,6 +160,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
     <button type="button" role="tab" data-v="dc" aria-selected="false" style="--tc:#b8860b"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="tt"><b>Da completare</b><small>Banche nuove da ConfrontaConti</small></span></button>
     <button type="button" role="tab" data-v="src" aria-selected="false" style="--tc:#1a9850"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="tt"><b>Fonti</b><small>Indirizzi letti dall'estrazione</small></span></button>
     <button type="button" role="tab" data-v="chk" aria-selected="false" style="--tc:#4d7c0f"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 13l2 2 4-4"/></svg></span><span class="tt"><b>Controllo</b><small>I tuoi tassi da Excel contro il programma</small></span></button>
+    <button type="button" role="tab" data-v="info" aria-selected="false" style="--tc:#4b6584"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="tt"><b>Info</b><small>Come funziona il programma</small></span></button>
     </div>
   </div>
   <div id="ctl"></div>
@@ -231,6 +234,82 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
     <p class="lead" id="dcinfo"></p>
     <div class="savebar"><span id="dcmsg"></span></div>
     <div id="dclist"></div>
+  </div></section>
+
+  <section class="view" id="v-info" hidden><div class="panel info">
+<h2>Come funziona il confronto</h2>
+<p>Il programma raccoglie i tassi lordi annui dei conti deposito delle banche italiane e li mette a confronto con il Conto Rifugio di Mediocredito Trentino-Alto Adige. <b>Non usa nessuna intelligenza artificiale</b>: scarica le pagine e i fogli informativi delle banche e ritrova i numeri con regole fisse. Oggi segue <b id="inp"></b> conti di <b id="inb"></b> banche, letti da <b id="ins"></b> fonti. Ultimo aggiornamento: <b id="inl"></b>.</p>
+
+<h3>1. Consultazione</h3>
+<ul>
+<li><b>Tabella tassi</b>: una riga per conto, una colonna per durata (<span id="inc"></span>). In ogni colonna il colore va dal rosso (tasso più basso) al verde (più alto). La riga evidenziata è il riferimento, scelto nei Comandi. <sup>p</sup> = promozione, <sup>m</sup> = dato inserito a mano. Passando sopra una cella si vedono fonte, data e condizioni. In fondo: media, mediana, massimo e minimo delle righe visibili.</li>
+<li><b>33gg</b> raccoglie i conti con preavviso di 32-33 giorni; <b>1m</b> è un vincolo di un mese, cosa diversa. <b>A vista</b> è il tasso sulle somme libere.</li>
+<li><b>Variazioni</b>: cosa è cambiato tra due date scelte ("Dal" e "Al"). Ogni giro salva la fotografia del giorno.</li>
+<li><b>Statistiche</b>: il riferimento contro un campione di banche (posizione, distanza dalla mediana e dal migliore, andamento nel tempo).</li>
+<li><b>Offerte speciali</b>: promozioni in corso con condizioni e scadenze.</li>
+<li><b>Utilities</b>: Banche considerate (perché una banca c'è o no), Da verificare (dati letti da confermare o correggere), Da censire (conti senza dati, inserimento a mano), Da completare (banche nuove di ConfrontaConti e conti a mano senza link), Fonti (indirizzi letti dall'estrazione), Controllo (confronto con un tuo Excel) e questa pagina. Il numero rosso su Utilities somma i conti da verificare, da censire e da completare.</li>
+<li><b>Esporta Excel</b> e <b>Copia CSV</b> salvano la tabella come la vedi, con i filtri dei Comandi.</li>
+</ul>
+
+<h3>2. Aggiornamento</h3>
+<ul>
+<li><b>Sul PC (pacchetto Windows)</b>: doppio clic su <b>aggiorna.bat</b> lancia estrazione.exe (1-8 minuti) e scrive l'esito in log.txt; poi basta ricaricare la pagina. <b>pianifica.bat</b> crea un'attività di Windows che lo fa ogni giorno alle 7:00. Se più PC lo lanciano insieme, il secondo si ferma da solo (file aggiorna.lock) senza toccare i dati.</li>
+<li><b>Ogni giorno su GitHub</b> lo stesso programma gira alle 6:17 (ora italiana) e prepara i dati per l'app del telefono e per la versione web.</li>
+<li><b>App Android</b>: il pulsante "Aggiorna dati" scarica i dati di GitHub e prova a rileggere dal telefono le banche che GitHub non raggiunge (solo pagine, non PDF).</li>
+<li><b>Pacchetto nuovo</b>: si copia il contenuto della cartella ContiDeposito dello zip sopra quella esistente. Lo zip non contiene i dati a mano, quindi non li sovrascrive. Non vanno mai cancellati censire.js, verifiche.js, fonti.js, manuali.js, stato_pc.json e la cartella backup\.</li>
+<li>Se i dati hanno più di un giorno, in alto compare un avviso arancione.</li>
+</ul>
+
+<h3>3. Come vengono letti i tassi</h3>
+<ol>
+<li><b>Da dove, in ordine</b>: prima i simulatori sui siti delle banche (illimity, Banca Ifis Rendimax, ibonline, ViviBanca), poi le pagine prodotto, poi i fogli informativi (quasi sempre PDF, presi dalla pagina Trasparenza della banca). Se una fonte dà tutti i tassi di un conto, le successive non si usano per quel conto. Il foglio informativo vale sempre più di un comparatore.</li>
+<li><b>Come scarica</b>: si presenta come un normale browser e riprova fino a 3 volte se il sito non risponde. Trasforma pagina o PDF in righe di testo. I PDF scansionati (immagini) non si leggono.</li>
+<li><b>Le ancore</b>: per ogni tasso già verificato memorizza dove sta, per esempio "il 12 mesi di questo conto è la 2ª percentuale della riga <i>Vincolo 12 mesi § §</i>". Al giro dopo cerca la stessa riga e legge il numero in quella posizione, anche se è cambiato, e controlla che accanto ci sia ancora la durata (es. "12 mesi" o "365 giorni"). Dopo ogni lettura le ancore si ricalcolano.</li>
+<li><b>I controlli</b>: un tasso fuori da 0-10% o che cambia di più di 1,5 punti in una volta non viene accettato. Se il sito non risponde o un tasso non si ritrova, resta l'ultimo valore noto e il conto va in <b>Da verificare</b>. Nessun numero viene inventato.</li>
+<li><b>Promozioni</b>: vanno nella colonna come promozione (<sup>p</sup>) con le condizioni in "Offerta speciale"; con "Includi promozioni" spento si vede il tasso a regime.</li>
+</ol>
+
+<h3>4. Conti a mano e banche nuove</h3>
+<ul>
+<li>Un conto inserito in <b>Da censire</b> con almeno un tasso e il <b>link</b> della pagina o del foglio informativo viene riletto ogni giorno come gli altri: i tassi inseriti servono a trovare il punto giusto nella pagina. Senza link resta com'è e compare in Da completare.</li>
+<li>A ogni giro sul PC l'estrazione confronta l'elenco delle banche di <b>ConfrontaConti</b> con la tabella: le nuove vanno in <b>Da completare</b> ("Aggiungi un suo conto" oppure "ignora"). Per una banca nuova la prima volta servono il link e almeno un tasso.</li>
+<li>ConfrontaConti blocca spesso i programmi con un controllo anti-robot, che non viene aggirato. In quel caso si apre l'elenco delle banche nel browser, si preme Ctrl+S e si salva la pagina nella cartella del programma: l'estrazione usa la copia più recente.</li>
+<li>Le <b>Fonti</b> si cambiano dalla scheda Fonti (file fonti.js): le modifiche a mano si uniscono all'elenco aggiornato che arriva con ogni pacchetto. "Elimina banca" toglie una banca da tutto il programma; si rimette da "Banche eliminate".</li>
+</ul>
+
+<h3>5. Il file estrazione.exe</h3>
+<p>È il programma di estrazione (in Python) impacchettato con PyInstaller insieme a tutto quello che gli serve, così sul PC non va installato niente (circa 12,7 MB). Non contiene IA, non invia dati a nessuno, scarica solo dai siti delle banche in elenco (e da ConfrontaConti per l'elenco delle banche) e scrive solo nella sua cartella.</p>
+<table class="itab"><tr><th>Parte</th><th>Cosa fa</th></tr>
+<tr><td><b>scrape</b> (programma principale)</td><td>Coordina il giro: legge tassi e fonti, unisce le modifiche di fonti.js, aggiunge i conti a mano con link, legge simulatori, pagine e fogli informativi, applica i controlli, segna i conti da verificare, cerca le banche nuove di ConfrontaConti, salva la fotografia del giorno e scrive il resoconto (data\last_run.md, data\esecuzioni.log).</td></tr>
+<tr><td><b>fetchtext</b></td><td>Scarica una pagina o un PDF (con 3 tentativi) e ne ricava le righe di testo; per i PDF usa pypdf.</td></tr>
+<tr><td><b>anchors</b></td><td>Le ancore: impara dove stanno i tassi già verificati (calibrazione) e li rilegge nei giri successivi, controllando l'etichetta della durata.</td></tr>
+<tr><td><b>simulators</b></td><td>Quattro regole scritte apposta per i simulatori di illimity, Banca Ifis Rendimax, ibonline e ViviBanca, dove i tassi stanno nel codice della pagina già abbinati alla durata.</td></tr>
+<tr><td><b>build</b></td><td>Prepara data.js (letto da questa pagina) e data.json (letto dall'app): toglie le banche eliminate, aggiunge lo storico per le Variazioni e le ancore per la lettura dal telefono.</td></tr>
+<tr><td><b>weekly</b></td><td>Testo di controllo per una chat di IA: sul PC non viene mai eseguito; resta nel programma solo per l'uso su GitHub a richiesta.</td></tr>
+<tr><td>Componenti standard</td><td>Python 3.12; requests (collegamenti ai siti); pypdf (lettura PDF); truststore (usa i certificati di sicurezza di Windows, utile sulla rete della banca); librerie di sistema, che occupano quasi tutto lo spazio.</td></tr>
+</table>
+
+<h3>6. File nella cartella</h3>
+<table class="itab"><tr><th>File</th><th>A cosa serve</th></tr>
+<tr><td>Confronta_conti.html</td><td>Questa pagina.</td></tr>
+<tr><td>aggiorna.bat, pianifica.bat</td><td>Aggiornamento a mano e attività pianificata.</td></tr>
+<tr><td>data.js, data.json</td><td>Dati letti dalla pagina e dall'app.</td></tr>
+<tr><td>data\</td><td>rates.json (tassi correnti), history\ (fotografie per le Variazioni), scrape_state.json (ancore), last_run.md e esecuzioni.log (esiti).</td></tr>
+<tr><td>sources.json, fonti_superate.json</td><td>Elenco delle fonti del pacchetto e indirizzi usati in passato.</td></tr>
+<tr><td>censire.js, verifiche.js, fonti.js, backup\</td><td>Dati a mano e fonti modificate, scritti dalla pagina (non sono nello zip).</td></tr>
+<tr><td>stato_pc.json</td><td>Scritto dall'estrazione: conti a mano riletti e banche nuove (non è nello zip).</td></tr>
+<tr><td>log.txt, aggiorna.lock</td><td>Esito di ogni giro e blocco contro i giri sovrapposti.</td></tr>
+<tr><td>exceljs.min.js</td><td>Libreria per Esporta Excel, inclusa così la pagina non va su internet.</td></tr>
+<tr><td>Manuale_Confronto_Conti_Deposito.pdf, LEGGIMI.txt</td><td>Istruzioni complete.</td></tr>
+</table>
+
+<h3>7. Limiti</h3>
+<ul>
+<li>Se una banca rifà la pagina o cambia l'indirizzo del PDF, i suoi conti vanno in Da verificare e la fonte va sistemata nella scheda Fonti.</li>
+<li>Una durata nuova offerta da una banca non sempre viene notata da sola: le colonne si aggiungono con un pacchetto nuovo.</li>
+<li>Alcuni siti bloccano i programmi (oggi per esempio Cherry Bank e BBVA): restano con l'ultimo tasso noto, da verificare a mano.</li>
+<li>I tassi sono lordi: prima della ritenuta del 26% e dell'imposta di bollo. Prima di vincolare verifica sempre sul sito della banca.</li>
+</ul>
   </div></section>
 
   <section class="view" id="v-chk" hidden>
@@ -785,6 +864,12 @@ $('dclist').addEventListener('click',async e=>{const b=e.target.closest('[data-d
   $('srcby').value=by;const dd=new Date(),z=n=>String(n).padStart(2,'0');RM.push({id:x.id,bank:x.name,product:'(banca nuova di ConfrontaConti, ignorata)',by,date:`${dd.getFullYear()}-${z(dd.getMonth()+1)}-${z(dd.getDate())}`});
   renderSrc();$('dcmsg').textContent='Salvo…';await saveFonti();$('dcmsg').textContent=x.name+' ignorata. '+$('srcmsg').textContent;renderDc();badges()});
 renderDc();
+
+// scheda Info: numeri dai dati
+{const P=D.products||[],set=id=>{const e=document.getElementById(id);return e};
+ set('inp').textContent=P.length;set('inb').textContent=new Set(P.map(p=>p.bank)).size;set('ins').textContent=(D.sources||[]).length||'—';
+ set('inl').textContent=(D.last_run&&D.last_run.at?D.last_run.at.replace('T',' alle ').split(' alle ').map((x,i)=>i?x:dIt0(x)).join(' alle '):dIt0(D.auto_checked_on||D.checked_on))+(D.last_run&&D.last_run.where?' ('+D.last_run.where+')':'');
+ set('inc').textContent=(D.columns||[]).map(c=>(D.column_labels||{})[c]||c).join(', ')}
 try{$('srcby').value=localStorage.getItem('contiDepositoNome')||''}catch(e){}
 renderSrc();
 // Scheda Controllo: confronta un Excel di tassi rilevati a mano con i dati del programma in quella data (solo lettura)
