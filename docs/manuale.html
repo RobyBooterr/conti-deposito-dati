@@ -6,7 +6,7 @@ body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:10.5pt;line-height:1.4
 h1{font-size:22pt;margin:0 0 4mm;color:#8c1830}
 h2{font-size:15pt;color:#8c1830;border-bottom:2px solid #8c1830;padding-bottom:2mm;margin-top:0;page-break-before:always}
 h2.first{page-break-before:auto}
-h3{font-size:11.5pt;margin:6mm 0 2mm}
+h3{font-size:11.5pt;margin:6mm 0 2mm;page-break-after:avoid}
 table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:9.5pt}
 th,td{border:1px solid #ccc;padding:1.5mm 2mm;text-align:left;vertical-align:top}
 th{background:#f1e6e8}
@@ -16,12 +16,19 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 .toc li{margin:1mm 0}
 .cover{height:240mm;display:flex;flex-direction:column;justify-content:center}
 .small{color:#555;font-size:9pt}
+.fig{page-break-inside:avoid;margin:4mm 0 5mm}
+.fig img{width:100%;border:1px solid #bbb;border-radius:2mm;display:block}
+.fig .cap{font-size:9pt;color:#555;margin:1.5mm 0 1mm;font-style:italic}
+.leg{list-style:none;padding:0;margin:1mm 0 0;font-size:9.5pt;columns:2;column-gap:8mm}
+.leg li{margin:0 0 1.2mm;break-inside:avoid;padding-left:7mm;position:relative}
+.leg li b.n{position:absolute;left:0;top:.2mm;width:4.6mm;height:4.6mm;border-radius:50%;background:#d6203a;color:#fff;font-size:7.5pt;line-height:4.6mm;text-align:center}
+.leg.one{columns:1}
 </style></head><body>
 
 <div class="cover">
 <h1>Confronto tassi conti deposito</h1>
 <p style="font-size:13pt">Manuale: parte tecnica, metodologia e guida utente</p>
-<p class="small">Versione del 29/12/2026 (durate nuove rilevate in automatico). Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+<p class="small">Versione del 29/12/2026 (con schermate di esempio). Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
 <ol class="toc">
 <li><b>Guida utente</b>: installazione, aggiornamento, uso della pagina</li>
 <li><b>Metodologia</b>: quali banche, quali fonti, come si leggono i numeri</li>
@@ -53,6 +60,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 
 <h3>1.4 Come è fatta la pagina</h3>
 <p>Su un monitor largo (da 1200 pixel in su, per esempio un 24") la pagina occupa tutto lo schermo: a sinistra ci sono le schede, ognuna con colore, icona e descrizione, e sotto il riquadro "Comandi" con i filtri e i pulsanti della scheda aperta. Schede e comandi restano fissi mentre si scorre. Il numero accanto a Variazioni, Da verificare e Da censire dice quanti conti ci sono. La pagina riapre l'ultima scheda usata e, se ci sono modifiche non salvate, lo segnala vicino a Salva e chiede conferma prima di chiudere.</p>
+
+<div class="fig"><img src="img/01-panoramica.jpg" alt=""><div class="cap">Figura 1. La pagina all'apertura, con la Tabella tassi.</div><ol class="leg"><li><b class="n">1</b>Data e ora dell'ultimo aggiornamento e dove è stato fatto (PC o GitHub). Se i dati hanno più di un giorno compare un avviso arancione.</li><li><b class="n">2</b>Le schede: Tabella tassi, Variazioni, Statistiche, Offerte speciali e Utilities (che si apre e mostra le schede di servizio). Il numero sulla scheda dice quanti conti la riguardano.</li><li><b class="n">3</b>Il riquadro Comandi della scheda aperta: filtri e pulsanti cambiano con la scheda.</li><li><b class="n">4</b>Intestazione di colonna: un clic ordina la tabella per quella durata (evidenziata).</li><li><b class="n">5</b>La riga di riferimento (Conto Rifugio), sempre evidenziata.</li><li><b class="n">6</b>Il pulsante ✎ per segnalare o correggere un conto (vedi 1.8).</li><li><b class="n">7</b>La p in alto indica un tasso promozionale; passando sopra la cella si leggono condizioni e fonte.</li></ol></div>
 <h3>1.5 Le schede della pagina</h3>
 <table>
 <tr><th>Scheda</th><th>A cosa serve</th></tr>
@@ -70,6 +79,23 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 </table>
 <p>Comandi sopra la tabella: <b>Cerca</b> (per nome di banca o prodotto), <b>Solo con offerte speciali</b>, <b>Mostra i conti da verificare</b>, <b>Includi promozioni</b> (usa il tasso promozionale dove c'è), <b>Includi fonti secondarie</b> (dati da comparatori), <b>Riferimento</b> (riga evidenziata), <b>Esporta Excel</b> (file .xlsx con colori, statistiche e variazioni), <b>Copia CSV</b>.</p>
 
+
+<div class="fig"><img src="img/02-comandi.jpg" alt=""><div class="cap">Figura 2. Comandi della Tabella tassi: scelte due banche (illimity e ING), la riga di riferimento resta visibile.</div><ol class="leg"><li><b class="n">1</b>Cerca: filtra per nome di banca o di prodotto.</li><li><b class="n">2</b>Banca: mostra solo i conti di una banca.</li><li><b class="n">3</b>e banca: aggiunge una seconda banca al confronto. La scelta resta salvata alla prossima apertura.</li><li><b class="n">4</b>Solo con offerte speciali; sotto: mostra i conti da verificare, includi promozioni, includi fonti secondarie.</li><li><b class="n">5</b>Riferimento: il conto evidenziato e usato per i confronti.</li><li><b class="n">6</b>La riga di riferimento, visibile anche quando si scelgono altre banche.</li><li><b class="n">7</b>Esporta Excel: salva la tabella come la vedi, con colori e filtri.</li><li><b class="n">8</b>Copia CSV: copia la tabella negli appunti, per incollarla in Excel o in una mail.</li></ol></div>
+
+<h3>Le altre schede in figura</h3>
+<div class="fig"><img src="img/03-variazioni.jpg" alt=""><div class="cap">Figura 3. Variazioni: cosa è cambiato tra due date.</div><ol class="leg"><li><b class="n">1</b>Dal: primo giorno del confronto (di norma il penultimo aggiornamento).</li><li><b class="n">2</b>Al: ultimo giorno (di norma gli ultimi dati).</li><li><b class="n">3</b>Tabella delle differenze: "nuova" = durata comparsa, "tolta" = durata non più offerta, i colori indicano rialzi e ribassi. Sotto c'è l'elenco dettagliato.</li><li><b class="n">4</b>Esporta Excel delle variazioni.</li></ol></div>
+
+<div class="fig"><img src="img/04-statistiche.jpg" alt=""><div class="cap">Figura 4. Statistiche: il riferimento confrontato con il campione di banche.</div><ol class="leg"><li><b class="n">1</b>Campione: tutte le banche, solo l'elenco iniziale, solo dati dai siti delle banche o banche scelte a mano.</li><li><b class="n">2</b>Confronta con: il conto di riferimento.</li><li><b class="n">3</b>Durata usata nei riquadri riassuntivi.</li><li><b class="n">4</b>Riquadri: posizione in classifica, distanza dalla mediana e dal migliore, durate sopra la mediana.</li><li><b class="n">5</b>Grafico per durata: riferimento, mediana, fascia centrale del campione e migliore.</li></ol></div>
+
+<div class="fig"><img src="img/05-offerte.jpg" alt=""><div class="cap">Figura 5. Offerte speciali: promozioni in corso con condizioni, scadenze e link alla fonte.</div></div>
+
+<div class="fig"><img src="img/06-banche-considerate.jpg" alt=""><div class="cap">Figura 6. Utilities > Banche considerate: quali banche sono incluse e perché.</div></div>
+
+<div class="fig"><img src="img/10-da-completare.jpg" alt=""><div class="cap">Figura 7. Utilities > Da completare: banche nuove trovate su ConfrontaConti e conti aggiunti a mano senza link (qui vuota: nessuna banca nuova).</div></div>
+
+<div class="fig"><img src="img/12-controllo.jpg" alt=""><div class="cap">Figura 8. Utilities > Controllo: confronto tra un Excel con tassi rilevati a mano e i dati del programma di quel giorno.</div><ol class="leg one"><li><b class="n">1</b>Data in cui hai rilevato i tassi.</li><li><b class="n">2</b>Scarica il modello: Excel già pronto con l'elenco dei conti.</li><li><b class="n">3</b>Scegli il file Excel compilato: le differenze compaiono nella pagina e si possono esportare.</li></ol></div>
+
+<div class="fig"><img src="img/13-info.jpg" alt=""><div class="cap">Figura 9. Utilities > Info: il riassunto nella pagina di come funziona il programma, con la parte per l'IT.</div></div>
 <h3>1.6 Inserire o correggere dati a mano</h3>
 <ol>
 <li>Apri la scheda <b>Da censire</b> e scrivi il tuo nome nel campo "Il tuo nome".</li>
@@ -77,6 +103,8 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <li>La prima volta Edge chiede di scegliere la cartella: scegli la cartella <b>ContiDeposito</b> (quella con Confronta_conti.html) e consenti la modifica.</li>
 <li>Il dato viene salvato in <span class="f">censire.js</span> (scheda Da censire) o <span class="f">verifiche.js</span> (scheda Da verificare) nella cartella e lo vedono tutti ricaricando la pagina; ogni salvataggio lascia anche una copia con data e ora in <span class="f">backup\</span>. Nella versione web i dati restano nel browser e la copia di backup è il file .js scaricato, che si può importare altrove con "Importa da un file di backup". In tabella il dato compare con il segno <sup>m</sup>; nella scheda Variazioni c'è il riepilogo di inserimenti e conferme a mano (anche nell'Excel).</li>
 </ol>
+
+<div class="fig"><img src="img/09-da-censire.jpg" alt=""><div class="cap">Figura 10. Utilities > Da censire: conti senza dati e aggiunta di un conto che non c'è.</div><ol class="leg"><li><b class="n">1</b>Banca del conto da aggiungere.</li><li><b class="n">2</b>Prodotto (nome del conto).</li><li><b class="n">3</b>Aggiungi all'elenco: crea il riquadro dove inserire tassi, link e nota.</li><li><b class="n">4</b>Il tuo nome e Salva (con copia di backup): salva tutta la scheda in censire.js.</li><li><b class="n">5</b>Importa da un file di backup: ripristina una copia salvata.</li></ol></div>
 <div class="box"><b>Se Edge non riesce a salvare nella cartella</b> (per esempio per un blocco aziendale, a volte senza nemmeno mostrare la finestra di scelta): le modifiche non vanno perse. La pagina lo segnala e scarica il file completo (<span class="f">censire.js</span>, <span class="f">verifiche.js</span> o, dalla scheda Fonti, <span class="f">fonti.js</span>) nella cartella <b>Download</b>. Copialo a mano nella cartella ContiDeposito, accanto a Confronta_conti.html, sostituendo quello vecchio (se vuoi, prima metti una copia del vecchio in <span class="f">backup\</span>), poi ricarica la pagina.</div>
 
 <h3>Conti aggiunti a mano e banche nuove</h3>
@@ -94,13 +122,19 @@ pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.5pt;background:#f4f4f4;
 <li>Il conto torna nella Tabella tassi, e quindi nei calcoli, con l'etichetta <b>confermato a mano</b>: passandoci sopra si leggono nome, data e tassi modificati (segnati con <sup>m</sup>).</li>
 <li>Il conto resta comunque nella scheda Da verificare finché la lettura automatica non lo conferma da sola. Se nel frattempo i valori letti cambiano, la conferma decade e il conto va ricontrollato. "Annulla conferma e modifiche" lo riporta come prima.</li>
 </ol>
+
+<div class="fig"><img src="img/07-da-verificare.jpg" alt=""><div class="cap">Figura 11. Utilities > Da verificare: conferma o correzione di un conto.</div><ol class="leg"><li><b class="n">1</b>Tassi letti in automatico, modificabili: correggi quelli sbagliati.</li><li><b class="n">2</b>Confermo i tassi: spunta se sono giusti.</li><li><b class="n">3</b>Nota facoltativa (per esempio dove hai controllato).</li><li><b class="n">4</b>Il tuo nome (obbligatorio).</li><li><b class="n">5</b>Salva (con copia di backup): salva tutte le conferme e correzioni in verifiche.js.</li></ol></div>
 <h3>1.8 Segnalare o correggere un dato automatico</h3>
 <p>Se un tasso letto in automatico è sbagliato (per esempio il foglio informativo della banca è più aggiornato), nella <b>Tabella tassi</b> premi ✎ accanto al nome del conto. Il conto si apre in cima alla scheda Da verificare: correggi i valori (oppure scrivi solo una nota) e premi "Salva (con copia di backup)". In tabella il conto compare come <b>corretto a mano</b> (o <b>segnalato</b>, se hai scritto solo la nota), con nome e data. La correzione decade da sola quando la lettura automatica cambia, così il dato nuovo viene ricontrollato. In rete la correzione è salvata in <span class="f">verifiche.js</span>.</p>
+
+<div class="fig"><img src="img/08-segnala.jpg" alt=""><div class="cap">Figura 12. Dopo ✎ nella Tabella tassi il conto si apre in cima a Da verificare.</div><ol class="leg one"><li><b class="n">1</b>Etichetta "segnalato dalla tabella": correggi i valori o scrivi solo una nota, poi Salva.</li></ol></div>
 <h3>1.9 Modificare le fonti (scheda Fonti)</h3>
 <p>La scheda <b>Fonti</b> elenca gli indirizzi da cui l'estrazione legge i tassi: pagine dei prodotti e fogli informativi, presi sempre dalla pagina Trasparenza della banca. Nella pagina in rete puoi cambiare un indirizzo o il tipo, togliere una fonte (✕) o aggiungerne una e premere "Salva (con copia di backup)": l'elenco va nel file <span class="f">fonti.js</span> della cartella, con copia in <span class="f">backup\</span>. Le righe cambiate sono evidenziate e ↺ rimette l'indirizzo originale. I conti che non hanno nessun link compaiono in giallo con la scritta "senza link": basta incollare l'indirizzo nella riga e salvare. Il pulsante <b>🗑 Elimina banca</b> toglie la banca (tutti i suoi conti) da tutte le schede e dall'estrazione, dopo una conferma e il salvataggio; in fondo alla scheda, sotto "Banche eliminate", il pulsante Rimetti la fa tornare (i tassi si rileggono al giro successivo). Fideuram Direct e Webank sono già state tolte per tutti.</p>
 <p>fonti.js sta nella stessa cartella di estrazione.exe, che dal giro successivo aggiunge le tue modifiche (fonti cambiate, aggiunte o tolte a mano) all'elenco aggiornato di sources.json, che arriva con ogni pacchetto; se fonti.js manca o non è leggibile usa sources.json. La scheda indica se l'ultima estrazione ha usato le fonti modificate. Nella versione web la scheda è di sola consultazione: le fonti del controllo automatico su GitHub si cambiano segnalandole in chat.</p>
 <p>Per aggiungere un conto che non c'è usa "Aggiungi un conto che non c'è". "Salva (con copia di backup)" registra i dati e ne lascia una copia di sicurezza.</p>
 
+
+<div class="fig"><img src="img/11-fonti.jpg" alt=""><div class="cap">Figura 13. Utilities > Fonti: gli indirizzi da cui l'estrazione legge i tassi.</div><ol class="leg"><li><b class="n">1</b>Indirizzo della pagina o del foglio informativo: si può cambiare o incollare dove manca (righe gialle "senza link").</li><li><b class="n">2</b>apri: apre la fonte per controllarla; ✕ toglie la fonte.</li><li><b class="n">3</b>Elimina banca: toglie la banca da tutto il programma (con conferma; si rimette da "Banche eliminate").</li><li><b class="n">4</b>Il tuo nome e Salva (con copia di backup): salva le modifiche in fonti.js.</li></ol></div>
 <h2>2. Metodologia</h2>
 
 <h3>2.1 Universo delle banche</h3>
