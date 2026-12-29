@@ -999,7 +999,7 @@
   "checked": "2026-12-16"
  },
  "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/": {
-  "sha": "8e691e4affa693c704d88d2917dd5f41d9a5e1925b43d64cfaea36043a69beab",
+  "sha": "52ed8f00e10f681812e920f0d81dfb8552b7b10ff228c78360cdbc7ffb703057",
   "anchors": {
    "mcc-young": {
     "rates": {
@@ -1027,7 +1027,7 @@
   "checked": "2026-12-29"
  },
  "https://www.mcc.it/risparmio/conto-deposito-mcc-one/": {
-  "sha": "22f3b0670b721dd429362d330440ff344470f38f6ba4997e0f3545e7e4272dda",
+  "sha": "e9894efb1202c1b0c66443103232162fbf2d30cc994a4afc385194ef268b1213",
   "anchors": {
    "mcc": {
     "rates": {
@@ -3071,6 +3071,100 @@
       "k": 0,
       "j": 0,
       "s": 3
+     }
+    }
+   }
+  },
+  "checked": "2026-12-29"
+ },
+ "sim:https://www.contorifugio.it/": {
+  "sha": "c2a50b776493be99fdd90596ed15de4436b817a6564ab068947e06e789769d62",
+  "anchors": {
+   "rifugio": {
+    "rates": {
+     "18m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "24m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "60m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "36m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "48m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "6m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "12m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "50m": {
+      "t": "=\"{D}\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "72m": {
+      "t": "=\"{D}\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-29"
+ },
+ "sim:https://www.aidexa.it/conto-deposito-cedola": {
+  "sha": "ff4df014f9e99dbb9e2f70ae1f79472f096cb6f8b6df6524931b6964d9c731a1",
+  "anchors": {
+   "aidexa-cedola": {
+    "rates": {
+     "18m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "24m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "36m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "12m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "3m": {
+      "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "6m": {
+      "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     }
+    }
+   }
+  },
+  "checked": "2026-12-29"
+ },
+ "sim:https://www.bancaprogetto.it/it/privati/risparmio/conto-progetto": {
+  "sha": "332c57fb6902f94e9a5bca85a809ca0e255b31926076aff23b0771598cf976c7",
+  "anchors": {
+   "progetto-libero": {
+    "rates": {
+     "33g": {
+      "t": "(?<![A-Za-z_])standardInterest\\\\\":{V}",
+      "s": 1
      }
     }
    }
