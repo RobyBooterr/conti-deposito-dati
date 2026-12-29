@@ -853,6 +853,18 @@
   "anchors": {
    "twist": {
     "rates": {
+     "3m": {
+      "ctx": "03 mesi § Mensile",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
+     "6m": {
+      "ctx": "06 mesi § Mensile",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     },
      "12m": {
       "ctx": "12 mesi § Mensile",
       "k": 0,
@@ -1627,9 +1639,21 @@
       "j": 0,
       "s": 2
      },
-     "60m": {
+     "50m": {
       "ctx": "Tasso fisso: §",
       "k": 6,
+      "j": 0,
+      "s": 2
+     },
+     "60m": {
+      "ctx": "Tasso fisso: §",
+      "k": 5,
+      "j": 0,
+      "s": 2
+     },
+     "72m": {
+      "ctx": "Tasso fisso: §",
+      "k": 7,
       "j": 0,
       "s": 2
      }

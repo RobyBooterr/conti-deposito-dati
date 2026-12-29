@@ -138,13 +138,13 @@
    "product": "Classic non svincolabile",
    "rates": {
     "6m": 2.6,
+    "9m": 2.85,
     "12m": 4.0,
     "18m": 3.1,
     "24m": 3.35,
     "36m": 3.35,
     "48m": 3.6,
-    "60m": 3.6,
-    "9m": 2.85
+    "60m": 3.6
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
@@ -187,13 +187,13 @@
    "product": "Classic svincolabile",
    "rates": {
     "6m": 2.0,
+    "9m": 2.25,
     "12m": 3.4,
     "18m": 2.5,
     "24m": 2.75,
     "36m": 2.75,
     "48m": 3.0,
-    "60m": 3.0,
-    "9m": 2.25
+    "60m": 3.0
    },
    "kind": "ufficiale",
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
@@ -660,6 +660,7 @@
    "product": "Extraclick vincolato",
    "rates": {
     "3m": 3.5,
+    "4m": 3.7,
     "6m": 3.8,
     "9m": 3.8,
     "12m": 3.8,
@@ -670,7 +671,7 @@
    "kind": "ufficiale",
    "source": "https://www.extrabanca.com/privati-2/risparmio/extraclick/",
    "doc_date": "2026-12-07",
-   "notes": "Esiste anche 4 mesi al 3,70%.",
+   "notes": "",
    "on_cc": false,
    "auto_checked": "2026-12-25",
    "initial": true,
@@ -773,12 +774,14 @@
     "24m": 3.6,
     "36m": 3.6,
     "48m": 3.6,
-    "60m": 3.6
+    "50m": 3.6,
+    "60m": 3.6,
+    "72m": 3.6
    },
    "kind": "ufficiale",
    "source": "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc",
    "doc_date": "2026-12-21",
-   "notes": "Libero 2,50% fino al 31/03/2027, poi 1,00%.",
+   "notes": "Libero 2,50% fino al 31/03/2027, poi 1,00%. 50 e 72 mesi con liquidazione periodica degli interessi, le altre durate a scadenza.",
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
@@ -966,8 +969,11 @@
     "12m": 4.15,
     "18m": 4.3,
     "24m": 4.1,
+    "30m": 4.0,
     "36m": 4.0,
+    "42m": 4.0,
     "48m": 4.0,
+    "54m": 3.0,
     "60m": 3.0
    },
    "kind": "ufficiale",
@@ -987,8 +993,11 @@
     "12m": 1.25,
     "18m": 1.5,
     "24m": 1.75,
+    "30m": 1.85,
     "36m": 2.0,
+    "42m": 2.15,
     "48m": 2.25,
+    "54m": 2.35,
     "60m": 2.5
    },
    "kind": "ufficiale",
@@ -1120,19 +1129,19 @@
    "product": "ibonline conto deposito",
    "rates": {
     "av": 0.0,
+    "1m": 2.0,
     "3m": 2.2,
     "6m": 2.25,
     "12m": 2.3,
     "24m": 2.3,
     "36m": 2.4,
     "48m": 2.4,
-    "60m": 2.5,
-    "1m": 2.0
+    "60m": 2.5
    },
    "kind": "ufficiale",
    "source": "https://www.ibonline.it/privati/contodeposito/",
    "doc_date": "2026-12-25",
-   "notes": "Esiste anche 1 mese al 2,00%.",
+   "notes": "",
    "on_cc": true,
    "auto_checked": "2026-12-25",
    "initial": true,
@@ -1297,8 +1306,8 @@
    "bank": "FinecoBank",
    "product": "CashPark Svincolabile (12 mesi, svincolo con preavviso 32gg)",
    "rates": {
-    "12m": 2.25,
-    "33g": 2.25
+    "33g": 2.25,
+    "12m": 2.25
    },
    "kind": "ufficiale",
    "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
@@ -1553,7 +1562,7 @@
  },
  "auto_checked_on": "2026-12-29",
  "last_run": {
-  "at": "2026-12-29T08:46",
+  "at": "2026-12-29T09:12",
   "where": "GitHub",
   "changes": 0,
   "problems": 16
