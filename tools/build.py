@@ -14,6 +14,8 @@ import argparse
 import json
 from pathlib import Path
 
+from anchors import LABELS
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 
@@ -73,7 +75,9 @@ def build(data_dir: Path, out: Path, sources: list = None, sources_info: dict = 
     for s in (sources or []):
         ids = [i for i in s.get("products", []) if i in stale]
         anc = (state.get(s["url"]) or {}).get("anchors") or {}
-        anc = {i: anc[i] for i in ids if anc.get(i)}
+        # solo le durate che l'app già conosce (una durata nuova si rilegge dal PC o da GitHub)
+        anc = {i: {f: {c: x for c, x in cs.items() if c in LABELS} for f, cs in anc[i].items()} for i in ids if anc.get(i)}
+        anc = {i: fs for i, fs in anc.items() if any(fs.values())}
         if anc:
             ph.append({"url": s["url"], "bank": s.get("bank", ""), "type": s.get("type", ""), "anchors": anc})
     data["phone_anchors"] = ph

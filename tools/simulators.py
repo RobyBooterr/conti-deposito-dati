@@ -7,7 +7,8 @@ Se la pagina cambia struttura il lettore non trova nulla e si ripiega sul foglio
 import re
 
 # durata in mesi -> colonna della tabella
-MONTHS = {m: f"{m}m" for m in (1, 3, 4, 6, 9, 12, 18, 24, 30, 36, 42, 48, 50, 54, 60, 72)}  # 1 mese non è il 33gg (preavviso)
+# tutte le durate da 1 a 120 mesi: una durata nuova del simulatore diventa una colonna nuova (da confermare)
+MONTHS = {m: f"{m}m" for m in range(1, 121)}  # 1 mese non è il 33gg (preavviso)
 
 
 def _attrs(tag):

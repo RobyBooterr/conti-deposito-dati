@@ -29,6 +29,29 @@ LABELS = {
 }
 
 
+DUR = re.compile(r"\b(\d{1,3})\s*(mesi|anni)\b", re.I)
+
+
+def col_months(col):
+    m = re.fullmatch(r"(\d+)m", col)
+    return int(m.group(1)) if m else None
+
+
+def label_re(col):
+    """Etichetta della durata: quelle note sopra; per una durata nuova (es. "66m") "66 mesi" (e "N anni")."""
+    if col in LABELS:
+        return LABELS[col]
+    n = col_months(col)
+    if n is None:
+        return r"(?!x)x"
+    return rf"\b0?{n}\s*mesi" + (rf"|\b{n // 12}\s*anni" if n % 12 == 0 else "")
+
+
+def sort_cols(cols):
+    """av, 33g, poi le durate in mesi in ordine."""
+    return sorted(set(cols), key=lambda c: (0, 0) if c == "av" else (1, 0) if c == "33g" else (2, col_months(c) or 999))
+
+
 def lines_of(text):
     out = []
     for ln in text.splitlines():
@@ -65,7 +88,7 @@ def index(lines):
 
 
 def label_score(lines, i, col):
-    lab = LABELS[col]
+    lab = label_re(col)
     return (3 if re.search(lab, lines[i].lower()) else
             2 if re.search(lab, " ".join(lines[max(0, i - 2): i + 3]).lower()) else
             1 if re.search(lab, " ".join(lines[max(0, i - 12): i]).lower()) else 0)
@@ -138,3 +161,64 @@ def apply(text, anchors):
                     continue
                 out.setdefault(pid, {}).setdefault(field, {})[col] = hit[1][a["j"]]
     return out, lost
+
+
+def _twin(ctx):
+    """Riga con UNA sola durata scritta (es. "Vincolo 12 mesi § §") -> ("Vincolo # mesi § §", 12)."""
+    ds = list(DUR.finditer(ctx))
+    if len(ds) != 1:
+        return None, None
+    d = ds[0]
+    n = int(d.group(1)) * (12 if d.group(2).lower() == "anni" else 1)
+    return ctx[:d.start(1)] + "#" + ctx[d.end(1):], n
+
+
+def new_durations(text, anchors, known):
+    """Durate nuove, senza IA: righe "gemelle" di quelle dove si leggono già i tassi di un conto.
+
+    Se almeno due durate già note dello stesso conto stanno su righe identiche a parte il numero
+    della durata (es. "Vincolo 12 mesi 3,00%" e "Vincolo 24 mesi 3,20%") e nella stessa posizione,
+    una riga uguale con un'altra durata ("Vincolo 50 mesi 3,60%") è lo stesso conto a 50 mesi.
+    -> [(id, campo, colonna, valore, riga)]
+    """
+    lines = lines_of(text)
+    idx = index(lines)
+    at = {(c, k): i for i, c, k, vals in idx}
+
+    def keys(i, c):
+        """Forme della riga: la durata nella riga stessa, oppure nella riga sopra senza percentuali
+        (es. "RIFUGIO 12 MESI LIQUIDAZIONE A SCADENZA:" / "Tasso fisso: 3,6%")."""
+        out = []
+        g, n = _twin(c)
+        if g:
+            out.append((("riga", g), n))
+        if i > 0 and not PCT.search(lines[i - 1]):
+            g2, n2 = _twin(lines[i - 1])
+            if g2:
+                out.append((("sopra", c), n2))
+        return out
+    pats = {}
+    for pid, fields in anchors.items():
+        for field, cols in fields.items():
+            for col, a in cols.items():
+                i = at.get((a["ctx"], a["k"]))
+                if i is None:
+                    continue
+                for g, n in keys(i, a["ctx"]):
+                    if n == col_months(col):
+                        pats.setdefault((g, a["j"]), {}).setdefault((pid, field), set()).add(col)
+    out, seen = [], set()
+    for i, c, k, vals in idx:
+      for g, n in keys(i, c):
+        if not (1 <= n <= 120) or f"{n}m" in known:
+            continue
+        for j, v in enumerate(vals):
+            owners = [o for o, cols in pats.get((g, j), {}).items() if len(cols) >= 2]
+            if len(owners) != 1 or not (0 < v <= 10):
+                continue
+            pid, field = owners[0]
+            key = (pid, field, f"{n}m")
+            if key not in seen:
+                seen.add(key)
+                out.append((pid, field, f"{n}m", v, lines[i]))
+    return out

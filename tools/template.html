@@ -279,6 +279,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <li><b>Come scarica</b>: si presenta come un normale browser e riprova fino a 3 volte se il sito non risponde. Trasforma pagina o PDF in righe di testo. I PDF scansionati (immagini) non si leggono.</li>
 <li><b>Le ancore</b>: per ogni tasso già verificato memorizza dove sta, per esempio "il 12 mesi di questo conto è la 2ª percentuale della riga <i>Vincolo 12 mesi § §</i>". Al giro dopo cerca la stessa riga e legge il numero in quella posizione, anche se è cambiato, e controlla che accanto ci sia ancora la durata (es. "12 mesi" o "365 giorni"). Dopo ogni lettura le ancore si ricalcolano.</li>
 <li><b>I controlli</b>: un tasso fuori da 0-10% o che cambia di più di 1,5 punti in una volta non viene accettato. Se il sito non risponde o un tasso non si ritrova, resta l'ultimo valore noto e il conto va in <b>Da verificare</b>. Nessun numero viene inventato.</li>
+<li><b>Durate nuove</b>: se una banca aggiunge una durata e la scrive come quelle già lette per lo stesso conto (stessa riga, cambia solo il numero dei mesi, per esempio <i>Vincolo 66 mesi 3,50%</i> accanto a <i>Vincolo 60 mesi 3,40%</i>), o se compare nel simulatore della banca, l'estrazione aggiunge da sola la colonna e il tasso. Da lì il tasso si rilegge ogni giorno come gli altri, e il conto resta in <b>Da verificare</b> finché qualcuno non conferma il dato. Una durata scritta in un altro modo (per esempio in una tabella con le durate nell'intestazione) non viene notata: si segnala dalla tabella.</li>
 <li><b>Promozioni</b>: vanno nella colonna come promozione (<sup>p</sup>) con le condizioni in "Offerta speciale"; con "Includi promozioni" spento si vede il tasso a regime.</li>
 </ol>
 
@@ -328,7 +329,7 @@ box-shadow:0 10px 28px rgba(80,10,30,.35),inset 0 1px 0 rgba(255,255,255,.55),in
 <h3>8. Limiti</h3>
 <ul>
 <li>Se una banca rifà la pagina o cambia l'indirizzo del PDF, i suoi conti vanno in Da verificare e la fonte va sistemata nella scheda Fonti.</li>
-<li>Una durata nuova offerta da una banca non sempre viene notata da sola: le colonne si aggiungono con un pacchetto nuovo.</li>
+<li>Una durata nuova viene notata solo se scritta come quelle già lette per lo stesso conto (o nel simulatore): vedi "Durate nuove" al punto 3. Le altre vanno segnalate.</li>
 <li>Alcuni siti bloccano i programmi (oggi per esempio Cherry Bank e BBVA): restano con l'ultimo tasso noto, da verificare a mano.</li>
 <li>I tassi sono lordi: prima della ritenuta del 26% e dell'imposta di bollo. Prima di vincolare verifica sempre sul sito della banca.</li>
 <li>Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è consulenza finanziaria.</li>
@@ -654,7 +655,7 @@ function phText(h){h=h.replace(/<(script|style|noscript|svg)[^>]*>[\s\S]*?<\/\1>
 function phLines(text){const out=[];for(let ln of text.split(/\r\n|\r|\n|\v|\f|\x1c|\x1d|\x1e|\x85|\u2028|\u2029/)){ln=ln.replace(/\s+/g,' ').trim().replace(/(\d),\s(\d)/g,'$1,$2').replace(/(\d,\d)\s(\d)\s?%/g,'$1$2%');
   if(/^(\d{1,2},\d{2,3}\s?){2,}$/.test(ln))ln=ln.split(/\s+/).filter(Boolean).map(x=>x+'%').join(' ');if(ln)out.push(ln)}return out}
 function phIndex(lines){const seen={},out=[];lines.forEach((ln,i)=>{const vals=[...ln.matchAll(PH.PCT)].map(m=>parseFloat(m[1].replace(',','.')));if(!vals.length)return;const c=ln.replace(PH.PCT,'§'),k=seen[c]||0;seen[c]=k+1;out.push([i,c,k,vals])});return out}
-function phScore(lines,i,col){const lab=PH.LAB[col];return lab.test(lines[i].toLowerCase())?3:lab.test(lines.slice(Math.max(0,i-2),i+3).join(' ').toLowerCase())?2:lab.test(lines.slice(Math.max(0,i-12),i).join(' ').toLowerCase())?1:0}
+function phScore(lines,i,col){const n=parseInt(col),lab=PH.LAB[col]||new RegExp(/^\d+m$/.test(col)?'\\b0?'+n+'\\s*mesi'+(n%12?'':'|\\b'+(n/12)+'\\s*anni'):'(?!x)x');return lab.test(lines[i].toLowerCase())?3:lab.test(lines.slice(Math.max(0,i-2),i+3).join(' ').toLowerCase())?2:lab.test(lines.slice(Math.max(0,i-12),i).join(' ').toLowerCase())?1:0}
 function phApply(text,anchors){const lines=phLines(text),by=new Map(phIndex(lines).map(([i,c,k,v])=>[c+'\u0000'+k,[i,v]])),out={},lost=[];
   for(const[pid,fields]of Object.entries(anchors))for(const[field,cols]of Object.entries(fields))for(const[col,a]of Object.entries(cols)){const h=by.get(a.ctx+'\u0000'+a.k);
     if(!h||a.j>=h[1].length||phScore(lines,h[0],col)<(a.s||1)){lost.push(pid+'.'+field+'.'+col);continue}((out[pid]=out[pid]||{})[field]=out[pid][field]||{})[col]=h[1][a.j]}

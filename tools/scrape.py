@@ -26,7 +26,7 @@ try:  # usa i certificati di Windows/macOS (proxy aziendali con ispezione SSL)
     truststore.inject_into_ssl()
 except ImportError:
     pass
-from anchors import apply, calibrate  # noqa: E402
+from anchors import apply, calibrate, new_durations, sort_cols  # noqa: E402
 from fetchtext import fetch_raw, fetch_text  # noqa: E402
 from simulators import SIMULATORS  # noqa: E402
 from weekly import write_prompt  # noqa: E402
@@ -199,7 +199,41 @@ def main() -> None:
             else:
                 p.pop("stale", None)
         state[s["url"]] = {"sha": sha, "anchors": new, "checked": today}
+        # durate nuove (senza IA): righe gemelle di quelle già lette per lo stesso conto
+        for pid, field, col, v, line in new_durations(text, new, set(rates["columns"])):
+            p = P[pid]
+            if col in (p.get(field) or {}):
+                continue
+            p.setdefault(field, {})[col] = v
+            p.setdefault("nuove_durate", {})[col] = today
+            if col not in rates["columns"]:
+                rates["columns"] = sort_cols(rates["columns"] + [col])
+                rates.setdefault("column_labels", {})[col] = col
+                print(f"Durata nuova: colonna {col} aggiunta alla tabella")
+            changes.append(f"{p['bank']} – {p['product']} {col}: durata nuova, {v}% (riga \"{line[:90]}\")")
 
+    # durate nuove: restano "da verificare" finché qualcuno non le conferma nella scheda Da verificare
+    # (verifiche.js) o, nei dati di GitHub, finché il controllo del lunedì non toglie "nuove_durate"
+    for p in rates["products"]:
+        for field in ("rates", "promo"):  # anche quelle dei simulatori
+            for col in (p.get(field) or {}):
+                if re.fullmatch(r"\d+m", col) and col not in rates["columns"]:
+                    rates["columns"] = sort_cols(rates["columns"] + [col])
+                    rates.setdefault("column_labels", {})[col] = col
+                    p.setdefault("nuove_durate", {}).setdefault(col, today)
+                    print(f"Durata nuova: colonna {col} aggiunta alla tabella ({p['bank']})")
+        nd = p.get("nuove_durate")
+        if not nd:
+            continue
+        conf = ((M.get(p["id"]) or {}).get("confirmed") or {})
+        if conf.get("date") and str(conf["date"])[:10] >= max(nd.values()):
+            p.pop("nuove_durate")
+            continue
+        val = {**(p.get("rates") or {}), **(p.get("promo") or {})}
+        dd = "/".join(reversed(min(nd.values()).split("-")))
+        msg = ("Durata nuova letta in automatico (" + ", ".join(f"{c[:-1]} mesi {str(val.get(c)).replace('.', ',')}%" for c in nd)
+               + ", dal " + dd + "): controlla sul sito della banca e conferma")
+        p["stale"] = (p["stale"] + ". " + msg) if p.get("stale") and msg not in p["stale"] else msg
     # conti aggiunti a mano: quello che si è riletto resta sul PC anche quando arriva un pacchetto nuovo
     local["manuali"] = {i: {k: P[i].get(k) for k in ("rates", "promo", "doc_date", "stale", "auto_checked", "source")}
                         for i in hand if i in P}

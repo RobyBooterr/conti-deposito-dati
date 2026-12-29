@@ -94,6 +94,11 @@ Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è co
 
 Banche nuove e conti aggiunti a mano (senza IA)
 -----------------------------------------------
+- Durate nuove: se una banca aggiunge una durata e la scrive come quelle già lette per lo stesso
+  conto (stessa riga, cambia solo il numero dei mesi, es. "Vincolo 66 mesi 3,50%"), o se compare nel
+  simulatore della banca, l'estrazione crea da sola la colonna e inserisce il tasso. Il conto resta in
+  "Da verificare" finché qualcuno non conferma il dato. Una durata scritta in un altro modo non viene
+  notata: si segnala con il pulsante ✎ della tabella.
 - Conti aggiunti a mano: in "Da censire" inserisci almeno un tasso e il link della pagina o del
   foglio informativo della banca, poi Salva. Dal giro successivo l'estrazione rilegge quei tassi ogni
   giorno come per gli altri conti (se il link non risponde, il conto va in "Da verificare" con
