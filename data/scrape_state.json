@@ -999,7 +999,7 @@
   "checked": "2026-12-16"
  },
  "https://www.mcc.it/risparmio/conto-deposito-mcc-one-young/": {
-  "sha": "48e75b65c08f0e58051981d3db2d543b2d66886af1d7374d4a048fd86b07c397",
+  "sha": "8e691e4affa693c704d88d2917dd5f41d9a5e1925b43d64cfaea36043a69beab",
   "anchors": {
    "mcc-young": {
     "rates": {
@@ -1027,7 +1027,7 @@
   "checked": "2026-12-29"
  },
  "https://www.mcc.it/risparmio/conto-deposito-mcc-one/": {
-  "sha": "f8e1d2e23e5afb245773e4ee9a16c83f8e2b8ace05e8c8cf8de6f061b281bf08",
+  "sha": "22f3b0670b721dd429362d330440ff344470f38f6ba4997e0f3545e7e4272dda",
   "anchors": {
    "mcc": {
     "rates": {

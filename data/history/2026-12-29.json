@@ -854,7 +854,8 @@
    "doc_date": "2026-12-18",
    "on_cc": true,
    "auto_checked": "2026-12-29",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-29"
   },
   {
    "id": "sistema-sv",
@@ -874,7 +875,8 @@
    "doc_date": "2026-12-18",
    "on_cc": true,
    "auto_checked": "2026-12-29",
-   "initial": true
+   "initial": true,
+   "stale": "Fonte non raggiungibile il 2026-12-29"
   },
   {
    "id": "sistema-flex",
@@ -893,7 +895,8 @@
    "offer": "Deposito Flessibile al 3% fino al 31/12/2026 per chi apre il conto entro quella data, poi 3,50% dal 01/01 al 31/03/2027 e almeno 2,50% dal 01/04 al 30/06/2027.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-29"
+   "auto_checked": "2026-12-29",
+   "stale": "Fonte non raggiungibile il 2026-12-29"
   },
   {
    "id": "contoforte",
@@ -1562,10 +1565,10 @@
  },
  "auto_checked_on": "2026-12-29",
  "last_run": {
-  "at": "2026-12-29T12:29",
+  "at": "2026-12-29T16:48",
   "where": "GitHub",
   "changes": 0,
-  "problems": 16
+  "problems": 17
  },
  "excluded": [
   {
