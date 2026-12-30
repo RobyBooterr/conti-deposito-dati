@@ -174,10 +174,7 @@
    "illimity-prem-sv",
    "illimity-cl-sv"
   ],
-  "type": "foglio informativo",
-  "indice": [
-   "https://www.illimity.bancaifis.it/trasparenza/"
-  ]
+  "type": "foglio informativo"
  },
  {
   "url": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
@@ -185,7 +182,10 @@
   "products": [
    "aidexa-cedola"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.aidexa.it/en/informative/trasparenza"
+  ]
  },
  {
   "url": "https://img.mavriq.com/documenti/CCO/pdf/329/foglio%20informativo-ContoYes.pdf",
@@ -237,7 +237,10 @@
   "products": [
    "guber"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://guber.it/trasparenza/"
+  ]
  },
  {
   "url": "https://mediocredito.it/viewer/?IDresource=79&ItemType=trasparenza&base_url=aHR0cDovL3dlYi5tZWRpb2NyZWRpdG8uaXQvaW5jbHVkZS92aWV3ZXIuYXNw&ch=web&fileType=local&lang=IT&mod=filemanpro&resource=External_File%2F001_003_000_000_X_CDRIFUGIO.pdf&tbl=t_doc",
@@ -255,7 +258,10 @@
    "sistema-sv",
    "sistema-flex"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.bancasistema.it/conto-deposito"
+  ]
  },
  {
   "url": "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf",
@@ -331,7 +337,10 @@
   "products": [
    "aidexa-pronto"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.aidexa.it/en/informative/trasparenza"
+  ]
  },
  {
   "url": "https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf",
@@ -339,7 +348,10 @@
   "products": [
    "aidexa-libero"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.aidexa.it/en/informative/trasparenza"
+  ]
  },
  {
   "url": "https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf",
@@ -347,7 +359,10 @@
   "products": [
    "aidexa-flexi"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.aidexa.it/en/informative/trasparenza"
+  ]
  },
  {
   "url": "https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf",
@@ -355,10 +370,7 @@
   "products": [
    "progetto-libero"
   ],
-  "type": "foglio informativo",
-  "indice": [
-   "https://www.bancaprogetto.it/it/trasparenza"
-  ]
+  "type": "foglio informativo"
  },
  {
   "url": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6b28ea04c3848a9b21bd0fdc_Foglio%20Informativo%20ContoTe_23.12.2026.pdf",
@@ -368,7 +380,7 @@
   ],
   "type": "foglio informativo",
   "indice": [
-   "https://www.contote.it/trasparenza"
+   "https://www.tychebank.it/trasparenza"
   ]
  },
  {
@@ -423,7 +435,7 @@
   ],
   "type": "foglio informativo",
   "indice": [
-   "https://www.ca-autobank.it/trasparenza/"
+   "https://www.ca-autobank.it/trasparenza/conto-deposito/"
   ]
  },
  {
@@ -434,7 +446,7 @@
   ],
   "type": "foglio informativo",
   "indice": [
-   "https://www.ca-autobank.it/trasparenza/"
+   "https://www.ca-autobank.it/trasparenza/conto-deposito/"
   ]
  },
  {
@@ -444,9 +456,6 @@
    "progetto-key-ns",
    "progetto-key-sv"
   ],
-  "type": "foglio informativo",
-  "indice": [
-   "https://www.bancaprogetto.it/it/trasparenza"
-  ]
+  "type": "foglio informativo"
  }
 ]

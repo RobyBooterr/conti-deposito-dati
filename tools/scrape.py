@@ -812,7 +812,8 @@ def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: li
     if not lette:
         diag.append(f"{s['bank']}: {nome} – nessuna pagina della banca letta oggi in cui cercare il link")
         return s, None
-    presente = s["url"] in links or any(edizioni.nome_file(u) == nome for u in links)
+    presente = any(edizioni.base(u) == edizioni.base(s["url"]) and edizioni.edizione(u) == edizioni.edizione(s["url"])
+                   for u in links)  # stessa edizione, anche con un codice diverso davanti al nome
     cand = edizioni.piu_recente(s["url"], links, today)
     if not cand:
         diag.append(f"{s['bank']}: {nome} – " + ("link presente nella pagina, nessuna edizione più recente" if presente
