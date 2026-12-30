@@ -11,7 +11,8 @@ Regole di prudenza:
 - un conto non riletto da più di OLD_AUTO giorni (o mai riletto) va "da verificare", qualunque sia il motivo;
 - se in un documento cambiato non si ritrova la posizione di un tasso, o un valore viene rifiutato, il conto resta
   "da verificare" (campo da_controllare) finché qualcuno non lo conferma, anche se nei giri successivi tutto torna;
-- una promozione con la data di fine passata esce dalla tabella e dalle medie (campo promo_scaduta).
+- una promozione con la data di fine passata esce dalla tabella e dalle medie (campo promo_scaduta), a meno che la
+  pagina della banca non riporti una data successiva: allora la nota prende da sola la nuova data (proroga).
 Scrive data/last_run.md e, a ogni giro, la fotografia del giorno in data/history/ (serve al confronto tra date).
 """
 import datetime as dt
@@ -239,7 +240,7 @@ def main() -> None:
             moved = {}
             for k in gone_pos:  # documento cambiato e il tasso non è più dove stava: anche se lo si ritrova altrove, va guardato
                 pid, field, col = k.split(".")
-                if pid in P and (pid, field, col) not in done and pid not in covered:
+                if pid in P and (pid, field, col) not in done and pid not in covered and not (field == "promo" and expired(P[pid], today)):
                     moved.setdefault(pid, []).append(lab(col) + (" in promozione" if field == "promo" else ""))
             for pid, cols in moved.items():
                 flag(P[pid], f"posizione:{today}",
@@ -278,6 +279,7 @@ def main() -> None:
                     if c not in new.get(p["id"], {}).get(f, {})]
             for f, c in lost:  # tiene la vecchia ancora: se la banca torna al formato di prima si riaggancia
                 new.setdefault(p["id"], {}).setdefault(f, {})[c] = prev[p["id"]][f][c]
+            lost = [(f, c) for f, c in lost if not (f == "promo" and expired(p, today))]  # promozione finita: tolta dalla pagina
             if lost:
                 p["stale"] = f"Il {today} il controllo automatico non ha ritrovato: " + ", ".join(c for _, c in lost)
                 problems.append(f"{p['bank']} – {p['product']}: non ritrovato " + ", ".join(c for _, c in lost))
@@ -346,7 +348,7 @@ def main() -> None:
                 if not mine:
                     continue
                 p["auto_checked"] = today
-                left = {(f, c) for i, f, c in want if i == p["id"]} - mine
+                left = {(f, c) for i, f, c in want if i == p["id"] and not (f == "promo" and expired(p, today))} - mine
                 if str(p.get("stale") or "").startswith((f"Il {today} il controllo automatico non ha ritrovato",
                                                           f"Il {dit(today)} la fonte risponde ma non contiene")) and not left:
                     p.pop("stale", None)  # il testo non li ridava, il codice della pagina sì
@@ -405,14 +407,24 @@ def main() -> None:
             p.pop("da_controllare", None)
         # promozioni: data di fine dalla nota (o dal campo promo_fino); passata -> fuori da tabella e medie
         end = p.get("promo_fino") or promo_end(p.get("offer") or "")
-        if p.get("promo") and end and end < today:
-            p["promo_scaduta"] = end
-            add_stale(p, f"Promozione scaduta il {dit(end)} ({p.get('offer') or ''}): tolta dalla tabella e dalle medie. "
-                         "Se è stata prorogata va aggiornata la nota con la nuova data")
+        # proroga: nota scaduta ma una pagina della banca letta oggi riporta una data di fine successiva -> la nota
+        # prende da sola la nuova data e la promozione resta. Altrimenti la promozione esce dalla tabella e la nota
+        # dice "scaduta il …". In nessuno dei due casi la scadenza da sola mette il conto da verificare (Roby 30/12).
+        if end and end < today:
+            urls = {s["url"] for s in sources if p["id"] in s["products"]} | {p.get("source") or ""}
+            nuova = min((d for u in urls if u in texts for d in [proroga(p.get("offer") or "", p.get("promo") or {}, texts[u], end, today)] if d),
+                        default="")
+            if nuova:
+                p["offer"] = proroga_nota(p.get("offer") or "", end, nuova)
+                if p.get("promo_fino"):
+                    p["promo_fino"] = nuova
+                p["prorogata"] = {"da": end, "al": nuova, "il": today}
+                print(f"Promozione prorogata: {p['bank']} dal {dit(end)} al {dit(nuova)} (letto dalla pagina della banca)")
+                end = nuova
+        if end and end < today:
+            p["promo_scaduta"] = end  # build: promo fuori da tabella e medie; la pagina scrive "scaduta il …" nella nota
         else:
             p.pop("promo_scaduta", None)
-            if end and end < today and p.get("offer"):
-                add_stale(p, f"L'offerta nella nota è scaduta il {dit(end)} ({p['offer']}): controlla se vale ancora")
         # conti non riletti da troppi giorni, qualunque sia il motivo (sito che blocca, simulatore fermo, fonte tolta)
         if p.get("kind") == "ufficiale":
             last = max(str(p.get("auto_checked") or ""), "")
@@ -555,6 +567,60 @@ def promo_end(offer: str) -> str:
         y, mo = int(m.group(2)), MESI.index(m.group(1).lower()) + 1
         return (dt.date(y + mo // 12, mo % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
     return ""
+
+
+CHIAVI_PROROGA = re.compile(r"valid|prorog|iniziativ|promo|offert|fino al|entro|scaden|termin", re.I)
+FINE_PROROGA = re.compile(r"valid|prorog|entro|fino|scaden|termin|sottoscri|apert|attiv", re.I)
+PAROLE_VUOTE = {"fino", "entro", "nuovi", "nuova", "clienti", "cliente", "conto", "deposito", "liquidità", "tasso",
+                "tassi", "mesi", "anno", "della", "delle", "dello", "sulle", "somme", "apertura", "promozione", "offerta"}
+
+
+def proroga(offer: str, promo: dict, text: str, end: str, today: str) -> str:
+    """Nuova data di fine di una promozione scaduta, letta nella pagina della banca: la prima data dopo oggi
+    (entro 18 mesi, non preceduta da "dal", e detta come fine: "valida ... al", "fino al", "entro") in una frase che parla di validità/promozione e che (con la frase prima) nomina il prodotto
+    della nota (una sua parola di almeno 5 lettere) o il tasso promozionale. "" se non c'è."""
+    if not text:
+        return ""
+    parole = {w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{5,}", offer)} - PAROLE_VUOTE
+    tassi = {f"{v:.2f}".replace(".", ",") for v in (promo or {}).values() if isinstance(v, (int, float))}
+    tassi |= {t.rstrip("0").rstrip(",") for t in tassi}
+    limite = (dt.date.fromisoformat(today) + dt.timedelta(days=550)).isoformat()
+    best = ""
+    frasi = re.split(r"(?<=[.;!?])\s+|\n{2,}", text)
+    for i, frase in enumerate(frasi):
+        if not CHIAVI_PROROGA.search(frase):
+            continue
+        ctx = (frasi[i - 1] + " " if i else "") + frase  # il prodotto può essere nominato nella frase prima
+        if not (any(re.search(r"\b" + re.escape(w) + r"\b", ctx.lower()) for w in parole)
+                or any(re.search(r"(?<![\d,])" + re.escape(t) + r"\s*%", ctx) for t in tassi)):
+            continue
+        for m in re.finditer(r"(\d{1,2})/(\d{1,2})/(\d{4})", frase):
+            prima = frase[max(0, m.start() - 60):m.start()]
+            if re.search(r"\bdal(?:l')?\s*$", prima, re.I) or not FINE_PROROGA.search(prima):
+                continue  # data d'inizio, o data che non è detta come fine di validità (es. "periodo ... al 31/12")
+            try:
+                d = dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+            except ValueError:
+                continue
+            if end < d and today <= d <= limite and (not best or d < best):
+                best = d
+    return best
+
+
+def expired(p: dict, today: str) -> bool:
+    """Promozione con la data di fine (nota o promo_fino) già passata: se sparisce dalla pagina non è un avviso."""
+    end = p.get("promo_fino") or promo_end(p.get("offer") or "")
+    return bool(end) and end < today
+
+
+def proroga_nota(offer: str, end: str, nuova: str) -> str:
+    """Nota con la data di fine sostituita da quella nuova (la stessa data scritta con o senza zeri iniziali);
+    se la data non è scritta così (es. "(dicembre 2026)") aggiunge "prorogata al …"."""
+    y, mo, d = end.split("-")
+    pat = re.compile(r"\b0?" + str(int(d)) + r"/0?" + str(int(mo)) + "/" + y + r"\b")
+    if pat.search(offer):
+        return pat.sub(dit(nuova), offer, count=1)
+    return offer.rstrip(". ") + f" (prorogata al {dit(nuova)})"
 
 
 def fkey(x: dict) -> str:

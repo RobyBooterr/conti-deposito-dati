@@ -112,8 +112,11 @@ Controlli sui dati
   più di 3 giorni, la cella ha il segno "!" (elenco in cima a "Da verificare", "!" anche in CSV ed
   Excel). Una fonte che risponde senza nessun tasso del conto non vale come lettura.
 - Promozioni: la data di fine si ricava dalla nota dell'offerta ("fino al...", "entro il...").
-  Quando è passata la promozione esce dalla tabella, dalle medie e dall'Excel e il conto va in "Da
-  verificare" finché la nota non viene aggiornata.
+  Quando è passata il programma cerca sulla pagina della banca una data successiva: se c'è (proroga)
+  la scrive da solo nella nota e la promozione resta; se non c'è la promozione esce dalla tabella,
+  dalle medie e dall'Excel e la nota dice "scaduta il...". La scadenza da sola non manda il conto in
+  "Da verificare". Se la pagina quel giorno non si legge, la promozione esce e rientra da sola appena
+  la pagina torna leggibile e riporta la proroga.
 - Esporta Excel e Copia CSV seguono i filtri della tabella; il CSV ha una colonna "Da verificare".
 
 Banche nuove e conti aggiunti a mano (senza IA)
