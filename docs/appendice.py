@@ -107,6 +107,17 @@ FILES = [
   "Rilegge ogni giorno i tassi con i modelli (solo se tutti i punti trovati danno lo stesso valore) e trova lo stesso modello con altri numeri di mesi: sono le durate nuove.",
   "Codice della pagina e modelli.", "Tassi letti e durate nuove."),
 ]),
+("edizioni.py", "Edizioni nuove dei fogli informativi: riconosce, con regole fisse, quando una banca pubblica il foglio dello stesso prodotto con un nome di file nuovo.", [
+ ('"""Edizioni nuove', "Principio e date nel nome del file",
+  "Spiega il metodo e ricava la data dell'edizione dal nome del file (31.12.2026, 2026_12_31, 31122026, ed. 12-2026, nov-2026).",
+  "Indirizzo del foglio.", "Data dell'edizione, se c'è."),
+ ('def base(', "Nome di base",
+  "Toglie dal nome del file date, numeri, codici e mesi: due edizioni dello stesso foglio hanno lo stesso nome di base, il foglio di un altro prodotto no.",
+  "Indirizzo del foglio.", "Nome di base."),
+ ('def link_pdf(', "Link nelle pagine e scelta dell'edizione",
+  "Raccoglie i link a PDF di una pagina e sceglie quello con lo stesso nome di base e la data più recente. Senza data nel nome non cambia nulla.",
+  "Codice delle pagine della banca lette nel giro.", "Indirizzo dell'edizione nuova, se c'è."),
+]),
 ("build.py", "Prepara i dati letti dalla pagina.", [
  ('"""Genera data.json', "Unione e pulizia dei dati",
   "Applica le correzioni facoltative di data\\manual.json, toglie i conti eliminati, aggiunge l'elenco delle fonti e le fotografie dei giorni per le Variazioni (solo quelle diverse dalla precedente).",
@@ -184,7 +195,7 @@ def short(line):
 
 def main():
     out = ['<h2 id="appendice">Appendice: il codice del programma</h2>',
-           "<p>Qui c'è il codice completo dei sei script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
+           "<p>Qui c'è il codice completo dei sette script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
            "Ogni script è diviso in sezioni; prima di ogni sezione un riquadro dice cosa fa, con quali dati lavora e cosa produce. "
            "I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra \"\"\" sono commenti già presenti nel codice.</p>"]
     for k, (fname, desc, secs) in enumerate(FILES, 1):

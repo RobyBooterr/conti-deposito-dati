@@ -830,12 +830,12 @@
    "bank": "Tyche Bank",
    "product": "ContoTe Deposito Flessibile (preavviso 32gg)",
    "rates": {
-    "33g": 1.75
+    "33g": 2.0
    },
    "kind": "ufficiale",
-   "source": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf",
-   "doc_date": "2026-11-17",
-   "notes": "Foglio informativo ed. 17/11/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (1,75% con BCE al 2,50%). Preavviso 32 giorni.",
+   "source": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6b28ea04c3848a9b21bd0fdc_Foglio%20Informativo%20ContoTe_23.12.2026.pdf",
+   "doc_date": "2026-12-23",
+   "notes": "Foglio informativo ed. 23/12/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (2,00% con BCE al 2,75%, rilevazione del 23/12/2026). Preavviso 32 giorni.",
    "on_cc": true,
    "initial": true,
    "auto_checked": "2026-12-30",

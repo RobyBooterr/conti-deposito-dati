@@ -114,6 +114,11 @@ Controlli sui dati
 - Ogni singolo tasso ha la data dell'ultima lettura: se un conto è riletto ma uno dei suoi tassi no da
   più di 3 giorni, la cella ha il segno "!" (elenco in cima a "Da verificare", "!" anche in CSV ed
   Excel). Una fonte che risponde senza nessun tasso del conto non vale come lettura.
+- Fogli informativi nuovi: se una banca pubblica una nuova edizione del foglio con un nome di file
+  diverso (con la data), il programma cerca il link nelle pagine della stessa banca che legge e passa
+  da solo all'edizione più recente dello stesso foglio, solo se ritrova i tassi dello stesso conto.
+  Serve che il link sia in una pagina letta e che il nome del file contenga una data. Un link cambiato
+  a mano in Fonti viene riletto anche se il tasso è cambiato, se sta nella stessa riga del foglio.
 - Promozioni: la data di fine si ricava dalla nota dell'offerta ("fino al...", "entro il...").
   Quando è passata il programma cerca sulla pagina della banca una data successiva: se c'è (proroga)
   e il tasso promozionale è lo stesso, la scrive da solo nella nota e la promozione resta (se il tasso

@@ -34,6 +34,7 @@ except ImportError:
     pass
 from anchors import apply, calibrate, new_durations, sort_cols  # noqa: E402
 from fetchtext import fetch_raw, fetch_text  # noqa: E402
+import edizioni  # noqa: E402
 from simulators import GENERIC, SIMULATORS  # noqa: E402
 import simgen  # noqa: E402
 
@@ -213,10 +214,22 @@ def main() -> None:
     #    un prodotto letto per intero da una fonte non viene riletto dalle successive
 
     empty, read_ok = set(), set()
-    for s in sources:
+    # edizioni nuove dei fogli informativi già trovate nei giri precedenti (vecchio indirizzo -> nuovo)
+    ediz = state.setdefault("edizioni", {})
+    for k, x in enumerate(sources):
+        u, seen = x["url"], set()
+        while u in ediz and u not in seen:
+            seen.add(u)
+            u = ediz[u]
+        if u != x["url"]:
+            sources[k] = {**x, "url": u}
+    ediz_diag = []
+    for k, s in enumerate(sources):
         prods = [P[i] for i in s["products"] if i in P and P[i].get("kind") == "ufficiale" and i not in covered]
         if not prods:
             continue
+        if doc_type(s["url"]) == "foglio informativo" and edizioni.edizione(s["url"]):
+            s = sources[k] = nuova_edizione(s, sources, prods, state, changes, ediz_diag, today)
         try:
             text = fetch_text(s["url"])
             texts[s["url"]] = text
@@ -234,6 +247,22 @@ def main() -> None:
         calp = [dict(p, rates=exp[p["id"]].get("rates") or {}, promo=exp[p["id"]].get("promo") or {})
                 if p["id"] in exp and p.get("source") != s["url"] and not st.get("anchors") else p for p in prods]
         prev = st.get("anchors") or calibrate(text, calp)[0]
+        if not st.get("anchors"):
+            # link nuovo (es. nuova edizione del foglio informativo, con un indirizzo diverso): per i tassi che con i
+            # valori noti non si ritrovano si provano le ancore della fonte di prima dello stesso conto; se la riga
+            # è la stessa (es. "il tasso … di riferimento è 2,00%") il valore nuovo viene letto e passa dai controlli
+            for p in prods:
+                urls = [p.get("source"), p.get("fi_source")] + [u for u in state if u not in (p.get("source"), p.get("fi_source"))]
+                for u in urls:
+                    a = ((state.get(u) or {}).get("anchors") or {}).get(p["id"]) if u and u != s["url"] and isinstance(state.get(u), dict) else None
+                    if not a:
+                        continue
+                    hit, _ = apply(text, {p["id"]: a})
+                    for f, cs in (hit.get(p["id"]) or {}).items():
+                        for c in cs:
+                            if c not in (prev.get(p["id"]) or {}).get(f, {}):
+                                prev.setdefault(p["id"], {}).setdefault(f, {})[c] = a[f][c]
+                    break
         if sha != st.get("sha"):
             vals, gone_pos = apply(text, prev)
             moved = {}
@@ -485,7 +514,8 @@ def main() -> None:
     write_safe(DATA / "rates.json", json.dumps(rates, ensure_ascii=False, indent=1))
     write_safe(STATE, json.dumps(state, ensure_ascii=False, indent=1))
     rep = [f"# Controllo automatico del {today}", "", f"## Variazioni ({len(changes)})", *[f"- {c}" for c in changes],
-           "", f"## Da verificare ({len(problems)})", *[f"- {c}" for c in problems]]
+           "", f"## Da verificare ({len(problems)})", *[f"- {c}" for c in problems],
+           "", "## Fogli informativi con la data nel nome (edizioni nuove)", *[f"- {c}" for c in ediz_diag]]
     (DATA / "last_run.md").write_text("\n".join(rep) + "\n", encoding="utf-8")
     print("\n".join(rep))
     build(DATA, OUT, sources=base_sources, sources_info=src_info)
@@ -712,6 +742,60 @@ def load_manual() -> dict:
                 print(f"ATTENZIONE: {f} non è leggibile ({e})")
             break
     return M
+
+
+def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: list, diag: list, today: str) -> dict:
+    """Cerca un'edizione più recente del foglio informativo s nelle pagine della stessa banca lette oggi (e nelle
+    pagine "indice" della fonte). La prende solo se rilegge i tassi dello stesso conto. -> la fonte da usare."""
+    import fetchtext
+    import urllib.parse as up
+    # pagine della banca lette oggi: tutte quelle (pagine prodotto, simulatori, codice delle pagine) che stanno su un
+    # dominio della banca, cioè su un dominio di una sua fonte o di un suo conto (esclusi i siti che ospitano file)
+    dom = lambda u: ".".join(up.urlsplit(u).hostname.split(".")[-2:]) if u and up.urlsplit(u).hostname else ""
+    host_file = {"website-files.com", "ctfassets.net", "cloudinary.com", "amazonaws.com", "googleapis.com"}
+    mine = {dom(x["url"]) for x in sources if x["bank"] == s["bank"]} | {dom(p.get(k)) for p in prods for k in ("source", "fi_source")}
+    mine -= host_file | {""}
+    pages = [u for u in list(fetchtext._CACHE) if dom(u) in mine and doc_type(u) == "pagina"]
+    pages += [u for u in (s.get("indice") or []) if u not in pages]
+    links, lette = set(), 0
+    for u in pages:
+        r = fetchtext._CACHE.get(u)
+        if r is None and u in (s.get("indice") or []):
+            try:
+                fetch_raw(u, tries=1)
+            except Exception:
+                pass
+            r = fetchtext._CACHE.get(u)
+        if r is None or isinstance(r, Exception) or r.content[:5] == b"%PDF-":
+            continue
+        lette += 1
+        links |= edizioni.link_pdf(r.text, u)
+    nome = edizioni.nome_file(s["url"])
+    if not lette:
+        diag.append(f"{s['bank']}: {nome} – nessuna pagina della banca letta oggi in cui cercare il link")
+        return s
+    presente = s["url"] in links or any(edizioni.nome_file(u) == nome for u in links)
+    cand = edizioni.piu_recente(s["url"], links)
+    if not cand:
+        diag.append(f"{s['bank']}: {nome} – " + ("link presente nella pagina, nessuna edizione più recente" if presente
+                                                 else "link non presente nelle pagine lette: edizioni nuove non rilevabili"))
+        return s
+    try:
+        text = fetch_text(cand)
+    except Exception as e:
+        diag.append(f"{s['bank']}: edizione nuova {edizioni.nome_file(cand)} non scaricabile ({str(e)[:60]})")
+        return s
+    old = ((state.get(s["url"]) or {}).get("anchors") or {})
+    nuove = calibrate(text, prods)[0]  # con i tassi noti, o con le ancore del foglio di prima (tasso cambiato)
+    ok = any(nuove.get(p["id"]) for p in prods) or any(apply(text, {p["id"]: old[p["id"]]})[0].get(p["id"])
+                                                         for p in prods if p["id"] in old)
+    if not ok:
+        diag.append(f"{s['bank']}: edizione nuova {edizioni.nome_file(cand)} trovata ma non rilegge i tassi del conto: tenuta quella di prima")
+        return s
+    state.setdefault("edizioni", {})[s["url"]] = cand
+    changes.append(f"{s['bank']}: foglio informativo nuovo {edizioni.nome_file(cand)} (prima {nome})")
+    diag.append(f"{s['bank']}: passato all'edizione nuova {edizioni.nome_file(cand)}")
+    return {**s, "url": cand}
 
 
 def doc_type(url: str) -> str:
