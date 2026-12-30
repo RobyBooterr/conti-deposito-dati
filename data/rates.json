@@ -130,14 +130,13 @@
    "on_cc": true,
    "initial": true,
    "auto_checked": "2026-12-30",
-   "stale": "Il 30/12/2026 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)",
    "letti": {
     "rates:33g": "2026-12-30"
    },
    "celle_vecchie": {
     "promo:33g": ""
    },
-   "stale_base": "Il 30/12/2026 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
+   "stale_base": null
   },
   {
    "id": "illimity-prem-ns",
@@ -2163,7 +2162,7 @@
  },
  "auto_checked_on": "2026-12-30",
  "last_run": {
-  "at": "2026-12-30T01:21",
+  "at": "2026-12-30T01:37",
   "where": "GitHub",
   "changes": 0,
   "problems": 17
