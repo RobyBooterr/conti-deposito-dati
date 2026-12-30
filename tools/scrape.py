@@ -6,7 +6,7 @@ Per ogni fonte di sources.json: scarica il documento, rilegge i tassi con le anc
 Regole di prudenza:
 - un tasso fuori 0-10% non viene accettato (nessun limite alla variazione da un giorno all'altro);
 - se un dato non si riesce a rileggere il prodotto resta col valore dell'ultima verifica
-  e viene marcato "da verificare" (campo stale), così l'app lo segnala;
+  e viene marcato "da verificare" (campo stale), così la pagina lo segnala;
 - dopo ogni giro le ancore vengono ricalcolate sul documento nuovo;
 - un conto non riletto da più di OLD_AUTO giorni (o mai riletto) va "da verificare", qualunque sia il motivo;
 - se in un documento cambiato non si ritrova la posizione di un tasso, o un valore viene rifiutato, il conto resta
@@ -46,7 +46,7 @@ else:
 DATA = HERE.parent / "data" if not getattr(sys, "frozen", False) else HERE / "data"
 STATE = DATA / "scrape_state.json"
 OLD_AUTO = 3     # giorni: un conto non riletto in automatico da più di tanto va in Da verificare
-OLD_HAND = 8     # giorni: lo stesso per un conto verificato a mano (controllo settimanale, campo verified_on)
+OLD_HAND = 8     # giorni: lo stesso per un conto verificato a mano (campo verified_on)
 # dati che restano solo sul PC (conti aggiunti a mano già riletti, banche nuove di ConfrontaConti): fuori da data\,
 # così un pacchetto nuovo, che sostituisce data\, non li cancella
 LOCAL = HERE / "stato_pc.json" if getattr(sys, "frozen", False) else HERE.parent / "stato_locale.json"
@@ -247,7 +247,7 @@ def main() -> None:
             text = fetch_text(s["url"])
             texts[s["url"]] = text
         except Exception as e:  # sito irraggiungibile: tutto resta com'è
-            if s["url"] in state:  # prima funzionava: lo segnalo nell'app
+            if s["url"] in state:  # prima funzionava: lo segnalo nella pagina
                 for p in prods:
                     p["stale"] = f"Fonte non raggiungibile il {today}"
             problems.append(f"{s['bank']}: fonte non raggiungibile ({str(e)[:80]})")
@@ -424,7 +424,7 @@ def main() -> None:
     for p in rates["products"]:
         p["stale_base"] = p.get("stale")
     # durate nuove: restano "da verificare" finché qualcuno non le conferma nella scheda Da verificare
-    # (verifiche.js) o, nei dati di GitHub, finché il controllo del lunedì non toglie "nuove_durate"
+    # (verifiche.js) o, nei dati di GitHub, finché qualcuno non toglie "nuove_durate" dopo la verifica
     for p in rates["products"]:
         for field in ("rates", "promo"):  # anche quelle dei simulatori
             for col in (p.get(field) or {}):

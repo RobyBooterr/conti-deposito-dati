@@ -62,7 +62,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <li>L'aggiornamento parte da solo alle 8:45. Con doppio clic su <span class="f">aggiorna.bat</span> parte subito: alla fine mostra l'esito (se qualcosa va storto apre <span class="f">log.txt</span>). Non c'è nulla da copiare: la pagina nella stessa cartella legge subito il nuovo <span class="f">data.js</span>.</li>
 <li>Nella pagina, sotto il titolo, la riga "Dati aggiornati il … alle … (controllo automatico, PC Windows)" conferma che il giro è avvenuto. Se l'ultimo aggiornamento è di due o più giorni fa compare un avviso arancione con cosa fare.</li>
 </ol>
-<p>Il programma non usa nessuna intelligenza artificiale: legge ogni giorno i siti delle banche con regole fisse e scrive cosa ha trovato. Il suo codice e il controllo settimanale dei dati sono stati preparati anche con l'aiuto di uno strumento di IA (Claude), con verifica umana.</p>
+<p>Il programma non usa nessuna intelligenza artificiale: legge ogni giorno i siti delle banche con regole fisse e scrive cosa ha trovato. Il suo codice è stato scritto anche con l'aiuto di uno strumento di IA (Claude), con verifica umana.</p>
 
 <h3>1.4 Come è fatta la pagina</h3>
 <p>Su un monitor largo (da 1200 pixel in su, per esempio un 24") la pagina occupa tutto lo schermo: a sinistra ci sono le schede, ognuna con colore, icona e descrizione, e sotto il riquadro "Comandi" con i filtri e i pulsanti della scheda aperta. Schede e comandi restano fissi mentre si scorre. Il numero accanto a Variazioni, Da verificare e Da censire dice quanti conti ci sono. La pagina riapre l'ultima scheda usata e, se ci sono modifiche non salvate, lo segnala vicino a Salva e chiede conferma prima di chiudere.</p>
@@ -182,7 +182,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <li>Ogni giorno lo script rilegge le fonti. Un valore viene aggiornato solo se resta tra 0% e 10%; altrimenti viene scartato e segnalato. Non c'è più un limite alla variazione in un giorno: anche un salto grande viene accettato e compare in Variazioni.</li>
 <li>Se un valore letto in precedenza non si ritrova più, o la fonte non è raggiungibile, il prodotto è segnato <b>da verificare</b> e resta col valore dell'ultima verifica.</li>
 <li>Un dato inserito a mano in Da censire è sempre "da verificare"; un conto confermato nella scheda Da verificare torna invece nei calcoli con l'etichetta "confermato a mano". In entrambi i casi il dato a mano vale finché la banca non pubblica un dato leggibile, che ha la precedenza.</li>
-<li>Un conto non riletto in automatico da più di 3 giorni, o mai riletto, va in <b>da verificare</b> qualunque sia il motivo (sito che blocca i programmi, fonte tolta, simulatore fermo), con la data dell'ultima lettura. Nei dati di GitHub una verifica a mano fatta nel controllo settimanale vale 8 giorni (campo <span class="f">verified_on</span>).</li>
+<li>Un conto non riletto in automatico da più di 3 giorni, o mai riletto, va in <b>da verificare</b> qualunque sia il motivo (sito che blocca i programmi, fonte tolta, simulatore fermo), con la data dell'ultima lettura.</li>
 <li>Se un documento cambiato non ha più un tasso nel punto in cui stava, o un valore viene rifiutato perché fuori da 0-10%, il conto resta da verificare anche nei giorni successivi (campo <span class="f">da_controllare</span>), finché qualcuno non lo conferma nella scheda Da verificare. Serve per il caso in cui la banca cambia insieme testo e tassi e il vecchio tasso resta scritto altrove nella pagina.</li>
 <li>Il programma ricorda per ogni singolo tasso quando è stato riletto (campo <span class="f">letti</span>). Un tasso non riletto da più di 3 giorni dentro un conto che per il resto è riletto ha il segno <b>!</b> nella cella (campo <span class="f">celle_vecchie</span>), con l'elenco in cima alla scheda Da verificare e il punto esclamativo nel CSV e nell'Excel. Una fonte che risponde senza nessun tasso del conto (pagina vuota o anti-robot) non vale come lettura.</li>
 <li>Una correzione a mano fatta in Da verificare resta in tabella, con il conto da verificare, finché la fonte non riporta gli stessi valori o qualcuno non conferma di nuovo senza modifiche.</li>
@@ -262,11 +262,11 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <li>La procedura dettagliata per chi aggiorna i dati è in ISTRUZIONI.md nel repository.</li>
 </ul>
 <h2 id="aiact">4. Analisi rispetto all'AI Act</h2>
-<p class="small">Aggiornata il 30/12/2026 per la versione del pacchetto del 30/12/2026 (il codice esatto è nel file VERSIONE e nella scheda Info). Va rifatta a ogni modifica del programma. Analisi preparata con l'aiuto di Claude.</p>
-<p><b>Il programma PC, a nostro giudizio, non è un sistema di IA ai sensi dell'AI Act (Regolamento (UE) 2024/1689), quindi il regolamento non gli impone obblighi.</b> L'unico obbligo che può riguardare il progetto è la formazione di base sull'IA (articolo 4). Nasce dall'uso di Claude attorno al programma, per il controllo settimanale dei dati e per la scrittura del codice. È una valutazione tecnica, non un parere legale: la conferma formale spetta alla funzione compliance o legale della banca.</p>
+<p class="small">Analisi del solo programma per PC (estrazione.exe e Confronta_conti.html), aggiornata al 30/12/2026 per la versione del pacchetto indicata nel file VERSIONE e nella scheda Info. Va rifatta a ogni modifica del programma. Analisi preparata con l'aiuto di Claude.</p>
+<p><b>Il programma PC, a nostro giudizio, non è un sistema di IA ai sensi dell'AI Act (Regolamento (UE) 2024/1689), quindi il regolamento non gli impone obblighi.</b> L'unico obbligo che può riguardare il progetto è la formazione di base sull'IA (articolo 4), e nasce dall'aver scritto parte del codice con l'aiuto di Claude, non dal funzionamento del programma. È una valutazione tecnica, non un parere legale: la conferma formale spetta alla funzione compliance o legale della banca.</p>
 
 <h3>4.1 Perché il programma non è un sistema di IA</h3>
-<p>L'articolo 3(1) richiede che il sistema <i>deduca</i> dagli input come generare i suoi risultati. Gli orientamenti della Commissione sulla definizione di sistema di IA, C(2025) 5053, escludono diversi casi: i sistemi basati solo su regole scritte da persone (punto 26), l'elaborazione di dati di base e le dashboard descrittive (punti 46-47) e le euristiche classiche (punto 48).</p>
+<p>L'articolo 3(1) richiede che il sistema <i>deduca</i> dagli input come generare i suoi risultati. Gli orientamenti della Commissione sulla definizione di sistema di IA, C(2025) 5053, escludono i sistemi basati solo su regole scritte da persone (punto 26), l'elaborazione di dati di base e le dashboard descrittive (punti 46-47) e le euristiche classiche (punto 48).</p>
 <table>
 <tr><th>Parte del programma</th><th>Cosa fa nel codice</th><th>Valutazione</th></tr>
 <tr><td>Simulatori di quattro siti (simulators.py)</td><td>Regole scritte a mano per ogni sito</td><td>Fuori: regole fisse</td></tr>
@@ -276,10 +276,10 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <tr><td>Proroghe e scadenze delle promozioni (scrape.py)</td><td>Cerca nella pagina della banca una data di fine con parole chiave e condizioni fisse e la scrive nella nota solo se il tasso promozionale è riletto uguale</td><td>Fuori: regole fisse</td></tr>
 <tr><td>Edizioni nuove dei fogli informativi (edizioni.py)</td><td>Confronta i nomi dei file dei PDF linkati nelle pagine della banca (stesso nome di base, data più recente) e tiene il foglio nuovo solo se rilegge i tassi del conto</td><td>Fuori: regole fisse</td></tr>
 <tr><td>Controllo con Excel (pagina)</td><td>Abbina i nomi con un punteggio a pesi fissi</td><td>Fuori: euristica classica</td></tr>
-<tr><td>Tabella, medie, classifica</td><td>Ordina, colora e calcola statistiche</td><td>Fuori: analisi descrittiva</td></tr>
+<tr><td>Tabella, medie, classifica (pagina)</td><td>Ordina, colora e calcola statistiche</td><td>Fuori: analisi descrittiva</td></tr>
 </table>
-<p>Nel codice non ci sono librerie di machine learning, modelli addestrati o chiamate a servizi di IA. I componenti esterni di estrazione.exe sono requests, pypdf e truststore. Dal 30/12/2026 estrazione.exe non contiene più weekly.py, lo script che preparava un testo per le chat di IA: resta solo nel repository e sul PC non esiste.</p>
-<p><b>Il punto discutibile.</b> Le ancore e i modelli si ricalcolano a ogni giro partendo dai dati, e un lettore severo potrebbe vederci un apprendimento. Nel codice però il metodo è deterministico e scritto per intero da chi l'ha programmato: nessuna statistica, nessuna stima, solo confronti esatti. Per questo pagina, manuale e LEGGIMI dicono "ricava con regole fisse" e non più "impara da solo". Gli orientamenti non trattano un caso identico, perciò resta un margine di interpretazione.</p>
+<p>Nel codice del programma PC non ci sono librerie di machine learning, modelli addestrati o chiamate a servizi di IA. I componenti esterni di estrazione.exe sono requests, pypdf e truststore; la pagina usa solo ExcelJS per l'esportazione.</p>
+<p><b>Il punto discutibile.</b> Le ancore e i modelli si ricalcolano a ogni giro partendo dai dati, e un lettore severo potrebbe vederci un apprendimento. Nel codice però il metodo è deterministico e scritto per intero da chi l'ha programmato: nessuna statistica, nessuna stima, solo confronti esatti. Gli orientamenti non trattano un caso identico, perciò resta un margine di interpretazione.</p>
 
 <h3>4.2 Cosa cambierebbe se fosse considerato IA</h3>
 <p>Anche nell'ipotesi più severa resterebbe solo l'articolo 4.</p>
@@ -291,24 +291,14 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <tr><td>Formazione sull'IA (art. 4)</td><td>Sì</td><td>Vale per chi fornisce o usa sistemi di IA, a ogni livello di rischio</td></tr>
 </table>
 
-<h3>4.3 L'uso di Claude attorno al programma</h3>
-<p>Qui l'IA c'è, ma fuori dal programma. L'AI Act guarda a chi la usa per lavoro (il "deployer").</p>
-<ul>
-<li><b>Controllo del lunedì</b>: Claude confronta i tassi con i siti delle banche e aggiorna i dati del repository, che finiscono nel pacchetto. Non è un uso ad alto rischio.</li>
-<li><b>Sviluppo</b>: una parte consistente del codice è scritta con Claude. Usare l'IA per programmare non rende il programma un sistema di IA.</li>
-<li><b>Trasparenza verso chi usa il programma</b>: pagina (Info), manuale e LEGGIMI dicono che il codice e il controllo settimanale dei dati sono preparati anche con l'aiuto di uno strumento di IA (Claude), con verifica umana, e che il programma sul PC non la usa.</li>
-</ul>
+<h3>4.3 L'uso di Claude nello sviluppo</h3>
+<p>Una parte consistente del codice del programma è scritta con l'aiuto di Claude, con verifica umana. Usare l'IA per programmare non rende il programma un sistema di IA: il programma che gira sul PC non la usa. Pagina (Info), manuale e LEGGIMI lo dicono a chi lo usa.</p>
 <p>Se questo lavoro è svolto per la banca, l'articolo 4 chiede misure per sostenere la formazione sull'IA di chi usa questi strumenti. Dal 2026 il testo precisa che non va garantito un livello specifico per ogni persona.</p>
 
 <h3>4.4 Cosa conviene fare</h3>
-<p>Nessuna di queste azioni blocca l'uso interno.</p>
-<ol>
-<li><b>Verificare le regole interne della banca sull'IA</b> per il controllo settimanale e per lo sviluppo con Claude. Possono essere più strette della legge. <i>Da fare.</i></li>
-<li><b>Correggere "impara da solo" in "ricava con regole fisse"</b> nella pagina, nel manuale e nel LEGGIMI. <i>Fatto il 30/12/2026.</i></li>
-<li><b>Completare la frase "non usa nessuna intelligenza artificiale"</b> con l'aiuto dell'IA nella preparazione di dati e codice. <i>Fatto il 30/12/2026.</i></li>
-<li><b>Togliere weekly.py da estrazione.exe.</b> <i>Fatto il 30/12/2026.</i></li>
-<li><b>Conservare questa analisi</b> con la documentazione del programma e aggiornarla a ogni modifica. <i>Fatto: è questo capitolo.</i></li>
-</ol>
+<ul>
+<li><b>Verificare le regole interne della banca sull'IA</b> per lo sviluppo con Claude. Possono essere più strette della legge. Non blocca l'uso interno.</li>
+</ul>
 
 <h3>4.5 Quando la conclusione cambierebbe</h3>
 <p>La conclusione non vale più se il programma cambia natura:</p>
@@ -331,18 +321,10 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <p class="small"><b>Limiti della verifica.</b> Le date del 2027 e del 2028 vengono dal considerando 40 del regolamento 2026/1744; le altre da una guida legale (Northend). Del decreto 179 è stata letta solo la parte iniziale, non gli articoli operativi. L'analisi copre solo l'AI Act: privacy, regole del settore bancario e condizioni d'uso dei siti non sono state valutate.</p>
 <p class="small"><b>Fonti</b>: AI Act, testo consolidato al 27 luglio 2026 (eur-lex.europa.eu, CELEX 02024R1689-20260727); Regolamento (UE) 2026/1744, Gazzetta ufficiale UE; Orientamenti della Commissione sulla definizione di sistema di IA, C(2025) 5053; Decreto legislativo 179/2026 (normattiva.it); Calendario dell'AI Act dopo le modifiche (northend.law).</p>
 
-<h3>4.7 Storico degli aggiornamenti</h3>
-<table>
-<tr><th>Data</th><th>Versione</th><th>Cosa è cambiato nel programma</th><th>Effetto sull'analisi</th></tr>
-<tr><td>30/12/2026</td><td>2026.12.30-a912975</td><td>Prima analisi</td><td>Non è un sistema di IA; vale solo l'art. 4 per l'uso di Claude</td></tr>
-<tr><td>30/12/2026</td><td>pacchetto del 30/12/2026 (VERSIONE)</td><td>Proroghe delle promozioni lette con regole fisse; tolto il limite di 1,5 punti; testi "ricava con regole fisse"; nota sull'aiuto dell'IA; weekly.py fuori da estrazione.exe</td><td>Conclusione invariata; azioni 2, 3 e 4 fatte</td></tr>
-<tr><td>30/12/2026</td><td>pacchetto del 30/12/2026 (VERSIONE)</td><td>Edizioni nuove dei fogli informativi riconosciute dal nome del file; link cambiato in Fonti riletto con le ancore della fonte di prima</td><td>Conclusione invariata: regole fisse, nessun modello</td></tr>
-</table>
-
 <!--APPENDICE-->
 <h2 id="appendice">Appendice: il codice del programma</h2>
 <p>Qui c'è il codice completo dei sette script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. Ogni script è diviso in sezioni; prima di ogni sezione un riquadro dice cosa fa, con quali dati lavora e cosa produce. I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra """ sono commenti già presenti nel codice.</p>
-<h3 class="ap">A.1 scrape.py <span class="small">(1019 righe)</span></h3><p>Il programma principale: è lui che parte quando si lancia estrazione.exe (aggiorna.bat). Coordina tutto il giro giornaliero e chiama gli altri script.</p>
+<h3 class="ap">A.1 scrape.py <span class="small">(1028 righe)</span></h3><p>Il programma principale: è lui che parte quando si lancia estrazione.exe (aggiorna.bat). Coordina tutto il giro giornaliero e chiama gli altri script.</p>
 <div class="apbox"><b>Intestazione, librerie e percorsi</b> <span class="small">(righe 1-55)</span><br><b>Cosa fa:</b> Descrive le regole di prudenza, carica le librerie e gli altri script, attiva i certificati di Windows (truststore, per la rete della banca con ispezione SSL) e decide dove stanno i file: nella versione .exe tutto è accanto all&#x27;eseguibile.<br><b>Dati in ingresso:</b> Nessuno.<br><b>Risultato:</b> Costanti: cartella dei dati (data\), file delle ancore (scrape_state.json), file locale del PC (stato_pc.json), indirizzo di ConfrontaConti.</div><pre class="code"><span class="ln">   1</span> #!/usr/bin/env python3
 <span class="ln">   2</span> &quot;&quot;&quot;Controllo automatico giornaliero, senza IA.
 <span class="ln">   3</span> 
@@ -351,7 +333,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln">   6</span> Regole di prudenza:
 <span class="ln">   7</span> - un tasso fuori 0-10% non viene accettato (nessun limite alla variazione da un giorno all&#x27;altro);
 <span class="ln">   8</span> - se un dato non si riesce a rileggere il prodotto resta col valore dell&#x27;ultima verifica
-<span class="ln">   9</span>   e viene marcato &quot;da verificare&quot; (campo stale), così l&#x27;app lo segnala;
+<span class="ln">   9</span>   e viene marcato &quot;da verificare&quot; (campo stale), così la pagina lo segnala;
 <span class="ln">  10</span> - dopo ogni giro le ancore vengono ricalcolate sul documento nuovo;
 <span class="ln">  11</span> - un conto non riletto da più di OLD_AUTO giorni (o mai riletto) va &quot;da verificare&quot;, qualunque sia il motivo;
 <span class="ln">  12</span> - se in un documento cambiato non si ritrova la posizione di un tasso, o un valore viene rifiutato, il conto resta
@@ -391,7 +373,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln">  46</span> DATA = HERE.parent / &quot;data&quot; if not getattr(sys, &quot;frozen&quot;, False) else HERE / &quot;data&quot;
 <span class="ln">  47</span> STATE = DATA / &quot;scrape_state.json&quot;
 <span class="ln">  48</span> OLD_AUTO = 3     # giorni: un conto non riletto in automatico da più di tanto va in Da verificare
-<span class="ln">  49</span> OLD_HAND = 8     # giorni: lo stesso per un conto verificato a mano (controllo settimanale, campo verified_on)
+<span class="ln">  49</span> OLD_HAND = 8     # giorni: lo stesso per un conto verificato a mano (campo verified_on)
 <span class="ln">  50</span> # dati che restano solo sul PC (conti aggiunti a mano già riletti, banche nuove di ConfrontaConti): fuori da data\,
 <span class="ln">  51</span> # così un pacchetto nuovo, che sostituisce data\, non li cancella
 <span class="ln">  52</span> LOCAL = HERE / &quot;stato_pc.json&quot; if getattr(sys, &quot;frozen&quot;, False) else HERE.parent / &quot;stato_locale.json&quot;
@@ -592,7 +574,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 247</span>             text = fetch_text(s[&quot;url&quot;])
 <span class="ln"> 248</span>             texts[s[&quot;url&quot;]] = text
 <span class="ln"> 249</span>         except Exception as e:  # sito irraggiungibile: tutto resta com&#x27;è
-<span class="ln"> 250</span>             if s[&quot;url&quot;] in state:  # prima funzionava: lo segnalo nell&#x27;app
+<span class="ln"> 250</span>             if s[&quot;url&quot;] in state:  # prima funzionava: lo segnalo nella pagina
 <span class="ln"> 251</span>                 for p in prods:
 <span class="ln"> 252</span>                     p[&quot;stale&quot;] = f&quot;Fonte non raggiungibile il {today}&quot;
 <span class="ln"> 253</span>             problems.append(f&quot;{s[&#x27;bank&#x27;]}: fonte non raggiungibile ({str(e)[:80]})&quot;)
@@ -615,7 +597,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 270</span>                 urls = [p.get(&quot;source&quot;), p.get(&quot;fi_source&quot;)] + [u for u in state if u not in (p.get(&quot;source&quot;), p.get(&quot;fi_source&quot;))]
 <span class="ln"> 271</span>                 for u in urls:
 <span class="ln"> 272</span>                     a = ((state.get(u) or {}).get(&quot;anchors&quot;) or {}).get(p[&quot;id&quot;]) if u and u != s[&quot;url&quot;] and isinstance(state.get(u), dict) else None
-<span class="ln"> 273</span>                     if not a:
+<span class="ln"> 273</span>                     if not a or not is_anchor(a):  # solo ancore di testo (non i modelli dei simulatori o del codice)
 <span class="ln"> 274</span>                         continue
 <span class="ln"> 275</span>                     hit, _ = apply(text, {p[&quot;id&quot;]: a})
 <span class="ln"> 276</span>                     for f, cs in (hit.get(p[&quot;id&quot;]) or {}).items():
@@ -769,7 +751,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 424</span>     for p in rates[&quot;products&quot;]:
 <span class="ln"> 425</span>         p[&quot;stale_base&quot;] = p.get(&quot;stale&quot;)</pre>
 <div class="apbox"><b>Durate nuove da confermare</b> <span class="small">(righe 426-522)</span><br><b>Cosa fa:</b> Una durata comparsa da sola (riga gemella o simulatore) crea la colonna e resta &quot;da verificare&quot; finché qualcuno non la conferma nella scheda Da verificare.<br><b>Dati in ingresso:</b> Conferme in verifiche.js.<br><b>Risultato:</b> Avviso nel conto oppure conferma registrata.</div><pre class="code"><span class="ln"> 426</span>     # durate nuove: restano &quot;da verificare&quot; finché qualcuno non le conferma nella scheda Da verificare
-<span class="ln"> 427</span>     # (verifiche.js) o, nei dati di GitHub, finché il controllo del lunedì non toglie &quot;nuove_durate&quot;
+<span class="ln"> 427</span>     # (verifiche.js) o, nei dati di GitHub, finché qualcuno non toglie &quot;nuove_durate&quot; dopo la verifica
 <span class="ln"> 428</span>     for p in rates[&quot;products&quot;]:
 <span class="ln"> 429</span>         for field in (&quot;rates&quot;, &quot;promo&quot;):  # anche quelle dei simulatori
 <span class="ln"> 430</span>             for col in (p.get(field) or {}):
@@ -1082,7 +1064,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 737</span>     return [dict(b) for b in base if fkey(b) not in mk and fkey(b) not in dropped] + manual
 <span class="ln"> 738</span> 
 <span class="ln"> 739</span> </pre>
-<div class="apbox"><b>Lettura dei file scritti dalla pagina</b> <span class="small">(righe 740-832)</span><br><b>Cosa fa:</b> Trova i file salvati dalla pagina (nella cartella dell&#x27;exe o in quella indicata in rete.txt) e li legge: dati a mano, conferme, correzioni.<br><b>Dati in ingresso:</b> censire.js, verifiche.js, manuali.js, rete.txt.<br><b>Risultato:</b> Un dizionario per conto con tassi, link, nome e conferme.</div><pre class="code"><span class="ln"> 740</span> def places() -&gt; list:
+<div class="apbox"><b>Lettura dei file scritti dalla pagina</b> <span class="small">(righe 740-841)</span><br><b>Cosa fa:</b> Trova i file salvati dalla pagina (nella cartella dell&#x27;exe o in quella indicata in rete.txt) e li legge: dati a mano, conferme, correzioni.<br><b>Dati in ingresso:</b> censire.js, verifiche.js, manuali.js, rete.txt.<br><b>Risultato:</b> Un dizionario per conto con tassi, link, nome e conferme.</div><pre class="code"><span class="ln"> 740</span> def places() -&gt; list:
 <span class="ln"> 741</span>     &quot;&quot;&quot;Cartelle dove cercare i file scritti dalla pagina: quella di rete in rete.txt (se c&#x27;è), poi quella dell&#x27;eseguibile.&quot;&quot;&quot;
 <span class="ln"> 742</span>     out = [HERE]
 <span class="ln"> 743</span>     cfg = HERE / &quot;rete.txt&quot;
@@ -1118,250 +1100,259 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 773</span>     return M
 <span class="ln"> 774</span> 
 <span class="ln"> 775</span> 
-<span class="ln"> 776</span> def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: list, diag: list, today: str) -&gt; dict:
-<span class="ln"> 777</span>     &quot;&quot;&quot;Cerca un&#x27;edizione più recente (non futura) del foglio informativo s nelle pagine della stessa banca lette oggi
-<span class="ln"> 778</span>     (e nelle pagine &quot;indice&quot; della fonte). La prende solo se rilegge i tassi dello stesso conto.
-<span class="ln"> 779</span>     -&gt; (fonte da usare, None) oppure (fonte di prima, (indirizzo nuovo, avviso)) se il foglio nuovo non si legge.&quot;&quot;&quot;
-<span class="ln"> 780</span>     import fetchtext
-<span class="ln"> 781</span>     import urllib.parse as up
-<span class="ln"> 782</span>     # pagine della banca lette oggi: tutte quelle (pagine prodotto, simulatori, codice delle pagine) che stanno su un
-<span class="ln"> 783</span>     # dominio della banca, cioè su un dominio di una sua fonte o di un suo conto (esclusi i siti che ospitano file)
-<span class="ln"> 784</span>     dom = lambda u: &quot;.&quot;.join(up.urlsplit(u).hostname.split(&quot;.&quot;)[-2:]) if u and up.urlsplit(u).hostname else &quot;&quot;
-<span class="ln"> 785</span>     host_file = {&quot;website-files.com&quot;, &quot;ctfassets.net&quot;, &quot;cloudinary.com&quot;, &quot;amazonaws.com&quot;, &quot;googleapis.com&quot;}
-<span class="ln"> 786</span>     mine = {dom(x[&quot;url&quot;]) for x in sources if x[&quot;bank&quot;] == s[&quot;bank&quot;]} | {dom(p.get(k)) for p in prods for k in (&quot;source&quot;, &quot;fi_source&quot;)}
-<span class="ln"> 787</span>     mine -= host_file | {&quot;&quot;}
-<span class="ln"> 788</span>     pages = [u for u in list(fetchtext._CACHE) if dom(u) in mine and doc_type(u) == &quot;pagina&quot;]
-<span class="ln"> 789</span>     pages += [u for u in (s.get(&quot;indice&quot;) or []) if u not in pages]
-<span class="ln"> 790</span>     links, lette = set(), 0
-<span class="ln"> 791</span>     for u in pages:
-<span class="ln"> 792</span>         r = fetchtext._CACHE.get(u)
-<span class="ln"> 793</span>         if r is None and u in (s.get(&quot;indice&quot;) or []):
-<span class="ln"> 794</span>             try:
-<span class="ln"> 795</span>                 fetch_raw(u, tries=1)
-<span class="ln"> 796</span>             except Exception:
-<span class="ln"> 797</span>                 pass
-<span class="ln"> 798</span>             r = fetchtext._CACHE.get(u)
-<span class="ln"> 799</span>         if r is None or isinstance(r, Exception) or r.content[:5] == b&quot;%PDF-&quot;:
-<span class="ln"> 800</span>             continue
-<span class="ln"> 801</span>         lette += 1
-<span class="ln"> 802</span>         links |= edizioni.link_pdf(r.text, u)
-<span class="ln"> 803</span>     nome = edizioni.nome_file(s[&quot;url&quot;])
-<span class="ln"> 804</span>     if not lette:
-<span class="ln"> 805</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: {nome} – nessuna pagina della banca letta oggi in cui cercare il link&quot;)
-<span class="ln"> 806</span>         return s, None
-<span class="ln"> 807</span>     presente = s[&quot;url&quot;] in links or any(edizioni.nome_file(u) == nome for u in links)
-<span class="ln"> 808</span>     cand = edizioni.piu_recente(s[&quot;url&quot;], links, today)
-<span class="ln"> 809</span>     if not cand:
-<span class="ln"> 810</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: {nome} – &quot; + (&quot;link presente nella pagina, nessuna edizione più recente&quot; if presente
-<span class="ln"> 811</span>                                                  else &quot;link non presente nelle pagine lette: edizioni nuove non rilevabili&quot;))
-<span class="ln"> 812</span>         return s, None
-<span class="ln"> 813</span>     try:
-<span class="ln"> 814</span>         text = fetch_text(cand)
-<span class="ln"> 815</span>     except Exception as e:
-<span class="ln"> 816</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: edizione nuova {edizioni.nome_file(cand)} non scaricabile ({str(e)[:60]})&quot;)
-<span class="ln"> 817</span>         return s, (cand, f&quot;la banca ha pubblicato un foglio informativo più recente ({cand}) che oggi non si scarica: &quot;
-<span class="ln"> 818</span>                          &quot;i tassi vengono ancora dal foglio di prima; controllali sul foglio nuovo, poi conferma&quot;)
-<span class="ln"> 819</span>     old = ((state.get(s[&quot;url&quot;]) or {}).get(&quot;anchors&quot;) or {})
-<span class="ln"> 820</span>     nuove = calibrate(text, prods)[0]  # con i tassi noti, o con le ancore del foglio di prima (tasso cambiato)
-<span class="ln"> 821</span>     ok = any(nuove.get(p[&quot;id&quot;]) for p in prods) or any(apply(text, {p[&quot;id&quot;]: old[p[&quot;id&quot;]]})[0].get(p[&quot;id&quot;])
-<span class="ln"> 822</span>                                                          for p in prods if p[&quot;id&quot;] in old)
-<span class="ln"> 823</span>     if not ok:
-<span class="ln"> 824</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: edizione nuova {edizioni.nome_file(cand)} trovata ma non rilegge i tassi del conto: tenuta quella di prima&quot;)
-<span class="ln"> 825</span>         return s, (cand, f&quot;la banca ha pubblicato un foglio informativo più recente ({cand}) in cui il programma non &quot;
-<span class="ln"> 826</span>                          &quot;ritrova i tassi: i tassi vengono ancora dal foglio di prima; controllali sul foglio nuovo, poi conferma&quot;)
-<span class="ln"> 827</span>     state.setdefault(&quot;edizioni&quot;, {})[s[&quot;url&quot;]] = cand
-<span class="ln"> 828</span>     changes.append(f&quot;{s[&#x27;bank&#x27;]}: foglio informativo nuovo {edizioni.nome_file(cand)} (prima {nome})&quot;)
-<span class="ln"> 829</span>     diag.append(f&quot;{s[&#x27;bank&#x27;]}: passato all&#x27;edizione nuova {edizioni.nome_file(cand)}&quot;)
-<span class="ln"> 830</span>     return {**s, &quot;url&quot;: cand}, None
-<span class="ln"> 831</span> 
-<span class="ln"> 832</span> </pre>
-<div class="apbox"><b>Conti a mano da rileggere</b> <span class="small">(righe 833-880)</span><br><b>Cosa fa:</b> Prepara i conti della scheda Da censire con un link: un conto nuovo parte dai tassi riletti l&#x27;ultima volta su questo PC o, la prima volta, da quelli inseriti a mano, che servono a trovare dove stanno i tassi nella pagina.<br><b>Dati in ingresso:</b> Dati a mano, stato_pc.json.<br><b>Risultato:</b> Conti da leggere e fonti in più.</div><pre class="code"><span class="ln"> 833</span> def doc_type(url: str) -&gt; str:
-<span class="ln"> 834</span>     return &quot;foglio informativo&quot; if re.search(r&quot;pdf&quot;, url, re.I) else &quot;pagina&quot;
-<span class="ln"> 835</span> 
-<span class="ln"> 836</span> 
-<span class="ln"> 837</span> def add_hand(rates: dict, P: dict, M: dict, local: dict, gone: set, sources: list, today: str, problems: list) -&gt; tuple:
-<span class="ln"> 838</span>     &quot;&quot;&quot;Conti della scheda Da censire con un link: entrano nell&#x27;estrazione. Un conto nuovo (id man-...) parte dai tassi
-<span class="ln"> 839</span>     riletti l&#x27;ultima volta su questo PC (stato_pc.json) o, la prima volta, da quelli inseriti a mano: servono a trovare
-<span class="ln"> 840</span>     dove stanno i tassi nella pagina. Restituisce (id letti, fonti da aggiungere).&quot;&quot;&quot;
-<span class="ln"> 841</span>     cache = local.get(&quot;manuali&quot;) or {}
-<span class="ln"> 842</span>     hand, extra = [], []
-<span class="ln"> 843</span>     for pid, m in M.items():
-<span class="ln"> 844</span>         url = str(m.get(&quot;source&quot;) or &quot;&quot;).strip()
-<span class="ln"> 845</span>         if pid in gone or not re.match(r&quot;https?://\S+$&quot;, url):
-<span class="ln"> 846</span>             continue
-<span class="ln"> 847</span>         r0 = {k: v for k, v in (m.get(&quot;rates&quot;) or {}).items() if isinstance(v, (int, float))}
-<span class="ln"> 848</span>         p = P.get(pid)
-<span class="ln"> 849</span>         c = cache.get(pid) or {}
-<span class="ln"> 850</span>         if p is None:
-<span class="ln"> 851</span>             if not m.get(&quot;bank&quot;):
-<span class="ln"> 852</span>                 continue
-<span class="ln"> 853</span>             p = {&quot;id&quot;: pid, &quot;bank&quot;: m[&quot;bank&quot;], &quot;product&quot;: m.get(&quot;product&quot;) or &quot;&quot;, &quot;rates&quot;: dict(c.get(&quot;rates&quot;) or r0),
-<span class="ln"> 854</span>                  &quot;promo&quot;: dict(c.get(&quot;promo&quot;) or {}), &quot;kind&quot;: &quot;ufficiale&quot;, &quot;source&quot;: url,
-<span class="ln"> 855</span>                  &quot;doc_date&quot;: c.get(&quot;doc_date&quot;) or m.get(&quot;date&quot;) or today, &quot;on_cc&quot;: False, &quot;initial&quot;: False}
-<span class="ln"> 856</span>             if c.get(&quot;stale&quot;):
-<span class="ln"> 857</span>                 p[&quot;stale&quot;] = c[&quot;stale&quot;]
-<span class="ln"> 858</span>             if c.get(&quot;auto_checked&quot;):
-<span class="ln"> 859</span>                 p[&quot;auto_checked&quot;] = c[&quot;auto_checked&quot;]
-<span class="ln"> 860</span>             if c.get(&quot;source&quot;) and c[&quot;source&quot;] != url:  # link cambiato: si riparte dai tassi inseriti a mano
-<span class="ln"> 861</span>                 p[&quot;rates&quot;], p[&quot;promo&quot;] = dict(r0 or p[&quot;rates&quot;]), {}
-<span class="ln"> 862</span>             rates[&quot;products&quot;].append(p)
-<span class="ln"> 863</span>             P[pid] = p
-<span class="ln"> 864</span>         elif p.get(&quot;kind&quot;) == &quot;ufficiale&quot; and not p.get(&quot;from_censire&quot;):
-<span class="ln"> 865</span>             continue  # conto già letto in automatico: le correzioni a mano si fanno in Da verificare
-<span class="ln"> 866</span>         else:
-<span class="ln"> 867</span>             p[&quot;rates&quot;] = p.get(&quot;rates&quot;) or r0
-<span class="ln"> 868</span>             p[&quot;kind&quot;] = &quot;ufficiale&quot;
-<span class="ln"> 869</span>         p[&quot;from_censire&quot;] = True
-<span class="ln"> 870</span>         p[&quot;source&quot;] = url
-<span class="ln"> 871</span>         p[&quot;notes&quot;] = &quot;Conto completato a mano (&quot; + (m.get(&quot;by&quot;) or &quot;?&quot;) + &quot;): i tassi si rileggono ogni giorno dal link inserito.&quot;
-<span class="ln"> 872</span>         if not p[&quot;rates&quot;]:
-<span class="ln"> 873</span>             problems.append(f&quot;{p[&#x27;bank&#x27;]} – {p[&#x27;product&#x27;]}: per rileggerlo dal link serve almeno un tasso inserito a mano in Da censire&quot;)
-<span class="ln"> 874</span>             continue
-<span class="ln"> 875</span>         hand.append(pid)
-<span class="ln"> 876</span>         if not any(s[&quot;url&quot;] == url and pid in s[&quot;products&quot;] for s in sources):
-<span class="ln"> 877</span>             extra.append({&quot;url&quot;: url, &quot;bank&quot;: p[&quot;bank&quot;], &quot;products&quot;: [pid], &quot;type&quot;: doc_type(url), &quot;hand&quot;: True})
-<span class="ln"> 878</span>     return hand, extra
-<span class="ln"> 879</span> 
-<span class="ln"> 880</span> </pre>
-<div class="apbox"><b>Banche nuove su ConfrontaConti</b> <span class="small">(righe 881-964)</span><br><b>Cosa fa:</b> Legge l&#x27;elenco delle banche di ConfrontaConti (dal sito o, se bloccato, da una copia salvata con Ctrl+S), lo confronta con le banche in tabella e mette le nuove in &quot;Da completare&quot;. Le banche ignorate dalla pagina non tornano.<br><b>Dati in ingresso:</b> Pagina di ConfrontaConti, rates.json, fonti.js.<br><b>Risultato:</b> Elenco &quot;da completare&quot; e stato del controllo nella pagina.</div><pre class="code"><span class="ln"> 881</span> def cc_links(html_text: str) -&gt; dict:
-<span class="ln"> 882</span>     &quot;&quot;&quot;Banche nell&#x27;elenco di ConfrontaConti: {slug: nome} dai link /banche-conti/&lt;slug&gt;.aspx.&quot;&quot;&quot;
-<span class="ln"> 883</span>     out = {}
-<span class="ln"> 884</span>     for slug, name in re.findall(r&quot;&quot;&quot;href=[&quot;&#x27;](?:https?://www\.confrontaconti\.it)?/?banche-conti/([a-z0-9-]+)\.aspx[&quot;&#x27;][^&gt;]*&gt;(.*?)&lt;/a&gt;&quot;&quot;&quot;,
-<span class="ln"> 885</span>                                  html_text, re.I | re.S):
-<span class="ln"> 886</span>         slug = slug.lower()
-<span class="ln"> 887</span>         name = re.sub(r&quot;\s+&quot;, &quot; &quot;, re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;, name)).strip()
-<span class="ln"> 888</span>         name = name.replace(&quot;&amp;amp;&quot;, &quot;&amp;&quot;).replace(&quot;&amp;#39;&quot;, &quot;&#x27;&quot;)
-<span class="ln"> 889</span>         if slug.startswith(&quot;banche-confrontate&quot;) or (slug in out and out[slug]):
-<span class="ln"> 890</span>             continue
-<span class="ln"> 891</span>         out[slug] = name
-<span class="ln"> 892</span>     return out
-<span class="ln"> 893</span> 
-<span class="ln"> 894</span> 
-<span class="ln"> 895</span> def norm_bank(s: str) -&gt; str:
-<span class="ln"> 896</span>     import unicodedata
-<span class="ln"> 897</span>     s = unicodedata.normalize(&quot;NFD&quot;, s.lower())
-<span class="ln"> 898</span>     s = &quot;&quot;.join(ch for ch in s if not unicodedata.combining(ch))
-<span class="ln"> 899</span>     s = re.sub(r&quot;\(.*?\)|\b(banca|banco|bank|spa|s\.p\.a\.|gruppo|bancario|italia|con)\b&quot;, &quot; &quot;, s)
-<span class="ln"> 900</span>     return re.sub(r&quot;[^a-z0-9]+&quot;, &quot;&quot;, s)
-<span class="ln"> 901</span> 
+<span class="ln"> 776</span> def is_anchor(a) -&gt; bool:
+<span class="ln"> 777</span>     &quot;&quot;&quot;Ancore di testo di anchors.py ({campo: {colonna: {&quot;ctx&quot;, &quot;k&quot;, &quot;j&quot;}}}), non modelli di simgen/simulatori.&quot;&quot;&quot;
+<span class="ln"> 778</span>     return isinstance(a, dict) and all(isinstance(cs, dict) and all(isinstance(x, dict) and &quot;ctx&quot; in x and &quot;k&quot; in x
+<span class="ln"> 779</span>                                        for x in cs.values()) for cs in a.values()) and any(a.values())
+<span class="ln"> 780</span> 
+<span class="ln"> 781</span> 
+<span class="ln"> 782</span> def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: list, diag: list, today: str) -&gt; dict:
+<span class="ln"> 783</span>     &quot;&quot;&quot;Cerca un&#x27;edizione più recente (non futura) del foglio informativo s nelle pagine della stessa banca lette oggi
+<span class="ln"> 784</span>     (e nelle pagine &quot;indice&quot; della fonte). La prende solo se rilegge i tassi dello stesso conto.
+<span class="ln"> 785</span>     -&gt; (fonte da usare, None) oppure (fonte di prima, (indirizzo nuovo, avviso)) se il foglio nuovo non si legge.&quot;&quot;&quot;
+<span class="ln"> 786</span>     import fetchtext
+<span class="ln"> 787</span>     import urllib.parse as up
+<span class="ln"> 788</span>     # pagine della banca lette oggi: tutte quelle (pagine prodotto, simulatori, codice delle pagine) che stanno su un
+<span class="ln"> 789</span>     # dominio della banca, cioè su un dominio di una sua fonte o di un suo conto (esclusi i siti che ospitano file)
+<span class="ln"> 790</span>     dom = lambda u: &quot;.&quot;.join(up.urlsplit(u).hostname.split(&quot;.&quot;)[-2:]) if u and up.urlsplit(u).hostname else &quot;&quot;
+<span class="ln"> 791</span>     host_file = {&quot;website-files.com&quot;, &quot;ctfassets.net&quot;, &quot;cloudinary.com&quot;, &quot;amazonaws.com&quot;, &quot;googleapis.com&quot;}
+<span class="ln"> 792</span>     mine = {dom(x[&quot;url&quot;]) for x in sources if x[&quot;bank&quot;] == s[&quot;bank&quot;]} | {dom(p.get(k)) for p in prods for k in (&quot;source&quot;, &quot;fi_source&quot;)}
+<span class="ln"> 793</span>     sims = [x[&quot;url&quot;] for x in SIMULATORS + GENERIC if x[&quot;bank&quot;] == s[&quot;bank&quot;]]  # pagine dei simulatori della banca
+<span class="ln"> 794</span>     mine |= {dom(u) for u in sims}
+<span class="ln"> 795</span>     mine -= host_file | {&quot;&quot;}
+<span class="ln"> 796</span>     pages = [u for u in list(fetchtext._CACHE) if dom(u) in mine and doc_type(u) == &quot;pagina&quot;]
+<span class="ln"> 797</span>     pages += [u for u in sims + (s.get(&quot;indice&quot;) or []) if u not in pages]
+<span class="ln"> 798</span>     links, lette = set(), 0
+<span class="ln"> 799</span>     for u in pages:
+<span class="ln"> 800</span>         r = fetchtext._CACHE.get(u)
+<span class="ln"> 801</span>         if r is None and u in sims + (s.get(&quot;indice&quot;) or []):
+<span class="ln"> 802</span>             try:
+<span class="ln"> 803</span>                 fetch_raw(u, tries=1)
+<span class="ln"> 804</span>             except Exception:
+<span class="ln"> 805</span>                 pass
+<span class="ln"> 806</span>             r = fetchtext._CACHE.get(u)
+<span class="ln"> 807</span>         if r is None or isinstance(r, Exception) or r.content[:5] == b&quot;%PDF-&quot;:
+<span class="ln"> 808</span>             continue
+<span class="ln"> 809</span>         lette += 1
+<span class="ln"> 810</span>         links |= edizioni.link_pdf(r.text, u)
+<span class="ln"> 811</span>     nome = edizioni.nome_file(s[&quot;url&quot;])
+<span class="ln"> 812</span>     if not lette:
+<span class="ln"> 813</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: {nome} – nessuna pagina della banca letta oggi in cui cercare il link&quot;)
+<span class="ln"> 814</span>         return s, None
+<span class="ln"> 815</span>     presente = any(edizioni.base(u) == edizioni.base(s[&quot;url&quot;]) and edizioni.edizione(u) == edizioni.edizione(s[&quot;url&quot;])
+<span class="ln"> 816</span>                    for u in links)  # stessa edizione, anche con un codice diverso davanti al nome
+<span class="ln"> 817</span>     cand = edizioni.piu_recente(s[&quot;url&quot;], links, today)
+<span class="ln"> 818</span>     if not cand:
+<span class="ln"> 819</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: {nome} – &quot; + (&quot;link presente nella pagina, nessuna edizione più recente&quot; if presente
+<span class="ln"> 820</span>                                                  else &quot;link non presente nelle pagine lette: edizioni nuove non rilevabili&quot;))
+<span class="ln"> 821</span>         return s, None
+<span class="ln"> 822</span>     try:
+<span class="ln"> 823</span>         text = fetch_text(cand)
+<span class="ln"> 824</span>     except Exception as e:
+<span class="ln"> 825</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: edizione nuova {edizioni.nome_file(cand)} non scaricabile ({str(e)[:60]})&quot;)
+<span class="ln"> 826</span>         return s, (cand, f&quot;la banca ha pubblicato un foglio informativo più recente ({cand}) che oggi non si scarica: &quot;
+<span class="ln"> 827</span>                          &quot;i tassi vengono ancora dal foglio di prima; controllali sul foglio nuovo, poi conferma&quot;)
+<span class="ln"> 828</span>     old = ((state.get(s[&quot;url&quot;]) or {}).get(&quot;anchors&quot;) or {})
+<span class="ln"> 829</span>     nuove = calibrate(text, prods)[0]  # con i tassi noti, o con le ancore del foglio di prima (tasso cambiato)
+<span class="ln"> 830</span>     ok = any(nuove.get(p[&quot;id&quot;]) for p in prods) or any(apply(text, {p[&quot;id&quot;]: old[p[&quot;id&quot;]]})[0].get(p[&quot;id&quot;])
+<span class="ln"> 831</span>                                                          for p in prods if p[&quot;id&quot;] in old and is_anchor(old[p[&quot;id&quot;]]))
+<span class="ln"> 832</span>     if not ok:
+<span class="ln"> 833</span>         diag.append(f&quot;{s[&#x27;bank&#x27;]}: edizione nuova {edizioni.nome_file(cand)} trovata ma non rilegge i tassi del conto: tenuta quella di prima&quot;)
+<span class="ln"> 834</span>         return s, (cand, f&quot;la banca ha pubblicato un foglio informativo più recente ({cand}) in cui il programma non &quot;
+<span class="ln"> 835</span>                          &quot;ritrova i tassi: i tassi vengono ancora dal foglio di prima; controllali sul foglio nuovo, poi conferma&quot;)
+<span class="ln"> 836</span>     state.setdefault(&quot;edizioni&quot;, {})[s[&quot;url&quot;]] = cand
+<span class="ln"> 837</span>     changes.append(f&quot;{s[&#x27;bank&#x27;]}: foglio informativo nuovo {edizioni.nome_file(cand)} (prima {nome})&quot;)
+<span class="ln"> 838</span>     diag.append(f&quot;{s[&#x27;bank&#x27;]}: passato all&#x27;edizione nuova {edizioni.nome_file(cand)}&quot;)
+<span class="ln"> 839</span>     return {**s, &quot;url&quot;: cand}, None
+<span class="ln"> 840</span> 
+<span class="ln"> 841</span> </pre>
+<div class="apbox"><b>Conti a mano da rileggere</b> <span class="small">(righe 842-889)</span><br><b>Cosa fa:</b> Prepara i conti della scheda Da censire con un link: un conto nuovo parte dai tassi riletti l&#x27;ultima volta su questo PC o, la prima volta, da quelli inseriti a mano, che servono a trovare dove stanno i tassi nella pagina.<br><b>Dati in ingresso:</b> Dati a mano, stato_pc.json.<br><b>Risultato:</b> Conti da leggere e fonti in più.</div><pre class="code"><span class="ln"> 842</span> def doc_type(url: str) -&gt; str:
+<span class="ln"> 843</span>     return &quot;foglio informativo&quot; if re.search(r&quot;pdf&quot;, url, re.I) else &quot;pagina&quot;
+<span class="ln"> 844</span> 
+<span class="ln"> 845</span> 
+<span class="ln"> 846</span> def add_hand(rates: dict, P: dict, M: dict, local: dict, gone: set, sources: list, today: str, problems: list) -&gt; tuple:
+<span class="ln"> 847</span>     &quot;&quot;&quot;Conti della scheda Da censire con un link: entrano nell&#x27;estrazione. Un conto nuovo (id man-...) parte dai tassi
+<span class="ln"> 848</span>     riletti l&#x27;ultima volta su questo PC (stato_pc.json) o, la prima volta, da quelli inseriti a mano: servono a trovare
+<span class="ln"> 849</span>     dove stanno i tassi nella pagina. Restituisce (id letti, fonti da aggiungere).&quot;&quot;&quot;
+<span class="ln"> 850</span>     cache = local.get(&quot;manuali&quot;) or {}
+<span class="ln"> 851</span>     hand, extra = [], []
+<span class="ln"> 852</span>     for pid, m in M.items():
+<span class="ln"> 853</span>         url = str(m.get(&quot;source&quot;) or &quot;&quot;).strip()
+<span class="ln"> 854</span>         if pid in gone or not re.match(r&quot;https?://\S+$&quot;, url):
+<span class="ln"> 855</span>             continue
+<span class="ln"> 856</span>         r0 = {k: v for k, v in (m.get(&quot;rates&quot;) or {}).items() if isinstance(v, (int, float))}
+<span class="ln"> 857</span>         p = P.get(pid)
+<span class="ln"> 858</span>         c = cache.get(pid) or {}
+<span class="ln"> 859</span>         if p is None:
+<span class="ln"> 860</span>             if not m.get(&quot;bank&quot;):
+<span class="ln"> 861</span>                 continue
+<span class="ln"> 862</span>             p = {&quot;id&quot;: pid, &quot;bank&quot;: m[&quot;bank&quot;], &quot;product&quot;: m.get(&quot;product&quot;) or &quot;&quot;, &quot;rates&quot;: dict(c.get(&quot;rates&quot;) or r0),
+<span class="ln"> 863</span>                  &quot;promo&quot;: dict(c.get(&quot;promo&quot;) or {}), &quot;kind&quot;: &quot;ufficiale&quot;, &quot;source&quot;: url,
+<span class="ln"> 864</span>                  &quot;doc_date&quot;: c.get(&quot;doc_date&quot;) or m.get(&quot;date&quot;) or today, &quot;on_cc&quot;: False, &quot;initial&quot;: False}
+<span class="ln"> 865</span>             if c.get(&quot;stale&quot;):
+<span class="ln"> 866</span>                 p[&quot;stale&quot;] = c[&quot;stale&quot;]
+<span class="ln"> 867</span>             if c.get(&quot;auto_checked&quot;):
+<span class="ln"> 868</span>                 p[&quot;auto_checked&quot;] = c[&quot;auto_checked&quot;]
+<span class="ln"> 869</span>             if c.get(&quot;source&quot;) and c[&quot;source&quot;] != url:  # link cambiato: si riparte dai tassi inseriti a mano
+<span class="ln"> 870</span>                 p[&quot;rates&quot;], p[&quot;promo&quot;] = dict(r0 or p[&quot;rates&quot;]), {}
+<span class="ln"> 871</span>             rates[&quot;products&quot;].append(p)
+<span class="ln"> 872</span>             P[pid] = p
+<span class="ln"> 873</span>         elif p.get(&quot;kind&quot;) == &quot;ufficiale&quot; and not p.get(&quot;from_censire&quot;):
+<span class="ln"> 874</span>             continue  # conto già letto in automatico: le correzioni a mano si fanno in Da verificare
+<span class="ln"> 875</span>         else:
+<span class="ln"> 876</span>             p[&quot;rates&quot;] = p.get(&quot;rates&quot;) or r0
+<span class="ln"> 877</span>             p[&quot;kind&quot;] = &quot;ufficiale&quot;
+<span class="ln"> 878</span>         p[&quot;from_censire&quot;] = True
+<span class="ln"> 879</span>         p[&quot;source&quot;] = url
+<span class="ln"> 880</span>         p[&quot;notes&quot;] = &quot;Conto completato a mano (&quot; + (m.get(&quot;by&quot;) or &quot;?&quot;) + &quot;): i tassi si rileggono ogni giorno dal link inserito.&quot;
+<span class="ln"> 881</span>         if not p[&quot;rates&quot;]:
+<span class="ln"> 882</span>             problems.append(f&quot;{p[&#x27;bank&#x27;]} – {p[&#x27;product&#x27;]}: per rileggerlo dal link serve almeno un tasso inserito a mano in Da censire&quot;)
+<span class="ln"> 883</span>             continue
+<span class="ln"> 884</span>         hand.append(pid)
+<span class="ln"> 885</span>         if not any(s[&quot;url&quot;] == url and pid in s[&quot;products&quot;] for s in sources):
+<span class="ln"> 886</span>             extra.append({&quot;url&quot;: url, &quot;bank&quot;: p[&quot;bank&quot;], &quot;products&quot;: [pid], &quot;type&quot;: doc_type(url), &quot;hand&quot;: True})
+<span class="ln"> 887</span>     return hand, extra
+<span class="ln"> 888</span> 
+<span class="ln"> 889</span> </pre>
+<div class="apbox"><b>Banche nuove su ConfrontaConti</b> <span class="small">(righe 890-973)</span><br><b>Cosa fa:</b> Legge l&#x27;elenco delle banche di ConfrontaConti (dal sito o, se bloccato, da una copia salvata con Ctrl+S), lo confronta con le banche in tabella e mette le nuove in &quot;Da completare&quot;. Le banche ignorate dalla pagina non tornano.<br><b>Dati in ingresso:</b> Pagina di ConfrontaConti, rates.json, fonti.js.<br><b>Risultato:</b> Elenco &quot;da completare&quot; e stato del controllo nella pagina.</div><pre class="code"><span class="ln"> 890</span> def cc_links(html_text: str) -&gt; dict:
+<span class="ln"> 891</span>     &quot;&quot;&quot;Banche nell&#x27;elenco di ConfrontaConti: {slug: nome} dai link /banche-conti/&lt;slug&gt;.aspx.&quot;&quot;&quot;
+<span class="ln"> 892</span>     out = {}
+<span class="ln"> 893</span>     for slug, name in re.findall(r&quot;&quot;&quot;href=[&quot;&#x27;](?:https?://www\.confrontaconti\.it)?/?banche-conti/([a-z0-9-]+)\.aspx[&quot;&#x27;][^&gt;]*&gt;(.*?)&lt;/a&gt;&quot;&quot;&quot;,
+<span class="ln"> 894</span>                                  html_text, re.I | re.S):
+<span class="ln"> 895</span>         slug = slug.lower()
+<span class="ln"> 896</span>         name = re.sub(r&quot;\s+&quot;, &quot; &quot;, re.sub(r&quot;&lt;[^&gt;]+&gt;&quot;, &quot; &quot;, name)).strip()
+<span class="ln"> 897</span>         name = name.replace(&quot;&amp;amp;&quot;, &quot;&amp;&quot;).replace(&quot;&amp;#39;&quot;, &quot;&#x27;&quot;)
+<span class="ln"> 898</span>         if slug.startswith(&quot;banche-confrontate&quot;) or (slug in out and out[slug]):
+<span class="ln"> 899</span>             continue
+<span class="ln"> 900</span>         out[slug] = name
+<span class="ln"> 901</span>     return out
 <span class="ln"> 902</span> 
-<span class="ln"> 903</span> def check_cc(rates: dict, local: dict, M: dict, gone: set, today: str, problems: list) -&gt; None:
-<span class="ln"> 904</span>     &quot;&quot;&quot;Elenco delle banche di ConfrontaConti: quelle mai viste finiscono in &quot;Da completare&quot; nella pagina.
-<span class="ln"> 905</span>     Prima prova il sito; ConfrontaConti però blocca spesso i programmi (pagina di controllo anti-robot, che non si
-<span class="ln"> 906</span>     aggira): allora usa una copia della pagina salvata dal browser (Ctrl+S) nella cartella del programma.&quot;&quot;&quot;
-<span class="ln"> 907</span>     page, how = None, &quot;&quot;
-<span class="ln"> 908</span>     try:
-<span class="ln"> 909</span>         t = fetch_raw(CC_URL, tries=1)
-<span class="ln"> 910</span>         if len(cc_links(t)) &gt;= 10:
-<span class="ln"> 911</span>             page, how = t, &quot;dal sito&quot;
-<span class="ln"> 912</span>     except Exception as e:
-<span class="ln"> 913</span>         print(f&quot;ConfrontaConti: il sito non risponde al programma ({str(e)[:80]})&quot;)
-<span class="ln"> 914</span>     if page is None:
-<span class="ln"> 915</span>         best = None
-<span class="ln"> 916</span>         for d in places():
-<span class="ln"> 917</span>             for f in list(d.glob(&quot;*.htm&quot;)) + list(d.glob(&quot;*.html&quot;)):
-<span class="ln"> 918</span>                 if f.name.lower() in (&quot;confronta_conti.html&quot;, &quot;index.html&quot;) or f.stat().st_size &gt; 8_000_000:
-<span class="ln"> 919</span>                     continue
-<span class="ln"> 920</span>                 try:
-<span class="ln"> 921</span>                     t = f.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;)
-<span class="ln"> 922</span>                 except OSError:
-<span class="ln"> 923</span>                     continue
-<span class="ln"> 924</span>                 if len(cc_links(t)) &gt;= 10 and (best is None or f.stat().st_mtime &gt; best[0]):
-<span class="ln"> 925</span>                     best = (f.stat().st_mtime, t, f.name)
-<span class="ln"> 926</span>         if best:
-<span class="ln"> 927</span>             page = best[1]
-<span class="ln"> 928</span>             how = f&quot;dalla copia salvata {best[2]} del {dt.date.fromtimestamp(best[0]):%d/%m/%Y}&quot;
-<span class="ln"> 929</span>             local[&quot;cc_copy_date&quot;] = dt.date.fromtimestamp(best[0]).isoformat()
-<span class="ln"> 930</span>     prev = rates.get(&quot;cc_check&quot;) or local.get(&quot;cc_check&quot;) or {}
-<span class="ln"> 931</span>     if page is None:
-<span class="ln"> 932</span>         rates[&quot;da_completare&quot;] = [x for x in local.get(&quot;da_completare&quot;, []) if x[&quot;id&quot;] not in gone]
-<span class="ln"> 933</span>         rates[&quot;cc_check&quot;] = {&quot;on&quot;: today, &quot;ok&quot;: False, &quot;last_ok&quot;: prev.get(&quot;last_ok&quot;), &quot;how&quot;: prev.get(&quot;how&quot;, &quot;&quot;)}
-<span class="ln"> 934</span>         local[&quot;cc_check&quot;] = rates[&quot;cc_check&quot;]
-<span class="ln"> 935</span>         problems.append(&quot;ConfrontaConti: elenco delle banche non letto (il sito blocca i programmi e nella cartella non c&#x27;è &quot;
-<span class="ln"> 936</span>                         &quot;una copia della pagina salvata dal browser)&quot;)
-<span class="ln"> 937</span>         return
-<span class="ln"> 938</span>     links = cc_links(page)
-<span class="ln"> 939</span>     uni = rates.setdefault(&quot;universe&quot;, {})
-<span class="ln"> 940</span>     known = uni.get(&quot;cc_slugs&quot;) or {}
-<span class="ln"> 941</span>     banks = [p[&quot;bank&quot;] for p in rates[&quot;products&quot;]] + [m.get(&quot;bank&quot;, &quot;&quot;) for m in M.values() if isinstance(m, dict)]
-<span class="ln"> 942</span>     banks += [x.get(&quot;bank&quot;, &quot;&quot;) for x in rates.get(&quot;excluded&quot;, []) if isinstance(x, dict)]
-<span class="ln"> 943</span>     banks += uni.get(&quot;excluded&quot;, []) + uni.get(&quot;confrontaconti&quot;, [])
-<span class="ln"> 944</span>     nb = {norm_bank(b) for b in banks if b and len(norm_bank(b)) &gt;= 3}
-<span class="ln"> 945</span>     seen = local.setdefault(&quot;cc_first_seen&quot;, {})
-<span class="ln"> 946</span>     new = []
-<span class="ln"> 947</span>     for slug, name in links.items():
-<span class="ln"> 948</span>         if slug in known or &quot;cc:&quot; + slug in gone:
-<span class="ln"> 949</span>             continue
-<span class="ln"> 950</span>         n = norm_bank(name or slug.replace(&quot;-&quot;, &quot; &quot;))
-<span class="ln"> 951</span>         if n and any(n == b or (len(n) &gt;= 4 and n in b) or (len(b) &gt;= 4 and b in n) for b in nb):
-<span class="ln"> 952</span>             continue  # già in tabella (anche se aggiunta a mano con un nome un po&#x27; diverso)
-<span class="ln"> 953</span>         new.append({&quot;id&quot;: &quot;cc:&quot; + slug, &quot;slug&quot;: slug, &quot;name&quot;: name or slug, &quot;first_seen&quot;: seen.setdefault(slug, today),
-<span class="ln"> 954</span>                     &quot;url&quot;: f&quot;https://www.confrontaconti.it/banche-conti/{slug}.aspx&quot;})
-<span class="ln"> 955</span>     left = [known[s] for s in known if s not in links]
-<span class="ln"> 956</span>     rates[&quot;da_completare&quot;] = new
-<span class="ln"> 957</span>     rates[&quot;cc_check&quot;] = {&quot;on&quot;: today, &quot;ok&quot;: True, &quot;last_ok&quot;: today, &quot;how&quot;: how, &quot;n&quot;: len(links), &quot;left&quot;: left}
-<span class="ln"> 958</span>     local[&quot;da_completare&quot;], local[&quot;cc_check&quot;] = new, rates[&quot;cc_check&quot;]
-<span class="ln"> 959</span>     if new:
-<span class="ln"> 960</span>         problems.append(&quot;ConfrontaConti: banche nuove da completare: &quot; + &quot;, &quot;.join(x[&quot;name&quot;] for x in new))
-<span class="ln"> 961</span>     if left:
-<span class="ln"> 962</span>         problems.append(&quot;ConfrontaConti: non sono più nell&#x27;elenco (restano seguite dal loro sito): &quot; + &quot;, &quot;.join(left))
-<span class="ln"> 963</span> 
-<span class="ln"> 964</span> </pre>
-<div class="apbox"><b>Lettura di fonti.js</b> <span class="small">(righe 965-1002)</span><br><b>Cosa fa:</b> Cerca fonti.js (cartella dell&#x27;exe o rete.txt) e prepara l&#x27;elenco unico delle fonti; se il file manca o è rovinato usa sources.json.<br><b>Dati in ingresso:</b> fonti.js, sources.json.<br><b>Risultato:</b> Fonti da usare e informazioni mostrate nella scheda Fonti.</div><pre class="code"><span class="ln"> 965</span> def load_overrides(sources: list) -&gt; tuple:
-<span class="ln"> 966</span>     &quot;&quot;&quot;Fonti modificate dalla scheda &quot;Fonti&quot; della pagina: file fonti.js accanto all&#x27;eseguibile oppure
-<span class="ln"> 967</span>     nella cartella di rete scritta nella prima riga di rete.txt. Se il file manca o non è valido si usa sources.json.&quot;&quot;&quot;
-<span class="ln"> 968</span>     places = [HERE]
-<span class="ln"> 969</span>     cfg = HERE / &quot;rete.txt&quot;
-<span class="ln"> 970</span>     if cfg.exists():
-<span class="ln"> 971</span>         for line in cfg.read_text(encoding=&quot;utf-8-sig&quot;).splitlines():
-<span class="ln"> 972</span>             if line.strip() and not line.strip().startswith(&quot;#&quot;):
-<span class="ln"> 973</span>                 places.insert(0, Path(line.strip().strip(&#x27;&quot;&#x27;)))
-<span class="ln"> 974</span>                 break
-<span class="ln"> 975</span>     for d in places:
-<span class="ln"> 976</span>         f = d / &quot;fonti.js&quot;
-<span class="ln"> 977</span>         try:
-<span class="ln"> 978</span>             t = f.read_text(encoding=&quot;utf-8-sig&quot;).strip()
-<span class="ln"> 979</span>         except OSError:
-<span class="ln"> 980</span>             continue
-<span class="ln"> 981</span>         try:
-<span class="ln"> 982</span>             if not t.startswith(&quot;{&quot;):
-<span class="ln"> 983</span>                 t = t[t.index(&quot;=&quot;) + 1:]
-<span class="ln"> 984</span>             obj = json.loads(t.rstrip().rstrip(&quot;;&quot;))
-<span class="ln"> 985</span>             lst = [x for x in obj.get(&quot;list&quot;, []) if isinstance(x, dict) and str(x.get(&quot;url&quot;, &quot;&quot;)).startswith(&quot;http&quot;) and x.get(&quot;products&quot;)]
-<span class="ln"> 986</span>             if not lst:
-<span class="ln"> 987</span>                 raise ValueError(&quot;elenco vuoto&quot;)
-<span class="ln"> 988</span>         except Exception as e:  # file rovinato: meglio le fonti originali che nessuna fonte
-<span class="ln"> 989</span>             print(f&quot;ATTENZIONE: {f} non è leggibile ({e}), uso sources.json&quot;)
-<span class="ln"> 990</span>             continue
-<span class="ln"> 991</span>         for x in lst:
-<span class="ln"> 992</span>             x.setdefault(&quot;type&quot;, &quot;foglio informativo&quot;)
-<span class="ln"> 993</span>             x.setdefault(&quot;bank&quot;, &quot;&quot;)
-<span class="ln"> 994</span>         lst = merge_sources(sources, obj, lst)
-<span class="ln"> 995</span>         # pagine prima dei fogli informativi, come in sources.json
-<span class="ln"> 996</span>         lst.sort(key=lambda x: 0 if x[&quot;type&quot;] == &quot;pagina&quot; else 1)
-<span class="ln"> 997</span>         exp = obj.get(&quot;expect&quot;) if isinstance(obj.get(&quot;expect&quot;), dict) else {}
-<span class="ln"> 998</span>         rem = [x for x in obj.get(&quot;removed&quot;, []) if isinstance(x, dict) and x.get(&quot;id&quot;)]
-<span class="ln"> 999</span>         return lst, {&quot;file&quot;: str(f), &quot;by&quot;: obj.get(&quot;by&quot;), &quot;date&quot;: obj.get(&quot;date&quot;), &quot;n&quot;: len(lst), &quot;expect&quot;: exp, &quot;removed&quot;: rem}
-<span class="ln">1000</span>     return sources, None
-<span class="ln">1001</span> 
-<span class="ln">1002</span> </pre>
-<div class="apbox"><b>Registro delle esecuzioni e avvio</b> <span class="small">(righe 1003-1019)</span><br><b>Cosa fa:</b> Scrive una riga per ogni giro in data\esecuzioni.log e avvia il programma; un errore imprevisto viene comunque registrato.<br><b>Dati in ingresso:</b> Esito del giro.<br><b>Risultato:</b> data\esecuzioni.log.</div><pre class="code"><span class="ln">1003</span> def log_run(esito: str) -&gt; None:
-<span class="ln">1004</span>     &quot;&quot;&quot;Una riga per ogni esecuzione in data/esecuzioni.log (prova che l&#x27;estrazione gira davvero).&quot;&quot;&quot;
-<span class="ln">1005</span>     line = f&quot;{dt.datetime.now():%d/%m/%Y %H:%M:%S}  {esito}&quot;
-<span class="ln">1006</span>     print(&quot;ESITO:&quot;, line)
-<span class="ln">1007</span>     try:
-<span class="ln">1008</span>         with open(DATA / &quot;esecuzioni.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
-<span class="ln">1009</span>             f.write(line + &quot;\n&quot;)
-<span class="ln">1010</span>     except OSError:
-<span class="ln">1011</span>         pass
-<span class="ln">1012</span> 
-<span class="ln">1013</span> 
-<span class="ln">1014</span> if __name__ == &quot;__main__&quot;:
-<span class="ln">1015</span>     try:
-<span class="ln">1016</span>         main()
-<span class="ln">1017</span>     except Exception as e:  # anche un errore lascia traccia nel log
-<span class="ln">1018</span>         log_run(f&quot;ERRORE - {type(e).__name__}: {str(e)[:200]}&quot;)
-<span class="ln">1019</span>         raise</pre>
+<span class="ln"> 903</span> 
+<span class="ln"> 904</span> def norm_bank(s: str) -&gt; str:
+<span class="ln"> 905</span>     import unicodedata
+<span class="ln"> 906</span>     s = unicodedata.normalize(&quot;NFD&quot;, s.lower())
+<span class="ln"> 907</span>     s = &quot;&quot;.join(ch for ch in s if not unicodedata.combining(ch))
+<span class="ln"> 908</span>     s = re.sub(r&quot;\(.*?\)|\b(banca|banco|bank|spa|s\.p\.a\.|gruppo|bancario|italia|con)\b&quot;, &quot; &quot;, s)
+<span class="ln"> 909</span>     return re.sub(r&quot;[^a-z0-9]+&quot;, &quot;&quot;, s)
+<span class="ln"> 910</span> 
+<span class="ln"> 911</span> 
+<span class="ln"> 912</span> def check_cc(rates: dict, local: dict, M: dict, gone: set, today: str, problems: list) -&gt; None:
+<span class="ln"> 913</span>     &quot;&quot;&quot;Elenco delle banche di ConfrontaConti: quelle mai viste finiscono in &quot;Da completare&quot; nella pagina.
+<span class="ln"> 914</span>     Prima prova il sito; ConfrontaConti però blocca spesso i programmi (pagina di controllo anti-robot, che non si
+<span class="ln"> 915</span>     aggira): allora usa una copia della pagina salvata dal browser (Ctrl+S) nella cartella del programma.&quot;&quot;&quot;
+<span class="ln"> 916</span>     page, how = None, &quot;&quot;
+<span class="ln"> 917</span>     try:
+<span class="ln"> 918</span>         t = fetch_raw(CC_URL, tries=1)
+<span class="ln"> 919</span>         if len(cc_links(t)) &gt;= 10:
+<span class="ln"> 920</span>             page, how = t, &quot;dal sito&quot;
+<span class="ln"> 921</span>     except Exception as e:
+<span class="ln"> 922</span>         print(f&quot;ConfrontaConti: il sito non risponde al programma ({str(e)[:80]})&quot;)
+<span class="ln"> 923</span>     if page is None:
+<span class="ln"> 924</span>         best = None
+<span class="ln"> 925</span>         for d in places():
+<span class="ln"> 926</span>             for f in list(d.glob(&quot;*.htm&quot;)) + list(d.glob(&quot;*.html&quot;)):
+<span class="ln"> 927</span>                 if f.name.lower() in (&quot;confronta_conti.html&quot;, &quot;index.html&quot;) or f.stat().st_size &gt; 8_000_000:
+<span class="ln"> 928</span>                     continue
+<span class="ln"> 929</span>                 try:
+<span class="ln"> 930</span>                     t = f.read_text(encoding=&quot;utf-8&quot;, errors=&quot;replace&quot;)
+<span class="ln"> 931</span>                 except OSError:
+<span class="ln"> 932</span>                     continue
+<span class="ln"> 933</span>                 if len(cc_links(t)) &gt;= 10 and (best is None or f.stat().st_mtime &gt; best[0]):
+<span class="ln"> 934</span>                     best = (f.stat().st_mtime, t, f.name)
+<span class="ln"> 935</span>         if best:
+<span class="ln"> 936</span>             page = best[1]
+<span class="ln"> 937</span>             how = f&quot;dalla copia salvata {best[2]} del {dt.date.fromtimestamp(best[0]):%d/%m/%Y}&quot;
+<span class="ln"> 938</span>             local[&quot;cc_copy_date&quot;] = dt.date.fromtimestamp(best[0]).isoformat()
+<span class="ln"> 939</span>     prev = rates.get(&quot;cc_check&quot;) or local.get(&quot;cc_check&quot;) or {}
+<span class="ln"> 940</span>     if page is None:
+<span class="ln"> 941</span>         rates[&quot;da_completare&quot;] = [x for x in local.get(&quot;da_completare&quot;, []) if x[&quot;id&quot;] not in gone]
+<span class="ln"> 942</span>         rates[&quot;cc_check&quot;] = {&quot;on&quot;: today, &quot;ok&quot;: False, &quot;last_ok&quot;: prev.get(&quot;last_ok&quot;), &quot;how&quot;: prev.get(&quot;how&quot;, &quot;&quot;)}
+<span class="ln"> 943</span>         local[&quot;cc_check&quot;] = rates[&quot;cc_check&quot;]
+<span class="ln"> 944</span>         problems.append(&quot;ConfrontaConti: elenco delle banche non letto (il sito blocca i programmi e nella cartella non c&#x27;è &quot;
+<span class="ln"> 945</span>                         &quot;una copia della pagina salvata dal browser)&quot;)
+<span class="ln"> 946</span>         return
+<span class="ln"> 947</span>     links = cc_links(page)
+<span class="ln"> 948</span>     uni = rates.setdefault(&quot;universe&quot;, {})
+<span class="ln"> 949</span>     known = uni.get(&quot;cc_slugs&quot;) or {}
+<span class="ln"> 950</span>     banks = [p[&quot;bank&quot;] for p in rates[&quot;products&quot;]] + [m.get(&quot;bank&quot;, &quot;&quot;) for m in M.values() if isinstance(m, dict)]
+<span class="ln"> 951</span>     banks += [x.get(&quot;bank&quot;, &quot;&quot;) for x in rates.get(&quot;excluded&quot;, []) if isinstance(x, dict)]
+<span class="ln"> 952</span>     banks += uni.get(&quot;excluded&quot;, []) + uni.get(&quot;confrontaconti&quot;, [])
+<span class="ln"> 953</span>     nb = {norm_bank(b) for b in banks if b and len(norm_bank(b)) &gt;= 3}
+<span class="ln"> 954</span>     seen = local.setdefault(&quot;cc_first_seen&quot;, {})
+<span class="ln"> 955</span>     new = []
+<span class="ln"> 956</span>     for slug, name in links.items():
+<span class="ln"> 957</span>         if slug in known or &quot;cc:&quot; + slug in gone:
+<span class="ln"> 958</span>             continue
+<span class="ln"> 959</span>         n = norm_bank(name or slug.replace(&quot;-&quot;, &quot; &quot;))
+<span class="ln"> 960</span>         if n and any(n == b or (len(n) &gt;= 4 and n in b) or (len(b) &gt;= 4 and b in n) for b in nb):
+<span class="ln"> 961</span>             continue  # già in tabella (anche se aggiunta a mano con un nome un po&#x27; diverso)
+<span class="ln"> 962</span>         new.append({&quot;id&quot;: &quot;cc:&quot; + slug, &quot;slug&quot;: slug, &quot;name&quot;: name or slug, &quot;first_seen&quot;: seen.setdefault(slug, today),
+<span class="ln"> 963</span>                     &quot;url&quot;: f&quot;https://www.confrontaconti.it/banche-conti/{slug}.aspx&quot;})
+<span class="ln"> 964</span>     left = [known[s] for s in known if s not in links]
+<span class="ln"> 965</span>     rates[&quot;da_completare&quot;] = new
+<span class="ln"> 966</span>     rates[&quot;cc_check&quot;] = {&quot;on&quot;: today, &quot;ok&quot;: True, &quot;last_ok&quot;: today, &quot;how&quot;: how, &quot;n&quot;: len(links), &quot;left&quot;: left}
+<span class="ln"> 967</span>     local[&quot;da_completare&quot;], local[&quot;cc_check&quot;] = new, rates[&quot;cc_check&quot;]
+<span class="ln"> 968</span>     if new:
+<span class="ln"> 969</span>         problems.append(&quot;ConfrontaConti: banche nuove da completare: &quot; + &quot;, &quot;.join(x[&quot;name&quot;] for x in new))
+<span class="ln"> 970</span>     if left:
+<span class="ln"> 971</span>         problems.append(&quot;ConfrontaConti: non sono più nell&#x27;elenco (restano seguite dal loro sito): &quot; + &quot;, &quot;.join(left))
+<span class="ln"> 972</span> 
+<span class="ln"> 973</span> </pre>
+<div class="apbox"><b>Lettura di fonti.js</b> <span class="small">(righe 974-1011)</span><br><b>Cosa fa:</b> Cerca fonti.js (cartella dell&#x27;exe o rete.txt) e prepara l&#x27;elenco unico delle fonti; se il file manca o è rovinato usa sources.json.<br><b>Dati in ingresso:</b> fonti.js, sources.json.<br><b>Risultato:</b> Fonti da usare e informazioni mostrate nella scheda Fonti.</div><pre class="code"><span class="ln"> 974</span> def load_overrides(sources: list) -&gt; tuple:
+<span class="ln"> 975</span>     &quot;&quot;&quot;Fonti modificate dalla scheda &quot;Fonti&quot; della pagina: file fonti.js accanto all&#x27;eseguibile oppure
+<span class="ln"> 976</span>     nella cartella di rete scritta nella prima riga di rete.txt. Se il file manca o non è valido si usa sources.json.&quot;&quot;&quot;
+<span class="ln"> 977</span>     places = [HERE]
+<span class="ln"> 978</span>     cfg = HERE / &quot;rete.txt&quot;
+<span class="ln"> 979</span>     if cfg.exists():
+<span class="ln"> 980</span>         for line in cfg.read_text(encoding=&quot;utf-8-sig&quot;).splitlines():
+<span class="ln"> 981</span>             if line.strip() and not line.strip().startswith(&quot;#&quot;):
+<span class="ln"> 982</span>                 places.insert(0, Path(line.strip().strip(&#x27;&quot;&#x27;)))
+<span class="ln"> 983</span>                 break
+<span class="ln"> 984</span>     for d in places:
+<span class="ln"> 985</span>         f = d / &quot;fonti.js&quot;
+<span class="ln"> 986</span>         try:
+<span class="ln"> 987</span>             t = f.read_text(encoding=&quot;utf-8-sig&quot;).strip()
+<span class="ln"> 988</span>         except OSError:
+<span class="ln"> 989</span>             continue
+<span class="ln"> 990</span>         try:
+<span class="ln"> 991</span>             if not t.startswith(&quot;{&quot;):
+<span class="ln"> 992</span>                 t = t[t.index(&quot;=&quot;) + 1:]
+<span class="ln"> 993</span>             obj = json.loads(t.rstrip().rstrip(&quot;;&quot;))
+<span class="ln"> 994</span>             lst = [x for x in obj.get(&quot;list&quot;, []) if isinstance(x, dict) and str(x.get(&quot;url&quot;, &quot;&quot;)).startswith(&quot;http&quot;) and x.get(&quot;products&quot;)]
+<span class="ln"> 995</span>             if not lst:
+<span class="ln"> 996</span>                 raise ValueError(&quot;elenco vuoto&quot;)
+<span class="ln"> 997</span>         except Exception as e:  # file rovinato: meglio le fonti originali che nessuna fonte
+<span class="ln"> 998</span>             print(f&quot;ATTENZIONE: {f} non è leggibile ({e}), uso sources.json&quot;)
+<span class="ln"> 999</span>             continue
+<span class="ln">1000</span>         for x in lst:
+<span class="ln">1001</span>             x.setdefault(&quot;type&quot;, &quot;foglio informativo&quot;)
+<span class="ln">1002</span>             x.setdefault(&quot;bank&quot;, &quot;&quot;)
+<span class="ln">1003</span>         lst = merge_sources(sources, obj, lst)
+<span class="ln">1004</span>         # pagine prima dei fogli informativi, come in sources.json
+<span class="ln">1005</span>         lst.sort(key=lambda x: 0 if x[&quot;type&quot;] == &quot;pagina&quot; else 1)
+<span class="ln">1006</span>         exp = obj.get(&quot;expect&quot;) if isinstance(obj.get(&quot;expect&quot;), dict) else {}
+<span class="ln">1007</span>         rem = [x for x in obj.get(&quot;removed&quot;, []) if isinstance(x, dict) and x.get(&quot;id&quot;)]
+<span class="ln">1008</span>         return lst, {&quot;file&quot;: str(f), &quot;by&quot;: obj.get(&quot;by&quot;), &quot;date&quot;: obj.get(&quot;date&quot;), &quot;n&quot;: len(lst), &quot;expect&quot;: exp, &quot;removed&quot;: rem}
+<span class="ln">1009</span>     return sources, None
+<span class="ln">1010</span> 
+<span class="ln">1011</span> </pre>
+<div class="apbox"><b>Registro delle esecuzioni e avvio</b> <span class="small">(righe 1012-1028)</span><br><b>Cosa fa:</b> Scrive una riga per ogni giro in data\esecuzioni.log e avvia il programma; un errore imprevisto viene comunque registrato.<br><b>Dati in ingresso:</b> Esito del giro.<br><b>Risultato:</b> data\esecuzioni.log.</div><pre class="code"><span class="ln">1012</span> def log_run(esito: str) -&gt; None:
+<span class="ln">1013</span>     &quot;&quot;&quot;Una riga per ogni esecuzione in data/esecuzioni.log (prova che l&#x27;estrazione gira davvero).&quot;&quot;&quot;
+<span class="ln">1014</span>     line = f&quot;{dt.datetime.now():%d/%m/%Y %H:%M:%S}  {esito}&quot;
+<span class="ln">1015</span>     print(&quot;ESITO:&quot;, line)
+<span class="ln">1016</span>     try:
+<span class="ln">1017</span>         with open(DATA / &quot;esecuzioni.log&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+<span class="ln">1018</span>             f.write(line + &quot;\n&quot;)
+<span class="ln">1019</span>     except OSError:
+<span class="ln">1020</span>         pass
+<span class="ln">1021</span> 
+<span class="ln">1022</span> 
+<span class="ln">1023</span> if __name__ == &quot;__main__&quot;:
+<span class="ln">1024</span>     try:
+<span class="ln">1025</span>         main()
+<span class="ln">1026</span>     except Exception as e:  # anche un errore lascia traccia nel log
+<span class="ln">1027</span>         log_run(f&quot;ERRORE - {type(e).__name__}: {str(e)[:200]}&quot;)
+<span class="ln">1028</span>         raise</pre>
 <h3 class="ap">A.2 anchors.py <span class="small">(236 righe)</span></h3><p>Il cuore della lettura senza IA: le &quot;ancore&quot;. Ricava con regole fisse dove stanno i tassi verificati in un documento e li ritrova nei giorni successivi; trova anche le durate nuove.</p>
 <div class="apbox"><b>Etichette delle durate</b> <span class="small">(righe 1-54)</span><br><b>Cosa fa:</b> Riconosce le percentuali nel testo e le etichette di ogni durata (&quot;12 mesi&quot;, &quot;1 anno&quot;, &quot;360 giorni&quot;, &quot;a vista&quot;…). Per una durata nuova costruisce l&#x27;etichetta da sola (es. 66 mesi) e ordina le colonne.<br><b>Dati in ingresso:</b> Nessuno.<br><b>Risultato:</b> Regole di riconoscimento.</div><pre class="code"><span class="ln">   1</span> &quot;&quot;&quot;Lettura dei tassi senza IA: &quot;ancore&quot; ricavate dai dati già verificati.
 <span class="ln">   2</span> 
@@ -2434,7 +2425,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 244</span> </pre>
 <div class="apbox"><b>Testo della scheda Info</b> <span class="small">(righe 245-363)</span><br><b>Cosa fa:</b> Il riassunto del funzionamento mostrato in Utilities &gt; Info (consultazione, aggiornamento, lettura dei tassi, estrazione.exe, file, limiti, note per l&#x27;IT). Le parti con class=&quot;apponly&quot; riguardano solo app e versione web e nella versione PC sono nascoste.<br><b>Dati in ingresso:</b> Nessuno.<br><b>Risultato:</b> Testo della scheda Info.</div><pre class="code"><span class="ln"> 245</span>   &lt;section class=&quot;view&quot; id=&quot;v-info&quot; hidden&gt;&lt;div class=&quot;panel info&quot;&gt;
 <span class="ln"> 246</span> &lt;h2&gt;Come funziona il confronto&lt;/h2&gt;
-<span class="ln"> 247</span> &lt;p&gt;Il programma raccoglie i tassi lordi annui dei conti deposito delle banche italiane e li mette a confronto con il Conto Rifugio di Mediocredito Trentino-Alto Adige. &lt;b&gt;Non usa nessuna intelligenza artificiale&lt;/b&gt;: scarica le pagine e i fogli informativi delle banche e ritrova i numeri con regole fisse. Il codice del programma e il controllo settimanale dei dati sono stati preparati anche con l&#x27;aiuto di uno strumento di IA (Claude), con verifica umana; il programma installato sul PC, invece, non la usa. Oggi segue &lt;b id=&quot;inp&quot;&gt;&lt;/b&gt; conti di &lt;b id=&quot;inb&quot;&gt;&lt;/b&gt; banche, letti da &lt;b id=&quot;ins&quot;&gt;&lt;/b&gt; fonti. Ultimo aggiornamento: &lt;b id=&quot;inl&quot;&gt;&lt;/b&gt;.&lt;/p&gt;
+<span class="ln"> 247</span> &lt;p&gt;Il programma raccoglie i tassi lordi annui dei conti deposito delle banche italiane e li mette a confronto con il Conto Rifugio di Mediocredito Trentino-Alto Adige. &lt;b&gt;Non usa nessuna intelligenza artificiale&lt;/b&gt;: scarica le pagine e i fogli informativi delle banche e ritrova i numeri con regole fisse. Il codice del programma è stato scritto anche con l&#x27;aiuto di uno strumento di IA (Claude), con verifica umana; il programma, invece, non la usa. Oggi segue &lt;b id=&quot;inp&quot;&gt;&lt;/b&gt; conti di &lt;b id=&quot;inb&quot;&gt;&lt;/b&gt; banche, letti da &lt;b id=&quot;ins&quot;&gt;&lt;/b&gt; fonti. Ultimo aggiornamento: &lt;b id=&quot;inl&quot;&gt;&lt;/b&gt;.&lt;/p&gt;
 <span class="ln"> 248</span> 
 <span class="ln"> 249</span> &lt;h3&gt;1. Consultazione&lt;/h3&gt;
 <span class="ln"> 250</span> &lt;ul&gt;

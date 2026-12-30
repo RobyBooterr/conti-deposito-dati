@@ -55,8 +55,8 @@ Come si usa
 3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
 4. Apri Confronta_conti.html nel browser.
 5. Il programma non usa nessuna IA: legge i siti delle banche ogni giorno con regole fisse.
-   Il suo codice e il controllo settimanale dei dati sono stati preparati anche con l'aiuto di
-   uno strumento di IA (Claude), con verifica umana.
+   Il suo codice è stato scritto anche con l'aiuto di uno strumento di IA (Claude), con
+   verifica umana.
 6. Schede "Da censire" (conti senza dati) e "Da verificare" (conti da confermare o correggere):
    il pulsante "Salva (con copia di backup)" salva tutta la scheda nel file censire.js o verifiche.js
    di questa cartella, e li vedono tutti ricaricando la pagina; ogni volta mette anche una copia con
