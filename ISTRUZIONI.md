@@ -79,7 +79,6 @@ Una durata che non ha colonna va aggiunta come colonna nuova (rates.json `column
    Per una promozione, la data di fine va scritta nella nota `offer` ("fino al GG/MM/AAAA", "entro il …") o nel
    campo `promo_fino`: passata la data lo script cerca una proroga sulla pagina della banca e, se la trova, aggiorna da solo la nota
    (campo `prorogata`); altrimenti toglie la promozione dalla tabella (`promo_scaduta`) senza mandare il conto da verificare.
-   Nel controllo del lunedì controlla le note che lo script ha prorogato o fatto scadere.
 3. Controlla l'elenco di Confronta Conti, alla ricerca di banche nuove o uscite.
 4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute. Regola (18/12/2026): se trovi una
    promozione, anche solo sulla pagina prodotto della banca, usala in tabella mettendo il tasso in `promo`
