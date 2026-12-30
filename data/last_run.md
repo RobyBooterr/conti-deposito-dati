@@ -2,7 +2,7 @@
 
 ## Variazioni (0)
 
-## Da verificare (20)
+## Da verificare (19)
 - illimity: simulatore non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep), uso il foglio informativo
 - illimity: nessun tasso letto dal simulatore, uso il foglio informativo
 - Imprebanca: simulatore non raggiungibile (HTTPSConnectionPool(host='www.ibonline.it', port=443): Max retries exceeded with), uso il foglio informativo
@@ -22,7 +22,8 @@
 - Banca Sistema: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bancasistema.it/uploads/FI_Cont)
 - Santander Consumer Bank: fonte non raggiungibile (404 Client Error: Not Found for url: https://www.santanderconsumer.it/sites/defa)
 - Imprebanca: fonte non raggiungibile (HTTPSConnectionPool(host='www.ibonline.it', port=443): Max retries exceeded with)
-- BPER Banca: fonte non raggiungibile (HTTPConnectionPool(host='www.bper.it', port=80): Max retries exceeded with url: )
+- Tinaba (Banca Profilo) – Premium: nella fonte non si trova nessun tasso del conto
+- Tinaba (Banca Profilo) – Start: nella fonte non si trova nessun tasso del conto
 
 ## Fogli informativi con la data nel nome (edizioni nuove)
 - illimity: foglio-informativo-conto-deposito-illimity_08_10_2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link

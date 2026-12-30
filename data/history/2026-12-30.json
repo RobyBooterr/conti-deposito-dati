@@ -1028,7 +1028,14 @@
    "celle_vecchie": {
     "promo:12m": ""
    },
-   "stale_base": null
+   "da_controllare": {
+    "posizione:2026-12-30": {
+     "dal": "2026-12-30",
+     "msg": "il 30/12/2026 il documento è cambiato e non si ritrova dove stava il tasso 12 mesi, 24 mesi, 3 mesi, 6 mesi, 18 mesi, 6 mesi in promozione: controlla che il valore in tabella sia ancora quello giusto, poi conferma"
+    }
+   },
+   "stale": "Il 30/12/2026 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?). Da controllare: il 30/12/2026 il documento è cambiato e non si ritrova dove stava il tasso 12 mesi, 24 mesi, 3 mesi, 6 mesi, 18 mesi, 6 mesi in promozione: controlla che il valore in tabella sia ancora quello giusto, poi conferma",
+   "stale_base": "Il 30/12/2026 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
   },
   {
    "id": "tinaba-start",
@@ -1063,7 +1070,14 @@
     "promo:6m": "2026-12-30",
     "promo:12m": "2026-12-30"
    },
-   "stale_base": null
+   "da_controllare": {
+    "posizione:2026-12-30": {
+     "dal": "2026-12-30",
+     "msg": "il 30/12/2026 il documento è cambiato e non si ritrova dove stava il tasso 12 mesi, 18 mesi, 3 mesi, 6 mesi, 24 mesi, 12 mesi in promozione, 6 mesi in promozione: controlla che il valore in tabella sia ancora quello giusto, poi conferma"
+    }
+   },
+   "stale": "Il 30/12/2026 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?). Da controllare: il 30/12/2026 il documento è cambiato e non si ritrova dove stava il tasso 12 mesi, 18 mesi, 3 mesi, 6 mesi, 24 mesi, 12 mesi in promozione, 6 mesi in promozione: controlla che il valore in tabella sia ancora quello giusto, poi conferma",
+   "stale_base": "Il 30/12/2026 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
   },
   {
    "id": "poste",
@@ -2165,10 +2179,10 @@
  },
  "auto_checked_on": "2026-12-30",
  "last_run": {
-  "at": "2026-12-30T11:19",
+  "at": "2026-12-30T11:32",
   "where": "GitHub",
   "changes": 0,
-  "problems": 20
+  "problems": 19
  },
  "excluded": [
   {

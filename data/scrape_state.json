@@ -2449,99 +2449,8 @@
   "checked": "2026-12-29"
  },
  "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf": {
-  "sha": "ee13743897b49e3d49a019dc7043c20e5eeebbbb5dbc98c07eda7d44b6250805",
-  "anchors": {
-   "tinaba-start": {
-    "rates": {
-     "12m": {
-      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
-      "k": 0,
-      "j": 0,
-      "s": 3
-     },
-     "18m": {
-      "ctx": "§",
-      "k": 0,
-      "j": 0,
-      "s": 2
-     },
-     "3m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 0,
-      "j": 0,
-      "s": 2
-     },
-     "6m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 1,
-      "j": 0,
-      "s": 2
-     },
-     "24m": {
-      "ctx": "§",
-      "k": 2,
-      "j": 0,
-      "s": 2
-     }
-    },
-    "promo": {
-     "12m": {
-      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
-      "k": 0,
-      "j": 2,
-      "s": 3
-     },
-     "6m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 0,
-      "j": 1,
-      "s": 2
-     }
-    }
-   },
-   "tinaba-prem": {
-    "rates": {
-     "12m": {
-      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
-      "k": 0,
-      "j": 2,
-      "s": 3
-     },
-     "24m": {
-      "ctx": "§",
-      "k": 1,
-      "j": 0,
-      "s": 2
-     },
-     "3m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 0,
-      "j": 0,
-      "s": 2
-     },
-     "6m": {
-      "ctx": "Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) § §",
-      "k": 1,
-      "j": 1,
-      "s": 2
-     },
-     "18m": {
-      "ctx": "§",
-      "k": 3,
-      "j": 0,
-      "s": 1
-     }
-    },
-    "promo": {
-     "6m": {
-      "ctx": "Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo § (3) + § con accredito stipendio § (3) + § con accredito stipendio",
-      "k": 0,
-      "j": 2,
-      "s": 2
-     }
-    }
-   }
-  },
+  "sha": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+  "anchors": {},
   "checked": "2026-12-30"
  },
  "https://www.bancaprivataleasing.it/wp-content/uploads/2026/12/ContoDepositoOnline_BancaPiu.pdf": {
@@ -3151,15 +3060,11 @@
   "checked": "2026-12-30"
  },
  "sim:https://www.contorifugio.it/": {
-  "sha": "244b0141428fd6a535bce11d2c9efd91cc834e5fcb8f980ae0c236175a54baa7",
+  "sha": "cd245f4c913441947a6a68d762b2913dac9462909ec3365ee90e53a8e1c5318c",
   "anchors": {
    "rifugio": {
     "rates": {
-     "24m": {
-      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
-      "s": 1
-     },
-     "12m": {
+     "18m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
@@ -3167,7 +3072,15 @@
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
-     "18m": {
+     "24m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "36m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "6m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
@@ -3183,7 +3096,11 @@
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
-     "50m": {
+     "12m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "72m": {
       "t": "=\"{D}\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
@@ -3205,15 +3122,11 @@
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
-     "12m": {
-      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
-      "s": 1
-     },
      "18m": {
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
-     "36m": {
+     "12m": {
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
@@ -3260,11 +3173,11 @@
    },
    "ibl-ced": {
     "rates": {
-     "6m": {
+     "36m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
-     "36m": {
+     "6m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
@@ -3301,11 +3214,7 @@
   "anchors": {
    "tyche": {
     "rates": {
-     "24m": {
-      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
-      "s": 1
-     },
-     "12m": {
+     "18m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
@@ -3313,7 +3222,15 @@
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
-     "18m": {
+     "24m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
+     "36m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
+     "6m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
@@ -3326,6 +3243,10 @@
       "s": 1
      },
      "48m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
+     "12m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      }
@@ -3342,11 +3263,11 @@
       "t": "\\s*data\\-nsvi=\"{V}\"\\s*>\\s*{D}",
       "s": 1
      },
-     "12m": {
+     "18m": {
       "t": "\\s*data\\-nsvi=\"{V}\"\\s*>\\s*{D}",
       "s": 1
      },
-     "18m": {
+     "12m": {
       "t": "\\s*data\\-nsvi=\"{V}\"\\s*>\\s*{D}",
       "s": 1
      }
