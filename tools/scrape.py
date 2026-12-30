@@ -270,7 +270,7 @@ def main() -> None:
                 urls = [p.get("source"), p.get("fi_source")] + [u for u in state if u not in (p.get("source"), p.get("fi_source"))]
                 for u in urls:
                     a = ((state.get(u) or {}).get("anchors") or {}).get(p["id"]) if u and u != s["url"] and isinstance(state.get(u), dict) else None
-                    if not a:
+                    if not a or not is_anchor(a):  # solo ancore di testo (non i modelli dei simulatori o del codice)
                         continue
                     hit, _ = apply(text, {p["id"]: a})
                     for f, cs in (hit.get(p["id"]) or {}).items():
@@ -773,6 +773,12 @@ def load_manual() -> dict:
     return M
 
 
+def is_anchor(a) -> bool:
+    """Ancore di testo di anchors.py ({campo: {colonna: {"ctx", "k", "j"}}}), non modelli di simgen/simulatori."""
+    return isinstance(a, dict) and all(isinstance(cs, dict) and all(isinstance(x, dict) and "ctx" in x and "k" in x
+                                       for x in cs.values()) for cs in a.values()) and any(a.values())
+
+
 def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: list, diag: list, today: str) -> dict:
     """Cerca un'edizione più recente (non futura) del foglio informativo s nelle pagine della stessa banca lette oggi
     (e nelle pagine "indice" della fonte). La prende solo se rilegge i tassi dello stesso conto.
@@ -819,7 +825,7 @@ def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: li
     old = ((state.get(s["url"]) or {}).get("anchors") or {})
     nuove = calibrate(text, prods)[0]  # con i tassi noti, o con le ancore del foglio di prima (tasso cambiato)
     ok = any(nuove.get(p["id"]) for p in prods) or any(apply(text, {p["id"]: old[p["id"]]})[0].get(p["id"])
-                                                         for p in prods if p["id"] in old)
+                                                         for p in prods if p["id"] in old and is_anchor(old[p["id"]]))
     if not ok:
         diag.append(f"{s['bank']}: edizione nuova {edizioni.nome_file(cand)} trovata ma non rilegge i tassi del conto: tenuta quella di prima")
         return s, (cand, f"la banca ha pubblicato un foglio informativo più recente ({cand}) in cui il programma non "
