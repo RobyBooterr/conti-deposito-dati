@@ -1,0 +1,436 @@
+URL https://tinaba.bancaprofilo.it/wp-content/uploads/2026/12/FI-e-DDS-Deposito-Vincolato_Promo-Stipendio_dicembre.pdf
+HTTP 200 pdf 447603B
+
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 1 
+ 
+ 
+ 
+ 
+FOGLIO INFORMATIVO 
+e 
+DOCUMENTO DI SINTESI 
+ 
+Redatto ai sensi della normativa in materia di trasparenza delle operazioni e dei servizi bancari e finanziari 
+(Titolo VI del D.Lgs. 385/1993, Testo Unico Bancario, e relative disposizioni di attuazione) 
+ 
+ 
+“Deposito Vincolato” 
+È un rapporto bancario riservato ai clienti, già titolari di un Wallet, che decidono di vincolare su un conto deposito per periodi 
+prefissati a tassi stabiliti, le somme trasferite dal Wallet. 
+ 
+Sezione 1 - Informazioni sulla Banca 
+ 
+ 
+Denominazione e forma giuridica 
+BANCA PROFILO S.p.A. 
+soggetta all’attività di direzione e coordinamento della 
+Capogruppo Arepo BP S.p.A. 
+Gruppo Bancario di appartenenza Gruppo bancario Banca Profilo 
+Codice ABI n. 3025.4 
+Numero di iscrizione all’albo delle Banche tenuto dalla 
+Banca d’Italia 
+Banca Profilo è soggetta alla vigilanza della Banca d’Italia ed 
+è iscritta al n. 5271 dell’Albo delle Banche 
+Numero di iscrizione al Registro delle Imprese n. 09108700155 
+Sede Legale e Operativa  Via Cerva 28 - 20122 Milano 
+Sito internet www.tinaba.bancaprofilo.it 
+Indirizzo di posta elettronica  tinaba@bancaprofilo.it  
+Indirizzo di posta elettronica certificata (PEC) canalidigitali_bprofilo@legalmail.it 
+Customer Service e Backup Canale Digitale (numero verde)  800694950 
+Customer Service e Backup Canale Digitale (email) tinaba@bancaprofilo.it  
+ 
+ 
+ 
+Sezione 2 - Che cos’è il Deposito vincolato  
+ 
+Caratteristiche 
+È un rapporto bancario riservato al Cliente che decide di vincolare per periodi prefissati a tassi stabiliti, le somme, 
+specificatamente costituite in una o più linee vincolate (con giroconto automatico) dal Wallet del Cliente. Sulle somme 
+costituite maturano interessi secondo quanto espressamente pattuito tra la Banca ed il Cliente al momento 
+dell’attivazione del vincolo. 
+ 
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 2 
+ 
+Alla scadenza del vincolo le somme vincolate, più gli interessi maturati sulle stesse, vengono automaticamente accreditati, 
+con pari valuta, sul Wallet del Cliente. 
+ 
+Il Cliente può scegliere il Deposito Vincolato ordinario (senza possibilità di svincolo) o il Deposito vincolato con facoltà di 
+svincolo. Le relative condizioni economiche sono indicate nella Sezione 3.  
+ 
+Ove scelto il Deposito Vincolato con facoltà di svincolo il Cliente può estinguere le somme vincolate – parzialmente o 
+totalmente – prima della scadenza contrattuale del vincolo a fronte di un azzeramento dei tassi come indicato nelle 
+condizioni economiche, con accredito delle somme svincolate sul Wallet. 
+ 
+Il Cliente per usufruire del Deposito Vincolato deve aver sottoscritto con la Banca il contratto di Wallet. 
+ 
+Principali rischi 
+Tra i principali rischi, vanno tenuti presenti:  
+- variabilità dei tassi di interesse (trattandosi di somme che vengono costituite in vincolo a tasso fisso);  
+- riduzione o azzeramento del rendimento maturato, per effetto dell’estinzione anticipata della partita vincolata 
+(al fine di garantire l’integrità del capitale investito, il mancato calcolo dei tassi viene applicato fino a concorrenza 
+del rateo di interessi maturato); 
+- rischio di controparte. A fronte di questo rischio è prevista la copertura, nei limiti di importo di € 100.000,00 per 
+ciascun depositante, delle disponibilità risultanti dal deposito, per effetto dell'adesione della banca al Sistema di 
+Garanzia dei Depositi del Fondo Interbancario di Tutela dei Depositi.  
+ 
+Oltre tale importo esiste il rischio connesso all’applicazione del “bail-in” - introdotto dalla Direttiva 2014/59/UE e recepito 
+in Italia con i decreti legislativi 180 e 181 del 16/11/2015 - volto a prevenire e gestire le eventuali situazioni di crisi delle 
+Banche. La logica del “bail-in” stabilisce in particolare la gerarchia dei soggetti che saranno coinvolti nel salvataggio di una 
+Banca. Secondo tali regole, solo dopo aver esaurito tutte le risorse della categoria più rischiosa, si passa a quella successiva 
+secondo questa gerarchia: 
+1. Azionisti; 
+2. detentori di altri titoli di capitale; 
+3. altri creditori subordinati (tra i quali i detentori di obbligazioni subordinate); 
+4. creditori senza garanzie reali (es. pegno, ipoteca) né personali (es. fideiussione) tra i quali: 
+- detentori di obbligazioni non subordinate e non garantite; 
+- detentori di certificate; 
+- clienti che hanno derivati con la Banca, per l'eventuale saldo creditore a loro favore dopo lo scioglimento 
+automatico del derivato; 
+- titolari di conti correnti e altri depositi per l'importo oltre i 100.000 Euro per depositante, diversi dai soggetti 
+indicati al punto successivo; 
+5. persone fisiche, microimprese, piccole e medie imprese titolari di conti correnti ed altri depositi per l’importo oltre i 
+100.000 euro per depositante. 
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 3 
+ 
+ 
+Sezione 3 - Principali Condizioni Economiche 
+ 
+Le voci di spesa riportate nei prospetti che seguono rappresentano i costi complessivi sostenuti titolare di un Deposito 
+Vincolato per detto rapporto e in caso di svincolo anticipato delle somme vincolate. 
+Il Prospetto non include le voci di costo del Wallet, che sono oggetto di autonoma informativa in relazione alla tipologia 
+dei rapporti già in essere. Per il dettaglio di queste condizioni economiche, che non sono indicate nel presente Foglio 
+Informativo, si rimanda al Foglio Informativo del Wallet.  
+Coerentemente con quanto previsto dalla vigente normativa in materia di trasparenza, le condizioni sono indicate nella 
+misura massima se a favore della Banca e minima se a favore del Cliente. 
+ 
+1 Spese 
+ 
+Tenuta del deposito   
+Spese per l’apertura del conto deposito Euro 0,00 
+Spese per svincolo anticipato Euro 0,00 
+Spese per comunicazioni di legge in formato on-line Euro 0,00 
+Spese per la chiusura del conto deposito Euro 0,00 
+ 
+ 
+2 Interessi sulle somme depositate 
+ 
+Importo minimo vincolabile singolo deposito: Euro 1.000 
+ 
+Il conto deposito con facoltà di svicolo prevede che il Cliente possa effettuare svincoli anticipati delle somme vincolate 
+rispetto alla scadenza del vincolo stesso, alle condizioni di estinzione anticipata previste nella successiva sezione 3 - 
+Svincoli Anticipati. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 4 
+ 
+2.1 Tassi Promozionali 
+ 
+Promozione tasso fisso 
+Importo minimo vincolabile singolo deposito: Euro 1.000. 
+Importo massimo vincolabile complessivo utente Tinaba Start (*): Euro 10.000.000. 
+Importo massimo vincolabile complessivo utente Tinaba Premium (**): Euro 5.000.000. 
+Imposta di bollo: a carico del cliente. 
+ 
+ 
+I seguenti tassi creditori sono validi sulle somme vincolate entro il 12 gennaio 2027. 
+ 
+ 
+ 
+Tasso applicabile 
+(Tinaba Start*) 
+Tasso applicabile 
+(Tinaba Premium**) 
+Vincolo a 3 mesi con tasso fisso, con facoltà di svincolo   
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 3,00% 3,00% 
+Vincolo a 6 mesi con tasso fisso, con facoltà di svincolo   
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 2,50% 3,00% 
+Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo   
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 3,00% 3,50% 
+   
+Vincolo a 18 mesi con tasso fisso, con facoltà di svincolo 
+ 
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 
+2,00% 
+ 
+2,55% 
+   
+Vincolo a 24 mesi con tasso fisso, con facoltà di svincolo 
+ 
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 
+2,00% 
+ 
+2,55% 
+ 
+(2) al lordo della ritenuta fiscale pro-tempore vigente. 
+(*) Le tariffe riportate nel presente prospetto alla colonna “Start” si riferiscono alle commissioni standard previste per i clienti che attiveranno il proprio 
+wallet tramite Canale Digitale. 
+(**) I Clienti “Tinaba Premium” godranno dell’applicazione dei tassi agevolati riportati nel presente prospetto alla colonna “Tinaba Premium”, a fronte 
+della sottoscrizione di specifica convenzione e attivazione della c.d. “membership Tinaba Premium” e mantenimento della stessa sino alla scadenza del 
+vincolo sottoscritto. 
+ 
+ 
+Promozione tasso fisso + accredito stipendio 
+Importo minimo vincolabile singolo deposito: Euro 1.000. 
+Importo massimo vincolabile complessivo utente Tinaba Start (*): Euro 10.000.000. 
+Importo massimo vincolabile complessivo utente Tinaba Premium (**): Euro 5.000.000. 
+Imposta di bollo: a carico del cliente. 
+ 
+ 
+I seguenti tassi creditori sono validi sulle somme vincolate entro il 12 gennaio 2027 o fino al raggiungimento del plafond 
+previsto per l’iniziativa. 
+ 
+La Promozione tasso fisso + accredito stipendio prevede, al verificarsi delle condizioni sottoelencate, l’applicazione del 
+seguente tasso creditore annuo nominale sostitutivo del tasso creditore annuo previsto dalla Promozione tasso fisso. 
+ 
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 5 
+ 
+ 
+ 
+ 
+Tasso applicabile 
+(Tinaba Start) 
+Tasso applicabile 
+(Tinaba Premium) 
+Vincolo a 6 mesi con tasso fisso, con facoltà di svincolo   
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2) 2,50% (3) + 0,50% con accredito stipendio 3,00% (3) + 0,50% con accredito stipendio 
+Vincolo a 12 mesi con tasso fisso, con facoltà di svincolo 3,00% (3) + 0,50% con accredito stipendio 3,50% (3) + 0,50% con accredito stipendio 
+Tasso creditore annuo nominale (applicato alla singola capitalizzazione) (2)   
+ 
+(2) al lordo della ritenuta fiscale pro-tempore vigente. 
+(3)  Qualora non risultino soddisfatti i requisiti previsti per il riconoscimento della maggiorazione legata all'accredito dello stipendio, al Conto Deposito 
+si applicherà il tasso previsto dalla Promozione tasso fisso per la corrispondente durata e tipologia di Cliente, a condizione che risultino soddisfatti i 
+relativi requisiti. 
+. 
+La Promozione tasso fisso + accredito stipendio è rivolta ai Clienti Tinaba Start e Tinaba Premium che costituiscono un 
+Conto Deposito di Banca Profilo, con vincolo a 6 o 12 mesi, nel periodo compreso tra il 9 dicembre 2026 e il 12 gennaio 
+2027, nel rispetto delle condizioni previste per l'iniziativa. 
+Nel caso in cui un Cliente costituisca più Conti Deposito nel periodo indicato, la Promozione tasso fisso + accredito 
+stipendio si applica ai Conti Deposito aventi i requisiti previsti, fino al raggiungimento dell'eventuale plafond stabilito per 
+l'iniziativa. 
+ 
+La Promozione tasso fisso + accredito stipendio prevede, per i Clienti Tinaba Start e Tinaba Premium, l'applicazione di una 
+maggiorazione di 0,50 punti percentuali rispetto al tasso creditore annuo nominale previsto dalla Promozione tasso fisso, 
+per i vincoli a 6 e 12 mesi. 
+La maggiorazione è riconosciuta al verificarsi delle condizioni di seguito indicate, fermo restando il rispetto dei requisiti 
+previsti per la Promozione tasso fisso. 
+ 
+I. se è già titolare di un Conto di Banca Profilo, riceva su tale rapporto almeno un accredito mensile di stipendio 
+(***) entro e non oltre il 12 marzo 2027;  
+II. se non è titolare di un Conto di Banca Profilo, apra e attivi un Conto di Banca Profilo e riceva su tale rapporto 
+almeno un accredito mensile di stipendio (***) entro e non oltre il 12 marzo 2027; 
+III. se ha aperto un Conto Deposito di Banca Profilo per un Periodo 6 o 12  Mesi, che continui a ricevere per la 
+rimanente parte del Periodo, decorrente dalla data di costituzione del Primo Conto Deposito, un accredito 
+mensile di stipendio (***) sul Conto di Banca Profilo di propria titolarità per un totale di almeno 4 accrediti 
+stipendio, anche non consecutivi, nel Periodo; 
+IV. non estingua o svincoli in maniera totale il Conto Deposito di Banca Profilo prima della naturale scadenza. 
+ 
+Nel caso in cui non risultino soddisfatte una o più delle condizioni previste per il riconoscimento della maggiorazione 
+legata all'accredito dello stipendio, la Banca applicherà il tasso previsto dalla Promozione tasso fisso per la corrispondente 
+durata del vincolo e tipologia di Cliente, qualora le relative condizioni risultino soddisfatte. 
+ 
+(***) Per la verifica dell’accredito dello stipendio si prendono in considerazione: 
+- ricezione di un bonifico con causale ABI27.  
+- ricezione di uno stipendio da sistema Tinaba. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 6 
+ 
+3 Svincoli anticipati 
+ 
+Ove scelta tale tipologia di prodotto, in caso di svincolo parziale o totale delle somme vincolate prima della scadenza del 
+vincolo stesso, si applicano le seguenti condizioni: 
+- in caso di svincolo anticipato parziale, gli interessi eventualmente pattuiti con la Banca alla costituzione del vincolo 
+vengono ricalcolati sulle somme che residuano a seguito dello svincolo sin dall'inizio del periodo di vincolo ovvero 
+dalla precedente capitalizzazione. Restano invariati la scadenza del periodo di vincolo e il tasso di remunerazione 
+concordato all’inizio del periodo di vincolo.  
+L’importo minimo per lo svincolo anticipato è pari a Euro 50,00; 
+- in caso di svincolo anticipato totale, la Banca non riconoscerà alcun interesse. 
+ 
+ 
+ 
+Sezione 4 - Recesso e Reclami 
+ 
+Durata del Contratto e recesso. Tempi massimi di chiusura del rapporto 
+ 
+Il Contratto è a tempo determinato con una durata pari all’arco temporale concordato tra la parti e indicato nel Foglio 
+Informativo.  
+ 
+Il Cliente ha la facoltà di recedere unilateralmente dal Contratto con un preavviso scritto di almeno 10 giorni fermo 
+restando che sarà applicata una penale pari all’azzeramento del tasso di interesse sul Deposito Vincolato con svincolo 
+scelto dal Cliente, in base ai tassi previsti nel Foglio Informativo.  
+ 
+La Banca ha facoltà di recedere unilateralmente dal Contratto senza preavviso qualora vi sia una giusta causa o giustificato 
+motivo. L’esercizio del diritto di recesso della Banca dovrà avvenire con l’invio di una lettera raccomandata con avviso di 
+ricevimento oppure inviando una mail di posta elettronica certificata (PEC) alla casella di posta elettronica certificata del 
+Cliente. In caso di recesso della Banca, il Cliente non avrà diritto di ricevere gli interessi ma gli verrà restituita solamente 
+la somma di denaro presente sul deposito al netto delle imposte di bollo e delle ritenute fiscali come previste dalla 
+normativa vigente.  
+ 
+Il recesso comporta la chiusura del Deposito Vincolato dal momento in cui l’altra parte riceve la comunicazione, o decorsi 
+i giorni di preavviso – se richiesti – una volta ricevuta la comunicazione. A partire da tale momento il recesso diviene 
+efficace. In caso di recesso dal Contratto, la Banca e il Cliente hanno diritto di esigere il pagamento di tutto quanto sia 
+reciprocamente dovuto.  
+ 
+In caso di chiusura del deposito, la Banca provvede entro massimo 10 giorni lavorativi dalla data di efficacia del recesso 
+all’accredito della somma di denaro depositata e degli eventuali interessi, al netto delle imposte e delle ritenute fiscali 
+previste dalla normativa vigente, sul Wallet.  
+ 
+Reclami 
+Per eventuali contestazioni in ordine ai rapporti intrattenuti con la Banca, il Cliente può presentare un reclamo all’organo 
+della Banca indicato tempo per tempo nel Sito e nel Canale Digitale all’indirizzo PEC canalidigitali_bprofilo@legalmail.it o 
+per lettera raccomandata con ricevuta di ritorno, presso l’indirizzo della sede legale della Banca risultante dal Registro 
+delle Imprese. Banca Profilo deve rispondere entro 60 (sessanta) giorni dal ricevimento del reclamo. Se accolto, Banca 
+Profilo comunica al Cliente il tempo necessario per risolvere il problema. 
+In caso di reclami aventi ad oggetto Servizi di Pagamento (come contrattualmente definiti), la Banca si pronuncia entro 
+15 (quindici) Giornate Operative (come contrattualmente definite) dalla ricezione del medesimo; in situazioni eccezionali, 
+se la Banca non può rispondere entro 15 (quindici) Giornate Operative per motivi indipendenti dalla sua volontà, è tenuta 
+a inviare una risposta interlocutoria, indicando chiaramente le ragioni del ritardo nella risposta al reclamo e specificando 
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 7 
+ 
+il termine entro il quale il Cliente otterrà una risposta definitiva. In ogni caso il termine per la ricezione della risposta 
+definitiva non supera le 35 (trentacinque) Giornate Operative. Se accolto, la Banca comunica al Cliente il tempo necessario 
+per risolvere il problema. 
+Se il Cliente non è soddisfatto o non ha ricevuto risposta dalla Banca entro i predetti termini, prima di ricorrere al giudice, 
+deve esperire uno dei procedimenti di risoluzione alternativa delle controversie, così come previsto dal D.Lgs. 4 marzo 
+2010, n. 28, come successivamente modificato ed attualmente in vigore. Si evidenzia che il preventivo esperimento del 
+procedimento di mediazione previsto dalla norma precedentemente richiamata costituisce condizione di procedibilità 
+della domanda giudiziale. 
+Il Cliente può rivolgersi all’Arbitro Bancario Finanziario (ABF) qualora ricorrano le seguenti condizioni: 
+- l’importo richiesto non è superiore a 200.000 euro (se il Cliente chiede una somma di denaro); 
+- senza limiti di importo, se il Cliente chiede soltanto l'accertamento di diritti, obblighi e facoltà (ad esempio, quando 
+si lamenta la mancata consegna della documentazione di trasparenza); 
+- non siano trascorsi più di 12 (dodici) mesi dalla presentazione del reclamo alla Banca, ferma restando la possibilità 
+per il Cliente di presentare un nuovo reclamo alla Banca, successivamente alla scadenza di detto termine di 12 
+(dodici) mesi, al fine di poter adire l’ABF; 
+- la controversia: 
+a) non sia stata sottoposta all’autorità giudiziaria, fatta eccezione per i ricorsi proposti all’ABF entro il termine 
+fissato dal giudice ai sensi dell’art. 5, comma 1 del D.Lgs. 28/2010; 
+b) non sia stata rimessa a decisione arbitrale; 
+c) non sia oggetto di altre procedure di conciliazione o di mediazione ai sensi di norme di legge promosse dal 
+ricorrente o al quale questi abbia aderito, salvo il caso del fallimento di una procedura conciliativa già 
+intrapresa. In questo caso il ricorso può essere proposto anche qualora sia decorso il termine di 12 (dodici) 
+mesi dalla presentazione del reclamo alla Banca; 
+d) non sia oggetto di un procedimento di esecuzione forzata o di ingiunzione pendente. 
+Il Cliente può rivolgersi all’ABF solo dopo aver tentato di risolvere il problema direttamente con la Banca, ad eccezione dei 
+casi previsti per disposizioni di legge o regolamentari. 
+In caso di mancata osservanza da parte della Banca delle norme sui servizi di pagamento, il Cliente può presentare un 
+esposto alla Banca d’Italia. La proposizione dell’esposto non pregiudica il diritto del Cliente di adire la competente autorità 
+giudiziaria o un organismo di mediazione finalizzata alla risoluzione delle controversie. 
+ 
+Legenda 
+App Tinaba si intende l’applicazione informatica rilasciata da Tinaba S.p.A., cui è agganciato il Wallet.   
+Banca  si intende Banca Profilo S.p.A, soggetta alla vigilanza di Banca d’Italia ed iscritta al n. 5271 dell’Albo 
+delle Banche, soggetta all’attività di direzione e coordinamento di Arepo BP S.p.A. La Banca è 
+l’intermediario emittente il Wallet. 
+Canale Digitale  si intendono le Tecniche di comunicazione a distanza attraverso le quali il Cliente entra in contatto 
+con la Banca, sottoscrive il Contratto e accede ai relativi servizi. Il Canale Digitale, soluzione 
+tecnologica impiegata dalla Banca per la prestazione dei servizi, è suddiviso in due modalità distinte: 
+(i) canale mobile banking per cui il Cliente scarica l’App Tinaba sul proprio smartphone (ii) canale 
+internet per cui il Cliente mediante tablet o pc accede al sito internet della Banca e/o i Tinaba.  
+Canale Telefonico  si intende il servizio telefonico di back up del Canale Digitale in caso di sospensione, interruzione e/o 
+malfunzionamento del Canale Digitale mediante il quale il Cliente ottiene chiarimenti ed 
+informazioni e dispone gli ordini di Bonifico 
+Cliente  si intende persona fisica, residente in Italia, non US person, di età non inferiore a 12 anni che: a) 
+agiscono per scopi estranei all’attività imprenditoriale, commerciale, artigianale o professionale 
+eventualmente svolta e b) abbia attivato il Wallet 
+Contratto  si intende il contratto avente ad oggetto il Deposito Vincolato.  
+Deposito Vincolato  si intende il deposito vincolato oggetto del presente Contratto.  
+ 
+ 
+ 
+ 
+ 
+Foglio Informativo n. 1 Data di aggiornamento: dicembre 2026 
+DEPOSITO VINCOLATO  pagina 8 
+ 
+Legenda 
+Tinaba  si intende Tinaba S.p.A., società tecnologica che ha sviluppato la App Tinaba. La Banca e Tinaba 
+sono fra loro Parti correlate in quanto sono entrambe indirettamente controllate dal Fondo di 
+Private Equity Sator Private Equity Fund “A” L.P. 
+Wallet si intende un portafoglio contenente un valore monetario, espresso in moneta elettronica 
+nominativa, dotato di Identificativo Unico. il cui funzionamento è legato alla App Tinaba e/o al 
+Canale Digitale secondo le funzionalità consentite tempo per tempo dalle condizioni generali della 
+App Tinaba. Il Wallet configura un conto di pagamento (c.d. Stored Value Account – SVA) e permette 
+ai Clienti di effettuare operazioni di pagamento, nei limiti ed alle condizioni previste nel Contratto 
+nonché di usufruire delle funzionalità social associate alla App Tinaba, di cui alle relative condizioni 
+di utilizzo. 
+== Condizione non prevista o operatività non consentita. 
+ 

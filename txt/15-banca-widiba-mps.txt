@@ -1,0 +1,543 @@
+URL https://www.widiba.it/banca/pb_nw/pdfDocumentTemplate.action?print=true&struts.token.name=null&sezId=trasparenza&pageId=trasparenza&template=SALVADANAIO_FOGLIO_INFORMATIVO
+HTTP 200 pdf 385784B
+
+       Linea Libera e Linee Vincolate 
+ Foglio informativo
+Norme per la trasparenza delle operazioni e dei servizi bancari
+(D.LGS. 385 del 1/9/93 – Delibera C.I.C.R. del 4/3/2003)
+ Linea Libera e Linee Vincolate 
+  Informazioni sulla Banca
+ BANCA WIDIBA S.p.A. - Sede Sociale e Direzione Generale : Via Messina 38 - Torre D - 20154  Milano 
+Numero verde 800-225577 
+E-mail info@widiba.it - richieste@widipec.it / www.bancawidiba.it 
+N. iscrizione Albo delle Banche presso la Banca d’Italia 5760 - Codice Banca 3442 
+Gruppo IVA MPS P. Iva: 01483500524 
+Codice Fiscale e n. Iscrizione al Registro delle Imprese di Milano: 08447330963 
+Aderente al Fondo Interbancario di Tutela dei Depositi 
+Capitale Sociale € 170.000.000 i.v. 
+  
+(qualora il prodotto sia offerto fuori sede)
+Nome e Cognome  ~(EDITABLEFIELD(nome_cognome|235x15|11|100||||-1))~ 
+del soggetto che entra in contatto con il cliente
+Indirizzo
+ ~(EDITABLEFIELD(indirizzo|280x36|8|100||||-4||||||||TRUE))~ 
+Telefono  ~(EDITABLEFIELD(telefono|280x15|8|15||||-1))~ 
+Email  ~(EDITABLEFIELD(mail|280x15|8|100||||-1))~ 
+Qualifica  ~(EDITABLEFIELD(qualifica|280x15|8|15||||-1))~ 
+(per i soggetti iscritti in albi o elenchi, indicare anche gli estremi)
+Nome e cognome  ~(EDITABLEFIELD(nome_cognome_cliente|235x15|8|100||||-1))~ 
+del cliente a cui il modulo è stato consegnato
+Data  ~(EDITABLEFIELD(data|200x15|8|10||||-1))~ Firma per avvenuta ricezione
+ ~(SIGNBOX(firma1-1|205|35|FALSE))~ 
+ 
+Pag. 1 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+Che cosa sono Linea Libera e Linee Vincolate
+Servizi accessori al Conto Widiba con il quale il Cliente, attraverso l’apposita procedura resa disponibile 
+attraverso i servizi a distanza (Servizio Widiba), può accantonare le somme depositate in conto corrente 
+(cosiddette somme libere), mantenendone sempre l’immediata disponibilità a servizio delle operazioni di conto 
+corrente. Le somme accantonate, pertanto, manterranno la funzione di provvista del conto corrente medesimo 
+e delle operazioni effettuate a valere dello stesso.
+In alternativa, il Cliente può vincolare le somme depositate in conto corrente per finalità di risparmio 
+(cosiddette somme vincolate).
+La Banca si riserva di stabilire un limite minimo e massimo per gli importi accantonabili e/o vincolabili, nonché 
+per la rispettiva remunerazione; detti limiti sono indicati nel presente Foglio Informativo e nel documento di 
+sintesi; al riguardo si porta all’attenzione del Cliente che le somme libere possono anche non essere 
+remunerate e può verificarsi il caso in cui, per un certo periodo, in dipendenza delle condizioni economiche 
+tempo per tempo vigenti, non vi sia un'offerta di linee vincolate, per cui si invita il Cliente a tenersi 
+costantemente informato leggendo i Fogli Informativi sempre disponibili sul sito della Banca.
+Nel caso di somme vincolate con facoltà di svincolo anticipato il Cliente può svincolare in ogni momento, in 
+tutto o in parte, gli importi vincolati.
+In caso di svincolo anticipato parziale dovrà essere comunque mantenuta investita sulla linea una somma non 
+inferiore al minimo vincolabile previsto per la sottoscrizione.
+ Nel caso di somme vincolate senza facoltà di svincolo anticipato, il vincolo di indisponibilità permane sino allo 
+scadere del termine pattuito. Resta tuttavia fermo, anche in quest’ultimo caso, il diritto del Cliente di recedere 
+dai contratti in essere (conto corrente o l’intero rapporto con Widiba) con conseguente estinzione anche dei 
+vincoli, con gli effetti e la decadenza previsti dalle condizioni di contratto.
+I tassi di interesse applicati rimangono fissi per tutta la durata del vincolo; per questo il deposito non può 
+beneficiare di eventuali variazioni al rialzo dei tassi di mercato.
+Rischi tipici del servizio
+Il rischio principale è il rischio di controparte, cioè l’eventualità che la Banca non sia in grado di rimborsare al 
+Cliente, in tutto o in parte, le somme accantonate e/o vincolate.
+Per questa ragione la Banca aderisce al sistema di garanzia Fondo Interbancario di Tutela dei Depositi, 
+consorzio di diritto privato con sede a Roma in via del Plebiscito 102 (www.fitd.it), che assicura una copertura 
+fino a € 100.000,00 per depositante ed ente creditizio, con le esclusioni previste dall’art. 96-bis.1 del d. lgs. 1 
+settembre 1993, n. 385 (Testo Unico Bancario o TUB). Ai sensi del citato articolo, il limite di copertura di € 
+100.000,00 non si applica, per un periodo di nove mesi dall’accredito o dal momento in cui divengono 
+disponibili, ai depositi di persone fisiche aventi ad oggetto importi derivanti da: operazioni relative al 
+trasferimento o alla costituzione di diritti reali su unità immobiliari adibite ad abitazione; divorzio, 
+pensionamento, scioglimento del rapporto di lavoro, invalidità o morte; pagamento di prestazioni assicurative, 
+di risarcimenti o di indennizzi in relazione a danni per fatti considerati dalla legge come reati contro la persona 
+o per ingiusta detenzione.
+A decorrere dal 1° gennaio 2016 le somme depositate eccedenti l’importo di € 100.000 sono incluse 
+nell’ambito di applicazione del cosiddetto “bail-in”, ai sensi dei decreti legislativi n. 180 e 181 del 16 novembre 
+2015. In caso di grave crisi finanziaria della Banca, se l’Autorità preposta decide di utilizzare lo strumento del 
+bail-in per assorbire le perdite, la parte eccedente l’importo di € 100.00,00 potrebbe essere oggetto di 
+riduzione o di conversione in azioni, ma solo dopo l’esaurimento delle risorse rappresentate da azioni e altri 
+strumenti di capitale, titoli subordinati e obbligazioni e altri strumenti finanziari senior detenuti dalla clientela 
+della Banca.
+Pag. 2 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+Principali condizioni economiche del servizio
+Linea Libera
+Le seguenti condizioni economiche sono valide sia per il pacchetto Classic sia per il pacchetto Elite. Ove le 
+condizioni del pacchetto Elite differiscano, ne viene data espressa evidenza.
+ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_T_ATXCRE|260x15|11||||||||||||||bold))~ 
+ ~(EDITABLEAREA(CZ_lineaLiberaStart_DE_CCREG001_00000|350|11||||||||2|true))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_VE_CCREG001_00000_ALTRO|150x15|11))~
+ ~(EDITABLEFIELD(CZ_lineaLiberaStart_DE_CCTAV005_00000|350x15|11))~ 
+ ~(EDITABLEFIELD(CZ_lineaLiberaClassic_VE_CCTAV005_00000_TASSO|100x15|11))~ 
+( ~(EDITABLEFIELD(CZ_lineaLiberaElite_VE_CCTAV005_00000_TASSO|100x15|11))~ per pacchetto Elite)
+ ~(EDITABLEFIELD(CZ_lineaLiberaStart_T_AVARIE|500x15|11||||||||||||||bold))~ 
+ ~(EDITABLEFIELD(CZ_lineaLiberaStart_DE_CCVAR018_00000|350x15|11))~ 
+ ~(EDITABLEAREA(CZ_lineaLiberaStart_VE_CCVAR018_00000_ALTRO|150|11||||||||4|true))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_DE_CCCAP010001_00000|350x15|11))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_VE_CCCAP010001_00000_ALTRO|150x15|11))~
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_DE_CCVAR003_00000|350x15|11))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_VE_CCVAR003_00000_ALTRO|150x15|11))~
+ 
+~(EDITABLEAREA(CZ_lineaLiberaStart_T_AVARIF|350|11||||||||2|true|bold))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_DE_CCCOM001_00000|260x15|11))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_DE_CCCOM002_00000|260x15|11))~ 
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_VE_CCCOM001_00000_IMPORTO|150x15|11))~
+ 
+~(EDITABLEFIELD(CZ_lineaLiberaStart_VE_CCCOM002_00000_IMPORTO|150x15|11))~
+ 
+I pacchetti Classic ed Elite sono sistemi di tariffazione, selezionabili direttamente dal Cliente, che prevedono 
+condizioni agevolate per l'utilizzo di vari servizi messi a disposizione dalla Banca. Consultare il Foglio 
+Informativo del Conto Widiba, pubblicato sul sito www.bancawidiba.it, per verificare le condizioni previste per 
+l'attivazione dei pacchetti “Classic” ed “Elite”.
+Linee Vincolate
+A. Tassi base
+I tassi di seguito indicati sono quelli attualmente offerti da Banca Widiba nel caso di attivazione di Linee 
+Vincolate in conto corrente.
+Pag. 3 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+INTERESSI CREDITORI
+TASSO CREDITORE ANNUO NOMINALE AL LORDO DELLA
+RITENUTA FISCALE
+NON INDICIZZATO
+VALORE
+0,000 %
+0,500 %
+CAPITALIZZAZIONE
+CONTEGGIO INTERESSI CREDITORI - PERIODICITA'
+ANNUALE AL 31 DICEMBRE
+O ALLA CHIUSURA DEL
+CONTRATTO DI CONTO
+CORRENTE
+CAPITALIZZAZIONE INTERESSI CREDITORI
+ANNUALE
+PERIODO DI RIFERIMENTO PER IL CALCOLO DEGLI INTERESSI
+ANNO CIVILE
+INCREMENTI/DECREMENTI DELLE SOMME ACCANTONATE
+SULLA LINEA LIBERA
+- DA INTERNET BANKING
+- DA PHONE BANKING
+€ 0,00
+€ 2,00
+Durata vincolo 3 mesi 6 mesi 12 mesi
+Tasso annuo nominale al lordo della ritenuta fiscale 1,00% 1,50% 2,00%
+Facoltà di svincolo anticipato (totale e parziale) SI SI SI
+B. Tassi promozionali
+I tassi indicati sono riservati - in via eccezionale - ai clienti che aderiscono ad operazioni a premio/iniziative 
+commerciali tempo per tempo indette dalla Banca.
+Iniziativa Nuovi Clienti Widiba: Promozione “Tasso 4% Dicembre 2026” 
+L’iniziativa si rivolge ai nuovi clienti e prevede un regolamento. Per verificare i termini e condizioni 
+dell’iniziativa, le modalità di adesione e le esclusioni, consultare il regolamento «Tasso 4% Dicembre 2026» 
+pubblicato nella sezione “Trasparenza” del sito www.bancawidiba.it.
+L’iniziativa prevede un tasso promozionale del 4% annuo lordo sui vincoli a 6 mesi di almeno 5.000,00 € 
+attivati dai nuovi clienti dalla Banca che completano correttamente la richiesta di apertura del Conto Widiba a 
+partire dal 03 Dicembre 2026 ed entro il 13 Gennaio 2027.
+Tali clienti avranno la possibilità di sottoscrivere entro 30 giorni solari dall’apertura del conto la seguente Linea 
+Vincolata:
+Linea “4% a 6 mesi”
+Durata vincolo 6 mesi
+Tasso annuo nominale al lordo della ritenuta fiscale 4,00%
+Facoltà di svincolo anticipato (totale e parziale) SI
+L’importo massimo vincolabile è € 1.000.000,00 a prescindere dal numero di vincoli effettuati. L’importo 
+minimo vincolabile è € 5.000,00 a prescindere dal numero di vincoli effettuati.
+In nessun caso sarà possibile vincolare meno di € 5.000,00 o più di € 1.000.000,00 sulla stessa linea 
+vincolata.
+Esclusioni
+Non potranno beneficiare di questa iniziativa e, pertanto, non avranno diritto ad accedere alla “Linea 4%”, i 
+soggetti che:
+◀ alla data di apertura del conto Widiba, risultano già clienti del Gruppo Montepaschi, sono titolari o 
+cointestatari di un conto corrente o un deposito titoli presso una delle banche del Gruppo Montepaschi e/o 
+in ogni caso sono titolari di un rapporto contrattuale/giuridico con il gruppo MPS (a mero titolo 
+esemplificativo, sono esclusi coloro che hanno un mutuo con MPS ma non sono titolari o cointestatari di un 
+conto corrente o un deposito titoli presso una delle banche del Gruppo Montepaschi);
+◀ sono lavoratori dipendenti o consulenti finanziari del Gruppo Montepaschi o loro congiunti o familiari; per 
+“congiunti e familiari” si intendono tutte le persone appartenenti allo stato di famiglia del soggetto indicato, i 
+conviventi - se non elencati -, oltreché tutte le persone ad esso legate da una relazione di parentela fino al 
+primo/secondo grado ascendente o discendente;
+Pag. 4 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+◀ hanno già aderito ad operazioni a premio Widiba o altre iniziative promozionali dedicate a nuovi clienti, sia 
+in corso che concluse, a prescindere dal fatto che permanga o meno la qualità di cliente;
+◀ hanno chiuso un conto corrente o deposito titoli in essere presso una delle banche del Gruppo 
+Montepaschi nei sei mesi precedenti alla richiesta di apertura del conto Widiba.
+Nel caso di conto cointestato, nessuno dei cointestatari dovrà rientrare nelle casistiche sopra indicate.
+Sono esclusi i conti correnti Widiba Business.
+C. Tasso applicato in caso di svincolo anticipato
+In caso di svincolo anticipato, totale o parziale, delle somme accantonate in linee con facoltà di svincolo 
+anticipato, le stesse saranno remunerate al tasso base della Linea Libera relativo al pacchetto posseduto al 
+momento dello svincolo per tutta la durata dell’investimento. In caso di accensione di un vincolo di durata 
+superiore a 18 mesi, qualora l’operazione di svincolo avvenga oltre la scadenza del 18° mese, le somme 
+saranno remunerate al 50% del tasso originario del vincolo per tutta la durata dell’investimento. È fatto salvo il 
+caso di svincolo totale anticipato per esercizio del diritto di recesso da parte del Cliente ai sensi dell’art. 118 
+del Testo Unico Bancario, a seguito di una proposta di modifica unilaterale del contratto da parte della Banca; 
+in tal caso, infatti, la Banca riconosce al cliente la remunerazione prevista in forza della remunerazione del 
+vincolo, sino al momento dell’avvenuto svincolo.
+D. Altre condizioni valide per tutte le linee vincolate
+Ritenuta fiscale sugli interessi Nella misura tempo per tempo vigente, attualmente pari 
+al 26%
+Liquidazione degli interessi Alla scadenza del vincolo
+Capitalizzazione Alla scadenza del vincolo
+Periodo di riferimento per il calcolo degli interessi Anno civile
+Versamento minimo richiesto (salvo diverse indicazioni 
+per le singole linee)
+- con multipli di
+€ 1.000,00
+€ 1,00
+Spese di chiusura € 0,00
+Metodo di calcolo degli interessi anno civile/365, in caso di anno bisestile la base di 
+calcolo degli interessi varia ad anno civile/366
+Imposta di bollo A carico del cliente nella misura prevista dalla legge.
+Pag. 5 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+ALTRE CONDIZIONI ECONOMICHE
+ 
+ ~(EDITABLEAREA(CZ_lineaLiberaStart_I_CCDEPCDEP_1|540|11||||||||2|true))~ 
+ ~(EDITABLEAREA(CZ_lineaLiberaStart_I_CCDEPCDEP_2|540|11||||||||2|true))~ 
+ ~(EDITABLEAREA(CZ_lineaLiberaStart_I_CCDEPCDEP_3|540|11||||||||8|true))~ 
+ 
+Diritto di recesso e tempi massimi di chiusura del rapporto contrattuale
+Nel caso di somme vincolate con facoltà di svincolo anticipato il Cliente può svincolare in ogni momento, in 
+tutto o in parte, gli importi vincolati. Nel caso di somme vincolate senza facoltà di svincolo anticipato, il vincolo 
+di indisponibilità permane sino allo scadere del termine pattuito.
+Resta tuttavia fermo, anche in quest’ultimo caso, il diritto del Cliente di recedere dai contratti in essere (conto 
+corrente o l’intero rapporto con Widiba) con conseguente estinzione anche dei vincoli, con gli effetti e la 
+decadenza previsti dalle condizioni di contratto.
+Il recesso dal Contratto di conto corrente e/o da ogni altro contratto che compone il Conto Widiba determina la 
+chiusura, salvo eccezione espressa, dei rapporti con Widiba. Per i tempi massimi di chiusura previsti per il 
+conto corrente e per i servizi accessori si rimanda alla consultazione del Foglio Informativo del Conto Widiba.
+ 
+Reclami e sistemi di risoluzione stragiudiziale delle controversie
+Per eventuali contestazioni in ordine ai rapporti intrattenuti con la Banca il Cliente può rivolgersi all’Ufficio 
+Reclami inviando una comunicazione PEC all’indirizzo reclami@widipec.it o una raccomandata A/R all’indirizzo 
+Via Messina 38 - Torre D - 20154  Milano . La Banca Widiba fornisce una replica al cliente al massimo entro 60 
+giorni di calendario decorrenti dalla data di ricezione del reclamo per tutti i servizi prestati (prodotti e servizi 
+bancari – strumenti finanziari – servizi di investimento).
+Fanno eccezione i reclami relativi:
+|+- ai servizi d’intermediazione assicurativa i cui tempi massimi per rispondere al cliente sono fissati in 45 
+giorni di calendario;
+- ai servizi di pagamento i cui tempi massimi per rispondere al cliente sono fissati in 15 giorni lavorativi; 
+tuttavia, per quest’ultimi, in situazioni eccezionali, il termine è esteso a 35 giorni lavorativi previo invio al 
+cliente di una risposta interlocutoria entro i citati 15 giorni, nella quale sono indicate le ragioni del ritardo ed 
+il termine entro cui sarà fornita la risposta definitiva.
+A seconda del tipo di servizio prestato dalla Banca, qualora il Cliente non si ritenga soddisfatto dalla 
+trattazione di un reclamo o non abbia ricevuto risposta, può fare ricorso, ove ne ricorrano i presupposti, ai 
+seguenti sistemi di risoluzione stragiudiziale delle controversie:
+- all’Arbitro Bancario Finanziario, istituito ai sensi dell’art. 128-bis del TUB, secondo le modalità indicate nella 
+Pag. 6 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+SPESE PER LA PRODUZIONE, L'IMBUSTAMENTO E LA SPEDIZIONE DELLA RENDICONTAZIONE
+PERIODICA:
+Online: € 0,00€;
+Cartaceo: Si rinvia al documento "Tariffe spedizioni postali e modulo di assegni", pubblicato all'interno della
+sezione  "Trasparenza - Prodotti e servizi accessori"  del  sito  internet  della  Banca
+(https://www.widiba.it/banca/online/it/trasparenza). Tali  spese potranno subire  variazioni in relazione al
+costo effettivamente  sostenuto dalla  Banca, in conformità a quanto previsto dall'art.127-bis TUB, e non sono
+applicate in caso di invio delle comunicazioni per canale elettronico. Le comunicazioni previste ai sensi di
+legge relative ai servizi di pagamento, rese a clienti consumatori e microimprese, sono sempre esenti da
+spese, qualunque sia il canale di invio utilizzato.
+“Guida Pratica ABF”, reperibile sul sito web www.arbitrobancariofinanziario.it, oppure sul sito www.widiba.it 
+alla sezione reclami (per le sole controversie in materia di servizi/operazioni bancari e finanziari);
+- all’Arbitro per le Controversie Finanziarie istituito presso la Consob, ai sensi del D.lgs. 179/2007, per 
+quanto attiene alle controversie relative alla prestazione dei servizi di investimento. Per informazioni su 
+come rivolgersi all’Arbitro per le Controversie Finanziarie il Cliente può consultare il sito www.acf.consob.it, 
+oppure il sito www.widiba.it alla sezione reclami (per le sole controversie relative alla violazione degli 
+obblighi di informazione, diligenza, correttezza e trasparenza fino ad un importo richiesto di 500.000,00 
+euro).
+Il Cliente, in alternativa al ricorso all’ABF o all’ACF, può attivare una procedura di mediazione ai sensi dell’art. 
+5, comma 1, del d.lgs. 28/2010. La procedura di mediazione può essere esperita, singolarmente dal Cliente o 
+in forma congiunta con la Banca, innanzi al Conciliatore Bancario Finanziario - Associazione per la soluzione 
+delle controversie Bancarie, finanziarie e societarie - ADR (www.conciliatorebancario.it). Resta impregiudicata 
+la facoltà del Cliente di ricorrere all’Autorità Giudiziaria.
+Nell’ambito dei sistemi di risoluzione stragiudiziale delle controversie è inoltre disponibile la piattaforma 
+europea ODR (Online Dispute Resolution), istituita dal Regolamento UE n. 524/2013 e finalizzata a facilitare la 
+composizione di liti tra consumatori ed imprese, aventi ad oggetto la vendita di beni e la fornitura di servizi on 
+line.
+La piattaforma ODR è un sito web interattivo multilingue gestito dalla Commissione Europea, attraverso il 
+quale consumatori ed imprese entrano in contatto per individuare, di comune accordo, un organismo ADR al 
+quale demandare la soluzione della controversia.
+Ulteriori informazioni sul funzionamento della procedura sono reperibili sul sito web della piattaforma 
+(https://webgate.ec.europa.eu/odr/main/index.cfm?event=main.home.show&lng=IT).
+Se il Cliente intende rivolgersi all’Autorità Giudiziaria per una controversia relativa all’interpretazione ed 
+applicazione del presente contratto o di un diverso contratto successivamente concluso con la Banca deve 
+preventivamente, ove previsto dalla legge pena l’improcedibilità della relativa domanda, rivolgersi all’ABF o 
+all’ACF presso la Consob secondo quanto previsto dal precedente comma 2 oppure esperire la procedura di 
+mediazione di cui al precedente comma 3.
+Ai fini dell’esperimento della procedura di mediazione di cui ai precedenti commi, la Banca ed il Cliente 
+possono concordare, anche successivamente alla conclusione del presente Contratto, di rivolgersi ad un 
+organismo di mediazione diverso dal Conciliatore Bancario Finanziario o dall’ABF o dall’ACF purché iscritto 
+nell’apposito registro degli organismi tenuto presso il Ministero della Giustizia ai sensi del d.lgs. 28/2010 e 
+specializzato in materia bancaria e finanziaria.
+Indipendentemente dalla presentazione di un reclamo alla Banca o dalle procedure di mediazione sopra 
+descritte, il Cliente, per istanze afferenti il riesame degli iter di concessione del credito, può rivolgersi alla 
+Prefettura territoriale competente utilizzando i moduli che potrà scaricare dai siti www.interno.it e www.tesoro.it 
+ed inviare alla Prefettura territoriale competente a mezzo raccomandata o a mezzo posta elettronica. In 
+particolare si informa i l Cliente che può rivolgersi, ai sensi dell’art. 27-bis, comma 1- quinquies, del decreto 
+legge 24 gennaio 2012, n. 1, convertito con modificazioni dalla legge 24 marzo 2012, n. 27, al Prefetto affinché 
+questo segnali all’Arbitro Bancario Finanziario, espletata la procedura di legge, specifiche problematiche 
+relative ai comportamenti della Banca in sede di valutazione del merito di credito del Cliente (es. mancata 
+erogazione, mancato incremento o revoca di un finanziamento, inasprimento delle condizioni applicate). A tal 
+fine il Cliente deve presentare istanza al Prefetto secondo le modalità stabilite dall’Amministrazione degli 
+Interni. Rimane fermo il diritto del Cliente di adire direttamente l’Arbitro Bancario Finanziario, secondo le 
+procedure ordinarie, fino al momento in cui il Prefetto non abbia trasmesso la segnalazione.
+Il Cliente può altresì presentare esposti a Banca d’Italia e alla Consob, impregiudicato il diritto di adire la 
+competente Autorità Giudiziaria, di presentare reclami e di attivare la procedura di mediazione di cui ai 
+precedenti commi.
+Pag. 7 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
+Ulteriori informazioni in merito alle procedure di reclamo, alle procedure di risoluzione stragiudiziale delle 
+controversie e alla procedura di mediazione sono pubblicate sul sito internet della Banca www.bancawidiba.it . 
+Restano confermati ad ogni effetto tutti gli altri patti e clausole e condizioni risultanti dagli atti di finanziamento 
+citati in premessa.
+ 
+Legenda
+Bail-in “Salvataggio interno”, rappresenta lo strumento che, in caso di grave crisi finanziaria 
+(dissesto o rischio di dissesto) di una Banca, permette alla Banca d’Italia, nella sua 
+veste di autorità di risoluzione, di ridurre, anche fino all’azzeramento, il valore delle 
+azioni e di alcuni crediti o convertire questi ultimi in azioni per assorbire le perdite 
+della Banca. Nell’applicazione del bail-in la Banca d’Italia osserva la seguente 
+gerarchia, interessando ogni classe successiva solo in caso di incapienza delle 
+svalutazioni complessive risultanti dalle misure applicate alle classi precedenti: (i) 
+azioni e strumenti di capitale; (ii) titoli subordinati; (iii) obbligazioni e altri strumenti 
+finanziari senior e altre passività ammissibili (tra cui i depositi delle imprese, diverse 
+da quelle di cui al punto successivo, e degli enti per la parte eccedente l’importo di 
+100.000 euro; a decorrere dal 1° gennaio 2019, tali depositi saranno soggetti al 
+bail-in dopo le obbligazioni senior); iv) depositi di persone fisiche, micro imprese e 
+piccole e medie imprese per la parte eccedente l’importo di 100.000 euro. Sono 
+esclusi dall’ambito di applicazione del bail-in e non possono quindi essere né 
+svalutati né convertiti in capitale, tra gli altri, i depositi di importo fino a 100.000,00 
+euro, protetti dal sistema di garanzia dei depositi, i covered bonds e altri strumenti 
+garantiti
+Estinzione anticipata Facoltà del Cliente di chiudere il rapporto contrattale prima della naturale scadenza 
+del contratto.
+Liquidazione Il termine è riferito alle "chiusure periodiche del conto", coincidenti con le 
+rendicontazioni periodiche, e comprende il conteggio degli interessi e/o delle 
+competenze (spese, commissioni e quant'altro).
+Pag. 8 / 8 
+ 
+  
+Aggiornamento:
+ 
+~(EDITABLEFIELD(dataAggiornamentoDocumento|50x10|6|30|||5))~ 
+ BANCA WIDIBA S.p.A. 
+Sede Sociale e Direzione Generale:
+ Via Messina 38  Torre D  20154  Milano 
+ www.bancawidiba.it 
+Capitale Sociale: € 170.000.000 i.v. 
+Gruppo Iva MPS P. Iva: 01483500524 
+Codice Fiscale: 08447330963 
+N. iscrizione al Registro delle Imprese
+di Milano: 08447330963 
+Codice ABI 3442 
+Iscritta all’albo presso
+la Banca d’Italia al n. 5760 
+Aderente al Fondo Interbancario
+di Tutela dei Depositi
+e al Fondo Nazionale di Garanzia
+Società soggetta all’attività
+di direzione e coordinamento
+di Banca Monte dei Paschi
+di Siena S.p.A. - Socio Unico
+ bancawidiba@postacert.gruppo.mps.it 
+03/12/2026
