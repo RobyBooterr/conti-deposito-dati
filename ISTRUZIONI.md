@@ -14,7 +14,7 @@ Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da veri
    https://www.confrontaconti.it/banche-conti/banche-confrontate-confronta-conti.aspx
 2. Se una banca sparisce da Confronta Conti, **non si toglie**: si continua a seguirla
    prendendo i dati dal suo sito. Va aggiunta a `universe.left` in `data/rates.json`.
-3. Una banca nuova va aggiunta a `universe.confrontaconti` e i suoi prodotti a `products`. Le banche in `excluded` (es. Fideuram Direct e Webank, tolte da Roby il 23/12/2026) non si seguono e non si aggiungono di nuovo, anche se restano su Confronta Conti.
+3. Una banca nuova va aggiunta a `universe.confrontaconti` e i suoi prodotti a `products`. Le banche in `excluded` (es. Fideuram Direct e Webank, tolte il 23/12/2026) non si seguono e non si aggiungono di nuovo, anche se restano su Confronta Conti.
 4. Sono escluse le app e i broker senza un conto deposito vincolato (elenco in `universe.excluded`).
 
 ## Da dove prendere i tassi
@@ -23,14 +23,14 @@ Una volta a settimana, oppure quando `data/last_run.md` elenca righe in "Da veri
   In questo caso `kind` è `"ufficiale"` e `source` è il link del documento.
 - Solo se il sito della banca non è leggibile: un comparatore (Facile.it, SOStariffe, ecc.).
   In questo caso `kind` è `"secondaria"` e nelle `notes` si scrive da dove viene il dato.
-- **Regola di Roby (17/12/2026): il foglio informativo ha sempre la precedenza sui comparatori**, anche se
+- **Regola (17/12/2026): il foglio informativo ha sempre la precedenza sui comparatori**, anche se
   è vecchio o se il comparatore riporta tassi diversi. Se il foglio sembra superato, si usa comunque e si
   scrive il dubbio in `verify` (il conto finisce nella scheda Da verificare). Un comparatore si usa solo se
   la banca non pubblica né foglio informativo né pagina con i tassi.
 - Non inventare mai un tasso. Se non si trova, `kind` diventa `"non trovato"` e `rates` resta vuoto.
 - I tassi sono **lordi annui**, scritti in percentuale come numero (3,25% diventa `3.25`).
 
-## Ordine delle fonti (regola di Roby)
+## Ordine delle fonti 
 
 1. **Simulatore sul sito della banca** (`tools/simulators.py`): quando la pagina contiene i tassi del
    simulatore in forma leggibile, un piccolo lettore dedicato li prende da lì. Oggi: illimity, Banca Ifis,
@@ -58,12 +58,12 @@ serve trovare quel servizio e scrivere un lettore in `simulators.py`.
   "doc_date": "2026-12-16",          // data del documento
   "notes": "condizioni, vincoli, importi minimi",
   "on_cc": true,                      // presente su Confronta Conti
-  "initial": true                     // banca presente nell'elenco iniziale di Roby (16/12/2026); per le banche nuove: false
+  "initial": true                     // banca presente nell'elenco iniziale (16/12/2026); per le banche nuove: false
 }
 ```
 
 Colonne ammesse: `av` (a vista), `33g`, `1m`, `3m`, `4m`, `6m`, `9m`, `12m`, `18m`, `24m`, `30m`, `36m`, `42m`, `48m`, `50m`, `54m`, `60m`, `72m`
-(dal 29/12/2026, richiesta di Roby: tutte le durate offerte dalle banche seguite, per esempio Conto Rifugio 50 e 72 mesi).
+(dal 29/12/2026, tutte le durate offerte dalle banche seguite, per esempio Conto Rifugio 50 e 72 mesi).
 Una durata che non ha colonna va aggiunta come colonna nuova (rates.json `columns`, anchors.LABELS, simulators.MONTHS, weekly.COLS e la copia LAB nel template), non messa nella più vicina; 185 o 364 giorni restano 6m e 12m.
 
 ## Procedura
@@ -79,7 +79,7 @@ Una durata che non ha colonna va aggiunta come colonna nuova (rates.json `column
    Per una promozione, la data di fine va scritta nella nota `offer` ("fino al GG/MM/AAAA", "entro il …") o nel
    campo `promo_fino`: passata la data lo script la toglie dalla tabella (`promo_scaduta`).
 3. Controlla l'elenco di Confronta Conti, alla ricerca di banche nuove o uscite.
-4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute. Regola di Roby (18/12/2026): se trovi una
+4. Aggiorna le offerte speciali (`offer`). Togli quelle scadute. Regola (18/12/2026): se trovi una
    promozione, anche solo sulla pagina prodotto della banca, usala in tabella mettendo il tasso in `promo`
    e spiegando condizioni, scadenza e fonte in `offer`.
 5. Metti in `checked_on` la data di oggi e salva una copia del file in `data/history/AAAA-MM-GG.json`:
@@ -103,5 +103,5 @@ soltanto; i valori si correggono dopo averli visti sul sito della banca.
 - "A vista": somme libere, disponibili subito.
 - "1m": vincolo di 1 mese, diverso dal 33gg (che è il preavviso).
 - "33gg": conti con preavviso di 32-33 giorni per riavere le somme (Ifis Like, Cherry Recall, AideXa Flexi,
-  Conto Progetto, Fineco CashPark Svincolabile). Decisione di Roby del 16/12/2026.
-- Non usare l'Excel personale di Roby per riempire i buchi: i conti senza dati vanno nella scheda "Da censire".
+  Conto Progetto, Fineco CashPark Svincolabile). Decisione del 16/12/2026.
+- Non usare l'Excel interno per riempire i buchi: i conti senza dati vanno nella scheda "Da censire".
