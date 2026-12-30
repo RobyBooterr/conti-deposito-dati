@@ -222,7 +222,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <h3>3.3 Come lo script legge i tassi</h3>
 <p>Per ogni fonte lo script scarica la pagina o il PDF, ne estrae il testo e cerca i tassi con delle <b>ancore</b>: per ogni valore noto memorizza il contesto della riga (con i numeri sostituiti), la posizione e l'etichetta della durata vicina. Al giro successivo ritrova la stessa riga e legge il nuovo numero. Se il documento cambia impaginazione, le ancore vengono ricalcolate; se un valore non si ritrova, il prodotto diventa "da verificare". Per i simulatori sono presenti lettori specifici che interpretano i dati strutturati del sito.</p>
 <p><b>Simulatori generici (simgen.py).</b> Molti simulatori hanno i tassi già scritti nel codice della pagina, accanto alla durata: per esempio <span class="f">data-months="12" data-tax="3.60"</span> nel Conto Rifugio o <span class="f">"period":12, … "annualGrossRate":3.7</span> in AideXa. Per questi non serve una regola scritta apposta: il programma cerca nel codice i tassi che conosce già, con accanto il numero dei mesi nello stesso elemento, e ne ricava un modello (il pezzo di codice con il tasso e i mesi al posto dei numeri). Il modello vale solo se ridà esattamente i tassi noti per almeno due durate dello stesso conto; ogni giorno si rileggono i tassi con il modello e, se compare lo stesso modello con un altro numero di mesi, è una durata nuova (da confermare). Per i conti con un solo tasso (A vista o 33gg) vale il nome del campo nel codice, per esempio <span class="f">"standardInterest":1</span> di Conto Progetto, se è l'unico con quel valore. Se la pagina non risponde o cambia, non succede nulla: valgono la pagina prodotto e il foglio informativo.</p>
-<p><b>Codice di tutte le pagine.</b> Dopo le pagine e i fogli informativi, per ogni fonte che non è un PDF lo script ricalcola i modelli sul codice della pagina con i tassi appena letti (stato in scrape_state.json, chiave <span class="f">simx:</span> + indirizzo). Se una durata non è stata riletta da nessuna fonte, prova a rileggerla con quei modelli: il valore passa dagli stessi controlli (0-10%, salto massimo 1,5 punti) e, se è accettato, la durata conta come letta. Funziona anche per i conti aggiunti a mano con un link.</p>
+<p><b>Codice di tutte le pagine.</b> Dopo le pagine e i fogli informativi, per ogni fonte che non è un PDF lo script ricalcola i modelli sul codice della pagina con i tassi appena letti (stato in scrape_state.json, chiave <span class="f">simx:</span> + indirizzo). Se una durata non è stata riletta da nessuna fonte, prova a rileggerla con quei modelli: il valore passa dagli stessi controlli (0-10%) e, se è accettato, la durata conta come letta. Funziona anche per i conti aggiunti a mano con un link.</p>
 <table><tr><th>Simulatore</th><th>Esito (29/12/2026)</th></tr>
 <tr><td>Conto Rifugio</td><td>Collegato: tutte le durate vincolate (6-72 mesi) dal codice del calcolatore.</td></tr>
 <tr><td>AideXa</td><td>Collegato per X Risparmio Cedola (3-36 mesi). ProntoSmart, Flexi e Libero non hanno un simulatore con i tassi nel codice: valgono i fogli informativi.</td></tr>
@@ -269,7 +269,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln">   4</span> Per ogni fonte di sources.json: scarica il documento, rilegge i tassi con le ancore
 <span class="ln">   5</span> (tools/anchors.py), aggiorna data/rates.json e rigenera data.json.
 <span class="ln">   6</span> Regole di prudenza:
-<span class="ln">   7</span> - un tasso fuori 0-10% non viene accettato (il limite sul salto di 1,5 punti è stato tolto il 30/12, su richiesta);
+<span class="ln">   7</span> - un tasso fuori 0-10% non viene accettato (nessun limite alla variazione da un giorno all&#x27;altro);
 <span class="ln">   8</span> - se un dato non si riesce a rileggere il prodotto resta col valore dell&#x27;ultima verifica
 <span class="ln">   9</span>   e viene marcato &quot;da verificare&quot; (campo stale), così l&#x27;app lo segnala;
 <span class="ln">  10</span> - dopo ogni giro le ancore vengono ricalcolate sul documento nuovo;
@@ -674,7 +674,7 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <span class="ln"> 409</span>         end = p.get(&quot;promo_fino&quot;) or promo_end(p.get(&quot;offer&quot;) or &quot;&quot;)
 <span class="ln"> 410</span>         # proroga: nota scaduta ma una pagina della banca letta oggi riporta una data di fine successiva -&gt; la nota
 <span class="ln"> 411</span>         # prende da sola la nuova data e la promozione resta. Altrimenti la promozione esce dalla tabella e la nota
-<span class="ln"> 412</span>         # dice &quot;scaduta il …&quot;. In nessuno dei due casi la scadenza da sola mette il conto da verificare (Roby 30/12).
+<span class="ln"> 412</span>         # dice &quot;scaduta il …&quot;. In nessuno dei due casi la scadenza da sola mette il conto da verificare.
 <span class="ln"> 413</span>         if end and end &lt; today:
 <span class="ln"> 414</span>             urls = {s[&quot;url&quot;] for s in sources if p[&quot;id&quot;] in s[&quot;products&quot;]} | {p.get(&quot;source&quot;) or &quot;&quot;}
 <span class="ln"> 415</span>             nuova = min((d for u in urls if u in texts for d in [proroga(p.get(&quot;offer&quot;) or &quot;&quot;, p.get(&quot;promo&quot;) or {}, texts[u], end, today)] if d),

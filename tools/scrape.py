@@ -4,7 +4,7 @@
 Per ogni fonte di sources.json: scarica il documento, rilegge i tassi con le ancore
 (tools/anchors.py), aggiorna data/rates.json e rigenera data.json.
 Regole di prudenza:
-- un tasso fuori 0-10% non viene accettato (il limite sul salto di 1,5 punti è stato tolto il 30/12, su richiesta);
+- un tasso fuori 0-10% non viene accettato (nessun limite alla variazione da un giorno all'altro);
 - se un dato non si riesce a rileggere il prodotto resta col valore dell'ultima verifica
   e viene marcato "da verificare" (campo stale), così l'app lo segnala;
 - dopo ogni giro le ancore vengono ricalcolate sul documento nuovo;
@@ -409,7 +409,7 @@ def main() -> None:
         end = p.get("promo_fino") or promo_end(p.get("offer") or "")
         # proroga: nota scaduta ma una pagina della banca letta oggi riporta una data di fine successiva -> la nota
         # prende da sola la nuova data e la promozione resta. Altrimenti la promozione esce dalla tabella e la nota
-        # dice "scaduta il …". In nessuno dei due casi la scadenza da sola mette il conto da verificare (Roby 30/12).
+        # dice "scaduta il …". In nessuno dei due casi la scadenza da sola mette il conto da verificare.
         if end and end < today:
             urls = {s["url"] for s in sources if p["id"] in s["products"]} | {p.get("source") or ""}
             nuova = min((d for u in urls if u in texts for d in [proroga(p.get("offer") or "", p.get("promo") or {}, texts[u], end, today)] if d),
