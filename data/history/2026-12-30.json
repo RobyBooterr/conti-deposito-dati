@@ -645,7 +645,8 @@
     "rates:48m": "2026-12-30",
     "rates:60m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "cf-young-ns",
@@ -677,7 +678,8 @@
     "rates:48m": "2026-12-30",
     "rates:60m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "cf-sv",
@@ -707,7 +709,8 @@
     "rates:48m": "2026-12-30",
     "rates:60m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "cf-young-sv",
@@ -737,7 +740,8 @@
     "rates:48m": "2026-12-30",
     "rates:60m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "cherry-vinc",
@@ -1910,7 +1914,8 @@
    "letti": {
     "rates:6m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "etica",
@@ -2160,10 +2165,10 @@
  },
  "auto_checked_on": "2026-12-30",
  "last_run": {
-  "at": "2026-12-30T10:10",
+  "at": "2026-12-30T11:19",
   "where": "GitHub",
   "changes": 0,
-  "problems": 17
+  "problems": 20
  },
  "excluded": [
   {

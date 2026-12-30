@@ -1340,7 +1340,7 @@
   "checked": "2026-12-23"
  },
  "https://www.credit-agricole.it/privati/investimenti/conto-deposito": {
-  "sha": "a75b68e92262017515310d8cc27f2c8c6a120c70947d8d36e88e05b8b400ba56",
+  "sha": "41a097c89f752ce600748196a58413e6e5de2ef1c9ce2b635681a053172217f9",
   "anchors": {
    "ca-rinn": {
     "rates": {
@@ -3151,22 +3151,10 @@
   "checked": "2026-12-30"
  },
  "sim:https://www.contorifugio.it/": {
-  "sha": "78e7f9c46a1c024a90724b3f629ae35ec6439cb8ccb341d4e811f67df532c749",
+  "sha": "244b0141428fd6a535bce11d2c9efd91cc834e5fcb8f980ae0c236175a54baa7",
   "anchors": {
    "rifugio": {
     "rates": {
-     "6m": {
-      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
-      "s": 1
-     },
-     "36m": {
-      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
-      "s": 1
-     },
-     "60m": {
-      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
-      "s": 1
-     },
      "24m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
@@ -3175,7 +3163,19 @@
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
+     "60m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
      "18m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "6m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "36m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
@@ -3183,11 +3183,11 @@
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
-     "72m": {
+     "50m": {
       "t": "=\"{D}\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
-     "50m": {
+     "72m": {
       "t": "=\"{D}\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      }
@@ -3201,10 +3201,6 @@
   "anchors": {
    "aidexa-cedola": {
     "rates": {
-     "36m": {
-      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
-      "s": 1
-     },
      "24m": {
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
@@ -3217,11 +3213,15 @@
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
-     "3m": {
-      "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+     "36m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
      "6m": {
+      "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "3m": {
       "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      }
@@ -3231,7 +3231,7 @@
   "checked": "2026-12-30"
  },
  "sim:https://www.bancaprogetto.it/it/privati/risparmio/conto-progetto": {
-  "sha": "f3def85c8448d69f017d5c4ff7b0412e1b8c481669a326268964a8ae105abe43",
+  "sha": "8779d7f9a22c98a20d02b95a66650b7545ab4a8e5f461643e9ac721e54dcc015",
   "anchors": {
    "progetto-libero": {
     "rates": {
@@ -3248,11 +3248,11 @@
   "anchors": {
    "ibl-scad": {
     "rates": {
-     "18m": {
+     "24m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\s*somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
-     "24m": {
+     "18m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\s*somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      }
@@ -3272,11 +3272,11 @@
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
-     "18m": {
+     "24m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\s*somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
-     "24m": {
+     "18m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\s*somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      }
@@ -3284,11 +3284,11 @@
    },
    "ibl-sv": {
     "rates": {
-     "12m": {
+     "24m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
-     "24m": {
+     "12m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      }
@@ -3301,18 +3301,6 @@
   "anchors": {
    "tyche": {
     "rates": {
-     "6m": {
-      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
-      "s": 1
-     },
-     "36m": {
-      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
-      "s": 1
-     },
-     "60m": {
-      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
-      "s": 1
-     },
      "24m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
@@ -3321,7 +3309,19 @@
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
+     "60m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
      "18m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
+     "6m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
+     "36m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
