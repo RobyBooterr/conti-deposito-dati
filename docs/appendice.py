@@ -28,7 +28,7 @@ FILES = [
   "Prima fonte, quando c'è: i simulatori sui siti di illimity, Banca Ifis, ibonline e ViviBanca (vedi simulators.py). Un conto letto per intero dal simulatore non viene riletto dalle fonti successive.",
   "HTML delle pagine dei simulatori.", "Tassi aggiornati; conto segnato \"da verificare\" se il simulatore dà un valore anomalo."),
  ('    # 1 bis) simulatori generici', "Simulatori generici (senza regole apposta)",
-  "Per le pagine elencate in GENERIC (simulators.py) scarica il codice della pagina, rilegge i tassi con i modelli imparati (simgen.py), registra le durate nuove e ricalcola i modelli. Se la pagina non risponde non segnala nulla: valgono le altre fonti.",
+  "Per le pagine elencate in GENERIC (simulators.py) scarica il codice della pagina, rilegge i tassi con i modelli ricavati (simgen.py), registra le durate nuove e ricalcola i modelli. Se la pagina non risponde non segnala nulla: valgono le altre fonti.",
   "Codice delle pagine dei simulatori, modelli salvati (scrape_state.json, voci \"sim:\").", "Tassi aggiornati, durate nuove, modelli aggiornati."),
  ('    # 2) pagine dei prodotti sul sito', "Lettura da pagine prodotto e fogli informativi con le ancore",
   "Per ogni fonte scarica il testo, rilegge i tassi con le ancore del giro precedente (solo se il documento è cambiato), poi ricalcola le ancore sul documento di oggi. Se un tasso non si ritrova, il conto resta con l'ultimo valore e va in Da verificare. Alla fine cerca le durate nuove (righe gemelle, vedi anchors.py) e crea la colonna.",
@@ -58,14 +58,14 @@ FILES = [
   "Scrive una riga per ogni giro in data\\esecuzioni.log e avvia il programma; un errore imprevisto viene comunque registrato.",
   "Esito del giro.", "data\\esecuzioni.log."),
 ]),
-("anchors.py", "Il cuore della lettura senza IA: le \"ancore\". Impara dove stanno i tassi verificati in un documento e li ritrova nei giorni successivi; trova anche le durate nuove.", [
+("anchors.py", "Il cuore della lettura senza IA: le \"ancore\". Ricava con regole fisse dove stanno i tassi verificati in un documento e li ritrova nei giorni successivi; trova anche le durate nuove.", [
  ('"""Lettura dei tassi senza IA', "Etichette delle durate",
   "Riconosce le percentuali nel testo e le etichette di ogni durata (\"12 mesi\", \"1 anno\", \"360 giorni\", \"a vista\"…). Per una durata nuova costruisce l'etichetta da sola (es. 66 mesi) e ordina le colonne.",
   "Nessuno.", "Regole di riconoscimento."),
  ('def lines_of(text):', "Preparazione del testo",
   "Divide il testo in righe pulite (spazi, percentuali spezzate dai PDF) e indicizza le righe con percentuali: per ognuna tiene il \"contesto\" (la riga con le percentuali sostituite da §).",
   "Testo della fonte.", "Righe e indice delle percentuali."),
- ('def calibrate(text, products):', "Calibrazione: imparare dove stanno i tassi",
+ ('def calibrate(text, products):', "Calibrazione: ricavare dove stanno i tassi",
   "Per ogni tasso già noto cerca nel documento le righe con quel valore e con l'etichetta della durata vicina; preferisce i candidati unici e, a parità, la stessa colonna della tabella già vista per quel conto.",
   "Testo e tassi attuali dei conti della fonte.", "Le ancore (riga, occorrenza, posizione nella riga) e l'elenco dei tassi non trovati."),
  ('def apply(text, anchors):', "Rilettura con le ancore",
@@ -90,7 +90,7 @@ FILES = [
  ('# url della pagina -> lettore', "Elenco dei simulatori",
   "Associa a ogni pagina il suo lettore (SIMULATORS) ed elenca i simulatori generici (GENERIC), letti con simgen.py senza regole apposta.", "Nessuno.", "Elenchi usati da scrape.py."),
 ]),
-("simgen.py", "Simulatori generici: impara da solo dove stanno i tassi nel codice della pagina di un simulatore, partendo dai tassi già noti, senza regole scritte per ogni banca.", [
+("simgen.py", "Simulatori generici: ricava con regole fisse dove stanno i tassi nel codice della pagina di un simulatore, partendo dai tassi già noti, senza regole scritte per ogni banca.", [
  ('"""Simulatori "generici"', "Principio e riconoscimento dei numeri",
   "Spiega il metodo e definisce come si riconoscono nel codice un tasso (3.6, 3,60, 0.036), un numero di mesi e la fine di un elemento (per non abbinare il tasso di una durata ai mesi di quella vicina).",
   "Nessuno.", "Regole di riconoscimento."),
@@ -100,7 +100,7 @@ FILES = [
  ('def _month_cands(', "Ricerca dei candidati",
   "Per un tasso noto cerca nel codice tutti i numeri uguali con accanto, nello stesso elemento, il numero di mesi della durata.",
   "Codice della pagina, durata e tasso.", "Modelli candidati."),
- ('def calibrate(', "Calibrazione: imparare i modelli",
+ ('def calibrate(', "Calibrazione: ricavare i modelli",
   "Tiene solo i modelli che ridanno esattamente i tassi noti per almeno due durate dello stesso conto; per A vista e 33gg usa il nome del campo nel codice se è unico.",
   "Codice della pagina e tassi attuali.", "Modelli per conto e durata."),
  ('def apply(', "Rilettura e durate nuove",
@@ -111,11 +111,6 @@ FILES = [
  ('"""Genera data.json', "Unione e pulizia dei dati",
   "Applica le correzioni facoltative di data\\manual.json, toglie i conti eliminati, aggiunge l'elenco delle fonti e le fotografie dei giorni per le Variazioni (solo quelle diverse dalla precedente).",
   "data\\rates.json, data\\manual.json, data\\history\\, sources.json, fonti_superate.json, scrape_state.json, data\\logos.json.", "data.json e data.js (letto da Confronta_conti.html)."),
-]),
-("weekly.py", "Testo di controllo per una chat di IA. È dentro estrazione.exe solo perché lo script è unico, ma sul PC non viene mai eseguito: il programma del PC non usa nessuna IA.", [
- ('"""Controllo settimanale', "Testo per il controllo (solo su GitHub, a richiesta)",
-  "Prepara un testo con istruzioni, tassi registrati ed estratti delle fonti, diviso in parti. Sul PC estrazione.exe cancella questo file se lo trova.",
-  "Tassi e testi delle fonti.", "controllo-settimanale.txt (solo nel repository, con l'opzione --settimanale)."),
 ]),
 ("template.html", "La pagina Confronta_conti.html: HTML (struttura), CSS (aspetto) e JavaScript (calcoli e funzioni). Nello zip è template.html con i dati inseriti dall'estrazione (data.js) e, nella versione della banca, l'indirizzo della dashboard; qui è stampato il modello, senza dati. Tutto gira nel browser: non c'è un server e non c'è IA.", [
  ('<!DOCTYPE html>', "Intestazione e stile (CSS)",
@@ -189,7 +184,7 @@ def short(line):
 
 def main():
     out = ['<h2 id="appendice">Appendice: il codice del programma</h2>',
-           "<p>Qui c'è il codice completo dei sette script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
+           "<p>Qui c'è il codice completo dei sei script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
            "Ogni script è diviso in sezioni; prima di ogni sezione un riquadro dice cosa fa, con quali dati lavora e cosa produce. "
            "I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra \"\"\" sono commenti già presenti nel codice.</p>"]
     for k, (fname, desc, secs) in enumerate(FILES, 1):

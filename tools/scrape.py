@@ -36,7 +36,6 @@ from anchors import apply, calibrate, new_durations, sort_cols  # noqa: E402
 from fetchtext import fetch_raw, fetch_text  # noqa: E402
 from simulators import GENERIC, SIMULATORS  # noqa: E402
 import simgen  # noqa: E402
-from weekly import write_prompt  # noqa: E402
 
 if getattr(sys, "frozen", False):  # versione .exe per Windows: tutto accanto all'eseguibile
     HERE = Path(sys.executable).resolve().parent
@@ -170,7 +169,7 @@ def main() -> None:
                 p["stale"] = f"Il {today} il simulatore ha dato un valore anomalo: dato da ricontrollare"
             covered.add(pid)
 
-    # 1 bis) simulatori generici: il programma impara da solo dove stanno i tassi nel codice della pagina
+    # 1 bis) simulatori generici: il programma ricava con regole fisse dove stanno i tassi nel codice della pagina
     #        (tools/simgen.py). Una durata letta qui non viene riletta dalle fonti successive.
     for g in GENERIC:
         prods = [P[i] for i in g["products"] if i in P and i not in gone and i not in covered]
@@ -313,8 +312,8 @@ def main() -> None:
         problems.append(f"{p['bank']} – {p['product']}: nella fonte non si trova nessun tasso del conto")
 
     simx_start = time.monotonic()
-    # 3) simulatori generici su TUTTE le pagine dei conti (anche quelle aggiunte a mano): ogni giorno il programma impara
-    #    dove stanno nel codice della pagina i tassi appena letti (servono almeno due durate note); se un giorno il testo
+    # 3) simulatori generici su TUTTE le pagine dei conti (anche quelle aggiunte a mano): ogni giorno il programma ricava con regole
+    #    fisse dove stanno nel codice della pagina i tassi appena letti (servono almeno due durate note); se un giorno il testo
     #    non li ridà, li rilegge dal codice con quei modelli. Non serve per i fogli informativi PDF.
     for s in sources:
         if s.get("type") != "pagina" and re.search(r"pdf", s["url"], re.I):
@@ -354,7 +353,7 @@ def main() -> None:
                     p.pop("stale", None)  # il testo non li ridava, il codice della pagina sì
                 print(f"{p['bank']} – {p['product']}: {len(mine)} tassi riletti dal codice della pagina")
         # modelli di oggi, partendo dai tassi appena confermati; si tengono quelli vecchi che oggi non si ritrovano.
-        # Tempo massimo 10 secondi per pagina e 90 per tutto il giro: oltre si tiene quello imparato nei giorni prima
+        # Tempo massimo 10 secondi per pagina e 90 per tutto il giro: oltre si tiene quello ricavato nei giorni prima
         t0 = time.monotonic()
         if t0 - simx_start > 90:
             continue
@@ -497,6 +496,7 @@ def main() -> None:
         for f in (HERE / "controllo-settimanale.txt", DATA / "controllo-settimanale.txt"):
             f.unlink(missing_ok=True)
     elif "--settimanale" in sys.argv:
+        from weekly import write_prompt  # solo nel repository: weekly.py non è dentro estrazione.exe
         n = write_prompt(DATA, rates, texts, sources, changes, problems, today)
         print(f"Preparato {DATA / 'controllo-settimanale.txt'} ({n} parti) per il controllo settimanale")
 

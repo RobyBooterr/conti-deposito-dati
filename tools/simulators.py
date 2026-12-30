@@ -99,7 +99,7 @@ SIMULATORS = [
 ]
 
 
-# simulatori "generici" (tools/simgen.py): nessuna regola scritta apposta, il programma impara da solo dove stanno
+# simulatori "generici" (tools/simgen.py): nessuna regola scritta apposta, il programma ricava con regole fisse dove stanno
 # i tassi nel codice della pagina partendo da quelli già noti. Se la pagina non risponde o non si trovano i tassi
 # non succede nulla: restano le altre fonti.
 GENERIC = [

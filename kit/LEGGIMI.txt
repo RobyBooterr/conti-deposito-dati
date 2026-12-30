@@ -54,7 +54,9 @@ Come si usa
 2. Fai doppio clic su aggiorna.bat per un primo giro (1-3 minuti). Controlla log.txt e data\last_run.md.
 3. Fai doppio clic su pianifica.bat per l'aggiornamento automatico giornaliero.
 4. Apri Confronta_conti.html nel browser.
-5. Il programma non usa nessuna IA: legge da solo i siti delle banche, ogni giorno.
+5. Il programma non usa nessuna IA: legge i siti delle banche ogni giorno con regole fisse.
+   Il suo codice e il controllo settimanale dei dati sono stati preparati anche con l'aiuto di
+   uno strumento di IA (Claude), con verifica umana.
 6. Schede "Da censire" (conti senza dati) e "Da verificare" (conti da confermare o correggere):
    il pulsante "Salva (con copia di backup)" salva tutta la scheda nel file censire.js o verifiche.js
    di questa cartella, e li vedono tutti ricaricando la pagina; ogni volta mette anche una copia con
@@ -124,11 +126,11 @@ Controlli sui dati
 Banche nuove e conti aggiunti a mano (senza IA)
 -----------------------------------------------
 - Simulatori: oltre alle regole scritte apposta (illimity, Banca Ifis, ibonline, ViviBanca), per
-  Conto Rifugio, AideXa Cedola, Banca Progetto (Conto Progetto) e Banca Sistema l'estrazione impara da
-  sola dove stanno i tassi nel codice del simulatore, partendo da quelli già noti, e li rilegge ogni
+  Conto Rifugio, AideXa Cedola, Banca Progetto (Conto Progetto) e Banca Sistema l'estrazione ricava con
+  regole fisse dove stanno i tassi nel codice del simulatore, partendo da quelli già noti, e li rilegge ogni
   giorno. Se la pagina non risponde o cambia valgono la pagina prodotto e il foglio informativo.
 - Codice delle pagine: lo stesso metodo vale per tutte le pagine dei conti, comprese quelle aggiunte
-  a mano. Ogni giorno l'estrazione impara dove stanno nel codice della pagina i tassi appena letti
+  a mano. Ogni giorno l'estrazione ricava con regole fisse dove stanno nel codice della pagina i tassi appena letti
   (servono almeno due durate); se un giorno il testo non li ridà, li rilegge dal codice. Non vale
   per i PDF.
 - Durate nuove: se una banca aggiunge una durata e la scrive come quelle già lette per lo stesso

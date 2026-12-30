@@ -1,4 +1,4 @@
-"""Lettura dei tassi senza IA: "ancore" imparate dai dati già verificati.
+"""Lettura dei tassi senza IA: "ancore" ricavate dai dati già verificati.
 
 Un'ancora dice: il tasso del prodotto P alla durata C è la j-esima percentuale della
 k-esima riga che, tolti i numeri, ha questo testo (contesto). Finché la banca non
