@@ -1,0 +1,15 @@
+Conti eliminati, non letti: fideuramdirect, webank
+Simulatore Mediocredito Trentino-Alto Adige: 9 tassi letti dal codice della pagina
+Simulatore Banca AideXa: 6 tassi letti dal codice della pagina
+Simulatore Banca Progetto: 1 tassi letti dal codice della pagina
+ESITO: 30/12/2026 09:35:28  ERRORE - KeyError: 'ctx'
+Traceback (most recent call last):
+  File "/home/runner/work/conti-deposito-dati/conti-deposito-dati/tools/scrape.py", line 984, in <module>
+    main()
+  File "/home/runner/work/conti-deposito-dati/conti-deposito-dati/tools/scrape.py", line 260, in main
+    hit, _ = apply(text, {p["id"]: a})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/conti-deposito-dati/conti-deposito-dati/tools/anchors.py", line 170, in apply
+    hit = by.get((a["ctx"], a["k"]))
+                  ~^^^^^^^
+KeyError: 'ctx'
