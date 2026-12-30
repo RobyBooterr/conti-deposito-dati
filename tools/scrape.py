@@ -790,13 +790,15 @@ def nuova_edizione(s: dict, sources: list, prods: list, state: dict, changes: li
     dom = lambda u: ".".join(up.urlsplit(u).hostname.split(".")[-2:]) if u and up.urlsplit(u).hostname else ""
     host_file = {"website-files.com", "ctfassets.net", "cloudinary.com", "amazonaws.com", "googleapis.com"}
     mine = {dom(x["url"]) for x in sources if x["bank"] == s["bank"]} | {dom(p.get(k)) for p in prods for k in ("source", "fi_source")}
+    sims = [x["url"] for x in SIMULATORS + GENERIC if x["bank"] == s["bank"]]  # pagine dei simulatori della banca
+    mine |= {dom(u) for u in sims}
     mine -= host_file | {""}
     pages = [u for u in list(fetchtext._CACHE) if dom(u) in mine and doc_type(u) == "pagina"]
-    pages += [u for u in (s.get("indice") or []) if u not in pages]
+    pages += [u for u in sims + (s.get("indice") or []) if u not in pages]
     links, lette = set(), 0
     for u in pages:
         r = fetchtext._CACHE.get(u)
-        if r is None and u in (s.get("indice") or []):
+        if r is None and u in sims + (s.get("indice") or []):
             try:
                 fetch_raw(u, tries=1)
             except Exception:

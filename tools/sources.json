@@ -174,7 +174,10 @@
    "illimity-prem-sv",
    "illimity-cl-sv"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.illimity.bancaifis.it/trasparenza/"
+  ]
  },
  {
   "url": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
@@ -260,7 +263,10 @@
   "products": [
    "twist"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://contotwist.it/trasparenza/"
+  ]
  },
  {
   "url": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
@@ -349,7 +355,10 @@
   "products": [
    "progetto-libero"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.bancaprogetto.it/it/trasparenza"
+  ]
  },
  {
   "url": "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6b28ea04c3848a9b21bd0fdc_Foglio%20Informativo%20ContoTe_23.12.2026.pdf",
@@ -357,7 +366,10 @@
   "products": [
    "tyche-flex"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.contote.it/trasparenza"
+  ]
  },
  {
   "url": "https://biae.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf",
@@ -409,7 +421,10 @@
    "caauto",
    "caauto-sv"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.ca-autobank.it/trasparenza/"
+  ]
  },
  {
   "url": "https://www.ca-autobank.it/wp-content/uploads/sites/2/2026/07/Foglio-informativo-libero_15_07_26.pdf",
@@ -417,7 +432,10 @@
   "products": [
    "caauto"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.ca-autobank.it/trasparenza/"
+  ]
  },
  {
   "url": "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf",
@@ -426,6 +444,9 @@
    "progetto-key-ns",
    "progetto-key-sv"
   ],
-  "type": "foglio informativo"
+  "type": "foglio informativo",
+  "indice": [
+   "https://www.bancaprogetto.it/it/trasparenza"
+  ]
  }
 ]
