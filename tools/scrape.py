@@ -228,6 +228,7 @@ def main() -> None:
         prods = [P[i] for i in s["products"] if i in P and P[i].get("kind") == "ufficiale" and i not in covered]
         if not prods:
             continue
+        orig_url = s["url"]
         cambiata = False  # fonte con un indirizzo nuovo (edizione nuova o link cambiato a mano): tutti i tassi vanno ritrovati
         if doc_type(s["url"]) == "foglio informativo" and edizioni.edizione(s["url"]):
             s2, avviso = nuova_edizione(s, sources, prods, state, changes, ediz_diag, today)
@@ -240,7 +241,8 @@ def main() -> None:
                     p.pop("da_controllare", None)
             s = sources[k] = s2
             for p in prods if avviso else []:  # edizione nuova che non si legge: il foglio usato è superato
-                flag(p, f"edizione:{avviso[0]}", avviso[1])
+                if avviso[0] not in (p.get("edizioni_viste") or []):  # già confermata a mano: non si ripropone
+                    flag(p, f"edizione:{avviso[0]}", avviso[1])
         try:
             text = fetch_text(s["url"])
             texts[s["url"]] = text
@@ -305,8 +307,10 @@ def main() -> None:
                     continue
                 manca = [lab(c) + (" in promozione" if f == "promo" else "") for f in ("rates", "promo")
                          for c in (p.get(f) or {}) if (p["id"], f, c) not in done and not (f == "promo" and expired(p, today))]
+                if p.get("source") in (orig_url,) or p.get("source") not in {x["url"] for x in sources}:
+                    p["source"] = s["url"]  # il link del conto nella tabella porta al foglio nuovo
                 if manca:
-                    flag(p, f"fonte nuova:{today}", f"il {dit(today)} la fonte è cambiata ({s['url'].rsplit('/', 1)[-1][:60]}) "
+                    flag(p, f"fonte nuova:{today}", f"il {dit(today)} la fonte è cambiata ({s['url']}) "
                          f"e non vi si ritrovano i tassi {', '.join(manca)}: controllali sul foglio nuovo, poi conferma")
         for p in prods:
             if p["id"] not in incomplete and new.get(p["id"]):
@@ -450,6 +454,9 @@ def main() -> None:
         conf = conf_date(p, M)
         # avvisi che restano finché qualcuno non conferma il conto dopo la loro data
         dc = {k: v for k, v in (p.get("da_controllare") or {}).items() if not (conf and conf >= v["dal"])}
+        for k in set(p.get("da_controllare") or {}) - set(dc):  # foglio nuovo controllato a mano: non va riproposto
+            if k.startswith("edizione:") and k[9:] not in p.setdefault("edizioni_viste", []):
+                p["edizioni_viste"].append(k[9:])
         if dc:
             p["da_controllare"] = dc
             add_stale(p, "Da controllare: " + "; ".join(v["msg"] for v in dc.values()))
