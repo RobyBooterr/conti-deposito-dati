@@ -689,7 +689,18 @@
  },
  "https://buonielibretti.poste.it/depositi-supersmart/deposito-supersmart-pensione": {
   "sha": "ff34307ebb288eb7ac310f89ece8f1e788fedb61682013c12da29cbedfdd93df",
-  "anchors": {},
+  "anchors": {
+   "poste": {
+    "rates": {
+     "12m": {
+      "ctx": "Le somme accantonate maturano interessi con un tasso del § annuo lordo alla scadenza dei 364 giorni. Le somme che non formano oggetto di accantonamento (Somme Libere) e gli accantonamenti disattivati in anticipo sono remunerate al Tasso Base del Libretto Smart.",
+      "k": 0,
+      "j": 0,
+      "s": 3
+     }
+    }
+   }
+  },
   "checked": "2026-12-30"
  },
  "https://www.mediobancapremier.com/public/conti/conto-deposito": {
@@ -2142,12 +2153,34 @@
  },
  "https://www.datocms-assets.com/50842/1772722879-xrl_foglio-informativo.pdf": {
   "sha": "c752c15eb211c8f21a36337d02a2e6350eecbba44aaafda90b85c0efed987aa1",
-  "anchors": {},
+  "anchors": {
+   "aidexa-libero": {
+    "rates": {
+     "av": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 0
+     }
+    }
+   }
+  },
   "checked": "2026-12-30"
  },
  "https://www.datocms-assets.com/50842/1772722899-xrf_foglio-informativo.pdf": {
   "sha": "2765b112cd119a6c2dcd90cdc8be8dce16c57e36bb334b71bdcb7955cfd96714",
-  "anchors": {},
+  "anchors": {
+   "aidexa-flexi": {
+    "rates": {
+     "33g": {
+      "ctx": "§",
+      "k": 0,
+      "j": 0,
+      "s": 0
+     }
+    }
+   }
+  },
   "checked": "2026-12-30"
  },
  "https://assets.ctfassets.net/ripw3inaarku/5qMi0fPdtMOtr4evxNbDUX/ea6ab52a272d44f7e560faee4f2e01b7/Foglio_Informativo_Conto_Progetto_ed._12-2026.pdf": {
@@ -2157,7 +2190,18 @@
  },
  "https://cdn.prod.website-files.com/659fb8a534f3717e8b461db3/6afc08340d223431ed46fe62_Foglio%20Informativo%20ContoTe_17.11.2026.pdf": {
   "sha": "b9d3bee22942d496b3f25174a755e39eff72339f95f715afe8a9a9b2ee0cbb74",
-  "anchors": {},
+  "anchors": {
+   "tyche-flex": {
+    "rates": {
+     "33g": {
+      "ctx": "di riferimento è §.",
+      "k": 0,
+      "j": 0,
+      "s": 0
+     }
+    }
+   }
+  },
   "checked": "2026-12-30"
  },
  "https://www.igeadigitalbank.it/sites/default/files/fogli-informativi/Foglio%20Informativo%20ID%20Deposito.pdf": {
@@ -2958,7 +3002,18 @@
  },
  "http://www.bper.it/nuovatrasparenza/PartePrima/1.06.00%20Servizio%20di%20piu_gestito.pdf": {
   "sha": "d91bad8d5a129e42b5d6113c8539d72198c4582de8255b3a4b0fd1baa8c0ab0d",
-  "anchors": {},
+  "anchors": {
+   "bper": {
+    "rates": {
+     "6m": {
+      "ctx": "IN ABBINAMENTO A PRODOTTI FINANZIARI §",
+      "k": 0,
+      "j": 0,
+      "s": 0
+     }
+    }
+   }
+  },
   "checked": "2026-12-30"
  },
  "https://assets.ctfassets.net/ripw3inaarku/3vnuTquPqo6re4bU5krCoT/7206c6f41455d569770becf0e063ba13/Foglio_Informativo_Conto_Key_ed._10-2026.pdf": {
@@ -3096,19 +3151,11 @@
   "checked": "2026-12-30"
  },
  "sim:https://www.contorifugio.it/": {
-  "sha": "841e163441ff9e8a5759144cca51dae462202fe85b40ed429cc37fcda878520f",
+  "sha": "dda8c711b21eadcc4761a975a581ef3ee41243e7855dbea17a178d0934fa41c0",
   "anchors": {
    "rifugio": {
     "rates": {
-     "60m": {
-      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
-      "s": 1
-     },
-     "48m": {
-      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
-      "s": 1
-     },
-     "24m": {
+     "36m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
@@ -3116,11 +3163,19 @@
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
+     "24m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
      "12m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
-     "36m": {
+     "48m": {
+      "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
+      "s": 1
+     },
+     "60m": {
       "t": "=\"Mesi\"\\s*data\\-tax=\"{V}\">{D}",
       "s": 1
      },
@@ -3146,15 +3201,11 @@
   "anchors": {
    "aidexa-cedola": {
     "rates": {
-     "18m": {
-      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
-      "s": 1
-     },
-     "12m": {
-      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
-      "s": 1
-     },
      "36m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "18m": {
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
@@ -3162,11 +3213,15 @@
       "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
-     "6m": {
-      "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+     "12m": {
+      "t": "\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      },
      "3m": {
+      "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
+      "s": 1
+     },
+     "6m": {
       "t": "\\\\\"period\\\\\":{D},\\\\\"title\\\\\":\\\\\"{D}\\s*mesi\\\\\",\\\\\"rateLabel\\\\\":\\\\\"Tasso\\s*annuo\\\\\",\\\\\"periodNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualNetRate\\\\\":\\d+(?:[.,]\\d+)?,\\\\\"annualGrossRate\\\\\":{V}",
       "s": 1
      }
@@ -3205,15 +3260,15 @@
    },
    "ibl-ced": {
     "rates": {
-     "48m": {
-      "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
-      "s": 1
-     },
      "36m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
      "6m": {
+      "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
+      "s": 1
+     },
+     "48m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
@@ -3229,11 +3284,11 @@
    },
    "ibl-sv": {
     "rates": {
-     "12m": {
+     "24m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      },
-     "24m": {
+     "12m": {
       "t": "\\);</li>\\s*<li><strong>{V}%\\s*sulle\\&nbsp;somme\\s*depositate\\&nbsp;per\\s*{D}",
       "s": 1
      }
@@ -3246,15 +3301,7 @@
   "anchors": {
    "tyche": {
     "rates": {
-     "60m": {
-      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
-      "s": 1
-     },
-     "48m": {
-      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
-      "s": 1
-     },
-     "24m": {
+     "36m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
@@ -3262,11 +3309,19 @@
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
+     "24m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
      "12m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
-     "36m": {
+     "48m": {
+      "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
+      "s": 1
+     },
+     "60m": {
       "t": "\"><p\\s*class=\"vinc\\-value\">{V}%</p><p\\s*class=\"vinc\\-label\">per\\s*{D}",
       "s": 1
      },
