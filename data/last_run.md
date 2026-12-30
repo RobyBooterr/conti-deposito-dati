@@ -23,15 +23,15 @@
 
 ## Fogli informativi con la data nel nome (edizioni nuove)
 - illimity: foglio-informativo-conto-deposito-illimity_08_10_2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca AideXa: 1779286174-xrc_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca AideXa: 1779286174-xrc_foglio-informativo.pdf – link presente nella pagina, nessuna edizione più recente
 - Cherry Bank: m380-fia-cv-online024_foglioinformativo_cherryvincolato_20112026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
 - Guber Banca: 3_fi_dep102social_18.12.2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
 - Banca Sistema: fi_conto_deposito_consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca Valsabbina: deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca AideXa: 1772722850-xrv_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca AideXa: 1772722879-xrl_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca AideXa: 1772722899-xrf_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca Progetto: foglio_informativo_conto_progetto_ed._12-2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Tyche Bank: 6b28ea04c3848a9b21bd0fdc_foglio informativo contote_23.12.2026.pdf – link non presente nelle pagine lette: edizioni nuove non rilevabili
-- CA Auto Bank: foglio-informativo-unificato_prod_16_12_26.pdf – nessuna pagina della banca letta oggi in cui cercare il link
-- Banca Progetto: foglio_informativo_conto_key_ed._10-2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca Valsabbina: deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf – link presente nella pagina, nessuna edizione più recente
+- Banca AideXa: 1772722850-xrv_foglio-informativo.pdf – link presente nella pagina, nessuna edizione più recente
+- Banca AideXa: 1772722879-xrl_foglio-informativo.pdf – link presente nella pagina, nessuna edizione più recente
+- Banca AideXa: 1772722899-xrf_foglio-informativo.pdf – link presente nella pagina, nessuna edizione più recente
+- Banca Progetto: foglio_informativo_conto_progetto_ed._12-2026.pdf – link non presente nelle pagine lette: edizioni nuove non rilevabili
+- Tyche Bank: 6b28ea04c3848a9b21bd0fdc_foglio informativo contote_23.12.2026.pdf – link presente nella pagina, nessuna edizione più recente
+- CA Auto Bank: foglio-informativo-unificato_prod_16_12_26.pdf – link presente nella pagina, nessuna edizione più recente
+- Banca Progetto: foglio_informativo_conto_key_ed._10-2026.pdf – link non presente nelle pagine lette: edizioni nuove non rilevabili
