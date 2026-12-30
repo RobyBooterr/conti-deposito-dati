@@ -1467,7 +1467,8 @@
     "rates:18m": "2026-12-30",
     "rates:24m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "mcc",
@@ -1490,7 +1491,8 @@
     "rates:18m": "2026-12-30",
     "rates:24m": "2026-12-30"
    },
-   "stale_base": null
+   "stale": "Fonte non raggiungibile il 2026-12-30",
+   "stale_base": "Fonte non raggiungibile il 2026-12-30"
   },
   {
    "id": "promos",
@@ -1576,8 +1578,7 @@
     "rates:6m": "2026-12-30",
     "rates:12m": "2026-12-30"
    },
-   "stale_base": null,
-   "stale": "Promozione scaduta il 20/12/2026 (Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)): tolta dalla tabella e dalle medie. Se è stata prorogata va aggiornata la nota con la nuova data"
+   "stale_base": null
   },
   {
    "id": "santander",
@@ -1853,17 +1854,16 @@
    "kind": "ufficiale",
    "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
    "doc_date": "2026-12-23",
-   "notes": "Vincolo 12 mesi al 2% su nuova liquidità per correntisti con conto deposito attivo. Svincolo in qualsiasi momento: 2% con disponibilità dopo 32 giorni, 1% con disponibilità il giorno dopo. Iniziativa valida dal 22/09/2026 al 22/12/2026, prorogabile.",
+   "notes": "Vincolo 12 mesi al 2,25% su nuova liquidità per correntisti con conto deposito attivo (min 1.000 €). Svincolo in qualsiasi momento: 2,25% con disponibilità dopo 32 giorni, 1,10% con disponibilità il giorno dopo. Iniziativa valida dal 23/12/2026 al 15/02/2027, prorogabile.",
    "on_cc": true,
    "initial": true,
-   "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)",
+   "offer": "CashPark Svincolabile 2,25% (nuova liquidità, fino al 15/02/2027, prorogabile)",
    "auto_checked": "2026-12-30",
    "letti": {
     "rates:33g": "2026-12-30",
     "rates:12m": "2026-12-30"
    },
-   "stale_base": null,
-   "stale": "L'offerta nella nota è scaduta il 22/12/2026 (CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)): controlla se vale ancora"
+   "stale_base": null
   },
   {
    "id": "credem",
@@ -2162,10 +2162,10 @@
  },
  "auto_checked_on": "2026-12-30",
  "last_run": {
-  "at": "2026-12-30T07:12",
+  "at": "2026-12-30T09:01",
   "where": "GitHub",
   "changes": 0,
-  "problems": 17
+  "problems": 19
  },
  "excluded": [
   {
