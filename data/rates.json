@@ -1467,8 +1467,7 @@
     "rates:18m": "2026-12-30",
     "rates:24m": "2026-12-30"
    },
-   "stale": "Fonte non raggiungibile il 2026-12-30",
-   "stale_base": "Fonte non raggiungibile il 2026-12-30"
+   "stale_base": null
   },
   {
    "id": "mcc",
@@ -1491,8 +1490,7 @@
     "rates:18m": "2026-12-30",
     "rates:24m": "2026-12-30"
    },
-   "stale": "Fonte non raggiungibile il 2026-12-30",
-   "stale_base": "Fonte non raggiungibile il 2026-12-30"
+   "stale_base": null
   },
   {
    "id": "promos",
@@ -2162,10 +2160,10 @@
  },
  "auto_checked_on": "2026-12-30",
  "last_run": {
-  "at": "2026-12-30T09:16",
+  "at": "2026-12-30T09:51",
   "where": "GitHub",
   "changes": 0,
-  "problems": 19
+  "problems": 17
  },
  "excluded": [
   {

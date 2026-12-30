@@ -2,7 +2,7 @@
 
 ## Variazioni (0)
 
-## Da verificare (19)
+## Da verificare (17)
 - illimity: simulatore non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep), uso il foglio informativo
 - illimity: nessun tasso letto dal simulatore, uso il foglio informativo
 - Imprebanca: simulatore non raggiungibile (HTTPSConnectionPool(host='www.ibonline.it', port=443): Max retries exceeded with), uso il foglio informativo
@@ -14,11 +14,24 @@
 - Banca Ifis: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep)
 - Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/privati-e-famigli)
 - Extrabanca: fonte non raggiungibile (HTTPSConnectionPool(host='www.extrabanca.com', port=443): Max retries exceeded w)
-- Mediocredito Centrale (Invitalia): fonte non raggiungibile (502 Server Error: Bad Gateway for url: https://www.mcc.it/risparmio/conto-deposi)
-- Mediocredito Centrale (Invitalia): fonte non raggiungibile (502 Server Error: Bad Gateway for url: https://www.mcc.it/risparmio/conto-deposi)
 - BBVA Italia: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bbva.it/persone/prodotti/rispar)
 - Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/wp-content/upload)
 - Guber Banca: fonte non raggiungibile (HTTPSConnectionPool(host='guber.it', port=443): Max retries exceeded with url: /)
 - Banca Sistema: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bancasistema.it/uploads/FI_Cont)
 - Santander Consumer Bank: fonte non raggiungibile (404 Client Error: Not Found for url: https://www.santanderconsumer.it/sites/defa)
 - Imprebanca: fonte non raggiungibile (HTTPSConnectionPool(host='www.ibonline.it', port=443): Max retries exceeded with)
+
+## Fogli informativi con la data nel nome (edizioni nuove)
+- illimity: foglio-informativo-conto-deposito-illimity_08_10_2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca AideXa: 1779286174-xrc_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Cherry Bank: m380-fia-cv-online024_foglioinformativo_cherryvincolato_20112026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Guber Banca: 3_fi_dep102social_18.12.2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca Sistema: fi_conto_deposito_consumatori_2026_10_26_29faa1441c_3d31f2d723.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca Valsabbina: deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca AideXa: 1772722850-xrv_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca AideXa: 1772722879-xrl_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca AideXa: 1772722899-xrf_foglio-informativo.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca Progetto: foglio_informativo_conto_progetto_ed._12-2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Tyche Bank: 6b28ea04c3848a9b21bd0fdc_foglio informativo contote_23.12.2026.pdf – link non presente nelle pagine lette: edizioni nuove non rilevabili
+- CA Auto Bank: foglio-informativo-unificato_prod_16_12_26.pdf – nessuna pagina della banca letta oggi in cui cercare il link
+- Banca Progetto: foglio_informativo_conto_key_ed._10-2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
