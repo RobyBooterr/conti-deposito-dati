@@ -18,6 +18,7 @@ per la stessa durata, quella durata non si legge (resta il foglio informativo).
 """
 import functools
 import re
+import time
 
 from anchors import col_months
 
@@ -131,9 +132,17 @@ def _month_cands(text, m, v):
     return out
 
 
-def calibrate(text, products):
-    """products: [{id, rates, promo}] -> {id: {campo: {colonna: {"t": modello, "s": scala}}}}"""
+def calibrate(text, products, deadline=None):
+    """products: [{id, rates, promo}] -> {id: {campo: {colonna: {"t": modello, "s": scala}}}}
+    deadline (time.monotonic()): oltre quell'istante si smette di cercare e si tiene quello trovato fin lì."""
     anchors = {}
+    seen = {}  # stesso modello provato per più durate: una sola ricerca nel codice
+
+    def read(tpl, m, sc):
+        k = (tpl, m, sc)
+        if k not in seen:
+            seen[k] = _read(text, tpl, m, sc)
+        return seen[k]
     for p in products:
         for field in ("rates", "promo"):
             vals = {c: v for c, v in (p.get(field) or {}).items() if v is not None}
@@ -142,8 +151,10 @@ def calibrate(text, products):
                 m = col_months(c)
                 if m is None:
                     continue
+                if deadline and time.monotonic() > deadline:
+                    break
                 for tpl, sc in set(_month_cands(text, m, v)):
-                    if _read(text, tpl, m, sc) == round(v, 4):
+                    if read(tpl, m, sc) == round(v, 4):
                         groups.setdefault((tpl, sc), set()).add(c)
             ok = {}
             # ogni modello deve valere per almeno due durate; prima i modelli che ne spiegano di più

@@ -6,7 +6,7 @@ cambia l'impaginazione del documento, l'ancora ritrova il numero anche quando ca
 """
 import re
 
-PCT = re.compile(r"(?<![\d,.])(\d{1,2}(?:[,.]\d{1,3})?)\s*%")
+PCT = re.compile(r"(?<![\d,.])(\d{1,2}(?:[,.]\d{1,4})?)\s*%")
 LABELS = {
     "av": r"vista|libero|giacenz|liber[ao]|svincolabil|non vincolat",
     "33g": r"\b(33|30|31|32|35)\s*(gg|giorni)|preavviso",
@@ -15,7 +15,7 @@ LABELS = {
     "4m": r"\b0?(4|quattro)\s*mesi|\b(120|121|122|123)\s*(gg|giorni)",
     "6m": r"\b0?(6|sei)\s*mesi|\b(180|181|182|183)\s*(gg|giorni)",
     "9m": r"\b0?(9|nove)\s*mesi|\b(270|273)\s*(gg|giorni)",
-    "12m": r"\b(12|dodici)\s*mesi|\b(1|un)\s*anno|\b(360|365|366)\s*(gg|giorni)",
+    "12m": r"\b(12|dodici)\s*mesi|\b(1|un)\s*anno|\b(360|364|365|366)\s*(gg|giorni)",
     "18m": r"\b(18|diciotto)\s*mesi",
     "24m": r"\b(24|ventiquattro)\s*mesi|\b(2|due)\s*anni",
     "30m": r"\b(30|trenta)\s*mesi",
@@ -95,6 +95,10 @@ def label_score(lines, i, col):
             1 if re.search(lab, " ".join(lines[max(0, i - 12): i]).lower()) else 0)
 
 
+def single(p):
+    return len([v for f in ("rates", "promo") for v in (p.get(f) or {}).values() if v is not None]) == 1
+
+
 def calibrate(text, products):
     """products: [{id, rates, promo}] -> ({id: {"rates": {col: ancora}, "promo": {...}}}, mancanti)
 
@@ -118,6 +122,13 @@ def calibrate(text, products):
                         score = label_score(lines, i, col)
                         if score:
                             found.append((score, i, j, c, k))
+                if not found and single(p):
+                    # conto con un solo tasso (es. 33gg o 364 giorni): la durata spesso non è scritta accanto al
+                    # tasso (sta nel nome del prodotto). Vale il numero senza etichetta, ma solo se nel documento
+                    # quel valore compare una volta sola
+                    hits = [(0, i, j, c, k) for i, c, k, vals in idx for j, x in enumerate(vals) if abs(x - v) <= 1e-6]
+                    if len(hits) == 1:
+                        found = hits
                 if found:
                     top = max(f[0] for f in found)
                     cands[key] = [f for f in found if f[0] == top]

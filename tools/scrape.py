@@ -20,6 +20,7 @@ import os
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -296,11 +297,12 @@ def main() -> None:
                 print(f"Durata nuova: colonna {col} aggiunta alla tabella")
             changes.append(f"{p['bank']} – {p['product']} {col}: durata nuova, {v}% (riga \"{line[:90]}\")")
 
-    for pid in empty - read_ok - covered:
+    for pid in empty - read_ok - covered - {d[0] for d in done}:  # letto da un simulatore: vale come lettura
         p = P[pid]
         p["stale"] = f"Il {dit(today)} la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
         problems.append(f"{p['bank']} – {p['product']}: nella fonte non si trova nessun tasso del conto")
 
+    simx_start = time.monotonic()
     # 3) simulatori generici su TUTTE le pagine dei conti (anche quelle aggiunte a mano): ogni giorno il programma impara
     #    dove stanno nel codice della pagina i tassi appena letti (servono almeno due durate note); se un giorno il testo
     #    non li ridà, li rilegge dal codice con quei modelli. Non serve per i fogli informativi PDF.
@@ -341,8 +343,14 @@ def main() -> None:
                                                           f"Il {dit(today)} la fonte risponde ma non contiene")) and not left:
                     p.pop("stale", None)  # il testo non li ridava, il codice della pagina sì
                 print(f"{p['bank']} – {p['product']}: {len(mine)} tassi riletti dal codice della pagina")
-        # modelli di oggi, partendo dai tassi appena confermati; si tengono quelli vecchi che oggi non si ritrovano
-        new = simgen.calibrate(raw, prods)
+        # modelli di oggi, partendo dai tassi appena confermati; si tengono quelli vecchi che oggi non si ritrovano.
+        # Tempo massimo 10 secondi per pagina e 90 per tutto il giro: oltre si tiene quello imparato nei giorni prima
+        t0 = time.monotonic()
+        if t0 - simx_start > 90:
+            continue
+        new = simgen.calibrate(raw, prods, deadline=t0 + 10)
+        if time.monotonic() - t0 > 5:
+            print(f"Codice della pagina {s['url'][:70]}: {time.monotonic() - t0:.0f} secondi")
         for pid, fs in (st.get("anchors") or {}).items():
             for f, cs in fs.items():
                 for c, a in cs.items():
