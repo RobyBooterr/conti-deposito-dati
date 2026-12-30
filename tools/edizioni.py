@@ -74,8 +74,9 @@ def link_pdf(html: str, page_url: str) -> set:
     return {u.replace("&amp;", "&") for u in out}
 
 
-def piu_recente(url: str, links: set) -> str:
-    """Link con lo stesso nome di base e un'edizione più recente di quella di url; "" se non c'è.
+def piu_recente(url: str, links: set, today: str = "9999-12-31") -> str:
+    """Link con lo stesso nome di base e un'edizione più recente di quella di url ma non futura (un foglio
+    pubblicato in anticipo ha tassi non ancora in vigore); "" se non c'è.
     Senza data nel nome del file non si può dire quale sia più recente: nessun cambio."""
     b, e = base(url), edizione(url)
     if not b or not e:
@@ -85,6 +86,6 @@ def piu_recente(url: str, links: set) -> str:
         if u == url or base(u) != b:
             continue
         eu = edizione(u)
-        if eu and eu > be:
+        if eu and be < eu <= today:
             best, be = u, eu
     return best

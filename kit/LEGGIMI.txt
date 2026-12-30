@@ -116,7 +116,9 @@ Controlli sui dati
   Excel). Una fonte che risponde senza nessun tasso del conto non vale come lettura.
 - Fogli informativi nuovi: se una banca pubblica una nuova edizione del foglio con un nome di file
   diverso (con la data), il programma cerca il link nelle pagine della stessa banca che legge e passa
-  da solo all'edizione più recente dello stesso foglio, solo se ritrova i tassi dello stesso conto.
+  da solo all'edizione più recente dello stesso foglio (mai una con data futura), solo se ritrova i
+  tassi dello stesso conto; se qualche tasso non si ritrova, o il foglio nuovo non si legge, il conto
+  va in "Da verificare" con il link al foglio nuovo.
   Serve che il link sia in una pagina letta e che il nome del file contenga una data. Un link cambiato
   a mano in Fonti viene riletto anche se il tasso è cambiato, se sta nella stessa riga del foglio.
 - Promozioni: la data di fine si ricava dalla nota dell'offerta ("fino al...", "entro il...").
