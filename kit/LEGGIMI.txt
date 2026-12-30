@@ -103,7 +103,8 @@ Dati indicativi: verificare sempre le condizioni sul sito della banca. Non è co
 
 Controlli sui dati
 ------------------
-- Un tasso fuori da 0-10% o che cambia di più di 1,5 punti in una volta non viene accettato.
+- Un tasso fuori da 0-10% non viene accettato. Le altre variazioni, anche grandi, sono accettate
+  e compaiono in Variazioni.
 - Un conto non riletto in automatico da più di 3 giorni (o mai) va in "Da verificare", qualunque sia
   il motivo (sito che blocca i programmi, fonte tolta, simulatore fermo).
 - Se un documento cambia e un tasso non si ritrova più dove stava, o un valore viene rifiutato, il
@@ -113,7 +114,8 @@ Controlli sui dati
   Excel). Una fonte che risponde senza nessun tasso del conto non vale come lettura.
 - Promozioni: la data di fine si ricava dalla nota dell'offerta ("fino al...", "entro il...").
   Quando è passata il programma cerca sulla pagina della banca una data successiva: se c'è (proroga)
-  la scrive da solo nella nota e la promozione resta; se non c'è la promozione esce dalla tabella,
+  e il tasso promozionale è lo stesso, la scrive da solo nella nota e la promozione resta (se il tasso
+  è cambiato la promozione esce e il conto va in "Da verificare"); se non c'è la promozione esce dalla tabella,
   dalle medie e dall'Excel e la nota dice "scaduta il...". La scadenza da sola non manda il conto in
   "Da verificare". Se la pagina quel giorno non si legge, la promozione esce e rientra da sola appena
   la pagina torna leggibile e riporta la proroga.

@@ -14,7 +14,7 @@ FILES = [
 ("scrape.py", "Il programma principale: è lui che parte quando si lancia estrazione.exe (aggiorna.bat). Coordina tutto il giro giornaliero e chiama gli altri script.", [
  ('#!/usr/bin/env python3', "Intestazione, librerie e percorsi",
   "Descrive le regole di prudenza, carica le librerie e gli altri script, attiva i certificati di Windows (truststore, per la rete della banca con ispezione SSL) e decide dove stanno i file: nella versione .exe tutto è accanto all'eseguibile.",
-  "Nessuno.", "Costanti: cartella dei dati (data\\), file delle ancore (scrape_state.json), salto massimo accettato (MAX_JUMP = 1,5 punti), file locale del PC (stato_pc.json), indirizzo di ConfrontaConti."),
+  "Nessuno.", "Costanti: cartella dei dati (data\\), file delle ancore (scrape_state.json), file locale del PC (stato_pc.json), indirizzo di ConfrontaConti."),
  ('def main() -> None:', "Avvio del giro: tassi, fonti e conti eliminati",
   "Legge i tassi attuali e l'elenco delle fonti, unisce le modifiche fatte a mano nella scheda Fonti (fonti.js) e toglie i conti eliminati.",
   "data\\rates.json, sources.json, fonti.js (se c'è), stato_pc.json.", "In memoria: elenco delle fonti da leggere, conti eliminati, tabella dei prodotti."),
@@ -22,7 +22,7 @@ FILES = [
   "I conti inseriti nella scheda Da censire con un link e almeno un tasso entrano nel giro come gli altri. Se il link è lo stesso di una fonte già in elenco si legge una volta sola.",
   "censire.js, verifiche.js, manuali.js (dati scritti dalla pagina).", "Fonti in più da leggere; conti a mano trasformati in conti \"ufficiali\" da rileggere."),
  ('    def accept(p, field, col, new, where):', "Regola di accettazione di un tasso",
-  "Ogni tasso letto passa da qui: se è uguale non cambia nulla; se è fuori da 0-10% o salta più di 1,5 punti rispetto a prima viene rifiutato e segnalato; altrimenti viene registrato come variazione.",
+  "Ogni tasso letto passa da qui: se è uguale non cambia nulla; se è fuori da 0-10% viene rifiutato e segnalato (nessun limite alla variazione rispetto a prima); altrimenti viene registrato come variazione.",
   "Il conto, la durata, il valore nuovo e la fonte.", "\"uguale\", \"cambiato\" oppure rifiutato (riga in Da verificare nel log)."),
  ('    # 1) simulatori sui siti delle banche', "Lettura dai simulatori",
   "Prima fonte, quando c'è: i simulatori sui siti di illimity, Banca Ifis, ibonline e ViviBanca (vedi simulators.py). Un conto letto per intero dal simulatore non viene riletto dalle fonti successive.",
@@ -191,8 +191,7 @@ def main():
     out = ['<h2 id="appendice">Appendice: il codice del programma</h2>',
            "<p>Qui c'è il codice completo dei sette script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. "
            "Ogni script è diviso in sezioni; prima di ogni sezione un riquadro dice cosa fa, con quali dati lavora e cosa produce. "
-           "I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra \"\"\" sono commenti già presenti nel codice. "
-           "Il codice è lo stesso pubblicato su GitHub (RobyBooterr/conti-deposito-dati, cartella tools/).</p>"]
+           "I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra \"\"\" sono commenti già presenti nel codice.</p>"]
     for k, (fname, desc, secs) in enumerate(FILES, 1):
         lines = (T / fname).read_text(encoding="utf-8").splitlines()
         starts = []

@@ -4,7 +4,7 @@
 Per ogni fonte di sources.json: scarica il documento, rilegge i tassi con le ancore
 (tools/anchors.py), aggiorna data/rates.json e rigenera data.json.
 Regole di prudenza:
-- un tasso che cambia di più di MAX_JUMP punti, o fuori 0-10%, non viene accettato;
+- un tasso fuori 0-10% non viene accettato (il limite sul salto di 1,5 punti è stato tolto il 30/12, su richiesta);
 - se un dato non si riesce a rileggere il prodotto resta col valore dell'ultima verifica
   e viene marcato "da verificare" (campo stale), così l'app lo segnala;
 - dopo ogni giro le ancore vengono ricalcolate sul documento nuovo;
@@ -45,7 +45,6 @@ else:
     OUT = HERE.parent / "data.json"
 DATA = HERE.parent / "data" if not getattr(sys, "frozen", False) else HERE / "data"
 STATE = DATA / "scrape_state.json"
-MAX_JUMP = 1.5
 OLD_AUTO = 3     # giorni: un conto non riletto in automatico da più di tanto va in Da verificare
 OLD_HAND = 8     # giorni: lo stesso per un conto verificato a mano (controllo settimanale, campo verified_on)
 # dati che restano solo sul PC (conti aggiunti a mano già riletti, banche nuove di ConfrontaConti): fuori da data\,
@@ -62,6 +61,7 @@ def main() -> None:
             pass
     today = dt.date.today().isoformat()
     rates = load_rates()
+    promo0 = {p["id"]: dict(p.get("promo") or {}) for p in rates["products"]}  # tassi promo prima del giro (proroghe)
     sources = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
     base_sources = sources
     sources, src_info = load_overrides(sources)
@@ -126,14 +126,14 @@ def main() -> None:
         p.setdefault("da_controllare", {}).setdefault(key, {"dal": today, "msg": msg})
 
     def accept(p, field, col, new, where):
-        """Applica un tasso letto. -> "uguale", "cambiato" o "" (rifiutato perché anomalo)."""
+        """Applica un tasso letto. -> "uguale", "cambiato" o "" (rifiutato perché fuori da 0-10%)."""
         old = (p.get(field) or {}).get(col)
         if old is not None and abs(new - old) < 1e-9:
             return "uguale"
-        if not (0 <= new <= 10) or (old is not None and abs(new - old) > MAX_JUMP):
+        if not (0 <= new <= 10):
             problems.append(f"{p['bank']} – {p['product']} {col}: letto {new} (prima {old}) da {where}, non accettato")
             flag(p, f"rifiutato:{field}:{col}:{new}",
-                 f"il {dit(today)} la fonte riporta {fmt(new)}% a {lab(col)} (prima {fmt(old)}%): valore non accettato perché anomalo")
+                 f"il {dit(today)} la fonte riporta {fmt(new)}% a {lab(col)} (prima {fmt(old)}%): valore non accettato perché fuori da 0-10%")
             return ""
         p.setdefault(field, {})[col] = new
         changes.append(f"{p['bank']} – {p['product']} {col}: {old} → {new} ({where})")
@@ -414,6 +414,15 @@ def main() -> None:
             urls = {s["url"] for s in sources if p["id"] in s["products"]} | {p.get("source") or ""}
             nuova = min((d for u in urls if u in texts for d in [proroga(p.get("offer") or "", p.get("promo") or {}, texts[u], end, today)] if d),
                         default="")
+            # con un tasso promozionale la proroga vale solo se oggi quel tasso è stato riletto al suo posto:
+            # una data nuova con un tasso diverso (o di un altro prodotto) non è una semplice proroga
+            riletti = (all((p["id"], "promo", c) in done for c in (p.get("promo") or {}))
+                       and (p.get("promo") or {}) == promo0.get(p["id"], {}))
+            if nuova and not riletti:
+                add_stale(p, f"La promozione nella nota è scaduta il {dit(end)}; sulla pagina della banca c'è una data nuova, "
+                             f"il {dit(nuova)}, ma il tasso promozionale non si ritrova uguale: promozione tolta dalla tabella, "
+                             "controlla le nuove condizioni")
+                nuova = ""
             if nuova:
                 p["offer"] = proroga_nota(p.get("offer") or "", end, nuova)
                 if p.get("promo_fino"):
@@ -552,16 +561,29 @@ def add_stale(p: dict, msg: str) -> None:
         p["stale"] = p["stale"].rstrip(". ") + ". " + msg
 
 
-def promo_end(offer: str) -> str:
-    """Data di fine di una promozione scritta nella nota: la prima data che non segue "dal" ("fino al 31/12/2026",
-    "entro il 12/01/2027", "dal 01/12/2026 al 30/06/2027" -> 30/06/2027); "(dicembre 2026)" -> fine mese. "" se non c'è."""
-    for m in re.finditer(r"(\d{1,2})/(\d{1,2})/(\d{4})", offer):
-        if re.search(r"\bdal(?:l')?\s*$", offer[max(0, m.start() - 6):m.start()], re.I):
-            continue
+DATA_RE = re.compile(r"(\d{1,2})\s*([/.])\s*(\d{1,2})\s*\2\s*(\d{4})|(\d{1,2})\s+(" + "|".join(MESI) + r")\s+(\d{4})", re.I)
+
+
+def date_in(text: str):
+    """Date scritte in un testo: 31/12/2026, 31.12.2026, 31 dicembre 2026 -> (posizione, AAAA-MM-GG)."""
+    for m in DATA_RE.finditer(text):
         try:
-            return dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
+            if m.group(1):
+                d = dt.date(int(m.group(4)), int(m.group(3)), int(m.group(1)))
+            else:
+                d = dt.date(int(m.group(7)), MESI.index(m.group(6).lower()) + 1, int(m.group(5)))
         except ValueError:
             continue
+        yield m.start(), d.isoformat()
+
+
+def promo_end(offer: str) -> str:
+    """Data di fine di una promozione scritta nella nota: la prima data che non segue "dal" ("fino al 31/12/2026",
+    "entro il 12/01/2027", "dal 01/12/2026 al 30/06/2027" -> 30/06/2027, anche "31 dicembre 2026" o "31.12.2026");
+    "(dicembre 2026)" -> fine mese. "" se non c'è."""
+    for pos, d in date_in(offer):
+        if not re.search(r"\bdal(?:l')?\s*$", offer[max(0, pos - 6):pos], re.I):
+            return d
     m = re.search(r"\b(" + "|".join(MESI) + r")\s+(\d{4})\b", offer, re.I)
     if m:
         y, mo = int(m.group(2)), MESI.index(m.group(1).lower()) + 1
@@ -571,40 +593,44 @@ def promo_end(offer: str) -> str:
 
 CHIAVI_PROROGA = re.compile(r"valid|prorog|iniziativ|promo|offert|fino al|entro|scaden|termin", re.I)
 FINE_PROROGA = re.compile(r"valid|prorog|entro|fino|scaden|termin|sottoscri|apert|attiv", re.I)
+NON_FINE = re.compile(r"interess|accredit|liquidat|liquidazion|pagament|rimbors|capitalizz|cedol|matur", re.I)
 PAROLE_VUOTE = {"fino", "entro", "nuovi", "nuova", "clienti", "cliente", "conto", "deposito", "liquidità", "tasso",
-                "tassi", "mesi", "anno", "della", "delle", "dello", "sulle", "somme", "apertura", "promozione", "offerta"}
+                "tassi", "mesi", "anno", "della", "delle", "dello", "sulle", "somme", "apertura", "aperture", "promozione",
+                "offerta", "valida", "valido", "accredito", "stipendio", "vincolo", "vincoli", "annuo", "lordo"}
 
 
 def proroga(offer: str, promo: dict, text: str, end: str, today: str) -> str:
-    """Nuova data di fine di una promozione scaduta, letta nella pagina della banca: la prima data dopo oggi
-    (entro 18 mesi, non preceduta da "dal", e detta come fine: "valida ... al", "fino al", "entro") in una frase che parla di validità/promozione e che (con la frase prima) nomina il prodotto
-    della nota (una sua parola di almeno 5 lettere) o il tasso promozionale. "" se non c'è."""
+    """Nuova data di fine di una promozione scaduta, letta nella pagina della banca. Vale la prima data dopo oggi
+    (entro 18 mesi) detta come fine di validità ("valida ... al", "fino al", "entro"; mai dopo "dal" né riferita a
+    interessi, accrediti, liquidazioni, rimborsi) in una frase che, insieme a quella prima, nomina il prodotto della
+    nota (una sua parola di almeno 5 lettere); solo se la nota non nomina nulla basta il tasso promozionale.
+    Se la pagina riporta ancora la vecchia data come fine, nessuna proroga. "" se non c'è."""
     if not text:
         return ""
     parole = {w.lower() for w in re.findall(r"[A-Za-zÀ-ÿ]{5,}", offer)} - PAROLE_VUOTE
     tassi = {f"{v:.2f}".replace(".", ",") for v in (promo or {}).values() if isinstance(v, (int, float))}
     tassi |= {t.rstrip("0").rstrip(",") for t in tassi}
     limite = (dt.date.fromisoformat(today) + dt.timedelta(days=550)).isoformat()
-    best = ""
-    frasi = re.split(r"(?<=[.;!?])\s+|\n{2,}", text)
+    best, vecchia = "", False
+    frasi = re.split(r"(?<=[.;!?])\s+(?=\D)|\n{2,}", text)
     for i, frase in enumerate(frasi):
         if not CHIAVI_PROROGA.search(frase):
             continue
         ctx = (frasi[i - 1] + " " if i else "") + frase  # il prodotto può essere nominato nella frase prima
-        if not (any(re.search(r"\b" + re.escape(w) + r"\b", ctx.lower()) for w in parole)
-                or any(re.search(r"(?<![\d,])" + re.escape(t) + r"\s*%", ctx) for t in tassi)):
-            continue
-        for m in re.finditer(r"(\d{1,2})/(\d{1,2})/(\d{4})", frase):
-            prima = frase[max(0, m.start() - 60):m.start()]
-            if re.search(r"\bdal(?:l')?\s*$", prima, re.I) or not FINE_PROROGA.search(prima):
-                continue  # data d'inizio, o data che non è detta come fine di validità (es. "periodo ... al 31/12")
-            try:
-                d = dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1))).isoformat()
-            except ValueError:
+        if parole:
+            if not any(re.search(r"\b" + re.escape(w) + r"\b", ctx.lower()) for w in parole):
                 continue
-            if end < d and today <= d <= limite and (not best or d < best):
+        elif not any(re.search(r"(?<![\d,])" + re.escape(t) + r"\s*%", ctx) for t in tassi):
+            continue
+        for pos, d in date_in(frase):
+            prima = frase[max(0, pos - 60):pos]
+            if re.search(r"\bdal(?:l')?\s*$", prima, re.I) or not FINE_PROROGA.search(prima) or NON_FINE.search(prima[-40:]):
+                continue  # data d'inizio, data non detta come fine di validità, o data di interessi/accrediti
+            if d == end:
+                vecchia = True
+            elif end < d and today <= d <= limite and (not best or d < best):
                 best = d
-    return best
+    return "" if vecchia else best
 
 
 def expired(p: dict, today: str) -> bool:
@@ -614,12 +640,11 @@ def expired(p: dict, today: str) -> bool:
 
 
 def proroga_nota(offer: str, end: str, nuova: str) -> str:
-    """Nota con la data di fine sostituita da quella nuova (la stessa data scritta con o senza zeri iniziali);
-    se la data non è scritta così (es. "(dicembre 2026)") aggiunge "prorogata al …"."""
-    y, mo, d = end.split("-")
-    pat = re.compile(r"\b0?" + str(int(d)) + r"/0?" + str(int(mo)) + "/" + y + r"\b")
-    if pat.search(offer):
-        return pat.sub(dit(nuova), offer, count=1)
+    """Nota con la data di fine sostituita da quella nuova (scritta come GG/MM/AAAA); se la data non c'è scritta
+    per intero (es. "(dicembre 2026)") aggiunge "prorogata al …"."""
+    for m in DATA_RE.finditer(offer):
+        if next(date_in(m.group(0)), (0, ""))[1] == end:
+            return offer[:m.start()] + dit(nuova) + offer[m.end():]
     return offer.rstrip(". ") + f" (prorogata al {dit(nuova)})"
 
 
