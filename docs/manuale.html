@@ -32,11 +32,12 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <div class="cover">
 <h1>Confronto tassi conti deposito</h1>
 <p style="font-size:13pt">Manuale: parte tecnica, metodologia e guida utente</p>
-<p class="small">Versione del 29/12/2026 (con schermate di esempio). Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
+<p class="small">Versione del 30/12/2026 (con schermate di esempio e analisi AI Act). Strumento interno di monitoraggio dei tassi dei conti deposito delle banche italiane, con riferimento al Conto Rifugio di Mediocredito Trentino-Alto Adige.</p>
 <ol class="toc">
 <li><b>Guida utente</b>: installazione, aggiornamento, uso della pagina</li>
 <li><b>Metodologia</b>: quali banche, quali fonti, come si leggono i numeri</li>
 <li><b>Parte tecnica</b>: architettura, file, estrazione, log, manutenzione</li>
+<li><b>Analisi rispetto all'AI Act</b>: perché il programma non è un sistema di IA, aggiornata a ogni modifica</li>
 <li><b>Appendice</b>: il codice completo degli script di estrazione.exe e della pagina, commentato per sezioni</li>
 </ol>
 <p class="small">I dati sono indicativi, raccolti dai siti delle banche e, dove non disponibili, da comparatori. Verificare sempre le condizioni sul sito della banca. Non costituisce consulenza finanziaria.</p>
@@ -259,6 +260,82 @@ h3.ap{page-break-before:always;font-size:13pt;color:#8c1830}
 <li><b>Nuova versione del pacchetto</b>: copiare il contenuto della cartella ContiDeposito dello zip sopra la propria cartella (data\ viene aggiornata), senza cancellare censire.js, verifiche.js, fonti.js e backup\.</li>
 <li>La procedura dettagliata per chi aggiorna i dati è in ISTRUZIONI.md nel repository.</li>
 </ul>
+<h2 id="aiact">4. Analisi rispetto all'AI Act</h2>
+<p class="small">Aggiornata il 30/12/2026 per la versione del pacchetto del 30/12/2026 (il codice esatto è nel file VERSIONE e nella scheda Info). Va rifatta a ogni modifica del programma. Analisi preparata con l'aiuto di Claude.</p>
+<p><b>Il programma PC, a nostro giudizio, non è un sistema di IA ai sensi dell'AI Act (Regolamento (UE) 2024/1689), quindi il regolamento non gli impone obblighi.</b> L'unico obbligo che può riguardare il progetto è la formazione di base sull'IA (articolo 4). Nasce dall'uso di Claude attorno al programma, per il controllo settimanale dei dati e per la scrittura del codice. È una valutazione tecnica, non un parere legale: la conferma formale spetta alla funzione compliance o legale della banca.</p>
+
+<h3>4.1 Perché il programma non è un sistema di IA</h3>
+<p>L'articolo 3(1) richiede che il sistema <i>deduca</i> dagli input come generare i suoi risultati. Gli orientamenti della Commissione sulla definizione di sistema di IA, C(2025) 5053, escludono diversi casi: i sistemi basati solo su regole scritte da persone (punto 26), l'elaborazione di dati di base e le dashboard descrittive (punti 46-47) e le euristiche classiche (punto 48).</p>
+<table>
+<tr><th>Parte del programma</th><th>Cosa fa nel codice</th><th>Valutazione</th></tr>
+<tr><td>Simulatori di quattro siti (simulators.py)</td><td>Regole scritte a mano per ogni sito</td><td>Fuori: regole fisse</td></tr>
+<tr><td>Ancore (anchors.py)</td><td>Memorizza riga e posizione di un tasso già noto e lo rilegge lì</td><td>Fuori: ricerca esatta di testo</td></tr>
+<tr><td>Modelli delle pagine (simgen.py)</td><td>Ricava con regole fisse, dal codice della pagina, un'espressione di ricerca che deve ridare esattamente i tassi noti</td><td>Fuori, ma è il punto più discutibile</td></tr>
+<tr><td>Durate nuove (anchors.py, simgen.py)</td><td>Riconosce righe uguali a quelle note ma con un altro numero di mesi; il conto resta da verificare</td><td>Fuori, ma è il punto più discutibile</td></tr>
+<tr><td>Proroghe e scadenze delle promozioni (scrape.py)</td><td>Cerca nella pagina della banca una data di fine con parole chiave e condizioni fisse e la scrive nella nota solo se il tasso promozionale è riletto uguale</td><td>Fuori: regole fisse</td></tr>
+<tr><td>Controllo con Excel (pagina)</td><td>Abbina i nomi con un punteggio a pesi fissi</td><td>Fuori: euristica classica</td></tr>
+<tr><td>Tabella, medie, classifica</td><td>Ordina, colora e calcola statistiche</td><td>Fuori: analisi descrittiva</td></tr>
+</table>
+<p>Nel codice non ci sono librerie di machine learning, modelli addestrati o chiamate a servizi di IA. I componenti esterni di estrazione.exe sono requests, pypdf e truststore. Dal 30/12/2026 estrazione.exe non contiene più weekly.py, lo script che preparava un testo per le chat di IA: resta solo nel repository e sul PC non esiste.</p>
+<p><b>Il punto discutibile.</b> Le ancore e i modelli si ricalcolano a ogni giro partendo dai dati, e un lettore severo potrebbe vederci un apprendimento. Nel codice però il metodo è deterministico e scritto per intero da chi l'ha programmato: nessuna statistica, nessuna stima, solo confronti esatti. Per questo pagina, manuale e LEGGIMI dicono "ricava con regole fisse" e non più "impara da solo". Gli orientamenti non trattano un caso identico, perciò resta un margine di interpretazione.</p>
+
+<h3>4.2 Cosa cambierebbe se fosse considerato IA</h3>
+<p>Anche nell'ipotesi più severa resterebbe solo l'articolo 4.</p>
+<table>
+<tr><th>Categoria</th><th>Si applicherebbe?</th><th>Motivo</th></tr>
+<tr><td>Pratiche vietate (art. 5)</td><td>No</td><td>Nessuna manipolazione, profilazione o biometria</td></tr>
+<tr><td>Alto rischio (allegato III)</td><td>No</td><td>Tratta tassi pubblici, non valuta persone né il loro merito creditizio</td></tr>
+<tr><td>Trasparenza (art. 50)</td><td>No</td><td>Non dialoga con persone e non genera contenuti sintetici</td></tr>
+<tr><td>Formazione sull'IA (art. 4)</td><td>Sì</td><td>Vale per chi fornisce o usa sistemi di IA, a ogni livello di rischio</td></tr>
+</table>
+
+<h3>4.3 L'uso di Claude attorno al programma</h3>
+<p>Qui l'IA c'è, ma fuori dal programma. L'AI Act guarda a chi la usa per lavoro (il "deployer").</p>
+<ul>
+<li><b>Controllo del lunedì</b>: Claude confronta i tassi con i siti delle banche e aggiorna i dati del repository, che finiscono nel pacchetto. Non è un uso ad alto rischio.</li>
+<li><b>Sviluppo</b>: una parte consistente del codice è scritta con Claude. Usare l'IA per programmare non rende il programma un sistema di IA.</li>
+<li><b>Trasparenza verso chi usa il programma</b>: pagina (Info), manuale e LEGGIMI dicono che il codice e il controllo settimanale dei dati sono preparati anche con l'aiuto di uno strumento di IA (Claude), con verifica umana, e che il programma sul PC non la usa.</li>
+</ul>
+<p>Se questo lavoro è svolto per la banca, l'articolo 4 chiede misure per sostenere la formazione sull'IA di chi usa questi strumenti. Dal 2026 il testo precisa che non va garantito un livello specifico per ogni persona.</p>
+
+<h3>4.4 Cosa conviene fare</h3>
+<p>Nessuna di queste azioni blocca l'uso interno.</p>
+<ol>
+<li><b>Verificare le regole interne della banca sull'IA</b> per il controllo settimanale e per lo sviluppo con Claude. Possono essere più strette della legge. <i>Da fare.</i></li>
+<li><b>Correggere "impara da solo" in "ricava con regole fisse"</b> nella pagina, nel manuale e nel LEGGIMI. <i>Fatto il 30/12/2026.</i></li>
+<li><b>Completare la frase "non usa nessuna intelligenza artificiale"</b> con l'aiuto dell'IA nella preparazione di dati e codice. <i>Fatto il 30/12/2026.</i></li>
+<li><b>Togliere weekly.py da estrazione.exe.</b> <i>Fatto il 30/12/2026.</i></li>
+<li><b>Conservare questa analisi</b> con la documentazione del programma e aggiornarla a ogni modifica. <i>Fatto: è questo capitolo.</i></li>
+</ol>
+
+<h3>4.5 Quando la conclusione cambierebbe</h3>
+<p>La conclusione non vale più se il programma cambia natura:</p>
+<ul>
+<li>viene aggiunto un modello di IA, per esempio per leggere i PDF scansionati o scrivere le note;</li>
+<li>il programma inizia a consigliare prodotti o tassi, invece di mostrarli;</li>
+<li>vengono trattati dati di clienti, per esempio per proporre offerte personalizzate.</li>
+</ul>
+
+<h3>4.6 Norme e date</h3>
+<p>L'AI Act è stato modificato dal regolamento (UE) 2026/1744, in vigore dal 27 luglio 2026.</p>
+<table>
+<tr><th>Regola</th><th>Si applica dal</th></tr>
+<tr><td>Pratiche vietate e formazione sull'IA (art. 5 e 4)</td><td>2 febbraio 2025</td></tr>
+<tr><td>Applicazione generale e trasparenza (art. 50)</td><td>2 agosto 2026</td></tr>
+<tr><td>Alto rischio, allegato III</td><td>2 dicembre 2027 (rinviato)</td></tr>
+<tr><td>Alto rischio, allegato I</td><td>2 agosto 2028 (rinviato)</td></tr>
+</table>
+<p>In Italia la Banca d'Italia è tra le autorità di vigilanza del mercato, secondo il decreto legislativo 7 ottobre 2026, n. 179, in vigore dal 23 ottobre 2026.</p>
+<p class="small"><b>Limiti della verifica.</b> Le date del 2027 e del 2028 vengono dal considerando 40 del regolamento 2026/1744; le altre da una guida legale (Northend). Del decreto 179 è stata letta solo la parte iniziale, non gli articoli operativi. L'analisi copre solo l'AI Act: privacy, regole del settore bancario e condizioni d'uso dei siti non sono state valutate.</p>
+<p class="small"><b>Fonti</b>: AI Act, testo consolidato al 27 luglio 2026 (eur-lex.europa.eu, CELEX 02024R1689-20260727); Regolamento (UE) 2026/1744, Gazzetta ufficiale UE; Orientamenti della Commissione sulla definizione di sistema di IA, C(2025) 5053; Decreto legislativo 179/2026 (normattiva.it); Calendario dell'AI Act dopo le modifiche (northend.law).</p>
+
+<h3>4.7 Storico degli aggiornamenti</h3>
+<table>
+<tr><th>Data</th><th>Versione</th><th>Cosa è cambiato nel programma</th><th>Effetto sull'analisi</th></tr>
+<tr><td>30/12/2026</td><td>2026.12.30-a912975</td><td>Prima analisi</td><td>Non è un sistema di IA; vale solo l'art. 4 per l'uso di Claude</td></tr>
+<tr><td>30/12/2026</td><td>pacchetto del 30/12/2026 (VERSIONE)</td><td>Proroghe delle promozioni lette con regole fisse; tolto il limite di 1,5 punti; testi "ricava con regole fisse"; nota sull'aiuto dell'IA; weekly.py fuori da estrazione.exe</td><td>Conclusione invariata; azioni 2, 3 e 4 fatte</td></tr>
+</table>
+
 <!--APPENDICE-->
 <h2 id="appendice">Appendice: il codice del programma</h2>
 <p>Qui c'è il codice completo dei sei script Python contenuti in estrazione.exe e della pagina Confronta_conti.html. Ogni script è diviso in sezioni; prima di ogni sezione un riquadro dice cosa fa, con quali dati lavora e cosa produce. I numeri a sinistra sono i numeri di riga del file. Le righe che iniziano con # e i testi tra """ sono commenti già presenti nel codice.</p>

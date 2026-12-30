@@ -107,3 +107,9 @@ soltanto; i valori si correggono dopo averli visti sul sito della banca.
 - "33gg": conti con preavviso di 32-33 giorni per riavere le somme (Ifis Like, Cherry Recall, AideXa Flexi,
   Conto Progetto, Fineco CashPark Svincolabile). Decisione del 16/12/2026.
 - Non usare l'Excel interno per riempire i buchi: i conti senza dati vanno nella scheda "Da censire".
+
+## Analisi AI Act nel manuale
+A ogni modifica del programma (script in tools/, pagina, pacchetto) aggiorna il capitolo 4 di docs/manuale.html
+("Analisi rispetto all'AI Act"): data e versione in testa, tabella 4.1 se cambia il modo di leggere i dati,
+stato delle azioni in 4.4 e una riga nello storico 4.7. Se si aggiunge un modello di IA, il programma consiglia
+prodotti o tratta dati di clienti, la conclusione va rifatta da capo (4.5). Poi rigenera appendice e PDF.
