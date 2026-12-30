@@ -1853,17 +1853,17 @@
    "kind": "ufficiale",
    "source": "https://it.finecobank.com/banking/conto-deposito-cashpark/",
    "doc_date": "2026-12-23",
-   "notes": "Vincolo 12 mesi al 2% su nuova liquidità per correntisti con conto deposito attivo. Svincolo in qualsiasi momento: 2% con disponibilità dopo 32 giorni, 1% con disponibilità il giorno dopo. Iniziativa valida dal 22/09/2026 al 22/12/2026, prorogabile.",
+   "notes": "Vincolo 12 mesi al 2,25% su nuova liquidità per correntisti con conto deposito attivo (min 1.000 €). Svincolo in qualsiasi momento: 2,25% con disponibilità dopo 32 giorni, 1,10% con disponibilità il giorno dopo. Iniziativa valida dal 23/12/2026 al 15/02/2027, prorogabile.",
    "on_cc": true,
    "initial": true,
-   "offer": "CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)",
+   "offer": "CashPark Svincolabile 2,25% (nuova liquidità, fino al 15/02/2027, prorogabile)",
    "auto_checked": "2026-12-30",
    "letti": {
     "rates:33g": "2026-12-30",
     "rates:12m": "2026-12-30"
    },
    "stale_base": null,
-   "stale": "L'offerta nella nota è scaduta il 22/12/2026 (CashPark Svincolabile 2% (nuova liquidità, fino al 22/12/2026, prorogabile)): controlla se vale ancora"
+   "stale": null
   },
   {
    "id": "credem",
