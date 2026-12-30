@@ -297,6 +297,14 @@ def main() -> None:
                 print(f"Durata nuova: colonna {col} aggiunta alla tabella")
             changes.append(f"{p['bank']} – {p['product']} {col}: durata nuova, {v}% (riga \"{line[:90]}\")")
 
+    for pid in read_ok | covered | {d[0] for d in done}:  # riletto oggi: l'avviso "fonte senza tassi" dei giorni prima non vale più
+        p = P.get(pid)
+        if p and p.get("stale"):
+            st_ = re.sub(r"Il \d\d/\d\d/\d{4} la fonte risponde ma non contiene i tassi del conto \(pagina vuota o anti-robot\?\)\.? ?", "", p["stale"]).strip()
+            if st_:
+                p["stale"] = st_
+            else:
+                p.pop("stale")
     for pid in empty - read_ok - covered - {d[0] for d in done}:  # letto da un simulatore: vale come lettura
         p = P[pid]
         p["stale"] = f"Il {dit(today)} la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
