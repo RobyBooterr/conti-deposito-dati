@@ -1,8 +1,8 @@
-# Controllo automatico del 2026-12-30
+# Controllo automatico del 2026-12-31
 
 ## Variazioni (0)
 
-## Da verificare (19)
+## Da verificare (17)
 - illimity: simulatore non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep), uso il foglio informativo
 - illimity: nessun tasso letto dal simulatore, uso il foglio informativo
 - Imprebanca: simulatore non raggiungibile (HTTPSConnectionPool(host='www.ibonline.it', port=443): Max retries exceeded with), uso il foglio informativo
@@ -15,15 +15,11 @@
 - Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/privati-e-famigli)
 - Extrabanca: fonte non raggiungibile (HTTPSConnectionPool(host='www.extrabanca.com', port=443): Max retries exceeded w)
 - BBVA Italia: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bbva.it/persone/prodotti/rispar)
-- Banca CF+: fonte non raggiungibile (HTTPSConnectionPool(host='www.bancacfplus.it', port=443): Max retries exceeded w)
-- Banca CF+: fonte non raggiungibile (HTTPSConnectionPool(host='www.bancacfplus.it', port=443): Max retries exceeded w)
 - Cherry Bank: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.cherrybank.it/wp-content/upload)
 - Guber Banca: fonte non raggiungibile (HTTPSConnectionPool(host='guber.it', port=443): Max retries exceeded with url: /)
 - Banca Sistema: fonte non raggiungibile (403 Client Error: Forbidden for url: https://www.bancasistema.it/uploads/FI_Cont)
 - Santander Consumer Bank: fonte non raggiungibile (404 Client Error: Not Found for url: https://www.santanderconsumer.it/sites/defa)
 - Imprebanca: fonte non raggiungibile (HTTPSConnectionPool(host='www.ibonline.it', port=443): Max retries exceeded with)
-- Tinaba (Banca Profilo) – Premium: nella fonte non si trova nessun tasso del conto
-- Tinaba (Banca Profilo) – Start: nella fonte non si trova nessun tasso del conto
 
 ## Fogli informativi con la data nel nome (edizioni nuove)
 - illimity: foglio-informativo-conto-deposito-illimity_08_10_2026.pdf – nessuna pagina della banca letta oggi in cui cercare il link
