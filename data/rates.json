@@ -1,5 +1,5 @@
 {
- "checked_on": "2026-12-23",
+ "checked_on": "2027-01-01",
  "columns": [
   "av",
   "33g",
@@ -62,15 +62,15 @@
    "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link indicato a mano, 23/12/2026). Vincolo senza svincolo anticipato; interessi trimestrali posticipati; da 5.000 euro. A vista = conto Key 0,25%.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:av": ""
@@ -97,15 +97,15 @@
    "notes": "Foglio informativo Conto Key ed. 10/2026 dalla trasparenza di Banca Progetto (link indicato a mano, 23/12/2026). Svincolo anticipato solo per l'intero importo, con tasso dimezzato.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:av": ""
@@ -129,9 +129,9 @@
    "offer": "Conto Progetto al 4% dal 01/12/2026 al 30/06/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:33g": "2026-12-31"
+    "rates:33g": "2027-01-01"
    },
    "celle_vecchie": {
     "promo:33g": ""
@@ -156,7 +156,7 @@
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
    "doc_date": "2026-12-21",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "promo": {
     "av": 2.0
@@ -165,13 +165,13 @@
    "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:9m": "",
@@ -197,17 +197,17 @@
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
    "doc_date": "2026-12-21",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:9m": ""
@@ -232,7 +232,7 @@
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
    "doc_date": "2026-12-21",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "promo": {
     "av": 2.0
@@ -241,13 +241,13 @@
    "offer": "Conto Premium al 2,00% fino al 01/02/2027 per nuovi clienti o passaggio a Premium",
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:9m": "",
@@ -273,17 +273,17 @@
    "source": "https://www.illimity.bancaifis.it/conto-deposito/",
    "doc_date": "2026-12-21",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://a.storyblok.com/f/186519/x/4172a004bf/foglio-informativo-conto-deposito-illimity_08_10_2026.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:9m": ""
@@ -312,7 +312,7 @@
    "on_cc": false,
    "auto_checked": "2026-12-21",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 21/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 21/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:av": "2026-12-21",
     "rates:6m": "2026-12-21",
@@ -324,7 +324,7 @@
     "rates:48m": "2026-12-21",
     "rates:60m": "2026-12-21"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "ifis-ant",
@@ -348,7 +348,7 @@
    "on_cc": false,
    "auto_checked": "2026-12-21",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 21/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 21/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:av": "2026-12-21",
     "rates:6m": "2026-12-21",
@@ -360,7 +360,7 @@
     "rates:48m": "2026-12-21",
     "rates:60m": "2026-12-21"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "ifis-sv",
@@ -400,9 +400,9 @@
    "on_cc": false,
    "auto_checked": "2026-12-21",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 21/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 21/12/2026: da ricontrollare sul sito della banca",
    "letti": {},
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "aidexa-cedola",
@@ -420,15 +420,15 @@
    "source": "https://www.datocms-assets.com/50842/1779286174-xrc_foglio-informativo.pdf",
    "doc_date": "2026-12-03",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -450,11 +450,11 @@
    "notes": "Foglio informativo n. 78 dal 03/12/2026. Al rinnovo del vincolo: 0,50% (3m), 0,75% (6m), 1,75% (12-36m).",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:3m": "",
@@ -476,10 +476,10 @@
    "notes": "Foglio informativo n. 34 dal 03/12/2026: 3,55% fino al 31/03/2028, poi 1,00%. Svincolo con preavviso di 32 giorni.",
    "offer": "3,55% garantito fino al 31/03/2028 per nuovi clienti",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:33g": "2026-12-31"
+    "rates:33g": "2027-01-01"
    },
    "stale_base": null
   },
@@ -497,9 +497,9 @@
    "offer": "3,55% fino al 31/03/2028, poi 0,50%",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31"
+    "rates:av": "2027-01-01"
    },
    "stale_base": null
   },
@@ -522,17 +522,17 @@
    "doc_date": "2026-12-09",
    "notes": "Foglio informativo ufficiale, copia ospitata dal gruppo MutuiOnline.",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -551,15 +551,15 @@
    "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-12-19",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -579,16 +579,16 @@
    "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-12-19",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -605,13 +605,13 @@
    "source": "https://www.iblbanca.it/conto_vincolato.html",
    "doc_date": "2026-12-19",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://www.iblbanca.it/-/media/project/ibl/corporate/documentipdf/controcorrente/foglio_informativo_time_deposit.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:24m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:24m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -634,16 +634,16 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -666,16 +666,16 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -697,15 +697,15 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -727,15 +727,15 @@
    "doc_date": "2026-09-01",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -758,7 +758,7 @@
    "on_cc": true,
    "auto_checked": "2026-12-26",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 26/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 26/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:6m": "2026-12-26",
     "rates:12m": "2026-12-26",
@@ -768,7 +768,7 @@
     "rates:48m": "2026-12-26",
     "rates:60m": "2026-12-26"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "cherry-recall",
@@ -784,12 +784,12 @@
    "on_cc": true,
    "auto_checked": "2026-12-26",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 26/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 26/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:av": "2026-12-26",
     "rates:33g": "2026-12-26"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "tyche",
@@ -812,16 +812,16 @@
    "on_cc": true,
    "initial": true,
    "fi_source": "https://www.facile.it/banche-finanziarie/contote.html",
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -838,9 +838,9 @@
    "notes": "Foglio informativo ed. 23/12/2026: tasso variabile = tasso BCE sui depositi meno 0,75 punti, minimo 0% (2,00% con BCE al 2,75%, rilevazione del 23/12/2026). Preavviso 32 giorni.",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:33g": "2026-12-31"
+    "rates:33g": "2027-01-01"
    },
    "stale_base": null
   },
@@ -862,16 +862,16 @@
    "doc_date": "2026-12-21",
    "notes": "Foglio informativo Conto deposito online del 21/12/2026: vincoli Sprint 3m, Flash 6m, Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; a vista = deposito libero 0,15%.",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -894,13 +894,13 @@
    "notes": "Foglio informativo del 21/12/2026. Tasso a scalini per semestre (cedola semestrale): mesi 1-6 1,80%, 7-12 2,00%, 13-18 2,20%, 19-24 2,30%, 25-30 2,50%, 31-36 2,70%, 37-42 3,00%, 43-48 3,50%; in tabella il tasso del semestre che finisce a quella durata. Uscita anticipata: 0% sul semestre in corso.",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:6m": "",
@@ -924,12 +924,12 @@
    "notes": "Foglio informativo del 21/12/2026: depositi a tasso fisso non vincolati Fast 12m, Plus 18m, Smart 24m, Best 36m, interessi posticipati; in caso di svincolo il tasso diventa 0%.",
    "on_cc": false,
    "initial": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31"
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -954,7 +954,7 @@
    "on_cc": false,
    "auto_checked": "2026-12-25",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 25/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 25/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:3m": "2026-12-25",
     "rates:6m": "2026-12-25",
@@ -964,7 +964,7 @@
     "rates:24m": "2026-12-25",
     "rates:36m": "2026-12-25"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "guber",
@@ -1008,18 +1008,18 @@
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "Tassi della promozione validi per i vincoli fatti entro il 12/01/2027 (fino a esaurimento plafond); +0,50% sui vincoli a 6 e 12 mesi con accredito dello stipendio (entro il 12/03/2027).",
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "promo": {
     "6m": 3.5,
     "12m": 4.0
    },
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "promo:6m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "promo:6m": "2027-01-01"
    },
    "celle_vecchie": {
     "promo:12m": ""
@@ -1052,19 +1052,19 @@
    "initial": true,
    "fi_source": "https://tinaba.bancaprofilo.it/wp-content/uploads/2026/09/FI-e-DDS-Deposito-Vincolato-ottobre.pdf",
    "offer": "Tassi della promozione validi per i vincoli fatti entro il 12/01/2027 (fino a esaurimento plafond); +0,50% sui vincoli a 6 e 12 mesi con accredito dello stipendio (entro il 12/03/2027).",
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "promo": {
     "6m": 3.0,
     "12m": 3.5
    },
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "promo:6m": "2026-12-31",
-    "promo:12m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "promo:6m": "2027-01-01",
+    "promo:12m": "2027-01-01"
    },
    "da_controllare": {
     "posizione:2026-12-30": {
@@ -1087,10 +1087,10 @@
    "doc_date": "2026-11-13",
    "notes": "Riservato a chi accredita la pensione INPS sul libretto.",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:12m": "2026-12-31"
+    "rates:12m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1117,18 +1117,18 @@
    "offer": "Somme libere al 2,50% fino al 31/03/2027",
    "on_cc": true,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:50m": "2026-12-31",
-    "rates:60m": "2026-12-31",
-    "rates:72m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:50m": "2027-01-01",
+    "rates:60m": "2027-01-01",
+    "rates:72m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1151,16 +1151,24 @@
    "notes": "Promo 12m 4% su vincoli di nuova liquidità ≥ 20.000 € dal 1 al 31/12/2026.",
    "offer": "12 mesi al 4% su nuova liquidità ≥ 20.000 € (dicembre 2026)",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
+    "rates:av": "2027-01-01",
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
     "promo:12m": "2026-12-31"
    },
-   "stale_base": null
+   "da_controllare": {
+    "posizione:2027-01-01": {
+     "dal": "2027-01-01",
+     "msg": "il 01/01/2027 il documento è cambiato e non si ritrova dove stava il tasso 3 mesi, 6 mesi, 12 mesi: controlla che il valore in tabella sia ancora quello giusto, poi conferma"
+    }
+   },
+   "stale_base": null,
+   "stale": "Da controllare: il 01/01/2027 il documento è cambiato e non si ritrova dove stava il tasso 3 mesi, 6 mesi, 12 mesi: controlla che il valore in tabella sia ancora quello giusto, poi conferma",
+   "promo_scaduta": "2026-12-31"
   },
   {
    "id": "megliobanca",
@@ -1185,7 +1193,7 @@
    "fi_source": "https://www.sostariffe.it/conto-deposito/megliobanca/",
    "notes": "Vincoli con cedola unica a scadenza, dalla pagina ufficiale (16/12/2026). A vista 1,99% da comparatore (Turbo Cash), da verificare.",
    "auto_checked": "2026-12-25",
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 25/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 25/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:3m": "2026-12-25",
     "rates:6m": "2026-12-25",
@@ -1196,7 +1204,7 @@
     "rates:48m": "2026-12-25",
     "rates:60m": "2026-12-25"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "sistema-ns",
@@ -1219,7 +1227,7 @@
    "on_cc": true,
    "auto_checked": "2026-12-29",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31",
+   "stale": "Fonte non raggiungibile il 2027-01-01",
    "letti": {
     "rates:av": "2026-12-29",
     "rates:3m": "2026-12-29",
@@ -1231,7 +1239,7 @@
     "rates:48m": "2026-12-29",
     "rates:60m": "2026-12-29"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "sistema-sv",
@@ -1252,7 +1260,7 @@
    "on_cc": true,
    "auto_checked": "2026-12-29",
    "initial": true,
-   "stale": "Fonte non raggiungibile il 2026-12-31",
+   "stale": "Fonte non raggiungibile il 2027-01-01",
    "letti": {
     "rates:av": "2026-12-29",
     "rates:12m": "2026-12-29",
@@ -1262,7 +1270,7 @@
     "rates:48m": "2026-12-29",
     "rates:60m": "2026-12-29"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "sistema-flex",
@@ -1282,14 +1290,15 @@
    "on_cc": true,
    "initial": true,
    "auto_checked": "2026-12-29",
-   "stale": "Fonte non raggiungibile il 2026-12-31",
+   "stale": "Fonte non raggiungibile il 2027-01-01",
    "letti": {
     "promo:33g": "2026-12-29"
    },
    "celle_vecchie": {
     "rates:33g": ""
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01",
+   "promo_scaduta": "2026-12-31"
   },
   {
    "id": "contoforte",
@@ -1313,15 +1322,15 @@
     "av": 2.1
    },
    "offer": "Somme libere al 2,10% dal 30/10/2026 al 12/01/2027 (poi 0,10%).",
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "promo:av": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "promo:av": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1343,17 +1352,17 @@
    "source": "https://contotwist.it/wp-content/themes/thegem-child/documenti-footer/trasparenza/fogli-informativi/deposito-vincolato-time-deposit-nov-2026-conto-twist.pdf",
    "doc_date": "2026-11-17",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1375,14 +1384,14 @@
    "notes": "Foglio informativo ID Deposito Consumatori, aggiornamento n. 16 con decorrenza 12/05/2026, dalla trasparenza indicata a mano (biae.it); il simulatore sulla pagina prodotto mostra 3 mesi 0,15%, uguale al foglio. Somme indisponibili per 90 giorni (3-12m), 365 (18-24m), 540 (36m); minimo 10.000 euro.",
    "on_cc": false,
    "initial": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1404,22 +1413,22 @@
    },
    "kind": "ufficiale",
    "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
-   "doc_date": "2026-12-31",
+   "doc_date": "2027-01-01",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:30m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:42m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:54m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:30m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:42m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:54m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1441,22 +1450,22 @@
    },
    "kind": "ufficiale",
    "source": "https://vivibanca.it/viviconto/conto-deposito-viviconto",
-   "doc_date": "2026-12-31",
+   "doc_date": "2027-01-01",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "fi_source": "https://vivibanca.it/public/upload/foglio_informativo_vvcplusextra.pdf",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:30m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:42m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:54m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:30m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:42m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:54m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1474,12 +1483,12 @@
    "doc_date": null,
    "notes": "La pagina non riporta una data di aggiornamento.",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31"
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1497,12 +1506,12 @@
    "doc_date": null,
    "notes": "La pagina non riporta una data di aggiornamento.",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31"
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1520,13 +1529,13 @@
    "source": "https://www.bancapromos.it/public/documenti/001_003_000_000_X_CTDEPOL3.pdf",
    "doc_date": "2026-08-05",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1546,23 +1555,21 @@
    "doc_date": "2026-09-30",
    "notes": "Foglio informativo CONTO DEPOSITO ioinpiù (aggiornato il 30/09/2026) dalla pagina Trasparenza della Banca Popolare del Cassinate, indicato a mano il 18/12. Tassi per vincoli costituiti entro il 31/12/2026 e/o fino a esaurimento plafond. Svincolo anticipato non previsto a 6 e 12 mesi. Da non confondere con il 'Conto Deposito' (a vista 0,15%, 6 mesi 4% solo nuova raccolta).",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "promo": {
     "12m": 4.5
    },
    "offer": "12 mesi al 4,50% fino al 31/12/2026 e fino a esaurimento plafond, per nuovi clienti o nuova raccolta da altre banche (pagina prodotto ioinBanca).",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01"
    },
-   "celle_vecchie": {
-    "promo:12m": ""
-   },
-   "stale_base": null
+   "stale_base": null,
+   "promo_scaduta": "2026-12-31"
   },
   {
    "id": "ing",
@@ -1570,25 +1577,25 @@
    "product": "Conto Arancio / Deposito Arancio",
    "rates": {
     "3m": 2.0,
-    "6m": 3.0,
-    "12m": 3.5
+    "6m": 2.5,
+    "12m": 3.0
    },
    "promo": {
     "av": 4.0
    },
    "kind": "ufficiale",
    "source": "https://www.ing.it/includes/download/foglio_informativo_conto_arancio.pdf",
-   "doc_date": "2026-12-23",
+   "doc_date": "2027-01-01",
    "notes": "Vincoli 3, 6 e 12 mesi dal foglio informativo Conto Arancio sul sito ING (letto il 23/12/2026; tassi confermati anche da RT il 17/12). A vista: promo 4% per 12 mesi con accredito stipendio (https://www.ing.it/conto-arancio/conto-deposito-online.html); tasso base non pubblicato in pagina.",
    "offer": "Conto Arancio al 4% per 12 mesi con accredito stipendio (apertura entro 20/12/2026)",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "promo_scaduta": "2026-12-20",
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1610,7 +1617,7 @@
    "auto_checked": "2026-12-28",
    "initial": true,
    "fi_source": "https://www.santanderconsumer.it/sites/default/files/pdfshare/FIContoIOscelgo.pdf",
-   "stale": "Fonte non raggiungibile il 2026-12-31",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 28/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:av": "2026-12-28",
     "rates:6m": "2026-12-28",
@@ -1618,7 +1625,7 @@
     "rates:24m": "2026-12-28",
     "rates:36m": "2026-12-28"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "imprebanca",
@@ -1643,7 +1650,7 @@
    "auto_checked": "2026-12-25",
    "initial": true,
    "fi_source": "https://www.ibonline.it/wp-content/uploads/2026/07/FI_contodepositoIbonline.pdf",
-   "stale": "Fonte non raggiungibile il 2026-12-31. Tassi non riletti in automatico dal 25/12/2026: da ricontrollare sul sito della banca",
+   "stale": "Fonte non raggiungibile il 2027-01-01. Tassi non riletti in automatico dal 25/12/2026: da ricontrollare sul sito della banca",
    "letti": {
     "rates:av": "2026-12-25",
     "rates:3m": "2026-12-25",
@@ -1654,7 +1661,7 @@
     "rates:48m": "2026-12-25",
     "rates:60m": "2026-12-25"
    },
-   "stale_base": "Fonte non raggiungibile il 2026-12-31"
+   "stale_base": "Fonte non raggiungibile il 2027-01-01"
   },
   {
    "id": "macerata",
@@ -1679,22 +1686,23 @@
    "notes": "A vista 1,25% per nuovi clienti fino al 31/12/2026.",
    "offer": "Somme libere all'1,25% per nuovi clienti fino al 31/12/2026",
    "on_cc": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:18m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:60m": "2026-12-31",
-    "promo:av": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:18m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:60m": "2027-01-01",
+    "promo:av": "2027-01-01"
    },
    "celle_vecchie": {
     "rates:av": ""
    },
-   "stale_base": null
+   "stale_base": null,
+   "promo_scaduta": "2026-12-31"
   },
   {
    "id": "widiba",
@@ -1711,7 +1719,7 @@
    "doc_date": "2026-12-03",
    "notes": "Foglio informativo Linea Libera e Linee Vincolate del 03/12/2026 dalla trasparenza Widiba (link indicato a mano). Svincolo anticipato consentito. A vista: il foglio indica 0,000% e 0,500% (pacchetti Classic ed Elite): in tabella 0,50%, solo con Elite.",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "promo": {
     "6m": 4.0
@@ -1719,10 +1727,10 @@
    "offer": "Linea 4% a 6 mesi per i nuovi clienti che aprono il Conto Widiba dal 03/12/2026 al 13/01/2027 e aderiscono entro 30 giorni dall'apertura; da 5.000 a 1.000.000 euro per linea; esclusi clienti e dipendenti del Gruppo Montepaschi e chi ha già avuto promozioni Widiba per nuovi clienti.",
    "letti": {
     "rates:av": "2026-12-30",
-    "rates:3m": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "promo:6m": "2026-12-31"
+    "rates:3m": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "promo:6m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1744,6 +1752,7 @@
    "offer": "Tassi promozionali per nuovi clienti o nuova raccolta fino al 31/12/2026.",
    "letti": {},
    "stale_base": null,
+   "promo_scaduta": "2026-12-31",
    "stale": "Tassi mai riletti in automatico: da ricontrollare sul sito della banca"
   },
   {
@@ -1759,10 +1768,10 @@
    "notes": "Promo su liquidità nuova da altre banche, plafond 300 mln €.",
    "offer": "6 mesi al 4% su nuova liquidità (plafond 300 mln €)",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:6m": "2026-12-31"
+    "rates:6m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1779,12 +1788,12 @@
    "source": "https://www.credit-agricole.it/privati/investimenti/conto-deposito",
    "doc_date": "2026-12-02",
    "on_cc": true,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "initial": true,
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:9m": "2026-12-31",
-    "rates:12m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:9m": "2027-01-01",
+    "rates:12m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1853,8 +1862,15 @@
     "rates:av": "2026-12-31",
     "promo:av": "2026-12-31"
    },
-   "stale_base": null,
-   "promo_scaduta": "2026-12-30"
+   "promo_scaduta": "2026-12-30",
+   "da_controllare": {
+    "posizione:2027-01-01": {
+     "dal": "2027-01-01",
+     "msg": "il 01/01/2027 il documento è cambiato e non si ritrova dove stava il tasso a vista: controlla che il valore in tabella sia ancora quello giusto, poi conferma"
+    }
+   },
+   "stale": "Il 01/01/2027 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?). Da controllare: il 01/01/2027 il documento è cambiato e non si ritrova dove stava il tasso a vista: controlla che il valore in tabella sia ancora quello giusto, poi conferma",
+   "stale_base": "Il 01/01/2027 la fonte risponde ma non contiene i tassi del conto (pagina vuota o anti-robot?)"
   },
   {
    "id": "fineco",
@@ -1871,10 +1887,10 @@
    "on_cc": true,
    "initial": true,
    "offer": "CashPark Svincolabile 2,25% (nuova liquidità, fino al 15/02/2027, prorogabile)",
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:33g": "2026-12-31",
-    "rates:12m": "2026-12-31"
+    "rates:33g": "2027-01-01",
+    "rates:12m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1897,13 +1913,13 @@
    "offer": "6 mesi fino al 4,25% per nuovi clienti con investimento aggiuntivo; 12 mesi al 3,50% per chi è già cliente con un PAC",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "verified_on": "2026-12-29",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "promo:6m": "2026-12-31",
-    "promo:12m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "promo:6m": "2027-01-01",
+    "promo:12m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1921,9 +1937,9 @@
    "offer": "Solo nuova liquidità e in abbinamento a prodotti finanziari per almeno pari importo; commissione di 15 euro per vincolo.",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:6m": "2026-12-31"
+    "rates:6m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1943,13 +1959,13 @@
    "doc_date": "2026-08-12",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:12m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31"
+    "rates:12m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -1981,21 +1997,21 @@
     "60m": 3.8
    },
    "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:av": "2026-12-31",
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31",
-    "promo:6m": "2026-12-31",
-    "promo:12m": "2026-12-31",
-    "promo:24m": "2026-12-31",
-    "promo:36m": "2026-12-31",
-    "promo:48m": "2026-12-31",
-    "promo:60m": "2026-12-31"
+    "rates:av": "2027-01-01",
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01",
+    "promo:6m": "2027-01-01",
+    "promo:12m": "2027-01-01",
+    "promo:24m": "2027-01-01",
+    "promo:36m": "2027-01-01",
+    "promo:48m": "2027-01-01",
+    "promo:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -2026,20 +2042,20 @@
    "offer": "Tassi più alti usando come conto d'appoggio il Conto Remunerato CA Auto Bank, per vincoli costituiti entro il 18/01/2027 (con conto d'appoggio di altra banca valgono i tassi a regime).",
    "on_cc": true,
    "initial": false,
-   "auto_checked": "2026-12-31",
+   "auto_checked": "2027-01-01",
    "letti": {
-    "rates:6m": "2026-12-31",
-    "rates:12m": "2026-12-31",
-    "rates:24m": "2026-12-31",
-    "rates:36m": "2026-12-31",
-    "rates:48m": "2026-12-31",
-    "rates:60m": "2026-12-31",
-    "promo:6m": "2026-12-31",
-    "promo:12m": "2026-12-31",
-    "promo:24m": "2026-12-31",
-    "promo:36m": "2026-12-31",
-    "promo:48m": "2026-12-31",
-    "promo:60m": "2026-12-31"
+    "rates:6m": "2027-01-01",
+    "rates:12m": "2027-01-01",
+    "rates:24m": "2027-01-01",
+    "rates:36m": "2027-01-01",
+    "rates:48m": "2027-01-01",
+    "rates:60m": "2027-01-01",
+    "promo:6m": "2027-01-01",
+    "promo:12m": "2027-01-01",
+    "promo:24m": "2027-01-01",
+    "promo:36m": "2027-01-01",
+    "promo:48m": "2027-01-01",
+    "promo:60m": "2027-01-01"
    },
    "stale_base": null
   },
@@ -2173,12 +2189,12 @@
   },
   "cc_slugs_note": "Indirizzi /banche-conti/<slug>.aspx dell'elenco ConfrontaConti al 29/12/2026: l'estrazione del PC segnala in Da completare gli slug nuovi."
  },
- "auto_checked_on": "2026-12-31",
+ "auto_checked_on": "2027-01-01",
  "last_run": {
-  "at": "2026-12-31T07:12",
+  "at": "2027-01-01T07:17",
   "where": "GitHub",
-  "changes": 0,
-  "problems": 17
+  "changes": 2,
+  "problems": 18
  },
  "excluded": [
   {
