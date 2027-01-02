@@ -1,8 +1,6 @@
-# Controllo automatico del 2027-01-01
+# Controllo automatico del 2027-01-02
 
-## Variazioni (2)
-- ING – Conto Arancio / Deposito Arancio 6m: 3.0 → 2.5 (foglio informativo)
-- ING – Conto Arancio / Deposito Arancio 12m: 3.5 → 3.0 (foglio informativo)
+## Variazioni (0)
 
 ## Da verificare (18)
 - illimity: simulatore non raggiungibile (403 Client Error: Forbidden for url: https://www.illimity.bancaifis.it/conto-dep), uso il foglio informativo
